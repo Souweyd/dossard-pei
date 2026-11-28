@@ -371,6 +371,35 @@
 "page": "https://www.sportpro.re/courses/02182-les-foulees-de-la-maczheimer/",
 "until": "2027-05-21"
 },
+"mafate-trail-tour-2026-11": {
+"commune": "Salazie",
+"date": "2026-11-28",
+"epreuves": [
+{
+"dp": 4800,
+"km": 70,
+"nom": "Ultra MTT",
+"type": "trail"
+},
+{
+"dp": 3600,
+"km": 54,
+"nom": "MTT",
+"type": "trail"
+},
+{
+"dp": 2100,
+"km": 38,
+"nom": "MT",
+"type": "trail"
+}
+],
+"lieu": "Case de Grand-Îlet (Mafate)",
+"nom": "Mafate Trail Tour (MTT)",
+"org": "Randorun Océan Indien",
+"page": "http://www.randorunoi.com",
+"until": "2027-05-27"
+},
 "marathon-relais-sb": {
 "commune": "Saint-Benoît",
 "date": "2026-11-11",
@@ -579,6 +608,29 @@
 "org": "UTOI / ACSR",
 "page": "https://utoi.re/product-category/saison-2026/tour-de-lile-pedestre-2026/",
 "until": "2027-04-29"
+},
+"trail-urbain-saint-pierre-2026-11": {
+"commune": "Saint-Pierre",
+"date": "2026-11-28",
+"epreuves": [
+{
+"dp": 250,
+"km": 21,
+"nom": "Trail urbain 21 km",
+"type": "trail"
+},
+{
+"dp": 50,
+"km": 7,
+"nom": "Trail urbain 7 km",
+"type": "trail"
+}
+],
+"lieu": "Parc Salahin",
+"nom": "Trail Urbain de Saint-Pierre",
+"org": "OxyJeunes",
+"page": "https://www.topchrono.run/evenements/trail-urbain-de-saint-pierre-2026/",
+"until": "2027-05-27"
 },
 "tri-salazes": {
 "commune": "Saint-Benoît",
