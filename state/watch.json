@@ -102,7 +102,9 @@
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-11-16T04:05+04:00",
 "changed": "2026-11-16T04:05+04:00",
-"h": "c9330119405a1a2770c072b592066fc1786c05f9b13c6020970b32883d7ddbeb"
+"h": "c9330119405a1a2770c072b592066fc1786c05f9b13c6020970b32883d7ddbeb",
+"pending": "7b0914c6373ba771a3091c8ef4befb03a2e58e2448f66f9f4b73690160daefc7",
+"since": "2026-11-29T03:04+04:00"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",
