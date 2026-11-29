@@ -2,13 +2,12 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 29 novembre 2026 (31 trails, 13 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 48 courses à venir au 30 novembre 2026 (29 trails, 10 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
 - [Tous les calendriers](https://dossardpei.re/calendrier/) : par week-end, par mois et par discipline
 - [Ce week-end](https://dossardpei.re/calendrier/ce-week-end/) : les courses du prochain week-end
-- [Novembre 2026](https://dossardpei.re/calendrier/novembre-2026/) : les courses de novembre 2026
 - [Décembre 2026](https://dossardpei.re/calendrier/decembre-2026/) : les courses de décembre 2026
 - [Janvier 2027](https://dossardpei.re/calendrier/janvier-2027/) : les courses de janvier 2027
 - [Février 2027](https://dossardpei.re/calendrier/fevrier-2027/) : les courses de février 2027
@@ -19,11 +18,6 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 
 ## Courses à venir
 
-- [Course inclusive des maladies rares](https://dossardpei.re/course/course-inclusive-maladies-rares-2026-11/) : dimanche 29 novembre 2026, Saint-Benoît ; route, 3,5 km ; complet
-- [Foulées Nature Niagara](https://dossardpei.re/course/niagara/) : dimanche 29 novembre 2026, Sainte-Suzanne ; route, 25 km ; inscriptions closes
-- [Les Foulées de la Possession](https://dossardpei.re/course/possession/) : dimanche 29 novembre 2026, La Possession ; route, 10 km ; inscriptions closes
-- [Trail de Villèle](https://dossardpei.re/course/villele/) : dimanche 29 novembre 2026, Saint-Paul ; trail, 25 km (750 m D+), 10 km ; inscriptions closes
-- [Trail des Berges de la Rivière du Mât Les Bas](https://dossardpei.re/course/riviere-mat/) : dimanche 29 novembre 2026, Saint-André ; trail, 17 km (159 m D+), 12 km (82 m D+) ; inscriptions closes
 - [Boucle du Cœur de l'Est](https://dossardpei.re/course/boucle-coeur-est-2026-12/) : samedi 5 décembre 2026, Salazie ; trail, 65 km (3 630 m D+), 45 km (2 300 m D+) ; inscriptions closes
 - [Kours Ti Bwa](https://dossardpei.re/course/ti-bwa/) : dimanche 6 décembre 2026, Saint-Paul ; trail, 12 km (286 m D+), 6 km ; complet
 - [Leu Trail des Musées](https://dossardpei.re/course/musees/) : dimanche 6 décembre 2026, Saint-Leu ; trail, 26 km (560 m D+) ; complet

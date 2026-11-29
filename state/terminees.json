@@ -119,6 +119,22 @@
 "page": "https://www.sportpro.re/courses/02165-trail-urbain-des-avirons/",
 "until": "2027-04-29"
 },
+"course-inclusive-maladies-rares-2026-11": {
+"commune": "Saint-Benoît",
+"date": "2026-11-29",
+"epreuves": [
+{
+"km": 3.5,
+"nom": "Boucle de 3,5 km (course, marche, fauteuil)",
+"type": "route"
+}
+],
+"lieu": "Esplanade du Front de mer, Saint-Benoît",
+"nom": "Course inclusive des maladies rares",
+"org": "CHU de La Réunion (RE-MA-RARES), avec le CCAS de Saint-Benoît",
+"page": "https://www.saint-benoit.re/evenements/articles/10592-course-inclusive-des-maladies-rares",
+"until": "2027-05-28"
+},
 "cross-city": {
 "commune": "Saint-Denis",
 "date": "2026-11-14",
@@ -421,6 +437,22 @@
 "page": "https://www.sportpro.re/courses/02158-marathon-relais-de-saint-benoit/",
 "until": "2027-05-10"
 },
+"niagara": {
+"commune": "Sainte-Suzanne",
+"date": "2026-11-29",
+"epreuves": [
+{
+"km": 25,
+"nom": "Foulées Nature Niagara",
+"type": "route"
+}
+],
+"lieu": "Sainte-Suzanne",
+"nom": "Foulées Nature Niagara",
+"org": "Association Athlétisme de la Marine",
+"page": "https://www.sportpro.re/courses/02103-foulees-nature-niagara/",
+"until": "2027-05-28"
+},
 "octobre-rose": {
 "commune": "Saint-Benoît",
 "date": "2026-10-24",
@@ -493,6 +525,49 @@
 "org": "Amicale des Sapeurs-Pompiers du Port",
 "page": "https://www.sportpro.re/courses/02131-foulees-sapeurs-pompiers-du-port/",
 "until": "2027-04-23"
+},
+"possession": {
+"commune": "La Possession",
+"date": "2026-11-29",
+"epreuves": [
+{
+"km": 10,
+"nom": "10 km",
+"type": "route"
+}
+],
+"lieu": "La Possession",
+"nom": "Les Foulées de la Possession",
+"org": "Athlétic Club Possession",
+"page": "https://www.sportpro.re/courses/02180-les-foulees-de-la-possession/",
+"until": "2027-05-28"
+},
+"riviere-mat": {
+"commune": "Saint-André",
+"date": "2026-11-29",
+"epreuves": [
+{
+"dp": 159,
+"km": 17,
+"nom": "Trail des Berges",
+"type": "trail"
+},
+{
+"dp": 82,
+"km": 12,
+"nom": "Rando des Berges",
+"type": "marche"
+},
+{
+"nom": "Course Marmay 2010-2020",
+"type": "jeunes"
+}
+],
+"lieu": "Rivière du Mât Les Bas",
+"nom": "Trail des Berges de la Rivière du Mât Les Bas",
+"org": "Association Sport Pro",
+"page": "https://www.sportpro.re/courses/02127-trail-des-berges-de-la-riviere-du-mat-les-bas/",
+"until": "2027-05-28"
 },
 "route-lait": {
 "commune": "Le Tampon",
@@ -685,5 +760,27 @@
 "org": "ILOP Sport",
 "page": "https://tropicadingue.re/",
 "until": "2027-05-21"
+},
+"villele": {
+"commune": "Saint-Paul",
+"date": "2026-11-29",
+"epreuves": [
+{
+"dp": 750,
+"km": 25,
+"nom": "Trail de Villèle",
+"type": "trail"
+},
+{
+"km": 10,
+"nom": "Rando de Villèle",
+"type": "marche"
+}
+],
+"lieu": "Villèle, Saint-Gilles-les-Hauts",
+"nom": "Trail de Villèle",
+"org": "Athlétic Club de Saint-Paul",
+"page": "https://www.sportpro.re/courses/02166-trail-de-villele/",
+"until": "2027-05-28"
 }
 }
