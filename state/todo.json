@@ -1,8 +1,19 @@
 {
- "at": "2026-11-29T08:02+04:00",
+ "at": "2026-11-29T11:02+04:00",
  "since": "2026-11-29T07:35:53+04:00",
- "rien": true,
- "sources": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "changed": "2026-11-29T11:02+04:00"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "changed": "2026-11-29T11:02+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
   {
