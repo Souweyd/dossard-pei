@@ -1025,7 +1025,8 @@ def main():
     # races merged into an event ("alias": old id -> event id) keep a page that redirects to the event,
     # so links already shared or indexed still work
     for old, new in (data.get("alias") or {}).items():
-        if new not in keep or old in keep or not re.fullmatch(r"[a-z0-9-]+", old):
+        # the event may be finished: its « Course terminée » page still exists for a few months, the old address follows it
+        if (new not in keep and not os.path.exists(f"course/{new}/index.html")) or old in keep or not re.fullmatch(r"[a-z0-9-]+", old):
             continue
         url = f"{SITE}/course/{new}/"
         os.makedirs(f"course/{old}", exist_ok=True)
