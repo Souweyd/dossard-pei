@@ -1,10 +1,8 @@
 {
 "http://www.aajm.re": {
-"at": "2026-10-27T20:02+04:00",
-"changed": "2026-10-27T19:01+04:00",
-"h": "a6a964c8a851c551ac2bdbedb3867b4d876cfd11435254ab80f87269200781be",
-"pending": "2cafb15dfcc6f998d5639b390d30a5ee25ca23d1a62db23b72824fa31a634a6a",
-"since": "2026-11-30T12:04+04:00"
+"at": "2026-11-30T13:06+04:00",
+"changed": "2026-11-30T13:06+04:00",
+"h": "2cafb15dfcc6f998d5639b390d30a5ee25ca23d1a62db23b72824fa31a634a6a"
 },
 "https://case-des-bancouliers.webnode.fr/": {
 "at": "2026-11-20T08:03+04:00",
@@ -34,7 +32,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-11-30T12:04+04:00",
 "changed": "2026-11-30T12:04+04:00",
-"h": "23d9471263d15c61eb03d37dedf8047849e3fce707ad952b89177dea70a166b9"
+"h": "23d9471263d15c61eb03d37dedf8047849e3fce707ad952b89177dea70a166b9",
+"pending": "4848069d5eea43778467b0f8367f862b07f9a4e63915da534ba02d9a4a9f9709",
+"since": "2026-11-30T13:06+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -49,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-11-29T11:02+04:00",
 "changed": "2026-11-29T11:02+04:00",
-"h": "edd28dac4de9425d2ee6922c358e082d00f39ef50be5d6236bff00740045473a"
+"h": "edd28dac4de9425d2ee6922c358e082d00f39ef50be5d6236bff00740045473a",
+"pending": "cfeb50b110a7f1a501f7eda2af47f830ca531da11178c2d8eb045dd3b4616885",
+"since": "2026-11-30T13:06+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
