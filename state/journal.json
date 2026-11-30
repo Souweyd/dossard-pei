@@ -1041,5 +1041,12 @@
 "id": "trail-des-agriculteurs-2027-04",
 "nom": "Trail des Agriculteurs",
 "date": "2027-04-04"
+},
+{
+"at": "2026-12-01T00:01+04:00",
+"t": "clos",
+"id": "christmas-run",
+"nom": "Christmas Run",
+"date": "2026-12-12"
 }
 ]
