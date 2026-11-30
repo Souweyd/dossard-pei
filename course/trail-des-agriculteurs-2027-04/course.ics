@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trail des Agriculteurs
+BEGIN:VEVENT
+UID:trail-des-agriculteurs-2027-04-course@dossardpei.re
+DTSTAMP:20270404T000000Z
+SUMMARY:Trail des Agriculteurs
+DTSTART:20270404T023000Z
+DURATION:PT5H
+LOCATION:Stade de la Grande Ferme\, Plaine des Cafres\, Le Tampon\, La Ré
+ union
+URL:https://dossardpei.re/course/trail-des-agriculteurs-2027-04/
+DESCRIPTION:Formats :\n- Trail XS des Agriculteurs : 06h30\n- Trail décou
+ verte des Agriculteurs : 07h00\n- Rando des Agriculteurs : 07h30\n\nFiche
+  : https://dossardpei.re/course/trail-des-agriculteurs-2027-04/\nInscript
+ ion : https://www.sportpro.re/courses/02210-trail-des-agriculteurs/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Trail des Agriculteurs dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trail-des-agriculteurs-2027-04-ouverture@dossardpei.re
+DTSTAMP:20270404T000000Z
+SUMMARY:Ouverture des inscriptions : Trail des Agriculteurs
+DTSTART:20261204T140000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02210-trail-des-agriculteurs/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Trail des Agriculteurs : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
