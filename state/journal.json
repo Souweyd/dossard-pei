@@ -1026,5 +1026,13 @@
 "id": "ti-bwa",
 "nom": "Kours Ti Bwa",
 "date": "2026-12-06"
+},
+{
+"at": "2026-11-30T19:01+04:00",
+"t": "heure",
+"id": "foulees-berges-riviere-mat-les-bas-2027-01",
+"nom": "Les Foulées des Berges de la Rivière du Mât Les Bas – Les Foulées des Berges",
+"de": "07h00",
+"a": "06h30"
 }
 ]
