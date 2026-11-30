@@ -273,10 +273,11 @@
 "date": "2027-04-04"
 },
 {
-"nom": "Trail Griffes du Diable Only In",
+"nom": "Trail Griffe du Diable",
 "nature": "Trail",
 "club": "Association d’Athlétisme de Jacky Murat",
-"date": "2027-04-10"
+"date": "2027-04-10",
+"id": "trail-griffe-du-diable-2027-04"
 },
 {
 "nom": "Raid et Semi-Raid 974",
