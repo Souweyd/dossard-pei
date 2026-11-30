@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 48 courses à venir au 30 novembre 2026 (29 trails, 10 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 49 courses à venir au 30 novembre 2026 (30 trails, 10 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -56,6 +56,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions bientôt
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe-2027-03/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge-2027-03/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
+- [Trail Griffe du Diable](https://dossardpei.re/course/trail-griffe-du-diable-2027-04/) : samedi 10 avril 2027, Sainte-Rose ; trail, 27 km (740 m D+), 16 km (360 m D+) ; inscriptions ouvertes jusqu’au 5 avril
 - [Trail des Ananas](https://dossardpei.re/course/trail-des-ananas-2027-04/) : dimanche 11 avril 2027, Saint-Denis ; trail, 21 km (1 100 m D+), 7,4 km ; inscriptions ouvertes jusqu’au 6 avril
 - [Triathlon / Duathlon du Colosse](https://dossardpei.re/course/triathlon-colosse-2027-04/) : dimanche 25 avril 2027, Saint-André ; multisport, 55 km, 51,5 km, 12,9 km, 4,5 km ; inscriptions bientôt
 - [Ultra Trail des Géants](https://dossardpei.re/course/ultra-trail-geants-2027-05/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 6 décembre

@@ -1,6 +1,6 @@
 {
 "calendrier/avril-2027/index.html": [
-"c48347799745979c",
+"c05a1ff2cc139f48",
 "2026-11-30"
 ],
 "calendrier/ce-week-end/index.html": [
@@ -16,7 +16,7 @@
 "2026-11-30"
 ],
 "calendrier/index.html": [
-"4d2ba23eabcdbbff",
+"3619dd8ab12e66bd",
 "2026-11-30"
 ],
 "calendrier/janvier-2027/index.html": [
@@ -36,7 +36,7 @@
 "2026-11-30"
 ],
 "calendrier/trail/index.html": [
-"2d27a3fe2aacb7b4",
+"c99b144c7841e4ae",
 "2026-11-30"
 ],
 "clubs/a2rdg/index.html": [
@@ -44,8 +44,8 @@
 "2026-11-25"
 ],
 "clubs/aajm/index.html": [
-"08a61e3d7da4eb81",
-"2026-11-25"
+"1224af75594cf217",
+"2026-11-30"
 ],
 "clubs/ac-chaloupe/index.html": [
 "d9aed54e89fde5c2",
@@ -548,12 +548,16 @@
 "2026-11-25"
 ],
 "course/trail-des-ananas-2027-04/index.html": [
-"b6a4c600be084838",
-"2026-11-27"
+"a72215b7a22b3d44",
+"2026-11-30"
 ],
 "course/trail-grand-bassin-2027-06/index.html": [
 "0adeadae45a47d50",
 "2026-11-25"
+],
+"course/trail-griffe-du-diable-2027-04/index.html": [
+"887df0af3ec108e0",
+"2026-11-30"
 ],
 "course/trail-sclerose-en-plaques-2027-02/index.html": [
 "196d8613adc81e66",
