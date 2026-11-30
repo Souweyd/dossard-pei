@@ -25,7 +25,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Magik Run](https://dossardpei.re/course/magik-run-2026-12/) : mercredi 9 décembre 2026, Bras-Panon ; jeunes, 2 km ; inscriptions ouvertes jusqu’au 6 décembre
 - [Christmas Run](https://dossardpei.re/course/christmas-run/) : samedi 12 décembre 2026, Saint-Benoît ; route, 5 km ; complet
 - [Foulées de la Liberté](https://dossardpei.re/course/foulees-de-la-liberte-2026-12/) : samedi 12 décembre 2026, Saint-Denis ; route, 10 km, 4 km ; inscriptions ouvertes jusqu’au 8 décembre
-- [Foulées nocturnes de Saint-Louis](https://dossardpei.re/course/foulees-nocturnes-saint-louis-2026-12/) : samedi 12 décembre 2026, Saint-Louis ; route, 10 km, 5 km ; inscriptions ouvertes
+- [Foulées nocturnes de Saint-Louis](https://dossardpei.re/course/foulees-nocturnes-saint-louis-2026-12/) : samedi 12 décembre 2026, Saint-Louis ; route, 10 km, 5 km ; complet
 - [Maloya Trail](https://dossardpei.re/course/maloya/) : samedi 12 décembre 2026, Salazie ; trail, 12 km (556 m D+), 8 km, 2,2 km (49 m D+), 1,6 km (26 m D+) ; annulée
 - [Trail Urbain de Sainte-Marie](https://dossardpei.re/course/trail-urbain-sainte-marie-2026-12/) : samedi 12 décembre 2026, Sainte-Marie ; trail, 15 km (192 m D+) ; complet
 - [Marmailles Masters Trail](https://dossardpei.re/course/marmailles-masters-trail-2026-12/) : dimanche 13 décembre 2026, Saint-Louis ; trail, 22 km (1 500 m D+), 2 km ; inscriptions ouvertes jusqu’au 6 décembre
@@ -58,7 +58,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge-2027-03/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Trail des Ananas](https://dossardpei.re/course/trail-des-ananas-2027-04/) : dimanche 11 avril 2027, Saint-Denis ; trail, 21 km (1 100 m D+), 7,4 km ; inscriptions ouvertes jusqu’au 6 avril
 - [Triathlon / Duathlon du Colosse](https://dossardpei.re/course/triathlon-colosse-2027-04/) : dimanche 25 avril 2027, Saint-André ; multisport, 55 km, 51,5 km, 12,9 km, 4,5 km ; inscriptions bientôt
-- [Ultra Trail des Géants](https://dossardpei.re/course/ultra-trail-geants-2027-05/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 30 novembre
+- [Ultra Trail des Géants](https://dossardpei.re/course/ultra-trail-geants-2027-05/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 6 décembre
 - [L'Austral](https://dossardpei.re/course/laustral-2027-06/) : dimanche 6 juin 2027, Saint-Joseph ; trail, 62 km (2 700 m D+), 13 km (300 m D+) ; inscriptions bientôt
 - [Trail Grand Bassin Mollaret](https://dossardpei.re/course/trail-grand-bassin-2027-06/) : samedi 19 juin 2027, Le Tampon ; trail, 22 km (1 170 m D+), 10 km (750 m D+) ; inscriptions bientôt
 - [Ultra Marathon des Cirques](https://dossardpei.re/course/ultra-marathon-cirques-2027-06/) : samedi 19 juin 2027, Cilaos ; trail, 64 km (5 000 m D+) ; inscriptions bientôt
