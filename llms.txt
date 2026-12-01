@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 51 courses à venir au 1er décembre 2026 (32 trails, 10 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 52 courses à venir au 1er décembre 2026 (32 trails, 11 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -56,6 +56,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Bois d'Olives Urban Trail](https://dossardpei.re/course/bois-d-olives-urban-trail-2027-02/) : samedi 20 février 2027, Saint-Pierre ; trail, 19 km (299 m D+), 10 km, 5 km (90 m D+) ; inscriptions ouvertes jusqu’au 14 février
 - [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions bientôt
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe-2027-03/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
+- [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh-2027-03/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions bientôt
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge-2027-03/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Trail des Agriculteurs](https://dossardpei.re/course/trail-des-agriculteurs-2027-04/) : dimanche 4 avril 2027, Le Tampon ; trail, 24 km (660 m D+), 14 km (600 m D+), 10 km ; inscriptions bientôt
 - [Trail Griffe du Diable](https://dossardpei.re/course/trail-griffe-du-diable-2027-04/) : samedi 10 avril 2027, Sainte-Rose ; trail, 27 km (740 m D+), 16 km (360 m D+) ; inscriptions ouvertes jusqu’au 5 avril
