@@ -218,6 +218,14 @@
     "traces"
    ],
    "hidden": false
+  },
+  "trail-anglais-2027-02": {
+   "fields": [
+    "affiche",
+    "poster",
+    "poster_lg"
+   ],
+   "hidden": false
   }
  },
  "manual": [
