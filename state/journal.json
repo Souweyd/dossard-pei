@@ -1132,5 +1132,12 @@
 "id": "gto-2027-07",
 "nom": "Grand Trail de l'Ouest (GTO)",
 "date": "2027-07-02"
+},
+{
+"at": "2026-12-02T00:01+04:00",
+"t": "clos",
+"id": "ti-bwa",
+"nom": "Kours Ti Bwa",
+"date": "2026-12-06"
 }
 ]
