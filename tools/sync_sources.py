@@ -984,6 +984,8 @@ if NOW.hour % 6 == 2 or "--all" in sys.argv or "--textes" in sys.argv:
             try:
                 if re.search(r"in\.njuko\.com/", u):
                     txt += " " + " ".join(t["nom"] for t in ad_njuko(u))
+                elif re.search(r"(?i)\.pdf(?:$|[?#])", u):   # the technical sheet can be the règlement itself (PDF)
+                    txt += " " + pdf_text(u)
                 else:
                     pg = fetch(u)
                     txt += " " + plain(pg)
@@ -998,6 +1000,12 @@ if NOW.hour % 6 == 2 or "--all" in sys.argv or "--textes" in sys.argv:
         if not main_ok or (len(txt) < 200 and not re.search(r"\bkm\b", txt)):
             continue
         kms = [float(x.replace(",", ".")) for x in KMRE.findall(txt)]
+        # « 21km200m », « 21 km 200 » : kilometres and metres written apart (Chrono Run pages and règlements)
+        kms += [int(a) + int(b) / 1000 for a, b in re.findall(r"(?i)\b(\d{1,3})\s*km\s*(\d{3})\s*m?\b", txt)]
+        if re.search(r"(?i)\bsemi[- ]?marathon\b", txt):
+            kms.append(21.1)
+        if re.search(r"(?i)(?<!semi[- ])(?<!semi)\bmarathon\b", txt):
+            kms.append(42.195)
         dps = [int(re.sub(r"\D", "", a or b)) for a, b in DPRE.findall(txt) if re.sub(r"\D", "", a or b)]
         msgs = []
         for e in (r.get("epreuves", []) if can(r, "epreuves") else []):   # épreuves set by hand (locked): not compared
