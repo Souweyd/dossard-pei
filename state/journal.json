@@ -1118,5 +1118,19 @@
 "id": "championnat-trail-trans-volcano-2027-01",
 "nom": "Trails du Volcan : Tangue et Transvolcano",
 "date": "2027-01-23"
+},
+{
+"at": "2026-12-01T22:01+04:00",
+"t": "complet",
+"id": "championnat-trail-trans-volcano-2027-01",
+"nom": "Trails du Volcan : Tangue et Transvolcano",
+"date": "2027-01-23"
+},
+{
+"at": "2026-12-01T22:01+04:00",
+"t": "ouverture",
+"id": "gto-2027-07",
+"nom": "Grand Trail de l'Ouest (GTO)",
+"date": "2027-07-02"
 }
 ]
