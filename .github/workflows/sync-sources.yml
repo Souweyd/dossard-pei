@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 25   # a source that hangs can no longer hold the hourly update for hours
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }   # the version before a push is the reference of the checks
+        with: { fetch-depth: 100 }   # the version before a push is the reference of the checks; the journal reference (last commit of state/journal.json) must be in reach too
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Synchro des sources
