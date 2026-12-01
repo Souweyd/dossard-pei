@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:La Boucle Infernale
+BEGIN:VEVENT
+UID:la-boucle-infernale-2027-04-course@dossardpei.re
+DTSTAMP:20270424T000000Z
+SUMMARY:La Boucle Infernale
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+LOCATION:Stade de Villèle\, Saint-Paul\, La Réunion
+URL:https://dossardpei.re/course/la-boucle-infernale-2027-04/
+DESCRIPTION:Formats :\n- Individuel\n- Relais (3 coureurs)\n\nFiche : http
+ s://dossardpei.re/course/la-boucle-infernale-2027-04/\nInscription : http
+ s://www.topchrono.run/evenements/la-boucle-infernale-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:La Boucle Infernale dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

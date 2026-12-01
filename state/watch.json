@@ -92,7 +92,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-01T04:06+04:00",
 "changed": "2026-12-01T04:06+04:00",
-"h": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793"
+"h": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
+"pending": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"since": "2026-12-01T07:47+04:00"
 },
 "https://www.huge-event.fr": {
 "at": "2026-11-27T21:04+04:00",
@@ -103,6 +105,11 @@
 "at": "2026-11-29T04:06+04:00",
 "changed": "2026-11-29T04:06+04:00",
 "h": "7b0914c6373ba771a3091c8ef4befb03a2e58e2448f66f9f4b73690160daefc7"
+},
+"https://www.topchrono.run/evenements/la-boucle-infernale-2027/": {
+"at": "2026-12-01T07:47+04:00",
+"changed": "2026-12-01T07:36:20+04:00",
+"h": "7f03e92ad6b09eb41a0f7a21e7e6d1c2d25be616110df291232834bdc6814c87"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",

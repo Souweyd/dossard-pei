@@ -1,6 +1,6 @@
 {
 "calendrier/avril-2027/index.html": [
-"d1300041491af4d2",
+"e40a37bc473b664b",
 "2026-12-01"
 ],
 "calendrier/ce-week-end/index.html": [
@@ -16,7 +16,7 @@
 "2026-12-01"
 ],
 "calendrier/index.html": [
-"a5a0a4f1cdba693c",
+"d20122a6a74d7496",
 "2026-12-01"
 ],
 "calendrier/janvier-2027/index.html": [
@@ -40,7 +40,7 @@
 "2026-12-01"
 ],
 "calendrier/trail/index.html": [
-"25e17f3f18349b30",
+"0ff5a9e23add73b3",
 "2026-12-01"
 ],
 "clubs/a2rdg/index.html": [
@@ -248,8 +248,8 @@
 "2026-11-25"
 ],
 "clubs/ouest-trail-reunion/index.html": [
-"6fb90fadab180dec",
-"2026-11-25"
+"76ccd037395c17d1",
+"2026-12-01"
 ],
 "clubs/oxytrail/index.html": [
 "7fea465e9a914fa5",
@@ -416,8 +416,8 @@
 "2026-11-25"
 ],
 "course/eden-rox-challenge-2027-03/index.html": [
-"9ee703a20ec3264d",
-"2026-11-30"
+"a21da648d22152af",
+"2026-12-01"
 ],
 "course/ensemb-mon-zezer-2027-02/index.html": [
 "a86828431a3e3fac",
@@ -464,12 +464,16 @@
 "2026-11-29"
 ],
 "course/gto-2027-07/index.html": [
-"a1682acc55cc4e73",
-"2026-11-30"
+"2cbec76ed49f0b24",
+"2026-12-01"
 ],
 "course/hybrid-challenge-2027-02/index.html": [
 "44221dfe905a5509",
 "2026-11-25"
+],
+"course/la-boucle-infernale-2027-04/index.html": [
+"86b6597108ba71a6",
+"2026-12-01"
 ],
 "course/laustral-2027-06/index.html": [
 "bb5537a00e3e5668",
@@ -588,8 +592,8 @@
 "2026-11-25"
 ],
 "course/triathlon-colosse-2027-04/index.html": [
-"7a5fc52fbd28564a",
-"2026-11-30"
+"5817de169d4dfd2a",
+"2026-12-01"
 ],
 "course/trophee-champions-route-finale-2026-12/index.html": [
 "468ea49a63fb6f61",

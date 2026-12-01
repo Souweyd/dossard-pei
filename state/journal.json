@@ -1048,5 +1048,12 @@
 "id": "christmas-run",
 "nom": "Christmas Run",
 "date": "2026-12-12"
+},
+{
+"at": "2026-12-01T07:38+04:00",
+"t": "ajout",
+"id": "la-boucle-infernale-2027-04",
+"nom": "La Boucle Infernale",
+"date": "2027-04-24"
 }
 ]
