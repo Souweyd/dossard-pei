@@ -49,16 +49,30 @@ def nouveautes(data, found, state_path="state/nouveautes.json", check=None):
     st = load(state_path, {})
     known = known_keys(data)
     out = []
+    today = dt.date.today().isoformat()
     for src, items in found.items():
         seen = set(st.get(src, []))
-        new = [(k, lab, u) for k, lab, u in items if k not in seen and k not in known and (u or "") not in known]
+        # pages turned down by the check (no date to come yet: page just created, fields still empty…) are looked at
+        # again at each run for 45 days, so that a race is not lost when its page is filled in later (Foulées de l'ADH, 01/12/2026)
+        rk = f"{src} à revoir"
+        again = {k: d for k, d in st.get(rk, {}).items() if d >= (dt.date.today() - dt.timedelta(days=45)).isoformat()}
+        new = [(k, lab, u) for k, lab, u in items if (k not in seen or k in again) and k not in known and (u or "") not in known]
         if src not in st and len(new) > 15:
             st[src] = sorted({k for k, _, _ in items})
             continue
         for k, lab, u in new:
-            if check and src in check and not check[src](u):   # not a race to come in La Réunion: remembered, not reported
+            if check and src in check and not check[src](u):   # not (yet) a race to come in La Réunion: not reported, looked at again later
+                again.setdefault(k, today)
                 continue
+            again.pop(k, None)
             out.append(f"**{lab}** — {src} : {u}")
+        for k in list(again):
+            if k in known:
+                again.pop(k)
+        if again:
+            st[rk] = dict(sorted(again.items()))
+        else:
+            st.pop(rk, None)
         st[src] = sorted(seen | {k for k, _, _ in items})
     save_if_changed(state_path, st)
     return out
