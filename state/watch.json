@@ -60,11 +60,9 @@
 "h": "1654eca3e91764fa28b52301423d7777b76a1781a0df7ac506dd019fa4bf96b9"
 },
 "https://traildesanglais.re/": {
-"at": "2026-11-24T19:48+04:00",
-"changed": "2026-11-24T19:36:10+04:00",
-"h": "5c84a4fadfe57efce154ec2d34107939562f767a300f4343b1c9cb376a28c011",
-"pending": "7af4dff7d4127361440a146d28f8c2d5bf3f2074ec039086528c20d4a121984a",
-"since": "2026-12-01T12:05+04:00"
+"at": "2026-12-01T13:06+04:00",
+"changed": "2026-12-01T13:06+04:00",
+"h": "7af4dff7d4127361440a146d28f8c2d5bf3f2074ec039086528c20d4a121984a"
 },
 "https://ultramarathondescirques.re/#umc-inscriptions": {
 "at": "2026-11-10T17:17+04:00",
@@ -94,7 +92,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-01T08:03+04:00",
 "changed": "2026-12-01T08:03+04:00",
-"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2"
+"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"pending": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
+"since": "2026-12-01T13:06+04:00"
 },
 "https://www.huge-event.fr": {
 "at": "2026-11-27T21:04+04:00",

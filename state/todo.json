@@ -1,9 +1,15 @@
 {
- "at": "2026-12-01T12:05+04:00",
+ "at": "2026-12-01T13:06+04:00",
  "since": "2026-12-01T11:36:06+04:00",
- "rien": true,
+ "rien": false,
  "sources": [],
- "avenir": [],
+ "avenir": [
+  {
+   "id": "trail-anglais-2027-02",
+   "url": "https://traildesanglais.re/",
+   "changed": "2026-12-01T13:06+04:00"
+  }
+ ],
  "illisibles": [
   {
    "id": "saint-benoit",
