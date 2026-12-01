@@ -13,8 +13,9 @@ DURATION:PT5H
 LOCATION:Gymnase COTUR\, Lycée Jean Hinglo\, Le Port\, La Réunion
 URL:https://dossardpei.re/course/trail-anglais-2027-02/
 DESCRIPTION:Formats :\n- Trail des Anglais : 05h30\n\nFiche : https://doss
- ardpei.re/course/trail-anglais-2027-02/\nInscription : https://traildesan
- glais.re/
+ ardpei.re/course/trail-anglais-2027-02/\nInscription : https://www.klikeg
+ o.com/inscription/trail-des-anglais-2027/course-a-pied-running/1699481084
+ 702-18
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -27,14 +28,30 @@ DTSTAMP:20270228T000000Z
 SUMMARY:Clôture des inscriptions : Trail des Anglais
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
-URL:https://traildesanglais.re/
+URL:https://www.klikego.com/inscription/trail-des-anglais-2027/course-a-pi
+ ed-running/1699481084702-18
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://traildesanglais.re/\nFiche : https://dossardpei.re/cours
- e/trail-anglais-2027-02/
+ iption : https://www.klikego.com/inscription/trail-des-anglais-2027/cours
+ e-a-pied-running/1699481084702-18\nFiche : https://dossardpei.re/course/t
+ rail-anglais-2027-02/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H
 DESCRIPTION:Inscriptions Trail des Anglais : clôture demain
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trail-anglais-2027-02-ouverture@dossardpei.re
+DTSTAMP:20270228T000000Z
+SUMMARY:Ouverture des inscriptions : Trail des Anglais
+DTSTART:20261209T060000Z
+DURATION:PT30M
+URL:https://www.klikego.com/inscription/trail-des-anglais-2027/course-a-pi
+ ed-running/1699481084702-18
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Trail des Anglais : ouverture
 END:VALARM
 END:VEVENT
 END:VCALENDAR
