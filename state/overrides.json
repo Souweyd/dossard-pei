@@ -212,6 +212,12 @@
     "ep:Cadets et juniors:dp"
    ],
    "hidden": false
+  },
+  "la-boucle-infernale-2027-04": {
+   "fields": [
+    "traces"
+   ],
+   "hidden": false
   }
  },
  "manual": [

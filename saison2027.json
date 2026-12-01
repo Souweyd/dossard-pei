@@ -314,11 +314,12 @@
 "date": "2027-04-24"
 },
 {
-"nom": "La Boucle Infernale 2027",
+"nom": "La Boucle Infernale",
 "nature": "Trail",
 "club": "Ouest Trail Réunion",
 "date": "2027-04-24",
-"fin": "2027-04-25"
+"fin": "2027-04-25",
+"id": "la-boucle-infernale-2027-04"
 },
 {
 "nom": "Championnat du Kilomètre Vertical",
