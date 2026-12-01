@@ -175,16 +175,11 @@
 "date": "2027-03-07"
 },
 {
-"nom": "Le Semi-Marathon de l'ADH",
+"nom": "Les Foulées de l'ADH",
 "nature": "Route",
 "club": "Athlétic Club de la Chaloupe",
-"date": "2027-03-07"
-},
-{
-"nom": "Les 10 km de l'ADH",
-"nature": "Route",
-"club": "ADH-ACC",
-"date": "2027-03-07"
+"date": "2027-03-07",
+"id": "foulees-adh-2027-03"
 },
 {
 "nom": "2e manche du Challenge UTOI à l'Étang-Salé",
