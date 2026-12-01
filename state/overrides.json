@@ -185,15 +185,18 @@
   },
   "gto-2027-07": {
    "fields": [
+    "avenir",
     "commune",
     "date",
     "epreuves",
     "fin",
     "info",
+    "inscription",
     "lieu",
     "ll",
     "nom",
     "org",
+    "ouverture",
     "page"
    ],
    "hidden": false
