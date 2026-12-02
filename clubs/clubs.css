@@ -362,3 +362,15 @@ body.mapfull .maptools{top:calc(10px + env(safe-area-inset-top))}
 #state span.pill{background:none;padding:0;min-height:0}
 .fa .sec h3{text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--fg)}
 .fa .dt small{font-size:12px;font-weight:600}
+
+/* fiche club sur grand écran : plus large, en deux colonnes (02/12/2026) */
+@media (min-width:1180px){
+.dlg.wide.w2{width:min(1000px,calc(100vw - 48px))}
+.fa .fcols{display:grid;grid-template-columns:350px minmax(0,1fr);gap:0 30px;align-items:start;padding-bottom:20px}
+.fa .fcl,.fa .fcr{min-width:0}
+.fa .fcl .bar{grid-template-columns:repeat(3,minmax(0,1fr));padding-right:0}
+.fa .fcl .sec{margin-right:0}
+.fa .fcr .sec{margin:22px 24px 0 0}
+.fa .fcr .foot{margin:18px 24px 0 0;padding:16px 0 0;text-align:left}
+.fa h2{font-size:28px}
+}

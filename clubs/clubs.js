@@ -183,10 +183,21 @@
       '<div class="sec"><h3>Section jeunes' + (c.jeunes && c.jeunes.length ? ' <span>(annuaire FFA)</span>' : '') + '</h3>' + (c.jeunes && c.jeunes.length ? '<div class="kids">' + c.jeunes.map(function (k) { return '<span>' + JL[k] + '</span>'; }).join('') + '</div>' : '<p class="oth">' + NONE + '</p>') + '</div>' +
       courses +
       '<p class="foot"><button type="button" class="lnk" data-maj="' + esc(c.id) + '">Mettre à jour la fiche</button></p></div>';
+    wideClub();
     $('#fbt').textContent = c.nom; $('#dclub .fbar').style.setProperty('--tp', '0');
     var d = $('#dclub'); if (!d.open) d.showModal(); $('#club').scrollTop = 0; fiche(); fades($('#club'));
     document.title = (c.id === T0[1] ? T0[0] : c.nom + ' – Clubs péi – Dossard Péi');   // the club's own page keeps its full title (same as the HTML)
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/clubs/' + c.id, title: c.nom, event: false });
+  }
+  /* grand écran : fiche plus large, en deux colonnes (identité, boutons et courses à gauche ; coordonnées et section jeunes à droite) */
+  function wideClub() {
+    var dlg = $('#dclub'), f = $('#club .fiche'), w = matchMedia('(min-width: 1180px)').matches;
+    dlg.classList.toggle('w2', w); if (!w || !f) return;
+    var secs = f.querySelectorAll(':scope > .sec'), C = document.createElement('div'), L = document.createElement('div'), R = document.createElement('div');
+    C.className = 'fcols'; L.className = 'fcl'; R.className = 'fcr';
+    f.querySelector(':scope > .top').before(C); C.appendChild(L); C.appendChild(R);
+    [f.querySelector(':scope > .top'), f.querySelector(':scope > .id'), f.querySelector(':scope > .bar'), secs[2]].forEach(function (e) { if (e) L.appendChild(e); });
+    [secs[0], secs[1], f.querySelector(':scope > .foot')].forEach(function (e) { if (e) R.appendChild(e); });
   }
   function closeDlg(d, then) {
     if (!d.open || d.classList.contains('out')) return;
