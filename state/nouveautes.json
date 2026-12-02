@@ -33,6 +33,7 @@
 "https://www.topchrono.run/evenements/championnat-regional-sur-route-2026",
 "https://www.topchrono.run/evenements/chrono-de-takamaka-2026",
 "https://www.topchrono.run/evenements/chrono-du-vco-2026",
+"https://www.topchrono.run/evenements/colorado-cyclo-challenge-2027",
 "https://www.topchrono.run/evenements/constance-palco-mtb-race-2026",
 "https://www.topchrono.run/evenements/criterium-cycliste-de-saint-louis-2026",
 "https://www.topchrono.run/evenements/cross-usep-reunion-final-ouest-2026",
@@ -1082,5 +1083,8 @@
 "courses/02174-",
 "courses/02189-",
 "courses/02197-"
-]
+],
+"Top Chrono à revoir": {
+"https://www.topchrono.run/evenements/colorado-cyclo-challenge-2027": "2026-12-02"
+}
 }
