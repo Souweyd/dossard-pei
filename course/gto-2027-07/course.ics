@@ -15,7 +15,8 @@ LOCATION:Stade olympique de Saint-Paul (Paul-Julius-Bénard)\, départ et
 URL:https://dossardpei.re/course/gto-2027-07/
 DESCRIPTION:Formats :\n- L'Ultra Givré\n- Relais L'Ultra Givré (équipe 
  de 3)\n- La Demi-Givrée\n- Le Dégivré\n\nFiche : https://dossardpei.re
- /course/gto-2027-07/\nInscription : https://www.alekour.re/
+ /course/gto-2027-07/\nInscription : https://alekour.re/evenements/grand-t
+ rail-de-louest
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
@@ -28,7 +29,7 @@ DTSTAMP:20270702T000000Z
 SUMMARY:Ouverture des inscriptions : Grand Trail de l'Ouest (GTO)
 DTSTART:20261202T130000Z
 DURATION:PT30M
-URL:https://www.alekour.re/
+URL:https://alekour.re/evenements/grand-trail-de-louest
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
