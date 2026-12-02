@@ -66,9 +66,10 @@ def page(r, data, ouvert=False, pal=None, today=None):
     camk = ' '.join(f'{p(t)}{{transform:{cam(K, x, y, sx, sy)};--k:{K:.4f};{e}}}' for t, K, x, y, sx, sy, e in stops)
     paths = ''
     for i in sorted(range(n), key=lambda i: -TR[items[i]['ti']]['km']):          # le plus long dessous, le plus court dessus
-        it = items[i]; k = i - (n - 1) / 2; ox, oy = 7 * k / KF, 5 * k / KF         # léger décalage : les couleurs restent visibles sur les tronçons communs
-        dd = 'M' + 'L'.join(f'{x + ox:.2f} {y + oy:.2f}' for x, y in proj[i])
-        paths += f'<path class="dr cs anim" style="animation-name:dr{i}" pathLength="1" d="{dd}"/><path class="dr cl anim" style="animation-name:dr{i};stroke:{it["col"]}" pathLength="1" d="{dd}"/>'
+        it = items[i]
+        dd = 'M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in proj[i])
+        k = i - (n - 1) / 2; tf = f'transform:translate(calc({6 * k:.1f}px / var(--k)),calc({4 * k:.1f}px / var(--k)))'   # décalage constant à l'écran (quelques px, quel que soit le zoom) : les couleurs restent côte à côte sur les tronçons communs
+        paths += f'<path class="dr cs anim" style="animation-name:dr{i};{tf}" pathLength="1" d="{dd}"/><path class="dr cl anim" style="animation-name:dr{i};stroke:{it["col"]};{tf}" pathLength="1" d="{dd}"/>'
     drk = ''.join(f'@keyframes dr{i}{{0%,{p(A[i])}{{stroke-dashoffset:1}} {p(A[i])}{{animation-timing-function:cubic-bezier(.45,.05,.3,1)}} {p(B[i])},100%{{stroke-dashoffset:0}}}}' for i in range(n))
     sx, sy = proj[0][0]
     leg = ''.join(f"""<div class="lg anim" style="top:{LY0 + i * (LH + LG)}px;animation-name:lg{i}"><i style="background:{it['col']}"></i>
@@ -97,7 +98,7 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
 #world img{{position:absolute;left:0;top:0;width:{M['W']}px;height:{M['H']}px}}
 #veil{{position:absolute;inset:-2000px;background:#06202e;animation-name:veil}} @keyframes veil{{0%,{p(T1 - .3)}{{opacity:.35}} {p(T1 + .8)},100%{{opacity:.28}}}}
 #world svg{{position:absolute;left:0;top:0;overflow:visible}} .dr{{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1}}
-.cs{{stroke:#06202e;stroke-opacity:.6;stroke-width:calc(16px / var(--k))}} .cl{{stroke-width:calc(9px / var(--k))}} {drk}
+.cs{{stroke:#06202e;stroke-opacity:.5;stroke-width:calc(12px / var(--k))}} .cl{{stroke-width:calc(8px / var(--k))}} {drk}
 #dep{{fill:#fff;stroke:{INK};stroke-width:calc(7px / var(--k));animation-name:dep}} @keyframes dep{{0%,{p(A[0] - .4)}{{opacity:0}} {p(A[0] - .1)},100%{{opacity:1}}}}
 #hk{{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation-name:hk}}
 @keyframes hk{{0%,{p(.25)}{{transform:translateY(720px) scale(.5);opacity:0;filter:blur(0)}} {p(.25)}{{animation-timing-function:cubic-bezier(.3,1.6,.5,1)}} {p(.8)},{p(T1 - .45)}{{transform:translateY(720px) scale(1);opacity:1;filter:blur(0)}}
