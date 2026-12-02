@@ -13,10 +13,10 @@ DTEND;VALUE=DATE:20270705
 LOCATION:Stade olympique de Saint-Paul (Paul-Julius-Bénard)\, départ et 
  arrivée\, Saint-Paul\, La Réunion
 URL:https://dossardpei.re/course/gto-2027-07/
-DESCRIPTION:Formats :\n- L'Ultra Givré\n- Relais L'Ultra Givré (équipe 
- de 3)\n- La Demi-Givrée\n- Le Dégivré\n\nFiche : https://dossardpei.re
- /course/gto-2027-07/\nInscription : https://alekour.re/evenements/grand-t
- rail-de-louest
+DESCRIPTION:Formats :\n- L'Ultra Givré : 23h59\n- Relais L'Ultra Givré (
+ équipe de 3) : 23h59\n- La Demi-Givrée : 06h00\n- Le Dégivré : 06h30\
+ n\nFiche : https://dossardpei.re/course/gto-2027-07/\nInscription : https
+ ://alekour.re/evenements/grand-trail-de-louest
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
