@@ -37,10 +37,8 @@
   }
  },
  "topchrono": {
-  "depuis": "2026-12-03T01:01+04:00",
-  "echecs": 1,
-  "erreur": "HTTPError: HTTP Error 520: <none>",
-  "etat": "ko",
+  "echecs": 0,
+  "etat": "ok",
   "ref": {
    "pages": 115
   }
