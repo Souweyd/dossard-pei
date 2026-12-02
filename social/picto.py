@@ -4,6 +4,7 @@ Drapeau du dossard : 5 rayons depuis le sommet du volcan (voir README)."""
 INK, TEAL, SUN, RED = '#1d2523', '#0d6b67', '#ffd400', '#b3261e'
 # étiquette : (fond, texte)
 TAG = {'meteo': (SUN, INK), 'nouveau': (TEAL, '#fff'), 'annule': (RED, '#fff'),
+       'ouverture': ('#2e7d32', '#fff'),           # story « Ouverture des inscriptions » (ouverture.py)
        'weekend': (INK, SUN),                    # reel 3D du lundi (dépôt dossard-pei-posts)
        'theme': ('#e8743b', '#fff'), 'region': ('#1f6fb2', '#fff'), 'mois': ('#4b3f8f', '#fff')}      # reels du mercredi, du vendredi, du 1er du mois
 _S = f'stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"'
@@ -39,6 +40,10 @@ def _wrap(body): return f'<svg viewBox="0 0 120 120" width="100%" height="100%" 
 
 def picto(kind):
     """kind : meteo-sun | meteo-part | meteo-rain | nouveau | annule | weekend | region | mois | theme-mont | theme-shoe | theme-duo"""
+    if kind == 'ouverture-h':   # dossard + horloge : ça ouvre bientôt
+        return _wrap(_bib() + f'<circle cx="96" cy="30" r="20" fill="{SUN}" {_S}/><path d="M96 19v12l8 5" fill="none" {_S}/>')
+    if kind == 'ouverture':     # dossard + coche verte : c'est ouvert
+        return _wrap(_bib() + f'<circle cx="96" cy="30" r="20" fill="#3fae4a" {_S}/><path d="M86 30l7 8 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
     if kind == 'weekend':     # drapeau à damier
         sq = ''.join(f'<rect x="{38 + i * 16}" y="{22 + j * 15}" width="16" height="15" fill="{INK if (i + j) % 2 == 0 else "#fff"}"/>' for i in range(4) for j in range(3))
         return _wrap(f'<path d="M30 14v94" {_S} stroke-width="7"/>{sq}<rect x="38" y="22" width="64" height="45" fill="none" {_S}/>')
