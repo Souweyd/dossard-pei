@@ -1161,5 +1161,12 @@
 "id": "la-boucle-infernale-2027-04",
 "nom": "La Boucle Infernale",
 "date": "2027-04-24"
+},
+{
+"at": "2026-12-02T17:08+04:00",
+"t": "ouverture",
+"id": "gto-2027-07",
+"nom": "Grand Trail de l'Ouest (GTO)",
+"date": "2027-07-02"
 }
 ]

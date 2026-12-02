@@ -197,7 +197,8 @@
     "nom",
     "org",
     "ouverture",
-    "page"
+    "page",
+    "limite"
    ],
    "hidden": false
   },
