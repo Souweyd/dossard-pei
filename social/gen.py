@@ -19,33 +19,59 @@ TMP = SOC / 'out' / '_tmp'
 def _has(r, f): return any(f(e) for e in r.get('epreuves', []))
 
 THEMES = [
-    dict(id='premiere', emo='🎽', title='Ta première<br>course', short='Ta première course',
+    dict(id='premiere', ep=lambda e: e.get('km') and e['km'] < 15 and (e.get('dp') or 0) < 500 and e.get('type') in ('route', 'trail', 'cross'), emo='🎽', title='Ta première<br>course', short='Ta première course',
          sub='Moins de 15 km, moins de 500 m de D+ : idéal pour se lancer.',
          pred=lambda r: _has(r, lambda e: e.get('km') and e['km'] < 15 and (e.get('dp') or 0) < 500 and e.get('type') in ('route', 'trail', 'cross')),
          filt={'f-dist': 'court', 'f-dp': 'dp1'}, cta='Tague quelqu\'un qui devrait se lancer 👇', flab='Distance « < 15 km » et Dénivelé « < 500 m »', tag='#premierecourse'),
-    dict(id='relais', emo='🤝', title='À faire<br>en équipe', short='Les relais',
+    dict(id='relais', ep=lambda e: e.get('type') == 'relais', emo='🤝', title='À faire<br>en équipe', short='Les relais',
          sub='Relais entre potes, collègues ou en famille.', pred=lambda r: 'relais' in r['_types'], cta='Tague ton équipe de relais 👇',
          filt={'f-disc': 'relais'}, flab='Discipline « Relais »', tag='#relais', duo=True),
-    dict(id='gros-dp', emo='⛰️', title='Les gros<br>dénivelés', short='Les gros D+',
+    dict(id='gros-dp', ep=lambda e: (e.get('dp') or 0) >= 1500 and e.get('type') in ('trail', 'marche'), emo='⛰️', title='Les gros<br>dénivelés', short='Les gros D+',
          sub='Plus de 1 500 m de D+ : pour les grimpeurs.', pred=lambda r: _has(r, lambda e: (e.get('dp') or 0) >= 1500 and e.get('type') in ('trail', 'marche')), cta='Tu es plutôt montée ou descente ? 👇',
          filt={'f-dp': 'dp3'}, flab='Dénivelé « 1 500 – 3 000 m »', tag='#trailrunning'),
-    dict(id='marmailles', emo='🧒', title='Avec les<br>marmailles', short='Les courses jeunes',
+    dict(id='marmailles', ep=lambda e: e.get('type') == 'jeunes', emo='🧒', title='Avec les<br>marmailles', short='Les courses jeunes',
          sub='Des courses pour les enfants, le même jour que les grands.', pred=lambda r: 'jeunes' in r['_types'], cta='Tague les parents de futurs champions 👇',
          filt={'f-disc': 'jeunes'}, flab='Discipline « Jeunes »', tag='#marmailles'),
-    dict(id='route', emo='🏃', title='Sur la<br>route', short='Les courses sur route',
+    dict(id='route', ep=lambda e: e.get('type') == 'route', emo='🏃', title='Sur la<br>route', short='Les courses sur route',
          sub='10 km, semi, foulées : pour aller vite.', pred=lambda r: 'route' in r['_types'], cta='Ton record sur 10 km ? Dis-le en commentaire 👇',
          filt={'f-disc': 'route'}, flab='Discipline « Route »', tag='#running'),
-    dict(id='rando', emo='🥾', title='Rando<br>et marche', short='Rando et marche',
+    dict(id='rando', ep=lambda e: e.get('type') == 'marche', emo='🥾', title='Rando<br>et marche', short='Rando et marche',
          sub='Pas besoin de courir pour prendre un dossard.', pred=lambda r: 'marche' in r['_types'], cta='Tague ton binôme de rando 👇',
          filt={'f-disc': 'marche'}, flab='Discipline « Rando / marche »', tag='#randonnee'),
-    dict(id='longues', emo='🔥', title='Les longues<br>distances', short='Les longues distances',
+    dict(id='longues', ep=lambda e: (e.get('km') or 0) > 30 and e.get('type') in ('trail', 'route', 'marche'), emo='🔥', title='Les longues<br>distances', short='Les longues distances',
          sub='Plus de 30 km.', pred=lambda r: _has(r, lambda e: (e.get('km') or 0) > 30 and e.get('type') in ('trail', 'route', 'marche')), cta='Ta plus longue course, c\'était combien ? 👇',
          filt={'f-dist': 'long'}, flab='Distance « > 30 km »', tag='#ultratrail'),
-    dict(id='multisport', emo='🏊', title='Triathlon,<br>swimrun…', short='Le multisport',
+    dict(id='multisport', ep=lambda e: e.get('type') == 'multisport', emo='🏊', title='Triathlon,<br>swimrun…', short='Le multisport',
          sub='Nager, pédaler, courir : les épreuves multisport.', pred=lambda r: 'multisport' in r['_types'], cta='Nage, vélo ou course : ton point fort ? 👇',
          filt={'f-disc': 'multisport'}, flab='Discipline « Multisport »', tag='#triathlon',
          off=True),     # retiré des posts le 24/11/2026 (demande du propriétaire) ; gardé dans la liste pour ne pas décaler la rotation
 ]
+
+for _t in THEMES:          # l'événement entre dans le thème s'il a au moins une course du thème (même règle qu'avant)
+    _t['pred'] = (lambda f: lambda r: _has(r, f))(_t['ep'])
+
+
+def courses(sel, th, per=3, maxn=15):
+    """Posts thème (demande du 02/12/2026) : une entrée par COURSE du thème, pas par événement. Chaque entrée est une copie de la fiche
+    réduite à cette épreuve : nom de la course, _ev = nom de l'événement, ses km / D+ / heure / jour / commune / statut d'inscription.
+    Au plus `per` courses par événement et `maxn` en tout, dans l'ordre des dates. _spark = False si le profil du site (celui du
+    plus long parcours de l'événement) ne correspond pas à cette course."""
+    out = []
+    for r in sel:
+        for e in [e for e in r.get('epreuves', []) if th['ep'](e)][:per]:
+            x = dict(r); x['_ev'] = r['nom']; x['nom'] = e.get('nom') or r['nom']; x['_main'] = e; x['epreuves'] = [e]
+            x['_type'] = e.get('type') or r['_type']; x['_types'] = {x['_type']}
+            if e.get('date'): x['_d'] = D.date.fromisoformat(e['date'][:10])
+            for f in ('commune', 'lieu', 'll'):
+                if e.get(f): x[f] = e[f]
+            x['_h'] = e.get('h') or r.get('_h')
+            for f in ('complet', 'clos', 'limite', 'avenir', 'ouverture'):
+                if f in e: x[f] = e[f]
+            m = r.get('_main') or {}
+            x['_spark'] = bool(e.get('km') and m.get('km') and abs(e['km'] - m['km']) < .5)
+            out.append(x)
+    return sorted(out, key=lambda x: (x['_d'], x['_h'] or '99', x['_ev'], -(x['_main'].get('km') or 0)))[:maxn]
+
 
 TAGS = ['#trail', '#run', '#iledelareunion', '#reunionisland']      # the owner's 4 hashtags, same on every network
 
@@ -347,14 +373,15 @@ def build_mardi(ref, data, races):
     if not th:
         return None
     sel = sel[:30]
+    cs = courses(sel, th)          # une carte par course du thème (02/12/2026)
     shot_p, info = capture.run(capture.filters(TMP / 'filters.png', th['filt']))
     pages = {}
     import post_lundi as PL
     for fmt, P in CH.LAYOUT.items():
         if PL.V2:   # same style as the Monday post (proposition of 15/11): sunset mood in the title
-            st = PL.by_type(sel)      # grouped by discipline, as on Monday
+            st = PL.by_type(cs)       # grouped by discipline, as on Monday
             n = 1 + PL.n_list_v2(P, st) + (1 if shot_p else 0) + 1
-            sl = [PL.cover_theme_v2(P, n, th, sel, ref)]   # accroche + Sam / Ana (validée le 16/11/2026)
+            sl = [PL.cover_theme_v2(P, n, th, cs if th['id'] in PL.HEROES else sel, ref)]   # accroche + Sam / Ana (validée le 16/11/2026) ; carte de l'île : un point par événement
             sl += PL.list_v2(P, 2, n, th['short'], st, ref, kind='theme')
             if shot_p:
                 def shot(mw, mh, info=info):
@@ -378,7 +405,7 @@ def build_mardi(ref, data, races):
         sl.append(CH.fin(P, 'couchant'))
         pages[fmt] = sl
     # légende courte, sans détail des courses (24/11/2026) : tout est dans le post
-    lines = [f"{th['emo']} {th['short']} : {len(sel)} courses à venir.", '',
+    lines = [f"{th['emo']} {th['short']} : {len(cs)} courses à venir.", '',
              'Toutes les infos 👉 dossardpei.re (lien en bio)']
     return pages, lines, TAGS
 

@@ -579,10 +579,10 @@ def list_v2(P, i0, n, tag, rs, ref, numbered=False, grouped=True, kind=None):
                     f'box-shadow:0 12px 26px rgba(4,20,30,.4);overflow:hidden;padding:0 22px 0 30px">'
                     f'<i style="position:absolute;left:0;top:0;bottom:0;width:13px;background:{col}"></i>{num}'
                     f'<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px;font:700 21px/1 I,sans-serif;color:{TEAL};white-space:nowrap">'
-                    f'<span style="overflow:hidden;text-overflow:ellipsis">{esc(JOURS_C[r["_d"].weekday()].capitalize())} {r["_d"].day} {MOIS_C[r["_d"].month - 1]}{" · " + esc(h) if h else ""} · {esc(r["commune"])}</span>'
+                    f'<span style="overflow:hidden;text-overflow:ellipsis">{esc(JOURS_C[r["_d"].weekday()].capitalize())} {r["_d"].day} {MOIS_C[r["_d"].month - 1]}{" · " + esc(h) if h else ""} · {esc(r["_ev"] if r.get("_ev") and r["_ev"] != r["nom"] else r["commune"])}</span>'
                     f'<span class="st" style="flex:none;background:{STC[code]};font-size:18px;padding:5px 9px">{esc(sl if code != "ouvert" else "Ouvert")}</span></div>'
                     f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div></div>'
-                    f'<div style="flex:none;width:{sw}px">{_spark(r, col, sw, 56)}</div>'
+                    f'<div style="flex:none;width:{sw}px">{_spark(r, col, sw, 56) if r.get("_spark", True) else ""}</div>'
                     f'<div style="flex:none;min-width:{110 if tt else 130}px;text-align:right"><div class="s" style="font-size:42px;line-height:.95">{km}</div>'
                     f'<div style="font:700 19px/1.2 I,sans-serif;color:{TEAL};margin-top:9px;white-space:nowrap">{dp}</div></div></div>')
         bg = (f'<div class="abs" style="inset:0;filter:blur(12px) saturate(.85);opacity:.55">{world(900 / MAP()["W"], MAP()["W"] / 2, MAP()["H"] / 2, W / 2, P["H"] / 2)}</div>'

@@ -38,7 +38,8 @@ def select(ref, races):
             continue
         s = [r for r in horizon if t['pred'](r)]
         if len(s) >= 3:
-            return t, s[:30]
+            from gen import courses
+            return t, courses(s[:30], t)      # une carte par course du thème, comme le carrousel (02/12/2026)
     return None, None
 
 
@@ -139,7 +140,7 @@ def page(ref, races):
             c, h = counter(f'k{i}', km, ti + .25, .9, p); css.append(c); stats += f'<div class="s v">{h}<em> km</em></div>'
         if dp:
             c, h = counter(f'd{i}', dp, ti + .25, 1.0, p, big=True); css.append(c); stats += f'<div class="s v dp">{h}<em> m D+</em></div>'
-        pr = prof.get(r['id'])
+        pr = prof.get(r['id']) if r.get('_spark', True) else None
         if pr:
             lo, hi = min(pr), max(pr); w, h = 470, 170
             pts = ' '.join(f'{k / (len(pr) - 1) * w:.1f},{h - (v - lo) / max(1, hi - lo) * (h - 12):.1f}' for k, v in enumerate(pr))
@@ -156,7 +157,7 @@ def page(ref, races):
             css.append(f'@keyframes gg{i}{{0%,{p(ti + .25)}{{width:0}} {p(ti + .25)}{{animation-timing-function:cubic-bezier(.2,.8,.2,1)}} {p(ti + 1.15)},100%{{width:{max(4, 100 * vals[i] / VMAX):.1f}%}}}}')
         when = f"{JOURS_C[dt.weekday()].capitalize()} {dt.day} {MOIS_C[dt.month - 1]}"
         cards.append(f'''<div class="cd anim" style="animation-name:cd{i}"><i class="bar" style="background:{col}"></i>
- <div class="top"><div class="dt">{E(when)} · {E(r['commune'])}</div><div class="ct s">{i + 1}<small>/{n}</small></div></div>
+ <div class="top"><div class="dt">{E(when)} · {E(r['_ev'] if r.get('_ev') and r['_ev'] != r['nom'] else r['commune'])}</div><div class="ct s">{i + 1}<small>/{n}</small></div></div>
  <div class="nm s">{E(r['nom'])}</div>
  <div class="row"><div class="vis">{vis}</div><div class="st">{stats}</div></div></div>''')
     more = ''
