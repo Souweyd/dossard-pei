@@ -1184,5 +1184,21 @@
 "nom": "Ultra Trail des Géants – Trail du Colorado",
 "de": "893 m",
 "a": "872 m"
+},
+{
+"at": "2026-12-02T19:01+04:00",
+"t": "dénivelé",
+"id": "ultra-trail-geants-2027-05",
+"nom": "Ultra Trail des Géants – Trail des Pétrels",
+"de": "2378 m",
+"a": "2600 m"
+},
+{
+"at": "2026-12-02T19:01+04:00",
+"t": "dénivelé",
+"id": "ultra-trail-geants-2027-05",
+"nom": "Ultra Trail des Géants – Trail du Colorado",
+"de": "872 m",
+"a": "1039 m"
 }
 ]
