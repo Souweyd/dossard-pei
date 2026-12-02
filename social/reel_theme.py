@@ -8,7 +8,7 @@ Déroulé (≈ 16 à 23 s, bruitages sans musique) :
     nom, compteurs km et D+, profil d'altitude qui se dresse s'il existe dans profiles.json, sinon jauge (pas de profil inventé) ;
     s'il y a plus de 8 courses, les autres points apparaissent ensuite avec « + N autres » ;
  4. final : les barres (D+ pour « Les gros D+ », distance sinon) qui se dressent, le total et la pastille logo."""
-import json, math, datetime as D
+import json, math, re, datetime as D
 from core import upcoming, week_index, MAP, P_xy, ROOT, JOURS_C, MOIS_C, fmt_km
 import nouveau as N
 import picto, safe
@@ -136,6 +136,8 @@ def page(ref, races):
                    f' {p(ti + .38)},{p(t1 - .2)}{{opacity:1;transform:none;filter:blur(0)}} {p(t1 - .2)}{{animation-timing-function:cubic-bezier(.6,0,.9,.4)}} {p(t1 + .05)},100%{{opacity:0;transform:translateX(-640px) skewX(8deg);filter:blur(16px)}}}}')
         km, dp = qual(r, tid)
         stats = ''
+        if not km and not dp and r.get('_h'):      # course sans distance connue (courses enfants) : l'heure de départ plutôt qu'une fiche vide
+            stats += f'<div class="s v" style="white-space:nowrap">{E(re.sub(r"^0(?=[0-9])", "", r["_h"]).replace("h00", "h"))}<em> départ</em></div>'
         if km:
             c, h = counter(f'k{i}', km, ti + .25, .9, p); css.append(c); stats += f'<div class="s v">{h}<em> km</em></div>'
         if dp:
@@ -176,6 +178,14 @@ def page(ref, races):
         bars.append(f'<div class="fc"><div class="fv s anim" style="animation-name:fv{i}">{v}</div><div class="fbar anim" style="height:{30 + 270 * vals[i] / VMAX:.0f}px;width:{BW}px;background:{col};animation-name:fb{i}"></div>'
                     f'<div class="fn">{E(r["nom"].split(" : ")[0].split(" (")[0])}</div></div>')
     ftitle = {'gros-dp': 'Le plus gros D+ de chaque course', 'premiere': 'La distance pour se lancer', 'relais': 'La distance du relais'}.get(tid, 'La plus longue distance de chaque course') + (f' (les {K} premières)' if rest else '')
+    # graphique incomplet (des courses sans distance) : la liste des courses et de leur événement à la place des barres
+    LIST = '<div style="display:flex;flex-direction:column;gap:18px;margin-top:26px;text-align:left">' + ''.join(
+        f'<div style="display:flex;align-items:center;gap:18px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:{N.TCOL.get(_rtype(r), N.TCOL["autre"])}"></i>'
+        f'<div><div class="s" style="font-size:46px;line-height:1">{E(r["nom"])}</div>'
+        + (f'<div style="font:600 28px/1.2 I,sans-serif;color:{MUTED}">{E(r["_ev"])}</div>' if r.get('_ev') and r['_ev'] != r['nom'] else '') + '</div></div>'
+        for r in shown) + '</div>'
+    if len(bars) < K:
+        ftitle = 'Chaque course et son événement'
     hc, hh = counter('hk', hk['val'], .45, 1.15, p, big=True); css.append(hc)
     figs = (f'<div style="width:232px;height:314px">{PL.perso(ref, hk["pose"], "jeremi")}</div><div style="width:232px;height:314px;margin-left:-32px">{PL.perso(ref, hk["pose"], "nadia")}</div>'
             if hk['duo'] else f'<div style="width:270px;height:365px">{PL.perso(ref, hk["pose"])}</div>')
@@ -265,7 +275,7 @@ body{{font-family:I,sans-serif;color:{INK};position:relative;--D:{DUR}s}} .s{{fo
 <div id="figs" class="anim">{figs}</div><div id="bub" class="s anim">{E(hk['text'])}</div>
 <div id="tag" class="anim">{picto.badge(ICON.get(tid, 'theme-shoe'))}<div class="s t">Le thème de la semaine</div><div class="s n">{E(t['short'])}</div></div>
 {''.join(cards)}{more}
-<div id="fin" class="anim"><h2 class="s">{E(ftitle)}</h2><div class="bars">{''.join(bars)}</div></div>
+<div id="fin" class="anim"><h2 class="s">{E(ftitle)}</h2>{f'<div class="bars">{"".join(bars)}</div>' if len(bars) == K else LIST}</div>
 <div id="sum" class="anim"><div class="s b">{n} course{'s' if n > 1 else ''}</div><div class="l">ces 10 prochaines semaines · détail dans le carrousel</div></div>
 <div id="foot" class="anim"><div class="b"><img src="{N.LOGO}"><div>Dossard Péi<small>dossardpei.re</small></div></div></div>
 </body></html>'''
