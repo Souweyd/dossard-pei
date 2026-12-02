@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T12:05+04:00",
+ "at": "2026-12-02T14:03+04:00",
  "since": "2026-12-02T11:36:32+04:00",
  "rien": false,
  "sources": [
@@ -9,7 +9,13 @@
    "changed": "2026-12-02T12:05+04:00"
   }
  ],
- "avenir": [],
+ "avenir": [
+  {
+   "id": "la-boucle-infernale-2027-04",
+   "url": "https://www.topchrono.run/evenements/la-boucle-infernale-2027/",
+   "changed": "2026-12-02T14:03+04:00"
+  }
+ ],
  "illisibles": [
   {
    "id": "saint-benoit",
