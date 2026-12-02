@@ -1,21 +1,9 @@
 {
- "at": "2026-12-02T14:03+04:00",
- "since": "2026-12-02T11:36:32+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "grandraid",
-   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
-   "changed": "2026-12-02T12:05+04:00"
-  }
- ],
- "avenir": [
-  {
-   "id": "la-boucle-infernale-2027-04",
-   "url": "https://www.topchrono.run/evenements/la-boucle-infernale-2027/",
-   "changed": "2026-12-02T14:03+04:00"
-  }
- ],
+ "at": "2026-12-02T16:09+04:00",
+ "since": "2026-12-02T15:36:23+04:00",
+ "rien": true,
+ "sources": [],
+ "avenir": [],
  "illisibles": [
   {
    "id": "saint-benoit",

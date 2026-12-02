@@ -1154,5 +1154,12 @@
 "id": "trail-urbain-letchis-2026-12",
 "nom": "Trail Urbain des Letchis",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-02T16:01+04:00",
+"t": "ouverture",
+"id": "la-boucle-infernale-2027-04",
+"nom": "La Boucle Infernale",
+"date": "2027-04-24"
 }
 ]
