@@ -88,6 +88,28 @@ def upcoming(races, start, end):
     return sorted([r for r in races if start <= r['_d'] <= end], key=lambda r: (r['_d'], r['_h'] or '99', r['nom']))
 
 
+CLAB = {'trail': 'Trail', 'route': 'Route', 'marche': 'Rando', 'cross': 'Cross', 'relais': 'Relais', 'multisport': 'Multisport', 'jeunes': 'Jeunes'}
+
+
+def courses_txt(r, maxn=4):
+    """Fiches par événement (demande du 02/12/2026) : les courses de l'événement en une ligne courte, de la plus longue à la plus courte,
+    « Trail 22 km · Trail 15 km · Rando 15 km · Jeunes » ; '' si l'événement n'a qu'une course (ou si la fiche est déjà une course : _ev)."""
+    if r.get('_ev'):
+        return ''
+    ep = r.get('epreuves', [])
+    if len(ep) < 2:
+        return ''
+    seen, out = set(), []
+    for e in sorted(ep, key=lambda e: -(e.get('km') or 0)):
+        t = CLAB.get(e.get('type'), 'Course')
+        lab = f"{t} {fmt_km(e['km'])} km" if e.get('km') else t
+        if lab not in seen:
+            seen.add(lab); out.append(lab)
+    if len(out) < 2:
+        return ''
+    return ' · '.join(out[:maxn]) + (f' · +{len(out) - maxn}' if len(out) > maxn else '')
+
+
 def dist_label(r, maxn=2):
     ep = sorted({e['km'] for e in r.get('epreuves', []) if e.get('km')}, reverse=True)
     if not ep:

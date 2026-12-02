@@ -6,7 +6,7 @@ Déroulé : pastille + étiquette à la couleur du type + titre sur l'île flout
 (zoom sur la région pour « region »), un point par course dans l'ordre des dates avec sa fiche en bas, puis le total et le logo.
 Sortie : social/out/reel/reel-<type>-<JOUR>.mp4 et …-couverture.jpg ; affiche « rien » s'il n'y a pas de quoi faire un reel."""
 import sys, re, calendar, datetime as D
-from core import load, upcoming, week_index, dist_label, MAP, P_xy, _same, REGIONS, REGION_ORDER, ROOT, SOC, JOURS_C, MOIS, MOIS_C
+from core import load, upcoming, week_index, dist_label, courses_txt, MAP, P_xy, _same, REGIONS, REGION_ORDER, ROOT, SOC, JOURS_C, MOIS, MOIS_C
 import nouveau as N
 import rec, sfx, picto, safe
 from gen import THEMES
@@ -80,10 +80,12 @@ def page(kind, ref, races):
     for i, r in enumerate(sel):
         t = T0 + i * STEP; col = N.TCOL.get(rtype(r), N.TCOL['autre']); dt = r['_d']
         pins.append(f'<div class="pin one" style="left:{P[i][0]:.0f}px;top:{P[i][1]:.0f}px;--c:{col};{d(t)}"></div><div class="ring one" style="left:{P[i][0]:.0f}px;top:{P[i][1]:.0f}px;--c:{col};{d(t)}"></div>')
-        km = dist_label(r); info = f"{E(r['commune'])}{' · ' + E(km) if km else ''}"
+        ct = courses_txt(r, 3)      # les courses de l'événement (02/12/2026) ; la commune passe sur la ligne de la date
+        km = dist_label(r); info = E(ct) if ct else f"{E(r['commune'])}{' · ' + E(km) if km else ''}"
+        dl = E(r['commune']) if ct else E(N.TLAB.get(rtype(r), 'Course'))
         t1 = T0 + (i + 1) * STEP if i < n - 1 else TS
         cards.append(f'''<div class="cd one" style="{d(t)}"><div class="cdo one" style="{d(t1)}"><i style="background:{col}"></i>
- <div class="tx"><div class="dt">{JOURS_C[dt.weekday()].capitalize()} {dt.day} {MOIS_C[dt.month - 1] if n > 1 else ''} · {E(N.TLAB.get(rtype(r), 'Course'))}</div><div class="nm s">{E(r['nom'])}</div><div class="in">{info}</div></div>
+ <div class="tx"><div class="dt">{JOURS_C[dt.weekday()].capitalize()} {dt.day} {MOIS_C[dt.month - 1] if n > 1 else ''} · {dl}</div><div class="nm s">{E(r['nom'])}</div><div class="in">{info}</div></div>
  <div class="ct s">{i + 1}<small>/{n}</small></div></div></div>''')
     if S['communes']:
         dim = ''.join(f'<path d="{c["d"]}"/>' for c in M['communes'] if not _same(c['nom'], S['communes']))

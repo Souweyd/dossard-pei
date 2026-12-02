@@ -7,7 +7,7 @@ mer du site et relief de l'île, étiquette verte, panneaux crème, Saira Conden
 3. Fin : dossardpei.re.
 build(ref, data, races) -> (pages {fmt: [html]}, lignes de légende, hashtags), appelé par gen.py (build_lundi)."""
 import re, datetime as D
-from core import MAP, P_xy, _same, status, poster_path, art_path, fmt_km, upcoming, JOURS, JOURS_C, MOIS, MOIS_C, ROOT
+from core import MAP, P_xy, _same, status, poster_path, art_path, fmt_km, upcoming, JOURS, JOURS_C, MOIS, MOIS_C, ROOT, courses_txt
 from nouveau import island, bbox, rows, TLAB, TCOL, esc
 import charte as CH
 
@@ -575,13 +575,15 @@ def list_v2(P, i0, n, tag, rs, ref, numbered=False, grouped=True, kind=None):
             m = r.get('_main') or {}
             km = f'{fmt_km(m["km"])}<small> km</small>' if m.get('km') else ''
             dp = f'{m["dp"]:,} m D+'.replace(',', '\u202f') if m.get('dp') else ''
-            rws += (f'<div style="position:relative;display:flex;align-items:center;gap:14px;height:{ROW_H - 12}px;margin-bottom:12px;background:{SURF};border-radius:22px;'
+            ct = courses_txt(r)
+            rws += (f'<div style="position:relative;display:flex;align-items:center;gap:14px;height:{row_h(r) - 12}px;margin-bottom:12px;background:{SURF};border-radius:22px;'
                     f'box-shadow:0 12px 26px rgba(4,20,30,.4);overflow:hidden;padding:0 22px 0 30px">'
                     f'<i style="position:absolute;left:0;top:0;bottom:0;width:13px;background:{col}"></i>{num}'
                     f'<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px;font:700 21px/1 I,sans-serif;color:{TEAL};white-space:nowrap">'
                     f'<span style="overflow:hidden;text-overflow:ellipsis">{esc(JOURS_C[r["_d"].weekday()].capitalize())} {r["_d"].day} {MOIS_C[r["_d"].month - 1]}{" · " + esc(h) if h else ""} · {esc(r["_ev"] if r.get("_ev") and r["_ev"] != r["nom"] else r["commune"])}</span>'
                     f'<span class="st" style="flex:none;background:{STC[code]};font-size:18px;padding:5px 9px">{esc(sl if code != "ouvert" else "Ouvert")}</span></div>'
-                    f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div></div>'
+                    f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div>'
+                    + (f'<div style="font:600 20px/1.2 I,sans-serif;color:#5d6b67;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(ct)}</div>' if ct else '') + '</div>'
                     f'<div style="flex:none;width:{sw}px">{_spark(r, col, sw, 56) if r.get("_spark", True) else ""}</div>'
                     f'<div style="flex:none;min-width:{110 if tt else 130}px;text-align:right"><div class="s" style="font-size:42px;line-height:.95">{km}</div>'
                     f'<div style="font:700 19px/1.2 I,sans-serif;color:{TEAL};margin-top:9px;white-space:nowrap">{dp}</div></div></div>')
@@ -595,6 +597,11 @@ def list_v2(P, i0, n, tag, rs, ref, numbered=False, grouped=True, kind=None):
 
 
 ROW_H, HEAD_H = 104, 62     # rendered height of a race card (with its gap) and of a discipline header (px)
+ROW_X = 30                  # extra height of a card that lists the event's courses (courses_txt, 02/12/2026)
+
+
+def row_h(r):
+    return ROW_H + (ROW_X if courses_txt(r) else 0)
 
 
 def _pages(P, rs, grouped=True):
@@ -602,9 +609,9 @@ def _pages(P, rs, grouped=True):
     room = (P['H'] - P['B'] - 130) - (P['T'] + 110) - 20
     out, p0, used, cur = [], 0, 0, None
     for k, r in enumerate(rs):
-        h = ROW_H + (HEAD_H if grouped and (r['_type'] != cur or k == p0) else 0)
+        h = row_h(r) + (HEAD_H if grouped and (r['_type'] != cur or k == p0) else 0)
         if used + h > room and k > p0:
-            out.append([p0, k]); p0, used = k, ROW_H + (HEAD_H if grouped else 0)
+            out.append([p0, k]); p0, used = k, row_h(r) + (HEAD_H if grouped else 0)
         else:
             used += h
         cur = r['_type']
