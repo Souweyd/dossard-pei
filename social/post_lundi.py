@@ -547,6 +547,56 @@ def _spark(r, col, w, h):
 
 
 _PROF = None
+_TRK = {}
+
+
+def _prof_vals(r, e):
+    """altitudes (48 points) du parcours de l'épreuve e : tracé GPX de cette course si l'événement en a un par course (data.json gpx,
+    km à 12 % près), sinon le profil du site s'il s'agit du plus long parcours ; [] si aucun tracé ne correspond (pas de profil inventé)"""
+    import json
+    km = e.get('km') or 0
+    g = r.get('_gpx') or {}
+    if km and g.get('file'):
+        if g['file'] not in _TRK:
+            try:
+                _TRK[g['file']] = json.loads((ROOT / g['file']).read_text()).get('tracks', [])
+            except Exception:
+                _TRK[g['file']] = []
+        best = None
+        for t in _TRK[g['file']]:
+            tk = float(t.get('km') or 0)
+            if tk and abs(tk - km) / km <= .12 and (best is None or abs(tk - km) < abs(float(best['km']) - km)):
+                best = t
+        if best:
+            pts = best['pts'] if isinstance(best['pts'], list) else json.loads(best['pts'])
+            if len(pts) >= 2:
+                return [pts[round(k * (len(pts) - 1) / 47)][2] for k in range(48)]
+    m = r.get('_main') or {}
+    if km and m.get('km') and abs(km - m['km']) < .5:
+        _spark(r, '#000', 1, 1)          # charge profiles.json
+        return _PROF.get(r['id']) or []
+    return []
+
+
+def _spark_vals(pr, col, w, h, gid):
+    if not pr:
+        return ''
+    lo, hi = min(pr), max(pr)
+    pts = ' '.join(f'{k / (len(pr) - 1) * w:.1f},{h - 2 - (v - lo) / max(1, hi - lo) * (h - 6):.1f}' for k, v in enumerate(pr))
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block;overflow:visible"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{col}" stop-opacity=".85"/><stop offset="1" stop-color="{col}" stop-opacity=".12"/></linearGradient></defs>'
+            f'<polygon points="0,{h} {pts} {w},{h}" fill="url(#{gid})"/><polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/></svg>')
+
+
+SUB_H, SUB_MAX = 46, 4      # fiche d'événement à plusieurs courses (02/12/2026) : une ligne par course, au plus 4 (+ N)
+
+
+def subs(r):
+    """les courses d'un événement pour la fiche détaillée : [] si une seule course ou si la fiche est déjà une course (_ev)"""
+    if r.get('_ev'):
+        return []
+    ep = sorted(r.get('epreuves', []), key=lambda e: -(e.get('km') or 0))
+    return ep if len(ep) >= 2 else []
 
 
 def list_v2(P, i0, n, tag, rs, ref, numbered=False, grouped=True, kind=None):
@@ -575,15 +625,37 @@ def list_v2(P, i0, n, tag, rs, ref, numbered=False, grouped=True, kind=None):
             m = r.get('_main') or {}
             km = f'{fmt_km(m["km"])}<small> km</small>' if m.get('km') else ''
             dp = f'{m["dp"]:,} m D+'.replace(',', '\u202f') if m.get('dp') else ''
-            ct = courses_txt(r)
+            sb = subs(r)
+            head_l = (f'<div style="display:flex;align-items:center;gap:10px;font:700 21px/1 I,sans-serif;color:{TEAL};white-space:nowrap">'
+                      f'<span style="overflow:hidden;text-overflow:ellipsis">{esc(JOURS_C[r["_d"].weekday()].capitalize())} {r["_d"].day} {MOIS_C[r["_d"].month - 1]}{" · " + esc(h) if h else ""} · {esc(r["_ev"] if r.get("_ev") and r["_ev"] != r["nom"] else r["commune"])}</span>'
+                      f'<span class="st" style="flex:none;background:{STC[code]};font-size:18px;padding:5px 9px">{esc(sl if code != "ouvert" else "Ouvert")}</span></div>')
+            if sb:      # événement à plusieurs courses : nom en gras en haut, puis une ligne par course avec son profil, ses km et son D+ (02/12/2026)
+                lines = ''
+                for q, e in enumerate(sb[:SUB_MAX]):
+                    ec = TCOL.get(e.get('type'), col)
+                    pr = _prof_vals(r, e)
+                    ekm = f'{fmt_km(e["km"])}<small> km</small>' if e.get('km') else ''
+                    edp = f'{e["dp"]:,} m D+'.replace(',', '\u202f') if e.get('dp') else ''
+                    lines += (f'<div style="display:flex;align-items:center;gap:12px;height:{SUB_H}px;border-top:1.5px solid #e6e1d6">'
+                              f'<span style="flex:none;width:12px;height:12px;border-radius:50%;background:{ec}"></span>'
+                              f'<span style="flex:1;min-width:0;font:600 22px/1.1 I,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(e.get("nom") or TLAB.get(e.get("type"), "Course"))}</span>'
+                              f'<span style="flex:none;width:{sw}px">{_spark_vals(pr, ec, sw, 32, "sv" + re.sub(r"[^a-z0-9]", "", r["id"]) + str(q))}</span>'
+                              f'<span class="s" style="flex:none;width:{96 if tt else 110}px;text-align:right;font-size:30px;line-height:1">{ekm}</span>'
+                              f'<span style="flex:none;width:{104 if tt else 118}px;text-align:right;font:700 18px/1 I,sans-serif;color:{TEAL};white-space:nowrap">{edp}</span></div>')
+                if len(sb) > SUB_MAX:
+                    lines += f'<div style="font:600 19px/30px I,sans-serif;color:#5d6b67">+ {len(sb) - SUB_MAX} autre{"s" if len(sb) - SUB_MAX > 1 else ""} course{"s" if len(sb) - SUB_MAX > 1 else ""}</div>'
+                rws += (f'<div style="position:relative;height:{row_h(r) - 12}px;margin-bottom:12px;background:{SURF};border-radius:22px;'
+                        f'box-shadow:0 12px 26px rgba(4,20,30,.4);overflow:hidden;padding:14px 22px 0 30px">'
+                        f'<i style="position:absolute;left:0;top:0;bottom:0;width:13px;background:{col}"></i>'
+                        f'<div style="display:flex;align-items:center;gap:14px;height:{ROW_H - 40}px">{num}<div style="flex:1;min-width:0">{head_l}'
+                        f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div></div></div>'
+                        f'<div style="margin-top:6px">{lines}</div></div>')
+                continue
             rws += (f'<div style="position:relative;display:flex;align-items:center;gap:14px;height:{row_h(r) - 12}px;margin-bottom:12px;background:{SURF};border-radius:22px;'
                     f'box-shadow:0 12px 26px rgba(4,20,30,.4);overflow:hidden;padding:0 22px 0 30px">'
                     f'<i style="position:absolute;left:0;top:0;bottom:0;width:13px;background:{col}"></i>{num}'
-                    f'<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px;font:700 21px/1 I,sans-serif;color:{TEAL};white-space:nowrap">'
-                    f'<span style="overflow:hidden;text-overflow:ellipsis">{esc(JOURS_C[r["_d"].weekday()].capitalize())} {r["_d"].day} {MOIS_C[r["_d"].month - 1]}{" · " + esc(h) if h else ""} · {esc(r["_ev"] if r.get("_ev") and r["_ev"] != r["nom"] else r["commune"])}</span>'
-                    f'<span class="st" style="flex:none;background:{STC[code]};font-size:18px;padding:5px 9px">{esc(sl if code != "ouvert" else "Ouvert")}</span></div>'
-                    f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div>'
-                    + (f'<div style="font:600 20px/1.2 I,sans-serif;color:#5d6b67;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(ct)}</div>' if ct else '') + '</div>'
+                    f'<div style="flex:1;min-width:0">{head_l}'
+                    f'<div class="s" style="font-size:34px;line-height:1.05;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["nom"])}</div></div>'
                     f'<div style="flex:none;width:{sw}px">{_spark(r, col, sw, 56) if r.get("_spark", True) else ""}</div>'
                     f'<div style="flex:none;min-width:{110 if tt else 130}px;text-align:right"><div class="s" style="font-size:42px;line-height:.95">{km}</div>'
                     f'<div style="font:700 19px/1.2 I,sans-serif;color:{TEAL};margin-top:9px;white-space:nowrap">{dp}</div></div></div>')
@@ -601,7 +673,8 @@ ROW_X = 30                  # extra height of a card that lists the event's cour
 
 
 def row_h(r):
-    return ROW_H + (ROW_X if courses_txt(r) else 0)
+    sb = subs(r)
+    return ROW_H - 4 + min(len(sb), SUB_MAX) * SUB_H + (30 if len(sb) > SUB_MAX else 0) if sb else ROW_H
 
 
 def _pages(P, rs, grouped=True):
