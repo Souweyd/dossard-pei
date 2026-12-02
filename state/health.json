@@ -23,10 +23,8 @@
   }
  },
  "sportpro_pages": {
-  "depuis": "2026-12-02T17:07+04:00",
-  "echecs": 2,
-  "erreur": "HTTPError sur https://www.sportpro.re/courses/02192-les-kms-des-photographes/",
-  "etat": "ko",
+  "echecs": 0,
+  "etat": "ok",
   "ref": {
    "pages": 21
   }

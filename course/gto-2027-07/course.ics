@@ -39,17 +39,4 @@ TRIGGER:-PT6H
 DESCRIPTION:Inscriptions Grand Trail de l'Ouest (GTO) : clôture demain
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:gto-2027-07-ouverture@dossardpei.re
-DTSTAMP:20270702T000000Z
-SUMMARY:Ouverture des inscriptions : Grand Trail de l'Ouest (GTO)
-DTSTART:20261202T130000Z
-DURATION:PT30M
-URL:https://alekour.re/evenements/grand-trail-de-louest
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions Grand Trail de l'Ouest (GTO) : ouverture
-END:VALARM
-END:VEVENT
 END:VCALENDAR
