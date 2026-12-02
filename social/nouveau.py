@@ -170,7 +170,7 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
 #stack{{position:absolute;left:{safe.X0}px;right:{W - safe.X1}px;top:{STACK_Y}px}}
 #card{{position:relative;background:{SURF};border-radius:40px;box-shadow:0 -10px 50px rgba(29,37,35,.18),0 30px 60px rgba(29,37,35,.2);padding:32px {34 + safe.X1 - safe.BTN_X}px 20px 34px;animation-name:card}}
 @keyframes card{{0%,{p(3.95)}{{transform:translateY(1500px);filter:blur(18px)}} {p(3.95)}{{animation-timing-function:cubic-bezier(.15,.85,.25,1)}} {p(4.8)},100%{{transform:translateY(0);filter:blur(0)}}}}
-.top{{display:flex;gap:30px;height:340px}}
+.top{{display:flex;gap:30px;min-height:340px}}
 .post{{flex:0 0 243px;height:340px;display:flex;align-items:flex-start;justify-content:center;animation-name:post}}
 .post img{{max-width:243px;max-height:340px;border-radius:18px;box-shadow:0 14px 30px rgba(29,37,35,.28);display:block}}
 @keyframes post{{0%,{p(4.5)}{{opacity:0;transform:scale(.9) rotate(-3deg)}} {p(5.0)},100%{{opacity:1;transform:scale(1) rotate(0)}}}}
@@ -223,6 +223,8 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
 <div id="brand" class="anim"><div><img src="{LOGO}" style="width:64px;display:block">
  <div><div class="s" style="font-weight:800;font-size:36px;line-height:.95">Dossard Péi</div>
  <div style="font-weight:700;font-size:22px;color:{TEAL};margin-top:2px">Parcours, infos et inscription · dossardpei.re</div></div></div></div></div>
+<script>/* fiche plus haute que prévu (nom, date ou lieu sur plusieurs lignes) : on la remonte pour que le logo reste dans la zone de sécurité, et on retire le lieu-dit sous le repère s'il serait recouvert */
+document.fonts.ready.then(()=>{{const s=document.getElementById('stack'),o=s.offsetTop+s.offsetHeight-{safe.Y1};if(o>0){{s.style.top=({STACK_Y}-o)+'px';const i=document.querySelector('.lab i');if(i&&o>12)i.style.display='none'}}}});</script>
 </body></html>'''
 
 
