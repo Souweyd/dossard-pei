@@ -102,7 +102,9 @@
 "https://www.topchrono.run/evenements/la-boucle-infernale-2027/": {
 "at": "2026-12-01T07:47+04:00",
 "changed": "2026-12-01T07:36:20+04:00",
-"h": "7f03e92ad6b09eb41a0f7a21e7e6d1c2d25be616110df291232834bdc6814c87"
+"h": "7f03e92ad6b09eb41a0f7a21e7e6d1c2d25be616110df291232834bdc6814c87",
+"pending": "100d178136187dbe20a62793c474ef89c5fa3c6ce360dca2f2a2df4bcd41ccdc",
+"since": "2026-12-02T13:06+04:00"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",
