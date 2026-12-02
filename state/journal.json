@@ -1168,5 +1168,21 @@
 "id": "gto-2027-07",
 "nom": "Grand Trail de l'Ouest (GTO)",
 "date": "2027-07-02"
+},
+{
+"at": "2026-12-02T18:01+04:00",
+"t": "dénivelé",
+"id": "ultra-trail-geants-2027-05",
+"nom": "Ultra Trail des Géants – Trail des Pétrels",
+"de": "2460 m",
+"a": "2378 m"
+},
+{
+"at": "2026-12-02T18:01+04:00",
+"t": "dénivelé",
+"id": "ultra-trail-geants-2027-05",
+"nom": "Ultra Trail des Géants – Trail du Colorado",
+"de": "893 m",
+"a": "872 m"
 }
 ]
