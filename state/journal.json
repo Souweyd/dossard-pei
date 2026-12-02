@@ -1139,5 +1139,13 @@
 "id": "ti-bwa",
 "nom": "Kours Ti Bwa",
 "date": "2026-12-06"
+},
+{
+"at": "2026-12-02T07:38+04:00",
+"t": "dénivelé",
+"id": "gto-2027-07",
+"nom": "Grand Trail de l'Ouest (GTO) – Le Dégivré",
+"de": "800 m",
+"a": "170 m"
 }
 ]
