@@ -29,10 +29,38 @@ const READ = /^(data\.json|saison2027\.json|clubs\/clubs\.json|state\/[a-z0-9_-]
 const GC_PATHS = /^stats\/(total|hits|toprefs|browsers|systems|sizes|locations|campaigns)(\/[\w%.+-]{1,120})?$/;   // + niveau de détail (une page, un navigateur, un pays…)
 const MAX = 4_000_000;
 
+// ---------- Tuiles de la vue 3D (photo, relief, noms IGN) gardées 30 jours par Cloudflare (03/12/2026) ----------
+// /tuiles/photo/z/x/y.jpg · /tuiles/relief/z/x/y.bil · /tuiles/plan/z/x/y.pbf → Géoplateforme IGN (données ouvertes).
+// Le serveur de l'IGN ne permet aucun cache (0,4 à 0,7 s par morceau) ; ici, chaque morceau est pris une fois chez l'IGN
+// puis servi depuis le cache Cloudflare de Saint-Denis, et gardé 30 jours par le navigateur. Limité à La Réunion.
+const T_ISLAND = [55.1, -21.5, 55.95, -20.75], T_TTL = 2592000, T_E = 20037508.342789244;
+const T_SRC = {
+  photo: { max: 19, type: "image/jpeg", url: (z, x, y) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}&FORMAT=image/jpeg` },
+  relief: { min: 8, max: 15, type: "application/octet-stream", url: (z, x, y) => { const s = 2 * T_E / 2 ** z;
+    const bb = [-T_E + x * s, T_E - (y + 1) * s, -T_E + (x + 1) * s, T_E - y * s].map(v => v.toFixed(2)).join(",");
+    return `https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&BBOX=${bb}&FORMAT=${encodeURIComponent("image/x-bil;bits=32")}`; } },
+  plan: { max: 18, type: "application/x-protobuf", url: (z, x, y) => `https://data.geopf.fr/tms/1.0.0/PLAN.IGN/${z}/${x}/${y}.pbf` } };
+async function tuiles(req, url) {
+  const m = url.pathname.match(/^\/tuiles\/(photo|relief|plan)\/(\d{1,2})\/(\d{1,7})\/(\d{1,7})\.(jpg|bil|pbf)$/);
+  const cors = { "access-control-allow-origin": "*" };
+  if (!m || req.method !== "GET") return new Response("introuvable", { status: 404, headers: cors });
+  const [, k, z, x, y] = [m[1], m[1], +m[2], +m[3], +m[4]], src = T_SRC[k], n = 2 ** z;
+  // la tuile doit toucher La Réunion (pas de relais ouvert vers le reste de la carte)
+  const lon = v => v / n * 360 - 180, lat = v => Math.atan(Math.sinh(Math.PI * (1 - 2 * v / n))) * 180 / Math.PI;
+  if (z > src.max || (src.min && z < src.min) || x >= n || y >= n || lon(x + 1) < T_ISLAND[0] || lon(x) > T_ISLAND[2] || lat(y) < T_ISLAND[1] || lat(y + 1) > T_ISLAND[3])
+    return new Response("hors zone", { status: 404, headers: cors });
+  let r;
+  try { r = await fetch(src.url(z, x, y), { cf: { cacheEverything: true, cacheTtl: T_TTL, cacheTtlByStatus: { "200-299": T_TTL, "400-599": 0 } } }); }
+  catch (e) { return new Response("IGN injoignable", { status: 502, headers: cors }); }
+  if (!r.ok) return new Response(r.status === 404 ? "vide" : "IGN indisponible", { status: r.status === 404 ? 404 : 502, headers: { ...cors, "cache-control": "no-store" } });
+  return new Response(r.body, { status: 200, headers: { ...cors, "content-type": r.headers.get("content-type") || src.type, "cache-control": `public, max-age=${T_TTL}, immutable`, "x-tuiles": r.headers.get("cf-cache-status") || "" } });
+}
+
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(sendRun(env).catch(e => console.log("notifications", e))); },
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/tuiles/")) return tuiles(req, url);
     if (url.pathname === "/api/form") return form(req, env);
     if (url.pathname.startsWith("/api/push/")) return pushApi(req, env, url.pathname.slice(10));
     const path = url.pathname.replace(/^\/admin\/api\/?/, "");
