@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T16:06+04:00",
+ "at": "2026-12-04T17:02+04:00",
  "since": "2026-12-04T15:35:51+04:00",
  "rien": false,
  "sources": [
@@ -11,11 +11,6 @@
  ],
  "avenir": [],
  "illisibles": [
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
   {
    "id": "saint-benoit",
    "url": "https://www.saint-benoit.re/evenements/",
@@ -29,11 +24,6 @@
   {
    "id": "gto",
    "url": "https://www.grandtrail-ouest.re/",
-   "erreur": "URLError"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
    "erreur": "URLError"
   }
  ]
