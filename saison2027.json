@@ -225,10 +225,11 @@
 "date": "2027-03-28"
 },
 {
-"nom": "5 km & 10 km de Saint-André",
+"nom": "Les foulées de Saint-André",
 "nature": "Route",
 "club": "Team Koloss",
-"date": "2027-03-28"
+"date": "2027-03-28",
+"id": "foulees-saint-andre-2027-03"
 },
 {
 "nom": "Boucle du Pic du Diable",
