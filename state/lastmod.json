@@ -16,7 +16,7 @@
 "2026-12-01"
 ],
 "calendrier/index.html": [
-"8ee3243a59c77dec",
+"1cc87d76c60ec688",
 "2026-12-04"
 ],
 "calendrier/janvier-2027/index.html": [
@@ -28,16 +28,16 @@
 "2026-12-01"
 ],
 "calendrier/mars-2027/index.html": [
-"04de855519af47fc",
-"2026-12-01"
+"9c23b5f5a5a7be79",
+"2026-12-04"
 ],
 "calendrier/novembre-2026/index.html": [
 "66bc3372f3a750a7",
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"0708e2c8bcf6ef06",
-"2026-12-01"
+"6710e0c2e8452a4d",
+"2026-12-04"
 ],
 "calendrier/trail/index.html": [
 "0b47b70e56847f97",
@@ -308,8 +308,8 @@
 "2026-11-25"
 ],
 "clubs/team-koloss/index.html": [
-"b4e95d82f5844543",
-"2026-11-25"
+"e0680e539ba48d31",
+"2026-12-04"
 ],
 "clubs/team-la-riviere/index.html": [
 "7b48efa8e1baba56",
@@ -458,6 +458,10 @@
 "course/foulees-pointe-2027-03/index.html": [
 "60fa2d40a06c3480",
 "2026-12-01"
+],
+"course/foulees-saint-andre-2027-03/index.html": [
+"cc82672b9e279133",
+"2026-12-04"
 ],
 "course/foulees-verval-2026-12/index.html": [
 "bd47c1a008d98c34",
