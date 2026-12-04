@@ -24,16 +24,19 @@ DESCRIPTION:Trail des Agriculteurs dans 2 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:trail-des-agriculteurs-2027-04-ouverture@dossardpei.re
+UID:trail-des-agriculteurs-2027-04-cloture@dossardpei.re
 DTSTAMP:20270404T000000Z
-SUMMARY:Ouverture des inscriptions : Trail des Agriculteurs
-DTSTART:20261204T140000Z
-DURATION:PT30M
+SUMMARY:Clôture des inscriptions : Trail des Agriculteurs
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
 URL:https://www.sportpro.re/courses/02210-trail-des-agriculteurs/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02210-trail-des-agriculteurs/\nF
+ iche : https://dossardpei.re/course/trail-des-agriculteurs-2027-04/
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions Trail des Agriculteurs : ouverture
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Trail des Agriculteurs : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR
