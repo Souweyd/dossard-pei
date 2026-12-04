@@ -1,14 +1,8 @@
 {
- "at": "2026-12-04T17:02+04:00",
- "since": "2026-12-04T15:35:51+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "changed": "2026-12-04T16:06+04:00"
-  }
- ],
+ "at": "2026-12-04T20:03+04:00",
+ "since": "2026-12-04T19:35:35+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
   {
