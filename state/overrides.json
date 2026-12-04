@@ -235,7 +235,8 @@
   },
   "ultra-marathon-cirques-2027-06": {
    "fields": [
-    "info"
+    "info",
+    "nom"
    ]
   }
  },
