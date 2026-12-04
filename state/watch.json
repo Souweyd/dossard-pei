@@ -10,11 +10,9 @@
 "h": "f02f92f3ec88ebb73cd08a33aa94b4dfa55e3339af907df4b4a574751eae0d40"
 },
 "https://chronometrage.com/": {
-"at": "2026-11-02T13:02+04:00",
-"changed": "2026-11-02T13:02+04:00",
-"h": "bc36100c29b261ab3cfc20f3ca5919cad536d5bd54e97dd81ccec33ad9b63e5b",
-"pending": "882f2556fcfcb89963e46ea682004c3b12e02b77a7049cdb59a2e3154dd47b2a",
-"since": "2026-12-04T21:05+04:00"
+"at": "2026-12-04T22:07+04:00",
+"changed": "2026-12-04T22:07+04:00",
+"h": "882f2556fcfcb89963e46ea682004c3b12e02b77a7049cdb59a2e3154dd47b2a"
 },
 "https://chronorun974.re/laustral/": {
 "at": "2026-11-21T18:05+04:00",
@@ -87,11 +85,9 @@
 "h": "a211a0b030f414bc282e2e54edc71478e75d13bbaf9d4fb20f6919c771f46413"
 },
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
-"at": "2026-12-04T10:24+04:00",
-"changed": "2026-12-04T10:24+04:00",
-"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
-"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
-"since": "2026-12-04T21:05+04:00"
+"at": "2026-12-04T22:07+04:00",
+"changed": "2026-12-04T22:07+04:00",
+"h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78"
 },
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",
