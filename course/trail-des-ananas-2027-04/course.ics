@@ -21,20 +21,4 @@ TRIGGER:-P2D
 DESCRIPTION:Trail des Ananas dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:trail-des-ananas-2027-04-cloture@dossardpei.re
-DTSTAMP:20270411T000000Z
-SUMMARY:Clôture des inscriptions : Trail des Ananas
-DTSTART;VALUE=DATE:20270406
-DTEND;VALUE=DATE:20270407
-URL:https://www.sportpro.re/courses/02201-trail-des-ananas/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02201-trail-des-ananas/\nFiche :
-  https://dossardpei.re/course/trail-des-ananas-2027-04/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Trail des Ananas : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
