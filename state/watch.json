@@ -32,7 +32,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-06T03:06+04:00",
 "changed": "2026-12-06T03:06+04:00",
-"h": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508"
+"h": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508",
+"pending": "d20c03f64e5c0b359720553fd94ef08b1667e4eb1296e0a10a323bc9d205fe7c",
+"since": "2026-12-06T03:36+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-06T03:06+04:00",
 "changed": "2026-12-06T03:06+04:00",
-"h": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4"
+"h": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4",
+"pending": "54dc4d28d2e1257e664c2066a8f59cf95d6ff836b30f0b48da5b66551beab7a4",
+"since": "2026-12-06T03:36+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -92,11 +96,9 @@
 "h": "a211a0b030f414bc282e2e54edc71478e75d13bbaf9d4fb20f6919c771f46413"
 },
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
-"at": "2026-12-05T19:06+04:00",
-"changed": "2026-12-05T19:06+04:00",
-"h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
-"pending": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
-"since": "2026-12-06T02:03+04:00"
+"at": "2026-12-06T03:36+04:00",
+"changed": "2026-12-06T03:36+04:00",
+"h": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793"
 },
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",
@@ -104,11 +106,9 @@
 "h": "3085791731e43f07652d0ce1cf40a510c92b99523ec0417ca70a5829ac6af8a2"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
-"at": "2026-11-29T04:06+04:00",
-"changed": "2026-11-29T04:06+04:00",
-"h": "7b0914c6373ba771a3091c8ef4befb03a2e58e2448f66f9f4b73690160daefc7",
-"pending": "583f91a0afd1bfda470f292b18d5d7a9e113ce78fc30595a57e0bc4fa9d3966a",
-"since": "2026-12-06T03:06+04:00"
+"at": "2026-12-06T03:36+04:00",
+"changed": "2026-12-06T03:36+04:00",
+"h": "583f91a0afd1bfda470f292b18d5d7a9e113ce78fc30595a57e0bc4fa9d3966a"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",

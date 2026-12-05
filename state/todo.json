@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T03:06+04:00",
+ "at": "2026-12-06T03:36+04:00",
  "since": "2026-12-05T22:35:42+04:00",
  "rien": false,
  "sources": [
@@ -12,9 +12,25 @@
    "id": "runninglife",
    "url": "https://running.life/calendrier-course-a-pied/reunion",
    "changed": "2026-12-06T03:06+04:00"
+  },
+  {
+   "id": "tcsa",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-06T03:36+04:00"
+  },
+  {
+   "id": "grandraid",
+   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
+   "changed": "2026-12-06T03:36+04:00"
   }
  ],
- "avenir": [],
+ "avenir": [
+  {
+   "id": "triathlon-colosse-2027-04",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-06T03:36+04:00"
+  }
+ ],
  "illisibles": [
   {
    "id": "saint-benoit",
@@ -30,6 +46,11 @@
    "id": "gto",
    "url": "https://www.grandtrail-ouest.re/",
    "erreur": "URLError"
+  },
+  {
+   "id": "trail-minuit-2027-05",
+   "url": "https://www.facebook.com/caposs974",
+   "erreur": "ValueError"
   }
  ]
 }
