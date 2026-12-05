@@ -16,16 +16,16 @@
 "2026-12-01"
 ],
 "calendrier/index.html": [
-"1cc87d76c60ec688",
-"2026-12-04"
+"27bb2c2ee882e037",
+"2026-12-05"
 ],
 "calendrier/janvier-2027/index.html": [
 "4a82cef607dc1d7c",
 "2026-12-01"
 ],
 "calendrier/mai-2027/index.html": [
-"79969be1c3392f23",
-"2026-12-01"
+"0ba63fb2a9e19c67",
+"2026-12-05"
 ],
 "calendrier/mars-2027/index.html": [
 "9c23b5f5a5a7be79",
@@ -40,8 +40,8 @@
 "2026-12-04"
 ],
 "calendrier/trail/index.html": [
-"3307963aa8da995a",
-"2026-12-04"
+"799b479e12efc3dc",
+"2026-12-05"
 ],
 "clubs/a2rdg/index.html": [
 "18b79eea0bab18a9",
@@ -168,8 +168,8 @@
 "2026-11-25"
 ],
 "clubs/caposs/index.html": [
-"4acde439935a5a02",
-"2026-11-30"
+"76f1f7c5afe275b5",
+"2026-12-05"
 ],
 "clubs/casl/index.html": [
 "2c4433533b874e5d",
@@ -578,6 +578,10 @@
 "course/trail-griffe-du-diable-2027-04/index.html": [
 "887df0af3ec108e0",
 "2026-11-30"
+],
+"course/trail-minuit-2027-05/index.html": [
+"c2c15dbcc0e093a1",
+"2026-12-05"
 ],
 "course/trail-sclerose-en-plaques-2027-02/index.html": [
 "03d011ef9a5b6efd",

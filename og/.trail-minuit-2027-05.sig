@@ -1,0 +1,1 @@
+["Trail de Minuit", "2027-05-15", "La Possession", [{"nom": "Trail de Minuit", "km": 60, "dp": 3300, "h": "23h59", "type": "trail", "note": "Départ à minuit, dans la nuit du samedi 15 au dimanche 16 mai 2027. Même parcours qu'en 2026 (environ 60 km, 3 300 m D+), sous réserve de l'état des sentiers et des autorisations."}], null, null, "art1"]
