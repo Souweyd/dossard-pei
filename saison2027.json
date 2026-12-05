@@ -32,19 +32,12 @@
 "id": "foulees-de-la-cote-ouest-2027-01"
 },
 {
-"nom": "Championnat Trail long Transvolcano 67 km",
-"nature": "Trail",
-"club": "Association d’Athlétisme de Jacky Murat",
-"date": "2027-01-23",
-"champ": true,
-"id": "championnat-trail-trans-volcano-2027-01"
-},
-{
 "nom": "Trails du Volcan : Tangue et Transvolcano",
 "nature": "Trail",
 "club": "Association d’Athlétisme de Jacky Murat",
 "date": "2027-01-23",
-"id": "championnat-trail-trans-volcano-2027-01"
+"id": "championnat-trail-trans-volcano-2027-01",
+"champ": "Trail long · Transvolcano 67 km"
 },
 {
 "nom": "Les Foulées du CFG",
@@ -73,11 +66,11 @@
 "date": "2027-02-06"
 },
 {
-"nom": "Championnat Trail court « Trail de la Crète »",
+"nom": "Trail de la Crête",
 "nature": "Trail",
 "club": "Saint Jo Trail Team",
 "date": "2027-02-07",
-"champ": true,
+"champ": "Trail court",
 "id": "trail-de-la-crete-2027-02"
 },
 {
@@ -115,11 +108,11 @@
 "id": "foulees-des-amoureux-2027-02"
 },
 {
-"nom": "Championnat régional de Cross",
+"nom": "Championnat régional de cross",
 "nature": "Cross",
 "club": "ASSCC",
 "date": "2027-02-14",
-"champ": true
+"champ": "Cross"
 },
 {
 "nom": "Les Foulées de la Plaine-des-Palmistes",
@@ -188,18 +181,18 @@
 "date": "2027-03-13"
 },
 {
-"nom": "Championnat Montagne « Verticale de la Fenêtre »",
+"nom": "Verticale de la Fenêtre",
 "nature": "Trail",
 "club": "Asso. Team la Riviere",
 "date": "2027-03-14",
-"champ": true
+"champ": "Montagne"
 },
 {
-"nom": "Championnat du 10 km « Nocturne de la Ville de Saint-Paul »",
+"nom": "Nocturne de la Ville de Saint-Paul",
 "nature": "Route",
 "club": "Athletic Club de Saint-Paul",
 "date": "2027-03-20",
-"champ": true
+"champ": "10 km"
 },
 {
 "nom": "Les Foulées nocturnes de la Saint-Jo",
@@ -318,11 +311,11 @@
 "id": "la-boucle-infernale-2027-04"
 },
 {
-"nom": "Championnat du Kilomètre Vertical",
+"nom": "Kilomètre vertical",
 "nature": "Trail",
 "club": "ACOSL",
 "date": "2027-04-25",
-"champ": true
+"champ": "Kilomètre vertical"
 },
 {
 "nom": "Trail du Volcan",
@@ -343,7 +336,7 @@
 "date": "2027-05-06"
 },
 {
-"nom": "Ultra Trail des Géants",
+"nom": "Ultra Trail des Géants (UTG)",
 "nature": "Trail",
 "club": "Asso. Culturelle et Sportive de la Réunion",
 "id": "ultra-trail-geants-2027-05",
@@ -600,12 +593,12 @@
 "date": "2027-07-10"
 },
 {
-"nom": "Championnat Semi-Marathon Sainte-Suzanne",
+"nom": "Semi-marathon de Sainte-Suzanne",
 "nature": "Route",
 "club": "Team Run 974",
 "date": "2027-07-10",
 "nd": true,
-"champ": true,
+"champ": "Semi-marathon",
 "info": "date à préciser"
 },
 {
@@ -661,11 +654,11 @@
 "date": "2027-08-08"
 },
 {
-"nom": "Championnat Marathon de la Corniche",
+"nom": "Marathon de la Corniche",
 "nature": "Route",
 "club": "LRA / ASRC",
 "date": "2027-08-08",
-"champ": true
+"champ": "Marathon"
 },
 {
 "nom": "Les Foulées de la Corniche",
@@ -692,11 +685,11 @@
 "date": "2027-08-15"
 },
 {
-"nom": "Championnat des 5 km de Saint-Leu",
+"nom": "5 km de Saint-Leu",
 "nature": "Route",
 "club": "ACOSL",
 "date": "2027-08-15",
-"champ": true
+"champ": "5 km"
 },
 {
 "nom": "Boucle Parapente",

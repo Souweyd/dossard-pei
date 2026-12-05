@@ -251,6 +251,12 @@
     "info",
     "ajout_differe"
    ]
+  },
+  "ultra-trail-geants-2027-05": {
+   "fields": [
+    "nom"
+   ],
+   "hidden": false
   }
  },
  "manual": [

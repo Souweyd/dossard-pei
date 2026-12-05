@@ -1127,8 +1127,8 @@ try:
                 if re.search(r"date (à|a) (préciser|confirmer)", ev.get("info", ""), re.I): ev.pop("info", None)
                 moved.append(f"{ev.get('nom')} → {new['date']}")
             # same name as the race (06/12/2026: a name corrected on the race, e.g. « (GTO) », follows in the calendar);
-            # a championship entry keeps its own title
-            if not ev.get("champ") and r.get("nom") and ev.get("nom") != r["nom"]:
+            # one line per event: a championship is a mark on the event (champ = its title), not a line of its own
+            if r.get("nom") and ev.get("nom") != r["nom"]:
                 moved.append(f"{ev.get('nom')} → {r['nom']}"); ev["nom"] = r["nom"]
         if moved:
             cal["evenements"].sort(key=lambda e: e["date"])
