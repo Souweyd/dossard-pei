@@ -1,3 +1,10 @@
 __pycache__/
 social/out/
 social/__pycache__/
+
+# Secrets locaux : ne jamais envoyer sur GitHub
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
