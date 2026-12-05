@@ -32,6 +32,17 @@
 .noel .nk{flex:none;margin-left:auto;width:26px;height:26px;border-radius:50%;background:#3fae4a;position:relative}
 .noel .nk::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .noel .nf{font-size:13px;margin:10px 2px 0;color:#e6f2ea}
+
+/* cartes des courses : une couleur par course (05/12/2026) */
+.course { --c:#0d6b67; --cb:#e3f3f1; position:relative; border:0 !important; border-radius:16px !important; padding:14px 46px 14px 14px; background:var(--cb) !important; box-shadow:inset 6px 0 0 var(--c); grid-template-columns:44px 5.2rem minmax(0,1fr) !important }
+.course .cico { width:44px; height:44px; border-radius:12px; background:#fff; padding:5px; box-shadow:0 2px 0 rgba(29,37,35,.12); box-sizing:border-box } .course .cico svg { width:100%; height:100%; display:block }
+.course b { color:var(--c) !important } .course:hover { filter:brightness(.97) }
+.th-d10 { --c:#b86200; --cb:#fff1d9 } .th-d25 { --c:#0b6e86; --cb:#e2f4f8 } .th-u100 { --c:#b3261e; --cb:#fde6e2 } .th-u165 { --c:#4b3f8f; --cb:#ebe8f7 } .th-u230 { --c:#1d2523; --cb:#ece8de }
+.th-u50 { --c:#1d4f9c; background:linear-gradient(100deg,#fff6cc,#ffe2d9 35%,#dcf3ef 65%,#e1e9f7) !important }
+.course.verrou { opacity:1 !important; background:#f3f1ec !important; box-shadow:inset 6px 0 0 #d6d0c4 } .course.verrou .cico { filter:grayscale(1); opacity:.5 } .course.verrou b { color:#9a9f9c !important } .course.verrou strong { color:#7d8582 !important }
+.course .lk { position:absolute; right:16px; top:50%; width:16px; height:12px; margin-top:-2px; border-radius:3px; background:#a3a8a5 }
+.course .lk::before { content:""; position:absolute; left:3px; top:-8px; width:10px; height:10px; border:2.5px solid #a3a8a5; border-bottom:0; border-radius:6px 6px 0 0; box-sizing:border-box }
+.course.fait .fini { background:var(--c) !important; color:#fff !important }
 </style>
 </head>
 <body>
@@ -2482,7 +2493,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       ${CAREER.run ? `<button class="cta" id="gorun">Reprendre le ${FORMATS[CAREER.run.fid].short} au km ${fmtKm(CAREER.run.km)}</button>` : ''}
       ${murHTML()}
       ${needsTraining() ? `<button class="cta" id="gotrain">${esc(nomIn("Finir l'entraînement de " + (nadia() ? 'Ana' : 'Sam')))}</button>` : ''}</div><div class="col col-b">${noelHTML()}${defiHTML()}<h2 class="quel">${CAREER.wins.length ? 'Le prochain dossard' : 'Le premier dossard'}</h2>
-      <div class="courses">${ORDER.map(fid => { const c = FORMATS[fid], open = isOpen(fid), done = CAREER.wins.includes(fid); return `<button class="course${open ? '' : ' verrou'}" data-f="${c.id}" ${open && !needsTraining() ? '' : 'disabled'}><b>${c.dist} km</b><span><strong>${esc(c.name)}</strong><span class="cl">${c.dp.toLocaleString('fr-FR')} m de D+</span><span class="cl">${open ? `Départ à ${fmtClock(c.start)}` : `Ouvre après le ${FORMATS[ORDER[ORDER.indexOf(fid) - 1]].short}`}</span></span>${done ? '<i class="fini">Terminée</i>' : ''}</button>`; }).join('')}</div>
+      <div class="courses">${ORDER.map(fid => { const c = FORMATS[fid], open = isOpen(fid), done = CAREER.wins.includes(fid); return `<button class="course th-${c.id}${open ? '' : ' verrou'}${done ? ' fait' : ''}" data-f="${c.id}" ${open && !needsTraining() ? '' : 'disabled'}><i class="cico" aria-hidden="true">${COURSE_ICO[c.id] || ''}</i><b>${c.dist} km</b><span><strong>${esc(c.name)}</strong><span class="cl">${c.dp.toLocaleString('fr-FR')} m de D+</span><span class="cl">${open ? `Départ à ${fmtClock(c.start)}` : `Ouvre après le ${FORMATS[ORDER[ORDER.indexOf(fid) - 1]].short}`}</span></span>${done ? '<i class="fini">Terminée</i>' : ''}${open ? '' : '<i class="lk" aria-hidden="true"></i>'}</button>`; }).join('')}</div>
       </div><div class="col homefoot">${got ? `<p class="fine">${got} titre${got > 1 ? 's' : ''} sur ${total}.</p>` : ''}
       <p class="fine">Un jeu Dossard Péi. Courses et personnages imaginaires.</p>
       <button class="fold sonb" id="sonb" type="button">${CAREER.son ? 'Son : activé' : 'Son : coupé'}</button>
@@ -2542,6 +2553,15 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       history.replaceState(null, '', location.pathname);
     } catch (e) {}
   }
+  /* Cartes des courses à l'accueil : une couleur et un petit dessin par course (demande du 05/12/2026) */
+  const COURSE_ICO = {
+    d10: '<svg viewBox="0 0 40 40"><path d="M6 31 20 7 34 31Z" fill="#f2b03d" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 27h16M15 21h10" stroke="#c97a14" stroke-width="2" stroke-linecap="round"/></svg>',
+    d25: '<svg viewBox="0 0 40 40"><path d="M15 6h10v5l3 4v19a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V15l3-4Z" fill="#7fd1e0" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/><rect x="14" y="3" width="12" height="6" rx="1.5" fill="#c08a52" stroke="#1d2523" stroke-width="2.2"/><path d="M12 22h16" stroke="#fff" stroke-width="3"/></svg>',
+    u50: '<svg viewBox="0 0 40 40"><path d="M20 6a14 14 0 0 1 14 14H20Z" fill="#ffd400"/><path d="M34 20a14 14 0 0 1-14 14V20Z" fill="#ff5a36"/><path d="M20 34A14 14 0 0 1 6 20h14Z" fill="#2fb5a4"/><path d="M6 20A14 14 0 0 1 20 6v14Z" fill="#1d4f9c"/><circle cx="20" cy="20" r="14" fill="none" stroke="#1d2523" stroke-width="2.4"/></svg>',
+    u100: '<svg viewBox="0 0 40 40"><path d="M13 5h7v20h9a4 4 0 0 1 4 4v5H9v-6l4-3Z" fill="#ff8a7a" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 30h24" stroke="#1d2523" stroke-width="2.2"/><path d="M26 12l4-4M29 15l4-2" stroke="#1d2523" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    u165: '<svg viewBox="0 0 40 40"><path d="M27 7a13 13 0 1 0 6 18A11 11 0 0 1 27 7Z" fill="#ffe27a" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 7l1.2 2.4 2.6.6-2.2 1-.6 2.6-1.2-2.4-2.6-.6 2.2-1Z" fill="#4b3f8f"/></svg>',
+    u230: '<svg viewBox="0 0 40 40"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2" stroke="#1d2523" stroke-width="3.6" stroke-linecap="round"/><circle cx="20" cy="20" r="9" fill="#ffd400" stroke="#1d2523" stroke-width="2.4"/><circle cx="20" cy="20" r="3.4" fill="#1d2523"/></svg>'
+  };
   function noelHTML() {
     if (!noelOn()) return '';
     const x = CAREER.exploits || {}, j = 32 - new Date().getDate();
