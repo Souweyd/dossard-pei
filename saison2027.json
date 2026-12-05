@@ -40,14 +40,14 @@
 "id": "championnat-trail-trans-volcano-2027-01"
 },
 {
-"nom": "Trail Tangue/Transvolcano",
+"nom": "Trails du Volcan : Tangue et Transvolcano",
 "nature": "Trail",
 "club": "Association d’Athlétisme de Jacky Murat",
 "date": "2027-01-23",
 "id": "championnat-trail-trans-volcano-2027-01"
 },
 {
-"nom": "Foulées du CFG",
+"nom": "Les Foulées du CFG",
 "nature": "Route",
 "club": "ACSGS",
 "date": "2027-01-30",
@@ -343,7 +343,7 @@
 "date": "2027-05-06"
 },
 {
-"nom": "Ultra-Trail des Géants",
+"nom": "Ultra Trail des Géants",
 "nature": "Trail",
 "club": "Asso. Culturelle et Sportive de la Réunion",
 "id": "ultra-trail-geants-2027-05",
@@ -573,7 +573,7 @@
 "date": "2027-06-27"
 },
 {
-"nom": "Grand Trail de l'Ouest",
+"nom": "Grand Trail de l'Ouest (GTO)",
 "nature": "Trail",
 "club": "La Team Lé La",
 "date": "2027-07-02",

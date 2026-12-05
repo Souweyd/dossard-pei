@@ -1109,7 +1109,7 @@ if changes:
     data["updatedAt"] = NOW.isoformat(timespec="seconds")
     json.dump(data, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
 # provisional calendar of next season: an event linked to one of our races takes the race's date once it is
-# confirmed (the race page wins over the Ligue's provisional date), and loses its « date à préciser » mark
+# confirmed (the race page wins over the Ligue's provisional date), and loses its « date à préciser » mark; it also takes the race's name
 try:
     for sz in [f for f in sorted(os.listdir(".")) if re.fullmatch(r"saison\d{4}\.json", f)]:
         cal = json.load(open(sz)); moved = []
@@ -1126,10 +1126,14 @@ try:
                 ev.pop("nd", None)
                 if re.search(r"date (à|a) (préciser|confirmer)", ev.get("info", ""), re.I): ev.pop("info", None)
                 moved.append(f"{ev.get('nom')} → {new['date']}")
+            # same name as the race (06/12/2026: a name corrected on the race, e.g. « (GTO) », follows in the calendar);
+            # a championship entry keeps its own title
+            if not ev.get("champ") and r.get("nom") and ev.get("nom") != r["nom"]:
+                moved.append(f"{ev.get('nom')} → {r['nom']}"); ev["nom"] = r["nom"]
         if moved:
             cal["evenements"].sort(key=lambda e: e["date"])
             open(sz, "w", encoding="utf-8").write(json.dumps(cal, ensure_ascii=False, indent=0) + "\n")
-            print(f"{sz} : dates confirmées par l'organisateur : {', '.join(moved)}")
+            print(f"{sz} : dates et noms repris des fiches : {', '.join(moved)}")
 except Exception as e:
     errors.append(f"calendrier de saison ({e.__class__.__name__})")
 # health of each source: state/health.json (rewritten only when its content changes) + this run's counts
