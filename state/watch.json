@@ -30,11 +30,9 @@
 "h": "8e633ccdc2a48943c4c2169a509823b3616e5d428a2b6b40e2973e18c1ba13d4"
 },
 "https://gotrail.run/calendrier-trails/reunion": {
-"at": "2026-12-05T22:06+04:00",
-"changed": "2026-12-05T22:06+04:00",
-"h": "d20c03f64e5c0b359720553fd94ef08b1667e4eb1296e0a10a323bc9d205fe7c",
-"pending": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508",
-"since": "2026-12-06T02:03+04:00"
+"at": "2026-12-06T03:06+04:00",
+"changed": "2026-12-06T03:06+04:00",
+"h": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,11 +45,9 @@
 "h": "1acfb15da7452ffd3cd030faa30fc3c846c14b002ac5a6e69f6be38bf20f7539"
 },
 "https://running.life/calendrier-course-a-pied/reunion": {
-"at": "2026-12-05T20:03+04:00",
-"changed": "2026-12-05T20:03+04:00",
-"h": "54dc4d28d2e1257e664c2066a8f59cf95d6ff836b30f0b48da5b66551beab7a4",
-"pending": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4",
-"since": "2026-12-06T02:03+04:00"
+"at": "2026-12-06T03:06+04:00",
+"changed": "2026-12-06T03:06+04:00",
+"h": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -81,7 +77,9 @@
 "https://www.facebook.com/caposs974": {
 "at": "2026-12-05T13:06+04:00",
 "changed": "2026-12-05T11:35:45+04:00",
-"h": "c824c0c78b58881ccea32cfec4d05691598669390bc63c36a22fdcf03fa429f0"
+"h": "c824c0c78b58881ccea32cfec4d05691598669390bc63c36a22fdcf03fa429f0",
+"pending": "99e1fa674ae00e39c72d1fac851e393694cbdd6322d620b358a935fa5d31717a",
+"since": "2026-12-06T03:06+04:00"
 },
 "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/": {
 "at": "2026-11-04T16:15+04:00",
@@ -97,7 +95,7 @@
 "at": "2026-12-05T19:06+04:00",
 "changed": "2026-12-05T19:06+04:00",
 "h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
-"pending": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"pending": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
 "since": "2026-12-06T02:03+04:00"
 },
 "https://www.huge-event.fr": {
@@ -108,7 +106,9 @@
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-11-29T04:06+04:00",
 "changed": "2026-11-29T04:06+04:00",
-"h": "7b0914c6373ba771a3091c8ef4befb03a2e58e2448f66f9f4b73690160daefc7"
+"h": "7b0914c6373ba771a3091c8ef4befb03a2e58e2448f66f9f4b73690160daefc7",
+"pending": "583f91a0afd1bfda470f292b18d5d7a9e113ce78fc30595a57e0bc4fa9d3966a",
+"since": "2026-12-06T03:06+04:00"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",
