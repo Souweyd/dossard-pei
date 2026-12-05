@@ -44,6 +44,44 @@
 .course .lk::before { content:""; position:absolute; left:3px; top:-8px; width:10px; height:10px; border:2.5px solid #a3a8a5; border-bottom:0; border-radius:6px 6px 0 0; box-sizing:border-box }
 .course.fait .fini { background:var(--c) !important; color:#fff !important }
 .course.fait { padding-bottom:28px }
+
+.noel-a { display: none } @media (min-width: 1000px) { .noel-a { display: block } .noel-b { display: none } }
+.noel-a:empty, .noel-b:empty { display: none }
+.crayon { display: none !important }
+.persolab { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 6px 11px 6px 9px; border-radius: 99px; background: #fff; color: #1d2523; font: 800 .82rem/1 var(--display); letter-spacing: .02em; box-shadow: 0 2px 8px rgba(0,0,0,.28); border: 2px solid #1d2523 }
+button.homefig:hover .persolab, button.homefig:focus-visible .persolab { background: #ffd400 }
+.lkhint { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 2; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.94); color: #1d2523 !important; box-shadow: 0 1px 5px rgba(0,0,0,.18) }
+.lkok:disabled { font-size: 1.05rem }
+@media (min-width: 900px) {
+  .pausecard.lookcard { width: min(960px, 94vw); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 22px; row-gap: 12px; padding: 18px }
+  .lookcard .lkbody { display: contents }
+  .lookcard .lkstage { grid-column: 1; grid-row: 1 / span 3; display: grid; align-items: center }
+  .lookcard .lktabs { grid-column: 2; grid-row: 1 }
+  .lookcard .lkrows { grid-column: 2; grid-row: 2; align-content: start; grid-template-columns: 1fr; gap: 8px }
+  .lookcard .lkrow:last-child:nth-child(odd) { justify-self: stretch; min-width: 0 }
+  .lookcard .lkrow { padding: 6px 8px } .lookcard .lkrow b { font-size: 1rem }
+  .lookcard .lkar { width: 38px; height: 38px }
+  .lookcard .lkok { grid-column: 2; grid-row: 3 }
+  .lookcard .lkfig { height: clamp(300px, calc(100dvh - 150px), 600px) }
+}
+
+.lkrow .lkv, .lkrow .lkd { display: none }
+.lkrow b .lkl { display: block }
+@media (min-width: 900px) {
+  .lookcard .lkrows { align-content: stretch; grid-auto-rows: minmax(64px, 1fr) }
+  .lookcard .lkrow { padding: 8px 12px }
+  .lookcard .lkrow b { display: grid; justify-items: center; gap: 5px; white-space: normal }
+  .lookcard .lkrow .lkl { font: 700 .72rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+  .lookcard .lkrow .lkv { display: block; font: 800 1.35rem/1.05 var(--display); letter-spacing: .01em; color: var(--fg) }
+  .lookcard .lkrow .lkd { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px }
+  .lookcard .lkd i { width: 8px; height: 8px; border-radius: 50%; background: var(--line) }
+  .lookcard .lkd i.lk { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted) }
+  .lookcard .lkd i.on { background: var(--fg); box-shadow: none; transform: scale(1.25) }
+  .lookcard .lkd i.on.lk { background: #a3a8a5 }
+  .lookcard .lkrow.lock .lkv { color: var(--muted) }
+  .lookcard .lkfig { height: clamp(320px, calc(100dvh - 230px), 500px) }
+  .lookcard .lkar { width: 42px; height: 42px }
+}
 </style>
 </head>
 <body>
@@ -2256,11 +2294,12 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       if (k === 'cut') return (nad ? ['Queue de cheval', 'Tresses', 'Carré'] : ['Courte', 'Crépue', 'Rasée'])[L.cut];
       return LOOK[k][L[k]].n; };
     const fl = (k, t, d) => `<button type="button" class="lkar ${d < 0 ? 'g' : 'd'}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? 'Précédent' : 'Suivant'} pour ${t}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    const lkDots = r => { const k = r[0], cur = k === 'cap' ? Math.max(0, HEADS.indexOf(CAREER.look.cap)) : CAREER.look[k]; return Array.from({ length: r[2] }, (_, i) => { const v = k === 'cap' ? HEADS[i] : i; return `<i class="${i === cur ? 'on' : ''}${lockOf(k, v) ? ' lk' : ''}"></i>`; }).join(''); };
     const render = () => {
       ROWS = ROWSET[tab];
-      box.innerHTML = `<div class="pausecard lookcard"><div class="lktabs" role="group" aria-label="Que modifier">${[['tenue', 'Tenue'], ['acc', 'Équipement'], ['physique', 'Moi']].map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="lkbody"><div class="lkstage"><div class="lkfig${tab === 'acc' ? ' b-sac5 l-frontale' : ''}">${persoSVG({ solo: true, dos }).replace(/manche/g, 'mancheL').replace(/face-av/g, 'face-avL').replace(/face-ar/g, 'face-arL')}</div><button type="button" class="lkturn" id="lkTurn">${dos ? 'Voir de face' : 'Voir le dos'}</button></div>
-        <div class="lkrows">${ROWS.map(r => `<div class="lkrow${lockOf(r[0], CAREER.look[r[0]]) ? ' lock' : ''}">${fl(r[0], r[1], -1)}<b>${LKLAB[r[0]]}</b>${fl(r[0], r[1], 1)}</div>`).join('')}</div>${(() => { const r = ROWS.find(x => lockOf(x[0], CAREER.look[x[0]])); return r ? `<p class="lkhint"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${esc(lkVal(r[0]))} : ${esc(lockTxt(lockOf(r[0], CAREER.look[r[0]])))}</p>` : ''; })()}</div>
-        <button class="cta" id="lkOk" type="button">Validé</button></div>`;
+      box.innerHTML = `<div class="pausecard lookcard"><div class="lktabs" role="group" aria-label="Que modifier">${[['tenue', 'Tenue'], ['acc', 'Équipement'], ['physique', 'Moi']].map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="lkbody"><div class="lkstage"><div class="lkfig${tab === 'acc' ? ' b-sac5 l-frontale' : ''}">${persoSVG({ solo: true, dos }).replace(/manche/g, 'mancheL').replace(/face-av/g, 'face-avL').replace(/face-ar/g, 'face-arL')}</div><button type="button" class="lkturn" id="lkTurn">${dos ? 'Voir de face' : 'Voir le dos'}</button>${(() => { const r = ROWS.find(x => lockOf(x[0], CAREER.look[x[0]])); return r ? `<p class="lkhint"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${esc(lkVal(r[0]))} : ${esc(lockTxt(lockOf(r[0], CAREER.look[r[0]])))}</p>` : ''; })()}</div>
+        <div class="lkrows">${ROWS.map(r => `<div class="lkrow${lockOf(r[0], CAREER.look[r[0]]) ? ' lock' : ''}">${fl(r[0], r[1], -1)}<b><span class="lkl">${LKLAB[r[0]]}</span><span class="lkv">${esc(lkVal(r[0]))}</span><span class="lkd" aria-hidden="true">${lkDots(r)}</span></b>${fl(r[0], r[1], 1)}</div>`).join('')}</div></div>
+        ${ROWS.some(x => lockOf(x[0], CAREER.look[x[0]])) ? '<button class="cta lkok" id="lkOk" type="button" disabled>Objet pas encore débloqué</button>' : '<button class="cta lkok" id="lkOk" type="button">Validé</button>'}</div>`;
       box.querySelectorAll('.lkar').forEach(b => b.onclick = () => { const r = ROWS.find(x => x[0] === b.dataset.k), n = r[2], k = r[0], d = b.dataset.d; if (k === 'cap') { const i = Math.max(0, HEADS.indexOf(CAREER.look.cap)); CAREER.look.cap = HEADS[(i + +d + n) % n]; } else CAREER.look[k] = (CAREER.look[k] + +d + n) % n; render(); const nb = box.querySelector(`.lkar[data-k="${k}"][data-d="${d}"]`); if (nb) nb.focus({ preventScroll: true }); });
       box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
       $('lkTurn').onclick = () => { dos = !dos; render(); };
@@ -2270,7 +2309,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     const onKey = e => { if (e.key === 'Escape') close(); };
     box.addEventListener('click', e => { if (e.target === box) close(); }); box.addEventListener('touchmove', e => { if (!e.target.closest('.lookcard') || e.target.closest('.lookcard').scrollHeight <= e.target.closest('.lookcard').clientHeight) e.preventDefault(); }, { passive: false });
     document.addEventListener('keydown', onKey);
-    document.documentElement.classList.add('lkopen'); document.body.appendChild(box); render(); $('lkOk').focus({ preventScroll: true });
+    document.documentElement.classList.add('lkopen'); document.body.appendChild(box); render(); const ok0 = $('lkOk'); if (!ok0.disabled) ok0.focus({ preventScroll: true });
   }
   function persoSVG(o = {}) {
     const NAD = CAREER.perso === 'nadia' || o.perso === 'nadia' ? o.perso !== 'jeremi' : false, LVL = o.perso ? 0 : CAREER.wins.length;
@@ -2485,15 +2524,15 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     if (!CAREER.perso) return chooseScreen();
     decor.classList.add('home');
     const ov = document.createElement('div'); ov.className = 'homeov';
-    ov.innerHTML = `<a class="siteback" href="https://dossardpei.re/?ref=jeu">‹ dossardpei.re</a><h1>Une histoire<br>de dossard</h1><button type="button" class="stage homefig" id="perso" aria-label="Personnaliser le coureur">${persoSVG()}${CAREER.nouveau ? '<span class="nouveau">Nouveau</span>' : ''}<span class="crayon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>`;
+    ov.innerHTML = `<a class="siteback" href="https://dossardpei.re/?ref=jeu">‹ dossardpei.re</a><h1>Une histoire<br>de dossard</h1><button type="button" class="stage homefig" id="perso" aria-label="Personnaliser le coureur">${persoSVG()}${CAREER.nouveau ? '<span class="nouveau">Nouveau</span>' : ''}<span class="crayon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="persolab" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/></svg>Personnalise-moi</span></button>`;
     decor.appendChild(ov);
     const got = Object.keys(memoryTitles).length, total = Object.keys(TITLES).length;
     panel.innerHTML = `<div class="col col-a"><p class="pense">${esc(nomIn(nadia() ? "Ana a tout prévu. Presque." : "Sam a pris un dossard. Il n'aurait pas dû."))}</p>
       <p class="line3">${nadia() ? 'Elle, elle' : 'Lui, il'} te dira : « ${esc(nadia() ? NADIA_BIOS[Math.min(6, CAREER.wins.length)] : BIOS[Math.min(6, CAREER.wins.length)])} »</p>
-      <div class="fiche"><dl class="rpg">${ficheNow().map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div>
+      <div class="fiche"><dl class="rpg">${ficheNow().map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div><div class="noel-a">${noelHTML()}</div>
       ${CAREER.run ? `<button class="cta" id="gorun">Reprendre le ${FORMATS[CAREER.run.fid].short} au km ${fmtKm(CAREER.run.km)}</button>` : ''}
       ${murHTML()}
-      ${needsTraining() ? `<button class="cta" id="gotrain">${esc(nomIn("Finir l'entraînement de " + (nadia() ? 'Ana' : 'Sam')))}</button>` : ''}</div><div class="col col-b">${noelHTML()}${defiHTML()}<h2 class="quel">${CAREER.wins.length ? 'Le prochain dossard' : 'Le premier dossard'}</h2>
+      ${needsTraining() ? `<button class="cta" id="gotrain">${esc(nomIn("Finir l'entraînement de " + (nadia() ? 'Ana' : 'Sam')))}</button>` : ''}</div><div class="col col-b"><div class="noel-b">${noelHTML()}</div>${defiHTML()}<h2 class="quel">${CAREER.wins.length ? 'Le prochain dossard' : 'Le premier dossard'}</h2>
       <div class="courses">${ORDER.map(fid => { const c = FORMATS[fid], open = isOpen(fid), done = CAREER.wins.includes(fid); return `<button class="course th-${c.id}${open ? '' : ' verrou'}${done ? ' fait' : ''}" data-f="${c.id}" ${open && !needsTraining() ? '' : 'disabled'}><i class="cico" aria-hidden="true">${COURSE_ICO[c.id] || ''}</i><b>${c.dist} km</b><span><strong>${esc(c.name)}</strong><span class="cl">${c.dp.toLocaleString('fr-FR')} m de D+</span><span class="cl">${open ? `Départ à ${fmtClock(c.start)}` : `Ouvre après le ${FORMATS[ORDER[ORDER.indexOf(fid) - 1]].short}`}</span></span>${done ? '<i class="fini">Terminée</i>' : ''}${open ? '' : '<i class="lk" aria-hidden="true"></i>'}</button>`; }).join('')}</div>
       </div><div class="col homefoot">${got ? `<p class="fine">${got} titre${got > 1 ? 's' : ''} sur ${total}.</p>` : ''}
       <p class="fine">Un jeu Dossard Péi. Courses et personnages imaginaires.</p>
