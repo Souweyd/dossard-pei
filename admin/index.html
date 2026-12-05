@@ -1040,7 +1040,7 @@ async function statsGC(P, Pp, G, Gp) {
     const pause = () => new Promise(r => setTimeout(r, 300));
     const tot = await gcGet("stats/total", G); await pause();
     const totp = await gcGet("stats/total", Gp).catch(() => null); await pause();
-    const refs = await gcGet("stats/toprefs", { ...G, limit: 15 }).catch(() => ({})); await pause();
+    const refs = await gcGet("stats/toprefs", { ...G, limit: 100 }).catch(() => ({})); await pause();
     const sizes = await gcGet("stats/sizes", G).catch(() => ({})); await pause();
     const locs = await gcGet("stats/locations", { ...G, limit: 12 }).catch(() => ({})); await pause();
     const brw = await gcGet("stats/browsers", { ...G, limit: 10 }).catch(() => ({})); await pause();
@@ -1107,7 +1107,7 @@ async function statsGC(P, Pp, G, Gp) {
     <div class="two">
       <div class="card"><h3 style="margin-top:2px">Quand viennent-ils ? ${info("Quand viennent-ils", "Visites de pages en moyenne, par jour de la semaine et par heure (heure de La Réunion), sur la période choisie. Plus la case est foncée, plus il y a de monde.")}</h3>${heat(pages, P)}</div>
       <div class="card"><h3 style="margin-top:2px">D'où viennent-ils ? ${info("Provenance", TXT.provenance)}</h3>${segs([0, 1, 2, 3, 4].filter(c => refC[c]).map(c => ({ l: REFCAT[c], n: refC[c], c: c + 1 })))}
-        <p class="hint" style="margin:12px 0 4px">En détail :</p>${hbars((refs.stats || []).slice(0, 8).map(r => ({ l: r.name || "Accès direct", n: r.count, id: r.id ?? r.name })), 0, x => `data-dd="toprefs" data-id="${esc(x.id ?? "")}" data-lab="${esc(x.l)}"`)}</div>
+        <p class="hint" style="margin:12px 0 4px">En détail :</p>${(() => { const R = (refs.stats || []).filter(r => r.count).map(r => ({ l: r.name || "Accès direct", n: r.count, id: r.id ?? r.name })), mx = Math.max(1, ...R.map(x => x.n)), at = x => `data-dd="toprefs" data-id="${esc(x.id ?? "")}" data-lab="${esc(x.l)}"`; return hbars(R.slice(0, 8), mx, at) + (R.length > 8 ? `<details class="grp"><summary><b>Voir tout</b><span>${R.length} provenances${refs.more ? " (les 100 premières)" : ""}</span></summary>${hbars(R.slice(8), mx, at)}</details>` : ""); })()}</div>
     </div>
     <div class="two">
       <div class="card"><h3 style="margin-top:2px">Le parcours ${info("Le parcours", "Du passage sur le site jusqu'au clic vers l'organisateur ou la plateforme d'inscription. Chaque étape est comptée comme les visites (une personne par page, ou par destination, et par jour) : ce sont des ordres de grandeur, pas un suivi des mêmes personnes.")}</h3>
