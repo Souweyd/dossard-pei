@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 54 courses à venir au 5 décembre 2026 (33 trails, 12 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 6 décembre 2026 (32 trails, 12 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -19,7 +19,6 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 
 ## Courses à venir
 
-- [Boucle du Cœur de l'Est](https://dossardpei.re/course/boucle-coeur-est-2026-12/) : samedi 5 décembre 2026, Salazie ; trail, 65 km (3 630 m D+), 45 km (2 300 m D+) ; inscriptions closes
 - [Kours Ti Bwa](https://dossardpei.re/course/ti-bwa/) : dimanche 6 décembre 2026, Saint-Paul ; trail, 12 km (286 m D+), 6 km ; inscriptions closes
 - [Leu Trail des Musées](https://dossardpei.re/course/musees/) : dimanche 6 décembre 2026, Saint-Leu ; trail, 26 km (560 m D+) ; complet
 - [Trans Dimitile](https://dossardpei.re/course/dimitile/) : dimanche 6 décembre 2026, Entre-Deux ; trail, 32 km (1 800 m D+), 14 km (900 m D+) ; inscriptions closes

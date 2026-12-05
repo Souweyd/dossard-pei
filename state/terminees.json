@@ -119,6 +119,47 @@
 "page": "https://www.sportpro.re/courses/02165-trail-urbain-des-avirons/",
 "until": "2027-04-29"
 },
+"boucle-coeur-est-2026-12": {
+"commune": "Salazie",
+"date": "2026-12-05",
+"epreuves": [
+{
+"dp": 3630,
+"km": 65,
+"nom": "65 km solo",
+"type": "trail"
+},
+{
+"dp": 3630,
+"km": 65,
+"nom": "65 km relais à 3",
+"type": "relais"
+},
+{
+"dp": 2300,
+"km": 45,
+"nom": "45 km solo",
+"type": "trail"
+},
+{
+"dp": 2300,
+"km": 45,
+"nom": "45 km en duo",
+"type": "trail"
+},
+{
+"dp": 1480,
+"km": 19,
+"nom": "19 km",
+"type": "trail"
+}
+],
+"lieu": "Champ de Foire d'Hell-Bourg",
+"nom": "Boucle du Cœur de l'Est",
+"org": "UTOI",
+"page": "https://utoi.re/product-category/saison-2026/boucle-du-coeur-de-lest-2026/",
+"until": "2027-06-03"
+},
 "course-inclusive-maladies-rares-2026-11": {
 "commune": "Saint-Benoît",
 "date": "2026-11-29",
