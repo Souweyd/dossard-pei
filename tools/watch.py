@@ -146,6 +146,15 @@ def _state(r, today):
     return "ouvert"
 
 
+def _spotted(r):
+    """ajout_differe = domain of the platform (e.g. "sportpro.re"): the race counts as new only once one of its links points there."""
+    f = r.get("ajout_differe")
+    if not f:
+        return True
+    links = " ".join([r.get("inscription") or "", r.get("page") or "", r.get("fiche") or ""] + [e.get("url") or "" for e in r.get("epreuves", [])])
+    return isinstance(f, str) and f in links
+
+
 def diff(prev, cur, today, now):
     if not prev:
         return []
@@ -155,13 +164,13 @@ def diff(prev, cur, today, now):
     at = now.isoformat(timespec="minutes")
     for i, r in C.items():
         if i not in P:
-            if r.get("ajout_differe"):   # fiche created early from an announcement: « Nouvelle course » waits until the race is really spotted on its platform
+            if not _spotted(r):   # fiche created early from an announcement: « Nouvelle course » waits until the race is really spotted on its platform
                 continue
             if not any(a in P for a, b in alias.items() if b == i):   # not just the result of a merge
                 ev.append({"at": at, "t": "ajout", "id": i, "nom": r["nom"], "date": r["date"]})
             continue
         p = P[i]
-        if p.get("ajout_differe") and not r.get("ajout_differe"):   # now spotted on its platform: announce it as new
+        if not _spotted(p) and _spotted(r):   # now spotted on its platform: announce it as new
             ev.append({"at": at, "t": "ajout", "id": i, "nom": r["nom"], "date": r["date"]})
         if p.get("date") != r.get("date"):
             ev.append({"at": at, "t": "date", "id": i, "nom": r["nom"], "de": p.get("date"), "a": r.get("date")})
