@@ -1057,6 +1057,44 @@ for r in data["races"]:
     for e in r.get("epreuves", []):
         if isinstance(e.get("prix"), (int, float)) and not isinstance(e.get("prix"), bool):
             e["prix"] = f"{e['prix']:g} €"; changes.append(f"{r['id']}:{e.get('nom', '')}:prix en texte")
+# registration counter (06/12/2026): AléKour publishes, for each race of an event, its number of registrations and its
+# capacity (public API read by its own event page). Kept apart from the épreuves (field compteur, never locked), keyed by
+# the name of our épreuve, matched on distance and solo / relay.
+def alekour_counts(r):
+    m = re.search(r"alekour\.re/evenements/([a-z0-9-]+)", r.get("inscription") or "")
+    if not m:
+        return None
+    d = get_json(f"https://api.alekour.re/api/public/events/{m.group(1)}").get("data") or {}
+    out = {}
+    for x in d.get("races") or []:
+        n, cap = x.get("registrationCount"), x.get("maxCapacity")
+        try: km = float(str(x.get("distance") or "").replace(",", "."))
+        except ValueError: continue
+        if not isinstance(n, int):
+            continue
+        relay = x.get("format") == "relay" or (x.get("maxTeamSize") or 0) > 1
+        c = [e for e in r.get("epreuves", []) if e.get("km") and abs(e["km"] - km) <= 1.5
+             and (e.get("type") == "relais" or "relais" in norm(e.get("nom", ""))) == relay]
+        if len(c) == 1:
+            out[c[0]["nom"]] = {"n": n, **({"max": cap} if isinstance(cap, int) and cap > 0 else {}), **({"eq": 1} if relay else {})}
+    return out
+
+
+for r in data["races"]:
+    if r.get("hidden") or r.get("date", "") < TODAY:
+        continue
+    try:
+        ep = alekour_counts(r)
+    except Exception as ex:
+        errors.append(f"{r['id']}: compteur AléKour illisible ({str(ex)[:80]})"); continue
+    if ep is None:
+        continue
+    old = (r.get("compteur") or {}).get("ep")
+    if ep and ep != old:
+        r["compteur"] = {"at": NOW.isoformat(timespec="minutes"), "src": "AléKour", "ep": ep}
+        changes.append(f"{r['id']}:compteur " + ", ".join(f"{k} {v['n']}" for k, v in ep.items()))
+    elif not ep and old:
+        r.pop("compteur", None); changes.append(f"{r['id']}:compteur retiré")
 _byid = {r["id"]: r for r in data["races"]}
 for (_rid, _nom, _k), (_has, _v) in FINE.items():
     for _e in (_byid.get(_rid) or {}).get("epreuves", []):
