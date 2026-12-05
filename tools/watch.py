@@ -155,10 +155,14 @@ def diff(prev, cur, today, now):
     at = now.isoformat(timespec="minutes")
     for i, r in C.items():
         if i not in P:
+            if r.get("ajout_differe"):   # fiche created early from an announcement: « Nouvelle course » waits until the race is really spotted on its platform
+                continue
             if not any(a in P for a, b in alias.items() if b == i):   # not just the result of a merge
                 ev.append({"at": at, "t": "ajout", "id": i, "nom": r["nom"], "date": r["date"]})
             continue
         p = P[i]
+        if p.get("ajout_differe") and not r.get("ajout_differe"):   # now spotted on its platform: announce it as new
+            ev.append({"at": at, "t": "ajout", "id": i, "nom": r["nom"], "date": r["date"]})
         if p.get("date") != r.get("date"):
             ev.append({"at": at, "t": "date", "id": i, "nom": r["nom"], "de": p.get("date"), "a": r.get("date")})
         pe = {e.get("nom"): e for e in p.get("epreuves", [])}
