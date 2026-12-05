@@ -20,7 +20,19 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.noel{background:#1f5f3a;border-radius:20px;padding:14px 14px 12px;margin:0 0 18px;color:#fff;box-shadow:0 10px 24px rgba(20,60,36,.25);background-image:radial-gradient(circle at 92% 8%,rgba(255,255,255,.14) 0 22px,transparent 23px),radial-gradient(circle at 8% 100%,rgba(255,255,255,.08) 0 30px,transparent 31px)}
+.noel .nh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.noel .nh b{font:800 22px/1 'Saira Condensed',sans-serif;letter-spacing:.02em}
+.noel .nh span{font-size:13px;font-weight:700;background:#ffd400;color:#1d2523;border-radius:999px;padding:3px 10px}
+.noel .nt{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:#1d2523;border-radius:14px;padding:8px 12px 8px 8px;margin-top:8px}
+.noel .ni{flex:none;width:58px;height:46px;border-radius:10px;background:#f5efe6;padding:4px}
+.noel .nx{min-width:0} .noel .nx b{display:block;font:800 18px/1.1 'Saira Condensed',sans-serif} .noel .nx span{display:block;font-size:13px;line-height:1.3;color:#5b6763;margin-top:2px}
+.noel .nt.ok .nx span{color:#1f5f3a;font-weight:700}
+.noel .nk{flex:none;margin-left:auto;width:26px;height:26px;border-radius:50%;background:#3fae4a;position:relative}
+.noel .nk::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.noel .nf{font-size:13px;margin:10px 2px 0;color:#e6f2ea}
+</style>
 </head>
 <body>
 <title>Une histoire de dossard</title>
@@ -2532,11 +2544,16 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
   }
   function noelHTML() {
     if (!noelOn()) return '';
-    const x = CAREER.exploits || {}, n = (x.noel ? 1 : 0) + (x.letchi ? 1 : 0);
-    const txt = n === 2 ? 'Tu as les deux. Touche ton coureur pour les mettre.'
-      : x.noel ? 'Bonnet gagné. Le maillot Letchis attend ceux qui croisent le gramoun aux letchis et vont au bout.'
-      : 'Un bonnet pour toute course finie, un maillot Letchis pour qui croise le gramoun aux letchis et va au bout. Jusqu\'au 31 décembre.';
-    return `<div class="defib"><small>Édition décembre</small><b>${n === 2 ? 'Collection complète' : n ? '1 objet sur 2' : '2 objets à gagner'}</b><p>${esc(txt)}</p></div>`;
+    const x = CAREER.exploits || {}, j = 32 - new Date().getDate();
+    const INK = '#1d2523';
+    const bonnet = `<svg viewBox="60 0 100 52" width="100%" height="100%"><path d="M72 35C73 12 95 2 115 5 133 8 145 20 149 37 141 32 134 27 128 23 129 28 129 32 128 35Q100 30 72 35Z" fill="#d42a2a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M90 12Q102 7 114 9" fill="none" stroke="#ff7b6b" stroke-width="3" stroke-linecap="round"/><path d="M66 33Q100 24 134 33Q137 39 132 40Q100 32 68 40Q63 39 66 33Z" fill="#fbfbf8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="39" r="8.5" fill="#fbfbf8" stroke="${INK}" stroke-width="2.6"/></svg>`;
+    const lt = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="5" fill="#d0303f" stroke="${INK}" stroke-width="1"/><circle cx="${cx - 1.6}" cy="${cy - 1.8}" r="1" fill="#ff8f8f"/>`;
+    const maillot = `<svg viewBox="0 0 60 56" width="100%" height="100%"><path d="M18 4 8 10 4 24 13 26 14 52H46L47 26 56 24 52 10 42 4Q30 12 18 4Z" fill="#fff4e6" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>${lt(22, 20)}${lt(36, 17)}${lt(30, 32)}${lt(20, 42)}${lt(40, 42)}<path d="M33 12q4 -3 8 0q-4 3 -8 0z" fill="#3fae4a"/></svg>`;
+    const tile = (svg, name, how, got) => `<div class="nt${got ? ' ok' : ''}"><div class="ni">${svg}</div><div class="nx"><b>${name}</b><span>${got ? 'Gagné' : how}</span></div>${got ? '<i class="nk" aria-hidden="true"></i>' : ''}</div>`;
+    return `<div class="noel"><div class="nh"><b>Édition décembre</b><span>${j > 1 ? 'Encore ' + j + ' jours' : 'Dernier jour'}</span></div>
+      ${tile(bonnet, "Bonnet de fin d'année", 'Finis une course', x.noel)}
+      ${tile(maillot, 'Maillot Letchis', 'Croise le gramoun aux letchis et va au bout', x.letchi)}
+      ${x.noel && x.letchi ? '<p class="nf">Collection complète. Touche ton coureur pour les mettre.</p>' : ''}</div>`;
   }
   function defiHTML() {
     const d = CAREER.defi; if (!d) return '';
