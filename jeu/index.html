@@ -64,6 +64,24 @@ button.homefig:hover .persolab, button.homefig:focus-visible .persolab { backgro
   .lookcard .lkok { grid-column: 2; grid-row: 3 }
   .lookcard .lkfig { height: clamp(300px, calc(100dvh - 150px), 600px) }
 }
+
+.lkrow .lkv, .lkrow .lkd { display: none }
+.lkrow b .lkl { display: block }
+@media (min-width: 900px) {
+  .lookcard .lkrows { align-content: stretch; grid-auto-rows: minmax(64px, 1fr) }
+  .lookcard .lkrow { padding: 8px 12px }
+  .lookcard .lkrow b { display: grid; justify-items: center; gap: 5px; white-space: normal }
+  .lookcard .lkrow .lkl { font: 700 .72rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+  .lookcard .lkrow .lkv { display: block; font: 800 1.35rem/1.05 var(--display); letter-spacing: .01em; color: var(--fg) }
+  .lookcard .lkrow .lkd { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px }
+  .lookcard .lkd i { width: 8px; height: 8px; border-radius: 50%; background: var(--line) }
+  .lookcard .lkd i.lk { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted) }
+  .lookcard .lkd i.on { background: var(--fg); box-shadow: none; transform: scale(1.25) }
+  .lookcard .lkd i.on.lk { background: #a3a8a5 }
+  .lookcard .lkrow.lock .lkv { color: var(--muted) }
+  .lookcard .lkfig { height: clamp(320px, calc(100dvh - 230px), 500px) }
+  .lookcard .lkar { width: 42px; height: 42px }
+}
 </style>
 </head>
 <body>
@@ -2276,10 +2294,11 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       if (k === 'cut') return (nad ? ['Queue de cheval', 'Tresses', 'Carré'] : ['Courte', 'Crépue', 'Rasée'])[L.cut];
       return LOOK[k][L[k]].n; };
     const fl = (k, t, d) => `<button type="button" class="lkar ${d < 0 ? 'g' : 'd'}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? 'Précédent' : 'Suivant'} pour ${t}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    const lkDots = r => { const k = r[0], cur = k === 'cap' ? Math.max(0, HEADS.indexOf(CAREER.look.cap)) : CAREER.look[k]; return Array.from({ length: r[2] }, (_, i) => { const v = k === 'cap' ? HEADS[i] : i; return `<i class="${i === cur ? 'on' : ''}${lockOf(k, v) ? ' lk' : ''}"></i>`; }).join(''); };
     const render = () => {
       ROWS = ROWSET[tab];
       box.innerHTML = `<div class="pausecard lookcard"><div class="lktabs" role="group" aria-label="Que modifier">${[['tenue', 'Tenue'], ['acc', 'Équipement'], ['physique', 'Moi']].map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="lkbody"><div class="lkstage"><div class="lkfig${tab === 'acc' ? ' b-sac5 l-frontale' : ''}">${persoSVG({ solo: true, dos }).replace(/manche/g, 'mancheL').replace(/face-av/g, 'face-avL').replace(/face-ar/g, 'face-arL')}</div><button type="button" class="lkturn" id="lkTurn">${dos ? 'Voir de face' : 'Voir le dos'}</button>${(() => { const r = ROWS.find(x => lockOf(x[0], CAREER.look[x[0]])); return r ? `<p class="lkhint"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg>${esc(lkVal(r[0]))} : ${esc(lockTxt(lockOf(r[0], CAREER.look[r[0]])))}</p>` : ''; })()}</div>
-        <div class="lkrows">${ROWS.map(r => `<div class="lkrow${lockOf(r[0], CAREER.look[r[0]]) ? ' lock' : ''}">${fl(r[0], r[1], -1)}<b>${LKLAB[r[0]]}</b>${fl(r[0], r[1], 1)}</div>`).join('')}</div></div>
+        <div class="lkrows">${ROWS.map(r => `<div class="lkrow${lockOf(r[0], CAREER.look[r[0]]) ? ' lock' : ''}">${fl(r[0], r[1], -1)}<b><span class="lkl">${LKLAB[r[0]]}</span><span class="lkv">${esc(lkVal(r[0]))}</span><span class="lkd" aria-hidden="true">${lkDots(r)}</span></b>${fl(r[0], r[1], 1)}</div>`).join('')}</div></div>
         ${ROWS.some(x => lockOf(x[0], CAREER.look[x[0]])) ? '<button class="cta lkok" id="lkOk" type="button" disabled>Objet pas encore débloqué</button>' : '<button class="cta lkok" id="lkOk" type="button">Validé</button>'}</div>`;
       box.querySelectorAll('.lkar').forEach(b => b.onclick = () => { const r = ROWS.find(x => x[0] === b.dataset.k), n = r[2], k = r[0], d = b.dataset.d; if (k === 'cap') { const i = Math.max(0, HEADS.indexOf(CAREER.look.cap)); CAREER.look.cap = HEADS[(i + +d + n) % n]; } else CAREER.look[k] = (CAREER.look[k] + +d + n) % n; render(); const nb = box.querySelector(`.lkar[data-k="${k}"][data-d="${d}"]`); if (nb) nb.focus({ preventScroll: true }); });
       box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
