@@ -238,9 +238,24 @@
     "info",
     "nom"
    ]
+  },
+  "trail-minuit-2027-05": {
+   "fields": [
+    "nom",
+    "date",
+    "commune",
+    "lieu",
+    "ll",
+    "org",
+    "page",
+    "avenir",
+    "epreuves",
+    "info"
+   ]
   }
  },
  "manual": [
-  "volcarox-2027-01"
+  "volcarox-2027-01",
+  "trail-minuit-2027-05"
  ]
 }
