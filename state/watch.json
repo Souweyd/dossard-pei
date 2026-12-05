@@ -32,7 +32,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-05T22:06+04:00",
 "changed": "2026-12-05T22:06+04:00",
-"h": "d20c03f64e5c0b359720553fd94ef08b1667e4eb1296e0a10a323bc9d205fe7c"
+"h": "d20c03f64e5c0b359720553fd94ef08b1667e4eb1296e0a10a323bc9d205fe7c",
+"pending": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508",
+"since": "2026-12-06T02:03+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-05T20:03+04:00",
 "changed": "2026-12-05T20:03+04:00",
-"h": "54dc4d28d2e1257e664c2066a8f59cf95d6ff836b30f0b48da5b66551beab7a4"
+"h": "54dc4d28d2e1257e664c2066a8f59cf95d6ff836b30f0b48da5b66551beab7a4",
+"pending": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4",
+"since": "2026-12-06T02:03+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -92,7 +96,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-05T19:06+04:00",
 "changed": "2026-12-05T19:06+04:00",
-"h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78"
+"h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
+"pending": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"since": "2026-12-06T02:03+04:00"
 },
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",
