@@ -76,11 +76,11 @@
   }
   function ind(c) {
     var h = '', soc = c.reseaux.some(function (r) { return r.t !== 'web'; }), web = c.site || c.reseaux.some(function (r) { return r.t === 'web'; });
-    if (web) h += '<span class="ind" title="Site">' + NET.web.s + '</span>';
-    if (soc) h += '<span class="ind" title="Réseaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>';
-    if (c.tel) h += '<span class="ind" title="Téléphone">' + NET.tel.s + '</span>';
-    if (c.mail) h += '<span class="ind" title="E-mail">' + NET.mail.s + '</span>';
-    if (c.adresse || c.entrainement) h += '<span class="ind" title="Adresse">' + NET.pin.s + '</span>';
+    h += '<span class="ind' + ((web) ? '' : ' off" aria-hidden="true') + '" title="Site">' + NET.web.s + '</span>';
+    h += '<span class="ind' + (soc ? '' : ' off" aria-hidden="true') + '" title="Réseaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>';
+    h += '<span class="ind' + ((c.tel) ? '' : ' off" aria-hidden="true') + '" title="Téléphone">' + NET.tel.s + '</span>';
+    h += '<span class="ind' + ((c.mail) ? '' : ' off" aria-hidden="true') + '" title="E-mail">' + NET.mail.s + '</span>';
+    h += '<span class="ind' + ((c.adresse || c.entrainement) ? '' : ' off" aria-hidden="true') + '" title="Adresse">' + NET.pin.s + '</span>';
     return h;
   }
   function card(c) {
