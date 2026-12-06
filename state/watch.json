@@ -30,11 +30,9 @@
 "h": "8e633ccdc2a48943c4c2169a509823b3616e5d428a2b6b40e2973e18c1ba13d4"
 },
 "https://gotrail.run/calendrier-trails/reunion": {
-"at": "2026-12-06T03:06+04:00",
-"changed": "2026-12-06T03:06+04:00",
-"h": "3b4280c5e8ba3aec17eef72b552b5b3da43d4e599fa45c28d00d22793633f508",
-"pending": "f50d78933a674a5b91825b56b4a42033396df801f0cbd4737b4a1f25579114a1",
-"since": "2026-12-06T06:07+04:00"
+"at": "2026-12-06T08:02+04:00",
+"changed": "2026-12-06T08:02+04:00",
+"h": "f50d78933a674a5b91825b56b4a42033396df801f0cbd4737b4a1f25579114a1"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,11 +45,9 @@
 "h": "1acfb15da7452ffd3cd030faa30fc3c846c14b002ac5a6e69f6be38bf20f7539"
 },
 "https://running.life/calendrier-course-a-pied/reunion": {
-"at": "2026-12-06T03:06+04:00",
-"changed": "2026-12-06T03:06+04:00",
-"h": "812978a609ce98d4cb6f6ad7b90d8dc8fc1880ff1b355b19ade255323e3e25a4",
-"pending": "0d68f68ce6f6472d61cafc1da5956740167b8148d0111db22d45df230c88dc80",
-"since": "2026-12-06T06:07+04:00"
+"at": "2026-12-06T08:02+04:00",
+"changed": "2026-12-06T08:02+04:00",
+"h": "0d68f68ce6f6472d61cafc1da5956740167b8148d0111db22d45df230c88dc80"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -82,7 +78,7 @@
 "at": "2026-12-05T13:06+04:00",
 "changed": "2026-12-05T11:35:45+04:00",
 "h": "c824c0c78b58881ccea32cfec4d05691598669390bc63c36a22fdcf03fa429f0",
-"pending": "947a080a6f5ea0af957b1b6d85bf4f7641537ea156c67ff952a5253dac1bb049",
+"pending": "15815f34092dd55266738b2de1a355be9b261372cb2e0e6ce0207e32612f3436",
 "since": "2026-12-06T03:06+04:00"
 },
 "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/": {
