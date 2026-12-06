@@ -1073,6 +1073,8 @@ def alekour_counts(r):
         if not isinstance(n, int):
             continue
         relay = x.get("format") == "relay" or (x.get("maxTeamSize") or 0) > 1
+        if relay:   # AléKour counts runners, not teams, and does not say whether the places are runners or teams: nothing shown (06/12, question asked to the organiser)
+            continue
         c = [e for e in r.get("epreuves", []) if e.get("km") and abs(e["km"] - km) <= 1.5
              and (e.get("type") == "relais" or "relais" in norm(e.get("nom", ""))) == relay]
         if len(c) == 1:
