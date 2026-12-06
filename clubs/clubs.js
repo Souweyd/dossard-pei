@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var WEB3_KEY = '2b5c040f-3abd-4227-b2db-786027df41b1';
-  var SPRITE = '/clubs/logos.webp?v=1';
+  var SPRITE = '/clubs/logos.webp?v=2';
   var TYPES = ['Athlétisme', 'Athlé + trail', 'Trail', 'Trail + rando', 'Multisport'];
   var COL = { 'Athlétisme': '#9fb0c0', 'Athlé + trail': '#a98bf0', 'Trail': '#66bb6a', 'Trail + rando': '#e0a458', 'Multisport': '#4fb0f0' };
   var KEYT = { 'Athlétisme': 'X', 'Athlé + trail': 'A', 'Trail': 'T', 'Trail + rando': 'H', 'Multisport': 'M' };
