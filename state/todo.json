@@ -1,8 +1,14 @@
 {
- "at": "2026-12-06T15:05+04:00",
- "since": "2026-12-06T11:35:46+04:00",
- "rien": true,
- "sources": [],
+ "at": "2026-12-06T16:06+04:00",
+ "since": "2026-12-06T15:35:57+04:00",
+ "rien": false,
+ "sources": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "changed": "2026-12-06T16:06+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
   {
@@ -19,6 +25,11 @@
    "id": "gto",
    "url": "https://www.grandtrail-ouest.re/",
    "erreur": "URLError"
+  },
+  {
+   "id": "trail-minuit-2027-05",
+   "url": "https://www.facebook.com/caposs974",
+   "erreur": "ValueError"
   }
  ]
 }
