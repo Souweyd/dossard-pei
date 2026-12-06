@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T03:36+04:00",
+ "at": "2026-12-06T06:07+04:00",
  "since": "2026-12-05T22:35:42+04:00",
  "rien": false,
  "sources": [
@@ -46,11 +46,6 @@
    "id": "gto",
    "url": "https://www.grandtrail-ouest.re/",
    "erreur": "URLError"
-  },
-  {
-   "id": "trail-minuit-2027-05",
-   "url": "https://www.facebook.com/caposs974",
-   "erreur": "ValueError"
   }
  ]
 }
