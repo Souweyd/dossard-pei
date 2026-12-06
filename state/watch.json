@@ -78,7 +78,7 @@
 "at": "2026-12-05T13:06+04:00",
 "changed": "2026-12-05T11:35:45+04:00",
 "h": "c824c0c78b58881ccea32cfec4d05691598669390bc63c36a22fdcf03fa429f0",
-"pending": "c26179391cefc94df1e0e7aec2d67db155149775750af3e90180d5b54ce652ed",
+"pending": "186818d1f420e2d6af83c38b69ed924122e808954cd1a041de3eb3bf4afcf45e",
 "since": "2026-12-06T03:06+04:00"
 },
 "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/": {
@@ -94,7 +94,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-06T22:06+04:00",
 "changed": "2026-12-06T22:06+04:00",
-"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2"
+"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
+"since": "2026-12-06T22:43+04:00"
 },
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",

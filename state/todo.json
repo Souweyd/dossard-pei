@@ -1,14 +1,8 @@
 {
- "at": "2026-12-06T22:06+04:00",
- "since": "2026-12-06T19:35:59+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "grandraid",
-   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
-   "changed": "2026-12-06T22:06+04:00"
-  }
- ],
+ "at": "2026-12-06T22:43+04:00",
+ "since": "2026-12-06T22:36:09+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
   {
@@ -25,11 +19,6 @@
    "id": "gto",
    "url": "https://www.grandtrail-ouest.re/",
    "erreur": "URLError"
-  },
-  {
-   "id": "trail-minuit-2027-05",
-   "url": "https://www.facebook.com/caposs974",
-   "erreur": "ValueError"
   }
  ]
 }
