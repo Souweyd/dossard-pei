@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 6 décembre 2026 (32 trails, 12 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 50 courses à venir au 7 décembre 2026 (29 trails, 12 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -19,16 +19,13 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 
 ## Courses à venir
 
-- [Kours Ti Bwa](https://dossardpei.re/course/ti-bwa/) : dimanche 6 décembre 2026, Saint-Paul ; trail, 12 km (286 m D+), 6 km ; inscriptions closes
-- [Leu Trail des Musées](https://dossardpei.re/course/musees/) : dimanche 6 décembre 2026, Saint-Leu ; trail, 26 km (560 m D+) ; complet
-- [Trans Dimitile](https://dossardpei.re/course/dimitile/) : dimanche 6 décembre 2026, Entre-Deux ; trail, 32 km (1 800 m D+), 14 km (900 m D+) ; inscriptions closes
-- [Magik Run](https://dossardpei.re/course/magik-run-2026-12/) : mercredi 9 décembre 2026, Bras-Panon ; jeunes, 2 km ; inscriptions ouvertes jusqu’au 6 décembre
+- [Magik Run](https://dossardpei.re/course/magik-run-2026-12/) : mercredi 9 décembre 2026, Bras-Panon ; jeunes, 2 km ; inscriptions closes
 - [Christmas Run](https://dossardpei.re/course/christmas-run/) : samedi 12 décembre 2026, Saint-Benoît ; route, 5 km ; inscriptions closes
 - [Foulées de la Liberté](https://dossardpei.re/course/foulees-de-la-liberte-2026-12/) : samedi 12 décembre 2026, Saint-Denis ; route, 10 km, 4 km ; inscriptions ouvertes jusqu’au 8 décembre
 - [Foulées nocturnes de Saint-Louis](https://dossardpei.re/course/foulees-nocturnes-saint-louis-2026-12/) : samedi 12 décembre 2026, Saint-Louis ; route, 10 km, 5 km ; complet
 - [Maloya Trail](https://dossardpei.re/course/maloya/) : samedi 12 décembre 2026, Salazie ; trail, 12 km (556 m D+), 8 km, 2,2 km (49 m D+), 1,6 km (26 m D+) ; annulée
 - [Trail Urbain de Sainte-Marie](https://dossardpei.re/course/trail-urbain-sainte-marie-2026-12/) : samedi 12 décembre 2026, Sainte-Marie ; trail, 15 km (192 m D+) ; complet
-- [Marmailles Masters Trail](https://dossardpei.re/course/marmailles-masters-trail-2026-12/) : dimanche 13 décembre 2026, Saint-Louis ; trail, 22 km (1 500 m D+), 2 km ; inscriptions ouvertes jusqu’au 6 décembre
+- [Marmailles Masters Trail](https://dossardpei.re/course/marmailles-masters-trail-2026-12/) : dimanche 13 décembre 2026, Saint-Louis ; trail, 22 km (1 500 m D+), 2 km ; inscriptions closes
 - [Relais Trail le Vieux Saint-Paul](https://dossardpei.re/course/relais-trail-vieux-saint-paul-2026-12/) : dimanche 13 décembre 2026, Saint-Paul ; relais, 18,5 km (1 000 m D+) ; complet
 - [Trail Nature Sainte-Anne](https://dossardpei.re/course/sainte-anne/) : dimanche 13 décembre 2026, Saint-Benoît ; trail, 24 km (490 m D+), 12 km, 12 km (245 m D+), 9 km ; inscriptions ouvertes jusqu’au 8 décembre
 - [Le Raid des Dalons](https://dossardpei.re/course/raid-dalons-2026-12/) : du vendredi 18 au dimanche 20 décembre 2026, L'Étang-Salé ; trail, 60 km (2 682 m D+) ; annulée

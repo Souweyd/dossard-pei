@@ -297,6 +297,29 @@
 "page": "https://www.sportpro.re/courses/02120-diabathletique/",
 "until": "2027-05-14"
 },
+"dimitile": {
+"commune": "Entre-Deux",
+"date": "2026-12-06",
+"epreuves": [
+{
+"dp": 1800,
+"km": 32,
+"nom": "Trans Dimitile",
+"type": "trail"
+},
+{
+"dp": 900,
+"km": 14,
+"nom": "Rando Dimitile",
+"type": "marche"
+}
+],
+"lieu": "Stade Victorien Carian",
+"nom": "Trans Dimitile",
+"org": "Dimitile Sport Action",
+"page": "https://www.sportpro.re/courses/02178-trans-dimitile/",
+"until": "2027-06-04"
+},
 "flambeaux": {
 "commune": "Saint-Benoît",
 "date": "2026-11-06",
@@ -477,6 +500,23 @@
 "org": "Samsora Tonique Athlé Sainte-Anne",
 "page": "https://www.sportpro.re/courses/02158-marathon-relais-de-saint-benoit/",
 "until": "2027-05-10"
+},
+"musees": {
+"commune": "Saint-Leu",
+"date": "2026-12-06",
+"epreuves": [
+{
+"dp": 560,
+"km": 26,
+"nom": "Leu Trail des Musées",
+"type": "trail"
+}
+],
+"lieu": "Saint-Leu",
+"nom": "Leu Trail des Musées",
+"org": "ACOSL et E.Leclerc Réunion",
+"page": "https://chronorun974.re/leu-trail-des-musees/",
+"until": "2027-06-04"
 },
 "niagara": {
 "commune": "Sainte-Suzanne",
@@ -701,6 +741,28 @@
 "org": "Team Choka",
 "page": "https://chronorun974.re/les-foulees-du-tevelave/",
 "until": "2027-05-06"
+},
+"ti-bwa": {
+"commune": "Saint-Paul",
+"date": "2026-12-06",
+"epreuves": [
+{
+"dp": 286,
+"km": 12,
+"nom": "Kours Ti Bwa",
+"type": "trail"
+},
+{
+"km": 6,
+"nom": "Rando Ti Bwa",
+"type": "marche"
+}
+],
+"lieu": "Saint-Paul",
+"nom": "Kours Ti Bwa",
+"org": "Sentier La Rényon",
+"page": "https://www.sportpro.re/courses/02164-kours-ti-bwa-/",
+"until": "2027-06-04"
 },
 "tour-ile-pedestre-utoi-2026-10": {
 "commune": "La Possession",
