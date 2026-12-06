@@ -1,6 +1,6 @@
 // Dossard Péi — service de la page admin (Cloudflare Worker, routes dossardpei.re/admin/api/*, dossardpei.re/api/form et dossardpei.re/api/push/*).
 //
-// /api/form (public) : reçoit les formulaires du site (contact, clubs) et les range dans l'espace MSG,
+// /api/form (public) : reçoit les formulaires du site (contact, clubs, avec logo déposé par un club) et les range dans l'espace MSG,
 // lu seulement par l'admin. Effacés automatiquement au bout d'un an. Si ce service ne répond pas, le site
 // envoie le message par e-mail comme avant.
 //
@@ -79,6 +79,7 @@ export default {
       if (path === "cf" && req.method === "POST") return await cf(env, await req.json());
       if (path === "push" || path.startsWith("push/")) return await pushAdmin(req, env, path);
       if (path === "messages" && req.method === "GET") return json(await messages(env));
+      if (path.startsWith("messages/") && path.endsWith("/logo")) return await msgLogo(env, decodeURIComponent(path.slice(9, -5)));
       if (path.startsWith("messages/")) return await message(env, req, decodeURIComponent(path.slice(9)));
       return json({ error: "inconnu" }, 404);
     } catch (e) {
@@ -250,7 +251,7 @@ async function form(req, env) {
   const origin = req.headers.get("origin") || "";
   if (origin && !/^https:\/\/(www\.)?dossardpei\.re$/.test(origin)) return out({ ok: false }, 403);
   const raw = await req.text();
-  if (raw.length > 12000) return out({ ok: false, error: "trop long" }, 413);
+  if (raw.length > (raw.includes('"logo":"data:image/') ? 900000 : 12000)) return out({ ok: false, error: "trop long" }, 413);
   let b; try { b = JSON.parse(raw); } catch { return out({ ok: false }, 400); }
   if (b.botcheck) return out({ ok: true });   // piège à robots : on fait comme si
   const type = TYPES[b.type] ? b.type : "contact";
@@ -258,6 +259,12 @@ async function form(req, env) {
     message: str(b.message, 6000), nom: str(b.nom, 120), email: str(b.email, 200), champs: {}, etat: "nouveau" };
   for (const [k, v] of Object.entries(b.champs || {}).slice(0, 40)) if (typeof v === "string" && v.trim()) msg.champs[str(k, 60)] = str(v, 1000);
   if (msg.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email)) msg.email = "";
+  // logo déposé par un club (formulaires clubs) : image PNG, JPEG ou WebP déjà réduite par la page, 650 ko au plus
+  let logo = null;
+  if (type !== "contact" && typeof b.logo === "string") {
+    const lm = b.logo.match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+=*)$/);
+    if (lm && lm[2].length <= 880000) { logo = { mime: lm[1], b64: lm[2] }; msg.logo = lm[1]; }
+  }
   if (!msg.message && !Object.keys(msg.champs).length) return out({ ok: false, error: "vide" }, 400);
   // au plus 6 envois par heure et par appareil (adresse IP hachée, jamais enregistrée en clair)
   const ip = req.headers.get("cf-connecting-ip") || "";
@@ -267,15 +274,24 @@ async function form(req, env) {
   if (n >= 6) return out({ ok: false, error: "trop d'envois" }, 429);
   await env.MSG.put(rk, String(n + 1), { expirationTtl: 3700 });
   const id = `m:${(9e15 - Date.now()).toString().padStart(16, "0")}:${crypto.randomUUID().slice(0, 6)}`;   // les plus récents d'abord
+  if (logo) await env.MSG.put("f:" + id.slice(2), logo.b64, { expirationTtl: YEAR, metadata: { mime: logo.mime } });
   await env.MSG.put(id, JSON.stringify(msg), { expirationTtl: YEAR, metadata: meta(msg) });
   return out({ ok: true });
 }
-const meta = m => ({ type: m.type, at: m.at, etat: m.etat, t: (m.sujet || m.objet || "").slice(0, 80), c: (m.course || m.club || "").slice(0, 80), x: (m.message || "").slice(0, 160) });
+const meta = m => ({ type: m.type, at: m.at, etat: m.etat, ...(m.logo ? { l: 1 } : {}), t: (m.sujet || m.objet || "").slice(0, 80), c: (m.course || m.club || "").slice(0, 80), x: (m.message || "").slice(0, 160) });
 async function messages(env) {
   if (!env.MSG) return { error: "espace des messages non relié", list: [] };
   const list = []; let cursor;
   do { const r = await env.MSG.list({ prefix: "m:", cursor, limit: 1000 }); for (const k of r.keys) list.push({ id: k.name, ...(k.metadata || {}), exp: k.expiration }); cursor = r.list_complete ? null : r.cursor; } while (cursor && list.length < 3000);
   return { list };
+}
+async function msgLogo(env, id) {
+  if (!env.MSG || !/^m:\d{16}:[0-9a-f]{6}$/.test(id)) return json({ error: "inconnu" }, 404);
+  const { value, metadata } = await env.MSG.getWithMetadata("f:" + id.slice(2));
+  if (value == null) return json({ error: "logo introuvable" }, 404);
+  const bin = Uint8Array.from(atob(value), c => c.charCodeAt(0));
+  const ext = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[metadata && metadata.mime] || "png";
+  return new Response(bin, { headers: { "content-type": (metadata && metadata.mime) || "image/png", "cache-control": "private, max-age=3600", "content-disposition": `inline; filename="logo-club.${ext}"`, "x-content-type-options": "nosniff" } });
 }
 async function message(env, req, id) {
   if (!env.MSG || !/^m:\d{16}:[0-9a-f]{6}$/.test(id)) return json({ error: "inconnu" }, 404);
@@ -283,7 +299,7 @@ async function message(env, req, id) {
   if (value == null) return json({ error: "message introuvable" }, 404);
   const m = JSON.parse(value);
   if (req.method === "GET") return json({ id, ...m });
-  if (req.method === "DELETE") { await env.MSG.delete(id); return json({ ok: true }); }
+  if (req.method === "DELETE") { await env.MSG.delete(id); await env.MSG.delete("f:" + id.slice(2)); return json({ ok: true }); }
   if (req.method === "POST") {
     const b = await req.json();
     if (["nouveau", "traite"].includes(b.etat)) m.etat = b.etat;

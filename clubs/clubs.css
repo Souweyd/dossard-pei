@@ -375,3 +375,5 @@ body.mapfull .maptools{top:calc(10px + env(safe-area-inset-top))}
 .fa h2{font-size:28px}
 }
 .ind.off{opacity:.22}
+input[type=file]{width:100%;min-height:44px;padding:5px 6px;border-radius:12px;border:1px dashed var(--line);background:var(--bg);font-size:14px;color:var(--soft);cursor:pointer}
+input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding:0 14px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}

@@ -259,7 +259,8 @@
         '<p class="sec">Le contacter</p>' + two(f('E-mail club', 'E-mail du club', 'email', 'club@exemple.re'), f('Téléphone club', 'Téléphone du club', 'tel', '0692 00 00 00')) +
         '<p class="sec">En ligne</p>' + f('Site', 'Site internet', 'url', 'https://') + two(f('Facebook', 'Page Facebook', 'url', 'https://facebook.com/…'), f('Instagram', 'Instagram', 'url', 'https://instagram.com/…')) +
         f('Autre réseau', 'Autre réseau (Strava, WhatsApp, TikTok…)', 'url', 'https://') +
-        f('Logo', 'Lien vers le logo', 'url', 'https://…', 0, 'Le lien d’une image du logo (ou envoie-la à contact@dossardpei.re).') +
+        '<div class="f"><label for="LogoFichier">Logo du club</label><input id="LogoFichier" name="LogoFichier" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="hint">Une image PNG, JPG, WebP ou SVG, de préférence sur fond transparent.</span></div>' +
+        f('Logo', 'Ou le lien vers le logo', 'url', 'https://…') +
         (mode === 'maj' ? '<div class="f"><label for="Horaires">Jours et horaires d’entraînement</label><textarea id="Horaires" name="Horaires" rows="2" placeholder="Ex. : mardi et jeudi 18 h, dimanche 7 h en sortie trail" data-init=""></textarea></div><div class="f"><label for="Message">Autre chose à nous dire ?</label><textarea id="Message" name="Message" rows="2" data-init=""></textarea></div>' : '') +
         '<p class="sec">Toi</p>' + two(s('Expéditeur', 'Tu es…', ['Membre ou dirigeant du club', 'Coureur, ami du club', 'Autre']), f('email', 'Ton e-mail (pour te répondre)', 'email', 'prenom@exemple.re'));
     } else {
@@ -273,15 +274,38 @@
     if ($('#dclub').open) $('#dclub').close();
     if (!d.open) d.showModal();
   }
+  // logo : réduit dans la page (800 px au plus, WebP si le navigateur sait le faire, sinon PNG), pour un envoi léger
+  function shrinkLogo(file) {
+    return new Promise(function (ok, ko) {
+      var img = new Image(), rd = new FileReader();   // lu en data: (la politique du site refuse les adresses blob:)
+      img.onload = function () {
+        var out = function (max) {
+          var w = img.naturalWidth || 800, h = img.naturalHeight || 800, k = Math.min(1, max / Math.max(w, h)), cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          var u = cv.toDataURL('image/webp', 0.9); if (u.indexOf('data:image/webp') !== 0) u = cv.toDataURL('image/png');
+          return u;
+        };
+        var u = out(800); if (u.length > 650000) u = out(480); if (u.length > 650000) u = out(300);
+        u.length > 860000 ? ko(new Error('logo')) : ok(u);
+      };
+      img.onerror = function () { ko(new Error('logo')); };
+      rd.onload = function () { img.src = rd.result; }; rd.onerror = function () { ko(new Error('logo')); };
+      rd.readAsDataURL(file);
+    });
+  }
   function sendForm(e) {
     e.preventDefault();
     var form = e.target, d = $('#dform'), err = $('#ferr');
     if (!form.checkValidity()) { err.hidden = false; err.textContent = 'Il manque un champ obligatoire, ou un e-mail / lien mal écrit.'; form.reportValidity(); return; }
     var fd = new FormData(form), o = {};
-    fd.forEach(function (v, k) { if (v !== '' && k !== 'botcheck') o[k] = v; });
+    fd.forEach(function (v, k) { if (v !== '' && k !== 'botcheck' && k !== 'LogoFichier') o[k] = v; });
+    var lf = form.querySelector('#LogoFichier'), file = lf && lf.files && lf.files[0];
+    if (file && !/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)) { err.hidden = false; err.textContent = 'Le logo doit être une image PNG, JPG, WebP ou SVG.'; return; }
+    if (file) o['Logo (fichier)'] = file.name;
     if (fd.get('botcheck')) return;
     o.access_key = WEB3_KEY;
-    if (d.dataset.mode === 'maj') { var ch = []; form.querySelectorAll('[data-init]').forEach(function (x) { if ((x.value || '') !== x.dataset.init) ch.push(x.name); }); o['Champs modifiés'] = ch.length ? ch.join(', ') : 'aucun'; }
+    if (d.dataset.mode === 'maj') { var ch = []; form.querySelectorAll('[data-init]').forEach(function (x) { if ((x.value || '') !== x.dataset.init) ch.push(x.name); }); if (file) ch.push('Logo (fichier)'); o['Champs modifiés'] = ch.length ? ch.join(', ') : 'aucun'; }
     o.subject = d.dataset.mode === 'add' ? 'Clubs péi : nouveau club – ' + (o['Nom complet'] || '') : d.dataset.mode === 'maj' ? 'Clubs péi : mise à jour par le club – ' + (o['Nom usuel'] || d.dataset.club) : 'Clubs péi : correction – ' + (o.Club || d.dataset.club);
     o.from_name = 'Clubs péi (dossardpei.re/clubs)';
     if (d.dataset.club) o['Fiche'] = 'https://dossardpei.re/clubs/' + d.dataset.club + '/';
@@ -290,15 +314,18 @@
     var champs = {}; Object.keys(o).forEach(function (k) { if (['access_key', 'subject', 'from_name', 'email', 'Correction', 'Message', 'Fiche'].indexOf(k) < 0) champs[k] = String(o[k]); });
     var mine = { type: d.dataset.mode === 'add' ? 'club-ajout' : d.dataset.mode === 'maj' ? 'club-maj' : 'club-correction', sujet: o.subject, club: o['Nom complet'] || o['Nom usuel'] || o.Club || d.dataset.club || '',
       page: o.Fiche || '', email: o.email || '', message: o.Correction || o.Message || '', champs: champs };
-    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
-    fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mine), signal: ctl ? ctl.signal : undefined })
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 20000);
+    // le logo n'existe que par l'espace privé du site : sans lui, pas de repli par e-mail (il serait perdu sans le dire)
+    (file ? shrinkLogo(file).then(function (u) { mine.logo = u; }) : Promise.resolve())
+      .then(function () { return fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mine), signal: ctl ? ctl.signal : undefined }); })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(); }); })
       .catch(function () {
+        if (file) throw new Error('logo');
         return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(); }); });
       })
       .then(function () { $('#formbox').innerHTML = '<div class="done"><h2>Merci !</h2><p>C’est bien reçu. On vérifie et on met la fiche en ligne (ou à jour) sous quelques jours.</p><p style="margin-top:16px"><button type="button" class="cta" data-close>Fermer</button></p></div>'; })
-      .catch(function () { btn.disabled = false; btn.textContent = 'Envoyer'; err.hidden = false; err.innerHTML = 'L’envoi n’a pas marché. Réessaie, ou écris-nous à <a href="mailto:contact@dossardpei.re">contact@dossardpei.re</a>.'; });
+      .catch(function () { btn.disabled = false; btn.textContent = 'Envoyer'; err.hidden = false; err.innerHTML = file ? 'L’envoi avec le logo n’a pas marché. Réessaie, ou envoie le logo à <a href="mailto:contact@dossardpei.re">contact@dossardpei.re</a>.' : 'L’envoi n’a pas marché. Réessaie, ou écris-nous à <a href="mailto:contact@dossardpei.re">contact@dossardpei.re</a>.'; });
   }
 
   /* barre du haut + logo qui glisse jusqu'à la barre en défilant (repris de l'accueil) */
