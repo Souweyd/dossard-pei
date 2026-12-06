@@ -292,7 +292,7 @@
 "date": "2027-04-11",
 "nom": "Trail des Ananas",
 "nature": "Trail",
-"info": "1re édition · trail 22 km · annonce de l'organisateur, hors calendrier de la Ligue",
+"info": "1re édition, trail 22 km. Annonce de l'organisateur, hors calendrier de la Ligue",
 "org": true,
 "id": "trail-des-ananas-2027-04"
 },
@@ -572,7 +572,7 @@
 "date": "2027-07-02",
 "fin": "2027-07-04",
 "id": "gto-2027-07",
-"info": "Dates confirmées par l'organisateur · Ultra Givrée 85 km (solo ou relais à 3), Demi Givrée 50 km, Dégivré 20 km"
+"info": "Dates confirmées par l'organisateur : Ultra Givrée 85 km (solo ou relais à 3), Demi Givrée 50 km, Dégivré 20 km"
 },
 {
 "nom": "Festy Trail Dionysien",
@@ -708,7 +708,7 @@
 "nature": "Trail",
 "club": "Bertel Events",
 "date": "2027-08-22",
-"info": "1re édition, dans l'Est · trail 22 km (solo ou relais à 2, selon autorisations), rando 10 km, rando seniors 5 km, course marmay (Ti Bertel Run) · inscriptions bientôt sur Sport Pro",
+"info": "1re édition, dans l'Est : trail 22 km (solo ou relais à 2, selon autorisations), rando 10 km, rando seniors 5 km, course marmay (Ti Bertel Run). Inscriptions bientôt sur Sport Pro",
 "id": "les-kms-des-photographes-2027-08"
 },
 {
@@ -898,7 +898,7 @@
 "club": "Association Grand Raid",
 "date": "2027-10-14",
 "fin": "2027-10-17",
-"info": "Dates confirmées par l'organisateur · Diagonale des Fous, Trail de Bourbon, Mascareignes, Métis Trail, Zembrocal Trail (relais) · remise des dossards le 13 octobre à la Ravine Blanche",
+"info": "Dates confirmées par l'organisateur : Diagonale des Fous, Trail de Bourbon, Mascareignes, Métis Trail, Zembrocal Trail (relais). Remise des dossards le 13 octobre à la Ravine Blanche",
 "id": "grand-raid-2027-10"
 },
 {
