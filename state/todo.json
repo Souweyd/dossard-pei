@@ -1,12 +1,12 @@
 {
- "at": "2026-12-06T17:07+04:00",
+ "at": "2026-12-06T18:04+04:00",
  "since": "2026-12-06T15:35:57+04:00",
  "rien": false,
  "sources": [
   {
    "id": "gotrail",
    "url": "https://gotrail.run/calendrier-trails/reunion",
-   "changed": "2026-12-06T16:06+04:00"
+   "changed": "2026-12-06T18:04+04:00"
   },
   {
    "id": "grandraid",
@@ -16,11 +16,6 @@
  ],
  "avenir": [],
  "illisibles": [
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
   {
    "id": "saint-benoit",
    "url": "https://www.saint-benoit.re/evenements/",
@@ -40,11 +35,6 @@
    "id": "trail-minuit-2027-05",
    "url": "https://www.facebook.com/caposs974",
    "erreur": "ValueError"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
-   "erreur": "URLError"
   }
  ]
 }
