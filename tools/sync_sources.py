@@ -1082,18 +1082,59 @@ def alekour_counts(r):
     return out
 
 
+
+# njuko (06/12/2026): its registration page reads, for each competition, the number of registrations and the places
+# (POST competition/remaining, public, the same call the page makes). Competitions carry no distance: matched on the
+# km written in their name, else on the words of the name, else one competition for one épreuve. Team competitions skipped.
+def njuko_counts(r):
+    m = re.search(r"in\.njuko\.com/([^/?#]+)", r.get("inscription") or "")
+    if not m:
+        return None
+    ed = get_json(f"https://front-api.njuko.com/edition/url/{m.group(1)}")
+    eps = [e for e in r.get("epreuves", []) if e.get("type") not in ("jeunes", "relais")]
+    comps = [x for x in ed.get("competitions") or [] if (x.get("placeLimitType") or "PARTICIPANT") == "PARTICIPANT"]
+    out = {}
+    for x in comps:
+        nm = next((t.get("translation") for t in x.get("name") or [] if t.get("language") == "fr"), "") or ""
+        if re.search(r"relais|equipe|team|duo", norm(nm)):
+            continue
+        c = []
+        k = re.search(r"(\d+(?:[.,]\d+)?)\s*km", nm, re.I)
+        if k:
+            km = float(k.group(1).replace(",", "."))
+            c = [e for e in eps if e.get("km") and abs(e["km"] - km) <= 1.5]
+        if len(c) != 1:
+            w = {t for t in norm(nm).split() if len(t) > 3} - {"trail", "course", "format", "championnat", "reunion", "edition"}
+            c = [e for e in eps if w & set(norm(e.get("nom", "")).split())]
+        if len(c) != 1 and len(comps) == 1 and len(eps) == 1:
+            c = eps
+        if len(c) != 1:
+            continue
+        req = urllib.request.Request(f"https://front-api.njuko.com/competition/remaining/{x['_id']}", data=b"", method="POST",
+                                     headers={**UA, "Accept": "application/json", "Referer": "https://in.njuko.com/"})
+        with net.urlopen(req, timeout=30) as resp:
+            q = json.load(resp)
+        n = q.get("registrationsNumber")
+        try: cap = int(x.get("place") or 0)
+        except ValueError: cap = 0
+        if isinstance(n, int):
+            out[c[0]["nom"]] = {"n": n, **({"max": cap} if cap > 0 else {})}
+    return out
+
+
 for r in data["races"]:
     if r.get("hidden") or r.get("date", "") < TODAY:
         continue
+    src = "njuko" if "njuko.com" in (r.get("inscription") or "") else "AléKour"
     try:
-        ep = alekour_counts(r)
+        ep = njuko_counts(r) if src == "njuko" else alekour_counts(r)
     except Exception as ex:
-        errors.append(f"{r['id']}: compteur AléKour illisible ({str(ex)[:80]})"); continue
+        errors.append(f"{r['id']}: compteur {src} illisible ({str(ex)[:80]})"); continue
     if ep is None:
         continue
     old = (r.get("compteur") or {}).get("ep")
     if ep and ep != old:
-        r["compteur"] = {"at": NOW.isoformat(timespec="minutes"), "src": "AléKour", "ep": ep}
+        r["compteur"] = {"at": NOW.isoformat(timespec="minutes"), "src": src, "ep": ep}
         changes.append(f"{r['id']}:compteur " + ", ".join(f"{k} {v['n']}" for k, v in ep.items()))
     elif not ep and old:
         r.pop("compteur", None); changes.append(f"{r['id']}:compteur retiré")
