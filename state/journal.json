@@ -1221,5 +1221,12 @@
 "id": "trail-urbain-letchis-2026-12",
 "nom": "Trail Urbain des Letchis",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-06T19:01+04:00",
+"t": "complet",
+"id": "foulees-cite-volcan-2026-12",
+"nom": "Les Foulées de la Cité du Volcan",
+"date": "2026-12-20"
 }
 ]
