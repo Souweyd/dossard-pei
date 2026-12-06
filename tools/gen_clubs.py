@@ -112,9 +112,9 @@ def club_page(tpl, c, lk):
     if nr: lead += f" {nr} course{'s' if nr > 1 else ''} organisée{'s' if nr > 1 else ''} à venir sur Dossard Péi."
     static = (f"<section class=\"cfiche\" aria-label=\"Fiche du club\"><h1>{esc(c['nom'])}</h1>" + (f"<p class=\"sub\">{esc(full)}</p>" if full else "") +
               f"<p class=\"lead\">{esc(lead)}</p>"
-              f"<p>{esc(c['type'])} · {esc(c['commune'])} · {esc(c['secteur'])}{' · Affilié FFA' if c.get('ffa') else ''}</p>" +
+              f"<p>{esc(c['type'])}, {esc(c['commune'])}, {esc(c['secteur'])}{', affilié FFA' if c.get('ffa') else ''}</p>" +
               (f"<h2>Coordonnées</h2><ul>{''.join(li)}</ul>" if li else "") + (f"<h2>Courses organisées</h2><ul>{rs}</ul>" if rs else "") +
-              "<p><a href=\"/clubs/\">Tous les clubs de La Réunion</a> · <a href=\"/\">Toutes les courses de La Réunion</a></p></section>")
+              "<p><a href=\"/clubs/\">Tous les clubs de La Réunion</a>&emsp;<a href=\"/\">Toutes les courses de La Réunion</a></p></section>")
     p = tpl
     p = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", p, flags=re.S)
     p = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', p)
@@ -148,7 +148,7 @@ def list_html(clubs):
         cs = sorted((c for c in clubs if c["secteur"] == sec), key=lambda c: fold(c["nom"]))
         if not cs: continue
         out.append(f'<section class="grp"><h2>{esc(sec)} <small>{len(cs)} club{"s" if len(cs) > 1 else ""}</small></h2><ul class="slist">' +
-                   "".join(f'<li><a href="/clubs/{esc(c["id"])}/">{esc(c["nom"])}</a> · {esc(c["type"])} · {esc(c["commune"])}</li>' for c in cs) +
+                   "".join(f'<li><a href="/clubs/{esc(c["id"])}/">{esc(c["nom"])}</a>, {esc(c["type"])}, {esc(c["commune"])}</li>' for c in cs) +
                    "</ul></section>")
     return "".join(out)
 
