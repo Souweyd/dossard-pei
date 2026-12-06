@@ -32,7 +32,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-06T10:05+04:00",
 "changed": "2026-12-06T10:05+04:00",
-"h": "7f7ac27b3bf7dd632e53a44f7420db328a1e699a203db779b8be4a0700125b93"
+"h": "7f7ac27b3bf7dd632e53a44f7420db328a1e699a203db779b8be4a0700125b93",
+"pending": "f50d78933a674a5b91825b56b4a42033396df801f0cbd4737b4a1f25579114a1",
+"since": "2026-12-06T15:05+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -78,7 +80,7 @@
 "at": "2026-12-05T13:06+04:00",
 "changed": "2026-12-05T11:35:45+04:00",
 "h": "c824c0c78b58881ccea32cfec4d05691598669390bc63c36a22fdcf03fa429f0",
-"pending": "15815f34092dd55266738b2de1a355be9b261372cb2e0e6ce0207e32612f3436",
+"pending": "c26179391cefc94df1e0e7aec2d67db155149775750af3e90180d5b54ce652ed",
 "since": "2026-12-06T03:06+04:00"
 },
 "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/": {
