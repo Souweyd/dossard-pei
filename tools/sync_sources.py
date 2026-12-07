@@ -775,11 +775,15 @@ try:
         m = re.search(r"sportpro\.re/courses/(\d{5})-", r.get("page") or "")
         if r.get("hidden") or not m or not ag.get(m.group(1)) or not can(r, "epreuves"):
             continue
-        res = match(r.get("epreuves", []), ag[m.group(1)], r.get("nom", ""))
+        # an épreuve can be its own Sport PRO page (ex. « Rando ATP Urban Trail », 02208, beside the race 02205):
+        # its races are looked for too, so it is not reported as unrecognised
+        sp_ids = [m.group(1)] + [x for x in dict.fromkeys(re.findall(r"sportpro\.re/courses/(\d{5})-", " ".join(e.get("url") or "" for e in r.get("epreuves", [])))) if x != m.group(1) and ag.get(x)]
+        theirs_sp = [t for x in sp_ids for t in ag[x]]
+        res = match(r.get("epreuves", []), theirs_sp, r.get("nom", ""))
         if res and len(res) == len(r.get("epreuves", [])): VERIF[r["id"]] = "sportpro"
         elif r.get("epreuves"):
             PARTIAL[r["id"]] = {"source": "sportpro", "epreuves": [e.get("nom", "") for k, e in enumerate(r["epreuves"]) if k not in res],
-                                "plateforme": [t["nom"] for t in ag[m.group(1)]]}
+                                "plateforme": [t["nom"] for t in theirs_sp]}
         # start time of each épreuve and date of a one-day event follow the agenda (organiser's data)
         if can(r, "epreuves"):
             for i, t in res.items():
