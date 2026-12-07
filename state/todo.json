@@ -1,24 +1,20 @@
 {
- "at": "2026-12-07T16:06+04:00",
+ "at": "2026-12-07T16:26+04:00",
  "since": "2026-12-07T15:35:58+04:00",
- "rien": true,
- "sources": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "grandraid",
+   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
+   "changed": "2026-12-07T16:26+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
-  {
-   "id": "saint-benoit",
-   "url": "https://www.saint-benoit.re/evenements/",
-   "erreur": "HTTPError 404"
-  },
   {
    "id": "milesrepublic",
    "url": "https://fr.milesrepublic.com/run/la-reunion",
    "erreur": "HTTPError 429"
-  },
-  {
-   "id": "gto",
-   "url": "https://www.grandtrail-ouest.re/",
-   "erreur": "URLError"
   },
   {
    "id": "trail-minuit-2027-05",

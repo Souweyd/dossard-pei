@@ -33,7 +33,7 @@
 "at": "2026-12-07T15:05+04:00",
 "changed": "2026-12-07T15:05+04:00",
 "h": "7f7ac27b3bf7dd632e53a44f7420db328a1e699a203db779b8be4a0700125b93",
-"pending": "3135615fd049521182cb98a31bde7736a5d3b5a87063c000d9ebb6a3200067c2",
+"pending": "395ae73f4a237e32b968c87d1d61c1fac9bd71a4474d3a7e3999a5029d780941",
 "since": "2026-12-07T16:06+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
@@ -50,7 +50,7 @@
 "at": "2026-12-07T15:05+04:00",
 "changed": "2026-12-07T15:05+04:00",
 "h": "0d68f68ce6f6472d61cafc1da5956740167b8148d0111db22d45df230c88dc80",
-"pending": "d5f0bae10206376307bc5c2144dfa75ba5f7aca75e891b746b0a7fe1855bb6af",
+"pending": "a81503cbd2a84b704595facd684359b6a2a6a54733c2528cefbc482c338b4800",
 "since": "2026-12-07T16:06+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
@@ -99,16 +99,24 @@
 "h": "a211a0b030f414bc282e2e54edc71478e75d13bbaf9d4fb20f6919c771f46413"
 },
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
-"at": "2026-12-06T23:02+04:00",
-"changed": "2026-12-06T23:02+04:00",
-"h": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
-"pending": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
-"since": "2026-12-07T16:06+04:00"
+"at": "2026-12-07T16:26+04:00",
+"changed": "2026-12-07T16:26+04:00",
+"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2"
+},
+"https://www.gtoreunion.com/": {
+"at": "2026-12-07T16:26+04:00",
+"changed": "2026-12-07T15:35:58+04:00",
+"h": "26edc4d9ba820765a2f160e1365e7a362edd623565b921e79e1f5152da05369c"
 },
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",
 "changed": "2026-12-02T17:15+04:00",
 "h": "3085791731e43f07652d0ce1cf40a510c92b99523ec0417ca70a5829ac6af8a2"
+},
+"https://www.saint-benoit.re/evenements/general": {
+"at": "2026-12-07T16:26+04:00",
+"changed": "2026-12-07T15:35:58+04:00",
+"h": "8f7ebc57efe78215dcc363aa05ea95f4e77b914cf7965d22c9215b28c431e7f1"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-06T03:36+04:00",
