@@ -1,15 +1,20 @@
 {
- "at": "2026-12-07T14:04+04:00",
+ "at": "2026-12-07T15:05+04:00",
  "since": "2026-12-07T11:35:40+04:00",
  "rien": false,
- "sources": [],
- "avenir": [
+ "sources": [
   {
-   "id": "trail-minuit-2027-05",
-   "url": "https://www.facebook.com/caposs974",
-   "changed": "2026-12-07T14:04+04:00"
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "changed": "2026-12-07T15:05+04:00"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "changed": "2026-12-07T15:05+04:00"
   }
  ],
+ "avenir": [],
  "illisibles": [
   {
    "id": "saint-benoit",
@@ -27,9 +32,9 @@
    "erreur": "URLError"
   },
   {
-   "id": "travelconceptsport",
-   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
-   "erreur": "URLError"
+   "id": "trail-minuit-2027-05",
+   "url": "https://www.facebook.com/caposs974",
+   "erreur": "ValueError"
   }
  ]
 }
