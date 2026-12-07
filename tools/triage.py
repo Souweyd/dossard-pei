@@ -84,7 +84,9 @@ def main(now):
         if r.get("hidden") or not r.get("avenir") or r.get("ouverture"):
             continue
         u = r.get("inscription") or r.get("page")
-        if u:
+        # Facebook and Instagram pages cannot be read without an account: not watched (07/12), they would only
+        # show up as « illisibles »; the opening is caught on the registration platform (ajout_differe, sync)
+        if u and not re.search(r"(?:facebook|fb|instagram)\.com/", u):
             targets.append(("avenir", r["id"], u))
     stamp = now.isoformat(timespec="minutes")
     out = {"sources": [], "avenir": [], "illisibles": []}
