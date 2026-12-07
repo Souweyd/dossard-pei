@@ -201,7 +201,8 @@
 "https://chronorun974.re/les-foulees-du-tevelave/",
 "https://chronorun974.re/leu-trail-des-musees/",
 "https://chronorun974.re/leu-urban-trail-des-eclairs-2026/",
-"https://chronorun974.re/trail-de-la-crete-2027/"
+"https://chronorun974.re/trail-de-la-crete-2027/",
+"https://chronorun974.re/xvieclair-2027/"
 ],
 "WeRun": [
 "werun:10004",
@@ -1087,5 +1088,8 @@
 ],
 "Top Chrono à revoir": {
 "https://www.topchrono.run/evenements/colorado-cyclo-challenge-2027": "2026-12-02"
+},
+"Chrono Run à revoir": {
+"https://chronorun974.re/xvieclair-2027/": "2026-12-07"
 }
 }
