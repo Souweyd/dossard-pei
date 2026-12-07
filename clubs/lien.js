@@ -1,4 +1,4 @@
-/* Clubs péi : sur la fiche d'une course, lien « Fiche du club » vers l'organisateur (dossardpei.re/clubs/<id>/).
+/* Clubs péi : sur la fiche d'une course, le nom de l'organisateur devient un lien vers sa fiche club (dossardpei.re/clubs/<id>/).
    Autonome : lit /clubs/liens.json (fait par tools/gen_clubs.py) et complète la ligne « Organisateur : … »
    de la fiche ouverte. Si la fiche change de forme, rien ne s'affiche et rien ne casse. */
 (function () {
@@ -16,9 +16,11 @@
       if (n.dataset.club === id || !/^Organisateur/.test(n.textContent)) continue;
       var old = n.parentNode.querySelector('.dpclub'); if (old) old.remove();
       n.dataset.club = id;
-      var a = document.createElement('span'); a.className = 'note dpclub';
-      a.innerHTML = cs.map(function (c) { return '<a href="/clubs/' + esc(c) + '/" data-goatcounter-click="club/' + esc(c) + '">Fiche du club ' + esc(L.noms[c] || c) + ' ›</a>'; }).join(' · ');
-      n.insertAdjacentElement('afterend', a);
+      // the organiser's name itself becomes the link to its club page (one club: the name as written on the race;
+      // several clubs: each club's name)
+      var lk = function (c, t) { return '<a href="/clubs/' + esc(c) + '/" data-goatcounter-click="club/' + esc(c) + '">' + esc(t) + '</a>'; };
+      var org = n.textContent.replace(/^Organisateur\s*:\s*/, '');
+      n.innerHTML = 'Organisateur : ' + (cs.length === 1 ? lk(cs[0], org) : cs.map(function (c) { return lk(c, L.noms[c] || c); }).join(' et '));
     }
   }
   function go() { if (!busy) { busy = true; requestAnimationFrame(apply); } }

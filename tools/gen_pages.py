@@ -97,6 +97,19 @@ def note_html(e):
     return f'<div class=note>{esc(e["note"])}</div>' if e.get("note") else ""
 
 
+def org_html(r):
+    """« , organisé par X », the organiser's name linked to its club page when it has one (several clubs: each name)"""
+    cl = CLUBS.get("courses", {}).get(r["id"], [])
+    if not r.get("org") and not cl:
+        return ""
+    lk = lambda c, t: f'<a href="/clubs/{esc(c)}/">{esc(t)}</a>'
+    if len(cl) == 1:
+        return ", organisé par " + lk(cl[0], r.get("org") or CLUBNAME.get(cl[0], cl[0]))
+    if cl:
+        return ", organisé par " + " et ".join(lk(c, CLUBNAME.get(c, c)) for c in cl)
+    return ", organisé par " + esc(r["org"])
+
+
 def price_num(p):
     m = re.search(r"(\d+(?:[.,]\d+)?)\s*€", p or "")
     return float(m.group(1).replace(",", ".")) if m else (0.0 if p and "gratuit" in p.lower() else None)
@@ -445,7 +458,7 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
 <div>
 <p class="when">{esc(dl)}</p>
 <h1>{esc(r['nom'])}</h1>
-<p class="where">{esc(r.get('commune', ''))}{', ' + esc(lieu) if lieu else ''}{', organisé par ' + esc(r['org']) if r.get('org') else ''}{''.join(f'.&emsp;<a href="/clubs/{esc(c)}/">Fiche du club {esc(CLUBNAME.get(c, c))}</a>' for c in CLUBS.get('courses', {}).get(r['id'], []))}</p>
+<p class="where">{esc(r.get('commune', ''))}{', ' + esc(lieu) if lieu else ''}{org_html(r)}</p>
 <ul class="tags">{''.join(tags)}</ul>
 <p class="lead">{esc(lead(r, today, now_reu, past))}</p>
 {f'<p class="annul"><b>Course annulée</b>, selon {esc(((r.get("annule_source") or {}).get("nom")) or r.get("_srcnom") or "l’organisateur")}.{(" <a href=" + chr(34) + esc(r["page"]) + chr(34) + " rel=noopener>Voir l’annonce</a>") if r.get("page") else ""}</p>' if r.get("annule") else ''}
