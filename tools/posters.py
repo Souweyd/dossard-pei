@@ -40,7 +40,7 @@ def words(s):
 def get(u, raw=False):
     for i in range(2):
         try:
-            with net.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
+            with net.urlopen(urllib.request.Request(u, headers=UA), timeout=30, cap=25_000_000 if raw else None) as r:
                 b = r.read()
             return b if raw else b.decode("utf-8", "replace")
         except Exception:

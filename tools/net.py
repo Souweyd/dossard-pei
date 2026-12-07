@@ -47,7 +47,7 @@ class Resp:
         return False
 
 
-def urlopen(req, data=None, timeout=30):
+def urlopen(req, data=None, timeout=30, cap=None):   # cap: larger limit for images (posters are often 5–10 MB PNG)
     if isinstance(req, str):
         req = urllib.request.Request(req)
     req.add_header("User-Agent", UA)   # replaces any other User-Agent
@@ -67,8 +67,8 @@ def urlopen(req, data=None, timeout=30):
                     break
                 chunks.append(b)
                 size += len(b)
-                if size > CAP:
-                    raise ValueError(f"page trop grande (> {CAP // 1_000_000} Mo)")
+                if size > (cap or CAP):
+                    raise ValueError(f"page trop grande (> {(cap or CAP) // 1_000_000} Mo)")
                 if time.monotonic() - t0 > DEADLINE:
                     raise TimeoutError(f"lecture trop longue (> {DEADLINE} s)")
             return Resp(r, b"".join(chunks))
