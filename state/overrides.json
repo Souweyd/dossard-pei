@@ -219,6 +219,9 @@
   },
   "la-boucle-infernale-2027-04": {
    "fields": [
+    "ep:Individuel:prix",
+    "ep:Marmay:prix",
+    "ep:Relais (3 coureurs):prix",
     "traces"
    ],
    "hidden": false
