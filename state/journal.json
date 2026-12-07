@@ -1277,5 +1277,19 @@
 "id": "charrette",
 "nom": "Trail Charrette",
 "date": "2026-12-20"
+},
+{
+"at": "2026-12-07T11:43+04:00",
+"t": "ajout",
+"id": "primal-hyrox-challenge-2027-01",
+"nom": "Primal Hyrox Challenge",
+"date": "2027-01-09"
+},
+{
+"at": "2026-12-07T11:43+04:00",
+"t": "ajout",
+"id": "trans-reunion-2027-03",
+"nom": "La Trans'Réunion",
+"date": "2027-03-16"
 }
 ]

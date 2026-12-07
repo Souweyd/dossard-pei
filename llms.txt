@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 50 courses à venir au 7 décembre 2026 (29 trails, 12 courses sur route, 6 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 52 courses à venir au 7 décembre 2026 (30 trails, 12 courses sur route, 7 épreuves multisport, 2 relais et 1 course jeunes). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -37,6 +37,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
 - [Trail Charrette](https://dossardpei.re/course/charrette/) : dimanche 20 décembre 2026, Saint-Paul ; trail, 22 km (850 m D+), 15 km (200 m D+) ; complet
 - [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail-2027-01/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
+- [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge-2027-01/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
 - [Foulées de la Côte Ouest](https://dossardpei.re/course/foulees-de-la-cote-ouest-2027-01/) : samedi 23 janvier 2027, Saint-Paul ; trail, 25 km (327 m D+), 12 km ; inscriptions ouvertes jusqu’au 17 janvier
 - [Trails du Volcan : Tangue et Transvolcano](https://dossardpei.re/course/championnat-trail-trans-volcano-2027-01/) : samedi 23 janvier 2027, Le Tampon ; trail, 67 km (1 850 m D+), 40 km (1 240 m D+), 22 km (800 m D+) ; complet
 - [Les Foulées du CFG](https://dossardpei.re/course/cfg/) : samedi 30 janvier 2027, Saint-Benoît ; route, 10 km ; inscriptions ouvertes jusqu’au 26 janvier
@@ -53,6 +54,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions bientôt
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe-2027-03/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
 - [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh-2027-03/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
+- [La Trans'Réunion](https://dossardpei.re/course/trans-reunion-2027-03/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge-2027-03/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Les foulées de Saint-André](https://dossardpei.re/course/foulees-saint-andre-2027-03/) : dimanche 28 mars 2027, Saint-André ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 21 mars
 - [Trail des Agriculteurs](https://dossardpei.re/course/trail-des-agriculteurs-2027-04/) : dimanche 4 avril 2027, Le Tampon ; trail, 24 km (660 m D+), 14 km (600 m D+), 10 km ; inscriptions ouvertes jusqu’au 21 mars

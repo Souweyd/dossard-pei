@@ -1,0 +1,1 @@
+["Primal Hyrox Challenge", "2027-01-09", "Saint-Paul", [{"nom": "Hyrox Challenge", "type": "multisport", "note": "Format hybride course à pied et ateliers"}], null, null, "art1"]
