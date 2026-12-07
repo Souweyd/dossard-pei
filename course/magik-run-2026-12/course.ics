@@ -21,20 +21,4 @@ TRIGGER:-P2D
 DESCRIPTION:Magik Run dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:magik-run-2026-12-cloture@dossardpei.re
-DTSTAMP:20261209T000000Z
-SUMMARY:Clôture des inscriptions : Magik Run
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-URL:https://www.sportpro.re/courses/02206-magik-run/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02206-magik-run/\nFiche : https:
- //dossardpei.re/course/magik-run-2026-12/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Magik Run : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR

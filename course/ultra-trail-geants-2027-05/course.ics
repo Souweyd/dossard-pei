@@ -30,8 +30,8 @@ BEGIN:VEVENT
 UID:ultra-trail-geants-2027-05-cloture@dossardpei.re
 DTSTAMP:20270506T000000Z
 SUMMARY:Clôture des inscriptions : Ultra Trail des Géants (UTG)
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
 URL:https://utoi-inscriptions.com/evenements/ultra-trail-des-geants?annee=
  2027
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
