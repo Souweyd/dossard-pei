@@ -1291,5 +1291,12 @@
 "id": "trans-reunion-2027-03",
 "nom": "La Trans'Réunion",
 "date": "2027-03-16"
+},
+{
+"at": "2026-12-07T13:01+04:00",
+"t": "réouvert",
+"id": "charrette",
+"nom": "Trail Charrette",
+"date": "2026-12-20"
 }
 ]
