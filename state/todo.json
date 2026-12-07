@@ -1,8 +1,18 @@
 {
- "at": "2026-12-07T16:26+04:00",
+ "at": "2026-12-07T16:37+04:00",
  "since": "2026-12-07T15:35:58+04:00",
  "rien": false,
  "sources": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "changed": "2026-12-07T16:37+04:00"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "changed": "2026-12-07T16:37+04:00"
+  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -10,16 +20,5 @@
   }
  ],
  "avenir": [],
- "illisibles": [
-  {
-   "id": "milesrepublic",
-   "url": "https://fr.milesrepublic.com/run/la-reunion",
-   "erreur": "HTTPError 429"
-  },
-  {
-   "id": "trail-minuit-2027-05",
-   "url": "https://www.facebook.com/caposs974",
-   "erreur": "ValueError"
-  }
- ]
+ "illisibles": []
 }
