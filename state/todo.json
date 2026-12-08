@@ -1,8 +1,13 @@
 {
- "at": "2026-12-08T16:06+04:00",
+ "at": "2026-12-08T17:02+04:00",
  "since": "2026-12-08T15:35:57+04:00",
  "rien": false,
  "sources": [
+  {
+   "id": "saint-benoit",
+   "url": "https://www.saint-benoit.re/evenements/general",
+   "changed": "2026-12-08T17:02+04:00"
+  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",

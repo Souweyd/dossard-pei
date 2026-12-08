@@ -105,11 +105,9 @@
 "h": "3085791731e43f07652d0ce1cf40a510c92b99523ec0417ca70a5829ac6af8a2"
 },
 "https://www.saint-benoit.re/evenements/general": {
-"at": "2026-12-08T11:02+04:00",
-"changed": "2026-12-08T11:02+04:00",
-"h": "0f201eb2dc54be205b4b0f2160e69b236be24e4642ec9e9db014fa27f21fb1b4",
-"pending": "a428b24c17ce550edbaef9603fe7c0b4cb53839cea1fcb984767df8de65fbd71",
-"since": "2026-12-08T16:06+04:00"
+"at": "2026-12-08T17:02+04:00",
+"changed": "2026-12-08T17:02+04:00",
+"h": "a428b24c17ce550edbaef9603fe7c0b4cb53839cea1fcb984767df8de65fbd71"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-06T03:36+04:00",
