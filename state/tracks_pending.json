@@ -1,4 +1,18 @@
 {
+ "relais-du-volcan-2027-01": {
+  "at": "2026-12-08T15:58+04:00",
+  "ecarts": [
+   "23.5 km : 23.5 km mesurés, Relais du Volcan (équipes de 7) annoncé à 2.5 km"
+  ],
+  "src": "https://www.openrunner.com/route-details/7a536267796a4555586c6b7934584977356f4e7a306f364c6a3279625256546a496b67453857327332346b3d3a3a60e7d3cf377fdea6b5e7b51542965aea",
+  "tracks": [
+   {
+    "dp": 180,
+    "km": 23.5,
+    "nom": "23.5 km"
+   }
+  ]
+ },
  "trail-de-la-crete-2027-02": {
   "at": "2026-12-08T00:04+04:00",
   "ecarts": [

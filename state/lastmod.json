@@ -8,20 +8,20 @@
 "2026-12-07"
 ],
 "calendrier/decembre-2026/index.html": [
-"78c83164d5259c55",
+"daf41d93058e2a8f",
 "2026-12-08"
 ],
 "calendrier/fevrier-2027/index.html": [
-"e369cd4c5d2f737c",
-"2026-12-06"
+"a5af1d10d565cec3",
+"2026-12-08"
 ],
 "calendrier/index.html": [
-"68f09b804b92be03",
-"2026-12-07"
+"ecf96cdfd30a9b1e",
+"2026-12-08"
 ],
 "calendrier/janvier-2027/index.html": [
-"2c3955e46c072b3a",
-"2026-12-07"
+"a8481feeb189452c",
+"2026-12-08"
 ],
 "calendrier/mai-2027/index.html": [
 "883e6c28c239ed4b",
@@ -36,12 +36,12 @@
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"64ad500083469d65",
+"b37b8a9f7011b388",
 "2026-12-08"
 ],
 "calendrier/trail/index.html": [
-"c950f22d0e8c82fd",
-"2026-12-07"
+"40b047901d33b23b",
+"2026-12-08"
 ],
 "clubs/a2rdg/index.html": [
 "45089a9e9b1ca9c3",
@@ -164,8 +164,8 @@
 "2026-12-06"
 ],
 "clubs/capc/index.html": [
-"4e479cc38f05b86d",
-"2026-12-06"
+"6d65b7a082ad39f4",
+"2026-12-08"
 ],
 "clubs/caposs/index.html": [
 "36f0bb97b6c62ab8",
@@ -400,12 +400,16 @@
 "2026-12-08"
 ],
 "course/charrette/index.html": [
-"e1c6ca41c0a14acc",
+"c663ddfee4165a7a",
 "2026-12-08"
 ],
 "course/christmas-run/index.html": [
 "d26a40749e719498",
 "2026-12-06"
+],
+"course/course-des-amoureux-2027-02/index.html": [
+"4dd20c063d5cc8ac",
+"2026-12-08"
 ],
 "course/course-inclusive-maladies-rares-2026-11/index.html": [
 "d8fc00b69ee8b8fc",
@@ -420,8 +424,8 @@
 "2026-12-07"
 ],
 "course/ensemb-mon-zezer-2027-02/index.html": [
-"9e8923c0761bf34c",
-"2026-12-06"
+"d18cd9c8be29c093",
+"2026-12-08"
 ],
 "course/festi-trail-saint-leu-2027-02/index.html": [
 "9dce081a282759b9",
@@ -448,7 +452,7 @@
 "2026-12-07"
 ],
 "course/foulees-des-amoureux-2027-02/index.html": [
-"15d4d19d8ef93215",
+"44257e0289c21b32",
 "2026-12-08"
 ],
 "course/foulees-nocturnes-saint-louis-2026-12/index.html": [
@@ -535,6 +539,10 @@
 "deb05b5dc15ff831",
 "2026-12-06"
 ],
+"course/relais-du-volcan-2027-01/index.html": [
+"6477da251d23ea14",
+"2026-12-08"
+],
 "course/relais-marrons-2026-12/index.html": [
 "8aa0bd586dcb8767",
 "2026-12-08"
@@ -568,7 +576,7 @@
 "2026-12-08"
 ],
 "course/trail-des-agriculteurs-2027-04/index.html": [
-"7a9b26ace6c92ade",
+"9999f0c8ccf668f6",
 "2026-12-08"
 ],
 "course/trail-des-ananas-2027-04/index.html": [
@@ -588,8 +596,8 @@
 "2026-12-08"
 ],
 "course/trail-sclerose-en-plaques-2027-02/index.html": [
-"df6e5181ccd6897f",
-"2026-12-06"
+"8607c269bf8ebdff",
+"2026-12-08"
 ],
 "course/trail-urbain-letchis-2026-12/index.html": [
 "4afebffd06f375b2",
@@ -608,8 +616,8 @@
 "2026-12-07"
 ],
 "course/tri974-2027-02/index.html": [
-"e7a902d684ee5565",
-"2026-12-06"
+"e068ce559f094baa",
+"2026-12-08"
 ],
 "course/triathlon-colosse-2027-04/index.html": [
 "2f85c1fa29c2c2d0",

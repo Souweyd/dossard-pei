@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Course des Amoureux
+BEGIN:VEVENT
+UID:course-des-amoureux-2027-02-course@dossardpei.re
+DTSTAMP:20270213T000000Z
+SUMMARY:Course des Amoureux
+DTSTART:20270213T033000Z
+DURATION:PT5H
+LOCATION:Belvédère de Bois-Court (Plaine des Cafres)\, Le Tampon\, La R
+ éunion
+URL:https://dossardpei.re/course/course-des-amoureux-2027-02/
+DESCRIPTION:Formats :\n- Course des Amoureux (duo) : 07h30\n\nFiche : http
+ s://dossardpei.re/course/course-des-amoureux-2027-02/\nInscription : http
+ s://www.sportpro.re/courses/02213-course-des-amoureux/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Course des Amoureux dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:course-des-amoureux-2027-02-ouverture@dossardpei.re
+DTSTAMP:20270213T000000Z
+SUMMARY:Ouverture des inscriptions : Course des Amoureux
+DTSTART:20261209T040000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02213-course-des-amoureux/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Course des Amoureux : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
