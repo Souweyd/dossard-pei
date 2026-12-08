@@ -1,5 +1,5 @@
 /* Entrées du site vers le jeu « Une histoire de dossard ».
-   Autonome : ajoute la pastille « Le jeu » à côté de chaque bouton Calendrier 2027, une carte dans le Scroll
+   Autonome : ajoute une carte dans le Scroll
    (juste après la première course, pour ne pas gêner le saut automatique vers la première course quand on
    filtre), et un lien en pied de page. Liens dans le même onglet, avec ?ref= pour GoatCounter.
    Ne touche à rien d'autre : si un élément du site change de nom, l'entrée correspondante ne s'affiche pas. */
@@ -62,7 +62,7 @@
   var busy = false;
   function run() {
     if (busy) return; busy = true;
-    try { style(); pills(); card(); foot(); } catch (e) {}
+    try { style(); card(); foot(); } catch (e) {}   // plus de pastille « Le jeu » dans le hero (08/12/2026) : carte du Scroll et pied de page seulement
     busy = false;
   }
   var t;
