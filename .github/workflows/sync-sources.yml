@@ -44,7 +44,7 @@ jobs:
         run: python tools/guard.py
       - name: Météo des courses (MET Norway, toutes les 3 h)
         run: python tools/weather.py
-      - name: Conditions autour des courses (rundata.re : cyclone, volcan, sentiers fermés, air, crues, mer)
+      - name: "Conditions autour des courses (rundata.re, cyclone, volcan, sentiers fermés, air, crues, mer)"
         continue-on-error: true
         run: python tools/conditions.py
       - name: Tri pour la mise à jour Claude (sources modifiées)
