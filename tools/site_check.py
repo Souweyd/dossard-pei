@@ -33,7 +33,8 @@ def site_problems():
             if not resp or resp.status != 200:
                 pb.append(f"la page d'accueil répond {resp.status if resp else 'rien'}")
             page.wait_for_timeout(3000)
-            n = page.evaluate("() => typeof filtered === 'function' ? filtered().length : -1")
+            # every race, whatever the « Ouvertes | Toutes » selector shows (closed ones are hidden by default, 08/12/2026)
+            n = page.evaluate("() => typeof filteredAll === 'function' ? filteredAll().length : typeof filtered === 'function' ? filtered().length : -1")
             if n == -1:
                 pb.append("le script du site ne s'est pas exécuté")
             elif abs(n - want) > 1:
