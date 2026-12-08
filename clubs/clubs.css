@@ -386,13 +386,13 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .card .indl~.indrow .inds{min-height:24px}
 .card .voir{flex:none;font-size:14px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
 .card:hover .voir{text-decoration:underline;text-underline-offset:3px}
-.az{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0 -6px 8px;padding:6px;background:var(--sticky);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.az{position:sticky;top:var(--hdr,60px);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0 -6px 8px;padding:6px;background:var(--sticky);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .az a,.az span{display:inline-grid;place-items:center;min-width:30px;height:36px;padding:0 4px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none}
 .az a{color:var(--fg);position:relative}
 .az a::after{content:"";position:absolute;inset:-4px 0}
 .az a:hover{background:var(--soft2)}
 .az a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .az span{color:var(--muted);opacity:.45}
-.az~.grp h2{top:var(--azh,49px)}
-.az~.grp{scroll-margin-top:var(--azh,49px)}
+.az~.grp h2{top:calc(var(--hdr,60px) + var(--azh,49px))}
+.az~.grp{scroll-margin-top:calc(var(--hdr,60px) + var(--azh,49px))}
 @media (max-width:640px){.az{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.az::-webkit-scrollbar{display:none}.az a,.az span{min-width:34px;flex:none}}
