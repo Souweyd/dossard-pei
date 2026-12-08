@@ -612,6 +612,31 @@ html.lkopen, html.lkopen body { overflow: hidden }
 html, body, button, a, input, label { touch-action: manipulation }
 .nouveau { position: absolute; right: -6px; top: calc(34% - 30px); background: #c62828; color: #fff; font: 800 .8rem/1 var(--display); letter-spacing: .03em; padding: 4px 7px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0,0,0,.25); animation: nvx 1.2s ease-in-out infinite alternate }
 @keyframes nvx { to { transform: scale(1.1) } } @media (prefers-reduced-motion: reduce) { .nouveau { animation: none } }
+
+/* lot 5 (08/12/2026) */
+.siteback { min-height: 44px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; top: 8px }
+.sonb { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px }
+@media (max-width: 899px) {
+  body.choosing #decor.home { height: clamp(200px, 28vh, 240px) }
+  body.choosing .homeov h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); top: 58px }
+  body.choosing #panel { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
+  body.choosing #pickgo { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: auto; box-shadow: 0 6px 22px rgba(0,0,0,.22) }
+  .nextc { margin: 14px 0 4px; display: grid }
+  .nextc > .cta { width: 100% }
+}
+@media (min-width: 900px) { .nextc { display: contents } .nextclone { display: none !important } }
+.vraie { margin: 18px 0 6px }
+.vlist { display: grid; gap: 8px; margin-top: 8px }
+.vrow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none }
+.vrow:hover { border-color: var(--fg) }
+.vrow:focus-visible, .vall:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
+.vd { display: grid; justify-items: center; line-height: 1; font: 600 .82rem var(--body); color: var(--muted) }
+.vd b { font: 800 1.5rem/1 var(--display); color: var(--fg) }
+.vt { display: grid; gap: 2px; min-width: 0 }
+.vt b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.vt small { color: var(--muted); font-size: .88rem }
+.vgo { font-size: 1.4rem; color: var(--muted) }
+.vall { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2844,32 +2869,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     try {
       const eqc = eqClass(s), defs = ['gO', 'gB', 'gY', 'gG', 'gK', 'gP', 'gR', 'gW'].map(i => { const d = document.getElementById(i); return d ? d.outerHTML : ''; }).join('');
       const css = `.eq,.fm,.goutte{display:none}.fm.${o.finished ? 'm-yes' : 'm-crit'}{display:inline}.b-gros .eq-gros,.b-sac5 .eq-sac5,.b-ceinture .eq-ceinture,.d-rougail .eq-rougail,.d-pain .eq-pain,.l-frontale .eq-frontale,.l-frontale2 .eq-frontale2,.l-tel .eq-tel{display:inline}.s-vieilles .shoe{fill:#a39c8e}.s-grandes .shoe{fill:#2f7fc9}svg>path:first-of-type{display:none}`;
-      const sv = persoSVG({ solo: true, pose: s.endPose || 0 }).replace(/^\s*<svg /, `<svg xmlns="http://www.w3.org/2000/svg" class="${eqc}" `).replace('<defs>', `<defs><style>${css}
-/* lot 5 (08/12/2026) */
-.siteback { min-height: 44px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; top: 8px }
-.sonb { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px }
-@media (max-width: 899px) {
-  body.choosing #decor.home { height: clamp(200px, 28vh, 240px) }
-  body.choosing .homeov h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); top: 58px }
-  body.choosing #panel { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
-  body.choosing #pickgo { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: auto; box-shadow: 0 6px 22px rgba(0,0,0,.22) }
-  .nextc { margin: 14px 0 4px; display: grid }
-  .nextc > .cta { width: 100% }
-}
-@media (min-width: 900px) { .nextc { display: contents } .nextclone { display: none !important } }
-.vraie { margin: 18px 0 6px }
-.vlist { display: grid; gap: 8px; margin-top: 8px }
-.vrow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none }
-.vrow:hover { border-color: var(--fg) }
-.vrow:focus-visible, .vall:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
-.vd { display: grid; justify-items: center; line-height: 1; font: 600 .82rem var(--body); color: var(--muted) }
-.vd b { font: 800 1.5rem/1 var(--display); color: var(--fg) }
-.vt { display: grid; gap: 2px; min-width: 0 }
-.vt b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.vt small { color: var(--muted); font-size: .88rem }
-.vgo { font-size: 1.4rem; color: var(--muted) }
-.vall { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
-</style>${defs}`);
+      const sv = persoSVG({ solo: true, pose: s.endPose || 0 }).replace(/^\s*<svg /, `<svg xmlns="http://www.w3.org/2000/svg" class="${eqc}" `).replace('<defs>', `<defs><style>${css}</style>${defs}`);
       const img = new Image(); await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); });
       x.drawImage(img, 668, 1404, 370, 500);
     } catch (e) {}
