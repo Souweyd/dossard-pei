@@ -22,20 +22,4 @@ TRIGGER:-P2D
 DESCRIPTION:Trail Charrette dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:charrette-cloture@dossardpei.re
-DTSTAMP:20261220T000000Z
-SUMMARY:Clôture des inscriptions : Trail Charrette
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-URL:https://www.sportpro.re/courses/02167-trail-charrette-/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02167-trail-charrette-/\nFiche :
-  https://dossardpei.re/course/charrette/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Trail Charrette : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
