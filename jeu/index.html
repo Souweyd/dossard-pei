@@ -2748,7 +2748,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       if (!ok.length || !document.body.contains(box)) return;
       const dist = km < 15 ? 'court' : km <= 30 ? 'moyen' : 'long', nb = x => String(x).replace('.', ',');
       box.innerHTML = `<h3 class="sec">Envie d'un vrai ${nb(km)} km ?</h3><div class="vlist">${ok.map(({ r, e }) => { const dt = new Date(r.date + 'T12:00:00');
-        return `<a class="vrow" href="/course/${encodeURIComponent(r.id)}/?ref=jeu"><span class="vd"><b>${dt.getDate()}</b>${MO[dt.getMonth()]}</span><span class="vt"><b>${esc(r.nom)}</b><small>${esc(r.commune || '')}, ${nb(e.km)} km${e.dp ? ', ' + e.dp + ' m D+' : ''}</small></span><span class="vgo" aria-hidden="true">›</span></a>`; }).join('')}</div>
+        return `<a class="vrow" href="/course/${encodeURIComponent(r.id)}/?ref=jeu"><span class="vd"><b>${dt.getDate()}</b>${MO[dt.getMonth()]}</span><span class="vt"><b>${esc(r.nom)}</b><small>${esc(r.commune || '')}, ${nb(e.km)} km${e.dp ? ', ' + Number(e.dp).toLocaleString('fr-FR') + ' m D+' : ''}</small></span><span class="vgo" aria-hidden="true">›</span></a>`; }).join('')}</div>
         <a class="vall" href="/?dist=${dist}&amp;ouvert=1&amp;ref=jeu">Voir toutes les courses de cette distance ›</a>`;
       box.hidden = false;
     }).catch(() => {});
