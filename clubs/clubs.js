@@ -91,7 +91,9 @@
       '<div class="body"><h3><a href="/clubs/' + esc(c.id) + '/" data-club="' + esc(c.id) + '">' + esc(c.nom) + '</a></h3>' +
       (c.complet ? '<p class="full">' + esc(c.complet) + '</p>' : '') +
       '<p class="com">' + esc(c.commune) + '</p>' +
-      '<div class="inds">' + (i ? '<span class="sr">Dans la fiche : </span>' + i : '<span class="none">Contact à venir</span>') + '</div></div></article>';
+      // lot 5 (08/12/2026) : « Dans la fiche : » visible au-dessus des pictos (ce ne sont pas des boutons) et repère « Voir la fiche › »
+      (i ? '<p class="indl">Dans la fiche :</p>' : '') +
+      '<div class="indrow"><div class="inds">' + (i || '<span class="none">Contact à venir</span>') + '</div><span class="voir" aria-hidden="true">Voir la fiche ›</span></div></div></article>';
   }
   function render() {
     var list = filtered();
@@ -104,9 +106,14 @@
       list.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }); });
       var groups = [];
       list.forEach(function (c) { var L = letter(c.nom), g = groups[groups.length - 1]; if (!g || g.l !== L) { g = { l: L, c: [] }; groups.push(g); } g.c.push(c); });
-      html = groups.map(function (g) { return '<section class="grp" aria-label="Clubs en ' + g.l + '"><h2>' + g.l + ' <small>' + g.c.length + (g.c.length > 1 ? ' clubs' : ' club') + '</small></h2><div class="grid">' + g.c.map(card).join('') + '</div></section>'; }).join('');
+      // lot 5 : index alphabétique cliquable, collé en haut pendant le défilement (lettres sans club grisées)
+      var have = {}; groups.forEach(function (g) { have[g.l] = 1; });
+      var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); if (have['0-9']) AZ.unshift('0-9'); if (have['#']) AZ.push('#');
+      var az = groups.length > 1 ? '<nav class="az" aria-label="Aller à la lettre">' + AZ.map(function (l) { return have[l] ? '<a href="#lettre-' + encodeURIComponent(l) + '">' + l + '</a>' : '<span aria-hidden="true">' + l + '</span>'; }).join('') + '</nav>' : '';
+      html = az + groups.map(function (g) { return '<section class="grp" id="lettre-' + encodeURIComponent(g.l) + '" aria-label="Clubs en ' + g.l + '"><h2>' + g.l + ' <small>' + g.c.length + (g.c.length > 1 ? ' clubs' : ' club') + '</small></h2><div class="grid">' + g.c.map(card).join('') + '</div></section>'; }).join('');
     }
     $('#list').innerHTML = html || '<p class="empty">Aucun club ne correspond. Essaie un autre nom ou une autre commune.</p>';
+    { var azn = $('#list .az'); if (azn) $('#list').style.setProperty('--azh', azn.offsetHeight + 'px'); }
     var nf = (st.sect ? 1 : 0) + (st.type ? 1 : 0) + (st.commune ? 1 : 0) + (st.ffa !== '' ? 1 : 0) + (st.jeunes ? 1 : 0);
     var b = $('#f-count'); b.hidden = !nf; b.textContent = nf;
     var s = '<span class="pill">' + list.length + (list.length > 1 ? ' clubs' : ' club') + '</span>';
