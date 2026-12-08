@@ -1,14 +1,8 @@
 {
- "at": "2026-12-08T11:02+04:00",
- "since": "2026-12-08T07:35:49+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "saint-benoit",
-   "url": "https://www.saint-benoit.re/evenements/general",
-   "changed": "2026-12-08T11:02+04:00"
-  }
- ],
+ "at": "2026-12-08T12:05+04:00",
+ "since": "2026-12-08T11:35:37+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": []
 }
