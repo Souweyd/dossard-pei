@@ -23,24 +23,6 @@ DESCRIPTION:Trail des Anglais dans 2 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:trail-anglais-2027-02-cloture@dossardpei.re
-DTSTAMP:20270228T000000Z
-SUMMARY:Clôture des inscriptions : Trail des Anglais
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-URL:https://www.klikego.com/inscription/trail-des-anglais-2027/course-a-pi
- ed-running/1699481084702-18
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.klikego.com/inscription/trail-des-anglais-2027/cours
- e-a-pied-running/1699481084702-18\nFiche : https://dossardpei.re/course/t
- rail-anglais-2027-02/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Trail des Anglais : clôture demain
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:trail-anglais-2027-02-ouverture@dossardpei.re
 DTSTAMP:20270228T000000Z
 SUMMARY:Ouverture des inscriptions : Trail des Anglais
