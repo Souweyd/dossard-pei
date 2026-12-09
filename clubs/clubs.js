@@ -391,12 +391,28 @@
     var svg = $('#cmap'), by = byCommune(), r = svg.getBoundingClientRect(), W = r.width || 900, z = MW / VB[2];
     var K = Math.min(2.4, Math.max(1, 900 / W)) / Math.pow(z, 0.85), small = W / z * 1.0 < 600 && z < 2.2;
     var h = '';
+    // noms des communes aussi sur téléphone (09/12/2026, comme la carte des courses) : du plus gros rond au plus petit,
+    // un nom n'est écrit que s'il ne touche ni un autre nom ni un rond ; les autres apparaissent en zoomant
+    var showLbl = {};
+    if (small) {
+      var boxes = [], keys = Object.keys(by).filter(function (k) { return CO[k]; });
+      keys.forEach(function (k) { var q = proj(CO[k]), n = by[k].length, R = (n > 9 ? 17 : n > 1 ? 15 : 12) * K; boxes.push([q[0] - R, q[1] - R, q[0] + R, q[1] + R]); });
+      keys.slice().sort(function (a, b) { return by[b].length - by[a].length; }).forEach(function (k) {
+        var q = proj(CO[k]), n = by[k].length, R = (n > 9 ? 17 : n > 1 ? 15 : 12) * K, w = k.length * 17 * 0.56 * K, hh = 20 * K;
+        // à droite, à gauche ou dessous : la première place libre qui reste dans le cadre visible
+        var opts = { r: [q[0] + R + 4 * K, q[1] - hh / 2, q[0] + R + 4 * K + w, q[1] + hh / 2], l: [q[0] - R - 4 * K - w, q[1] - hh / 2, q[0] - R - 4 * K, q[1] + hh / 2], b: [q[0] - w / 2, q[1] + R + 4 * K, q[0] + w / 2, q[1] + R + 4 * K + hh] };
+        ['r', 'l', 'b'].some(function (pos) { var b = opts[pos];
+          if (b[0] < VB[0] + 4 || b[2] > VB[0] + VB[2] - 4 || b[1] < VB[1] || b[3] > VB[1] + VB[3]) return false;
+          if (boxes.some(function (o) { return !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]); })) return false;
+          showLbl[k] = pos; boxes.push(b); return true; });
+      });
+    }
     Object.keys(by).sort(function (a, b) { return by[a].length - by[b].length; }).forEach(function (k) {
       var p = CO[k]; if (!p) return; var xy = proj(p), cs = by[k], n = cs.length, R = n > 9 ? 17 : n > 1 ? 15 : 12, sw = 4, g = R - sw / 2, P = 2 * Math.PI * g, off = 0, seg = '', cnt = {};
       cs.forEach(function (c) { cnt[c.type] = (cnt[c.type] || 0) + 1; });
       TYPES.forEach(function (ty) { if (!cnt[ty]) return; var l = P * cnt[ty] / n; seg += '<circle r="' + g + '" class="seg" stroke="' + COL[ty] + '" stroke-width="' + sw + '" stroke-dasharray="' + l + ' ' + (P - l) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90)"/>'; off += l; });
       var east = xy[0] > 900;
-      h += '<g class="pin' + (selCom === k ? ' on' : '') + '" transform="translate(' + xy[0].toFixed(1) + ',' + xy[1].toFixed(1) + ') scale(' + K.toFixed(3) + ')" tabindex="0" role="button" data-com="' + esc(k) + '" aria-label="' + esc(k + ' : ' + n + (n > 1 ? ' clubs' : ' club')) + '"><circle r="26" class="hit"/><circle r="' + R + '" class="core"/>' + seg + '<text class="n" font-size="' + (n > 9 ? 15 : 14) + '">' + n + '</text>' + (small && selCom !== k ? '' : '<text class="lbl" ' + (east ? 'x="0" y="' + (R + 18) + '" style="text-anchor:middle"' : 'x="' + (R + 6) + '"') + ' font-size="17">' + esc(k) + '</text>') + '</g>';
+      h += '<g class="pin' + (selCom === k ? ' on' : '') + '" transform="translate(' + xy[0].toFixed(1) + ',' + xy[1].toFixed(1) + ') scale(' + K.toFixed(3) + ')" tabindex="0" role="button" data-com="' + esc(k) + '" aria-label="' + esc(k + ' : ' + n + (n > 1 ? ' clubs' : ' club')) + '"><circle r="26" class="hit"/><circle r="' + R + '" class="core"/>' + seg + '<text class="n" font-size="' + (n > 9 ? 15 : 14) + '">' + n + '</text>' + (small && selCom !== k && !showLbl[k] ? '' : '<text class="lbl" ' + ((small ? showLbl[k] === 'b' : east) ? 'x="0" y="' + (R + 14) + '" style="text-anchor:middle"' : small && showLbl[k] === 'l' ? 'x="' + (-R - 6) + '" style="text-anchor:end"' : 'x="' + (R + 6) + '"') + ' font-size="17">' + esc(k) + '</text>') + '</g>';
     });
     $('#mpins').innerHTML = h;
   }
