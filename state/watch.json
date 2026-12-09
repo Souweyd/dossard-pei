@@ -93,7 +93,7 @@
 "at": "2026-12-09T12:26+04:00",
 "changed": "2026-12-09T12:26+04:00",
 "h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
-"pending": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
+"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
 "since": "2026-12-09T16:06+04:00"
 },
 "https://www.gtoreunion.com/": {
@@ -104,7 +104,9 @@
 "https://www.huge-event.fr": {
 "at": "2026-12-02T17:15+04:00",
 "changed": "2026-12-02T17:15+04:00",
-"h": "3085791731e43f07652d0ce1cf40a510c92b99523ec0417ca70a5829ac6af8a2"
+"h": "3085791731e43f07652d0ce1cf40a510c92b99523ec0417ca70a5829ac6af8a2",
+"pending": "2c6d07e1d90b6873b3a590d69c261ebade4ed28e8ce0082a5f19969a94699903",
+"since": "2026-12-09T17:03+04:00"
 },
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-08T21:06+04:00",
