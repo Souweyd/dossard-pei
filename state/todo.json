@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T02:04+04:00",
+ "at": "2026-12-10T03:09+04:00",
  "since": "2026-12-09T22:35:47+04:00",
  "rien": false,
  "sources": [
@@ -12,9 +12,19 @@
  "avenir": [],
  "illisibles": [
   {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
    "id": "travelconceptsport",
    "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
-   "erreur": "TimeoutError"
+   "erreur": "URLError"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
   }
  ]
 }
