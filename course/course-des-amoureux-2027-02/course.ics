@@ -23,16 +23,19 @@ DESCRIPTION:Course des Amoureux dans 2 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:course-des-amoureux-2027-02-ouverture@dossardpei.re
+UID:course-des-amoureux-2027-02-cloture@dossardpei.re
 DTSTAMP:20270213T000000Z
-SUMMARY:Ouverture des inscriptions : Course des Amoureux
-DTSTART:20261209T040000Z
-DURATION:PT30M
+SUMMARY:Clôture des inscriptions : Course des Amoureux
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
 URL:https://www.sportpro.re/courses/02213-course-des-amoureux/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02213-course-des-amoureux/\nFich
+ e : https://dossardpei.re/course/course-des-amoureux-2027-02/
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions Course des Amoureux : ouverture
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Course des Amoureux : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR

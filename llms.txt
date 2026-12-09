@@ -34,7 +34,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis-2026-12/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; complet
 - [Trophée des champions sur route – Finale](https://dossardpei.re/course/trophee-champions-route-finale-2026-12/) : samedi 19 décembre 2026, Sainte-Marie ; route, 15 km (115 m D+), 10 km (71 m D+), 5 km (36 m D+) ; inscriptions ouvertes jusqu’au 10 décembre
 - [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons-2026-12/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions ouvertes jusqu’au 16 décembre
-- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; inscriptions ouvertes
+- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
 - [Trail Charrette](https://dossardpei.re/course/charrette/) : dimanche 20 décembre 2026, Saint-Paul ; trail, 22 km (850 m D+), 15 km (200 m D+) ; complet
 - [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail-2027-01/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
 - [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge-2027-01/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
@@ -47,7 +47,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Festi Trail de Saint-Leu](https://dossardpei.re/course/festi-trail-saint-leu-2027-02/) : dimanche 7 février 2027, Saint-Leu ; trail, 25 km (770 m D+) ; inscriptions ouvertes jusqu’au 31 janvier
 - [Trail de la Crête](https://dossardpei.re/course/trail-de-la-crete-2027-02/) : dimanche 7 février 2027, Saint-Joseph ; trail, 30 km (2 000 m D+), 12 km (600 m D+) ; inscriptions bientôt
 - [Hybrid Challenge](https://dossardpei.re/course/hybrid-challenge-2027-02/) : du vendredi 12 au dimanche 14 février 2027, Saint-Denis ; multisport ; inscriptions ouvertes jusqu’au 10 janvier
-- [Course des Amoureux](https://dossardpei.re/course/course-des-amoureux-2027-02/) : samedi 13 février 2027, Le Tampon ; route, 9 km ; inscriptions bientôt
+- [Course des Amoureux](https://dossardpei.re/course/course-des-amoureux-2027-02/) : samedi 13 février 2027, Le Tampon ; route, 9 km ; inscriptions ouvertes jusqu’au 7 février
 - [Trail Sclérose en Plaques](https://dossardpei.re/course/trail-sclerose-en-plaques-2027-02/) : samedi 13 février 2027, Les Avirons ; trail, 23 km (1 200 m D+), 8 km ; inscriptions ouvertes jusqu’au 7 février
 - [Ensemb mon zézèr](https://dossardpei.re/course/ensemb-mon-zezer-2027-02/) : dimanche 14 février 2027, Saint-Benoît ; route, 13,5 km ; inscriptions ouvertes jusqu’au 15 janvier
 - [Les Foulées des Amoureux](https://dossardpei.re/course/foulees-des-amoureux-2027-02/) : dimanche 14 février 2027, Sainte-Suzanne ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 7 février
