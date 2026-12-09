@@ -403,8 +403,8 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .az a::after{inset:-4px -1px}
 /* verre clair (barre du bas), mêmes valeurs que l'accueil */
 :root{--glass-bg:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.7);--glass-solid:#fff;--glass-fg:#14181a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass-bg:rgba(31,26,22,.72);--glass-line:rgba(255,255,255,.16);--glass-solid:#1f1a16;--glass-fg:#f1eae2}}
-:root[data-theme="dark"]{--glass-bg:rgba(31,26,22,.72);--glass-line:rgba(255,255,255,.16);--glass-solid:#1f1a16;--glass-fg:#f1eae2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass-bg:rgba(13,22,38,.74);--glass-line:rgba(255,255,255,.14);--glass-solid:#111c30;--glass-fg:#f3f5fa}}
+:root[data-theme="dark"]{--glass-bg:rgba(13,22,38,.74);--glass-line:rgba(255,255,255,.14);--glass-solid:#111c30;--glass-fg:#f3f5fa}
 /* « liquid glass » (09/12/2026, comme Instagram sur iOS 26) : verre très clair, flou fort, reflet en haut, bulle claire sur la vue active */
 @media (max-width: 760px) {
   .tabbar { background: rgba(255,255,255,.28) !important; -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.06) !important; backdrop-filter: blur(22px) saturate(200%) brightness(1.06) !important;
