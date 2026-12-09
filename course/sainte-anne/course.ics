@@ -22,20 +22,4 @@ TRIGGER:-P2D
 DESCRIPTION:Trail Nature Sainte-Anne dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:sainte-anne-cloture@dossardpei.re
-DTSTAMP:20261213T000000Z
-SUMMARY:Clôture des inscriptions : Trail Nature Sainte-Anne
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-URL:https://www.sportpro.re/courses/02155-trail-nature-sainte-anne-/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02155-trail-nature-sainte-anne-/
- \nFiche : https://dossardpei.re/course/sainte-anne/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Trail Nature Sainte-Anne : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
