@@ -409,3 +409,11 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .grid>.card .indl{margin-top:0;padding-top:12px;align-self:end}
 .grid>.card .indrow{margin-top:6px;margin-bottom:14px;align-self:end}
 }
+/* 09/12/2026 : lettres de l'index : zone tactile de 44 px de haut, et en largeur jusqu'au milieu de l'écart avec la voisine */
+.az a::after{inset:-4px -1px}
+/* bouton de vue flottant : même verre clair que sur l'accueil */
+:root{--glass-bg:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.7);--glass-solid:#fff;--glass-fg:#14181a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass-bg:rgba(31,26,22,.72);--glass-line:rgba(255,255,255,.16);--glass-solid:#1f1a16;--glass-fg:#f1eae2}}
+:root[data-theme="dark"]{--glass-bg:rgba(31,26,22,.72);--glass-line:rgba(255,255,255,.16);--glass-solid:#1f1a16;--glass-fg:#f1eae2}
+@media (max-width:760px){.tbpill:not([aria-expanded="true"]){background:var(--glass-bg);color:var(--glass-fg);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid var(--glass-line);box-shadow:0 6px 20px rgba(0,0,0,.18)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tbpill:not([aria-expanded="true"]){background:var(--glass-solid)}}
