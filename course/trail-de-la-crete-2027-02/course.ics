@@ -16,7 +16,8 @@ URL:https://dossardpei.re/course/trail-de-la-crete-2027-02/
 DESCRIPTION:Formats :\n- Trail de la Crête – Championnat de La Réunion
   de trail court : 06h00\n- Trail de la Crête Open : 07h00\n- Rando de la
   Crête : 07h15\n\nFiche : https://dossardpei.re/course/trail-de-la-crete
- -2027-02/\nInscription : https://chronorun974.re/trail-de-la-crete-2027/
+ -2027-02/\nInscription : https://chronometrage.com/events/traildelacrete2
+ 027
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -29,14 +30,27 @@ DTSTAMP:20270207T000000Z
 SUMMARY:Clôture des inscriptions : Trail de la Crête
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
-URL:https://chronorun974.re/trail-de-la-crete-2027/
+URL:https://chronometrage.com/events/traildelacrete2027
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://chronorun974.re/trail-de-la-crete-2027/\nFiche : https:/
- /dossardpei.re/course/trail-de-la-crete-2027-02/
+ iption : https://chronometrage.com/events/traildelacrete2027\nFiche : htt
+ ps://dossardpei.re/course/trail-de-la-crete-2027-02/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H
 DESCRIPTION:Inscriptions Trail de la Crête : clôture demain
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trail-de-la-crete-2027-02-ouverture@dossardpei.re
+DTSTAMP:20270207T000000Z
+SUMMARY:Ouverture des inscriptions : Trail de la Crête
+DTSTART:20261210T140000Z
+DURATION:PT30M
+URL:https://chronometrage.com/events/traildelacrete2027
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Trail de la Crête : ouverture
 END:VALARM
 END:VEVENT
 END:VCALENDAR
