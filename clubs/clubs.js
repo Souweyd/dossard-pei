@@ -421,7 +421,6 @@
   function showSel() { if (full()) return; var s = $('#mapsel'); setTimeout(function () { var y = s.getBoundingClientRect().top + scrollY - Math.max(72, innerHeight * 0.4); if (y > scrollY) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 50); }
   function syncTabs() {
     document.querySelectorAll('#tabbar [data-tab]').forEach(function (b) { if (b.dataset.tab === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    var a = document.querySelector('#tabbar [aria-current="page"]'); if (a) $('#tbpill .tbcur').innerHTML = a.querySelector('svg').outerHTML + '<span class="tbl">' + a.textContent.trim() + '</span>';
   }
   function setView(v) {
     view = v; $('#v-liste').setAttribute('aria-pressed', v === 'liste'); $('#v-carte').setAttribute('aria-pressed', v === 'carte');
@@ -460,14 +459,10 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full() && !document.querySelector('dialog[open]')) setFull(false); });
   }
   function tabMenu() {
-    var tb = $('#tabbar'), pill = $('#tbpill'), dim = $('#tbdim');
-    var menu = function (on) { if (on === undefined) on = !tb.classList.contains('open'); tb.classList.toggle('open', on); dim.classList.toggle('on', on); pill.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { var c = tb.querySelector('[aria-current="page"]'); if (c) c.focus({ preventScroll: true }); } };
-    pill.addEventListener('click', function () { menu(); });
-    dim.addEventListener('click', function () { menu(false); });
-    tb.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; menu(false); if (b.dataset.tab !== view) { setView(b.dataset.tab); scrollTo({ top: $('#main').offsetTop - 70, behavior: 'auto' }); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tb.classList.contains('open')) menu(false); });
-    var last = scrollY, t;
-    addEventListener('scroll', function () { if (tb.classList.contains('open')) return; var y = scrollY; if (y > last + 2 && y > 40) pill.classList.add('mini'); else if (y < last - 2) pill.classList.remove('mini'); last = y; clearTimeout(t); t = setTimeout(function () { pill.classList.remove('mini'); }, 700); }, { passive: true });
+    // barre du bas (09/12/2026) : un appui = une vue ; elle s'efface en descendant et revient en remontant (ou en haut, ou en bas de page)
+    var tb = $('#tabbar'), quiet = 0, py = scrollY;
+    tb.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; quiet = Date.now() + 800; tb.classList.remove('hide'); if (b.dataset.tab !== view) { setView(b.dataset.tab); scrollTo({ top: $('#main').offsetTop - 70, behavior: 'auto' }); } });
+    addEventListener('scroll', function () { var y = scrollY, d = y - py; py = y; if (Date.now() < quiet) return; var end = y + innerHeight >= document.documentElement.scrollHeight - 4; if (y < 40 || end || d < -3) tb.classList.remove('hide'); else if (d > 3) tb.classList.add('hide'); }, { passive: true });
     syncTabs();
   }
 
