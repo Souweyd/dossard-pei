@@ -379,7 +379,7 @@ input[type=file]{width:100%;min-height:44px;padding:5px 6px;border-radius:12px;b
 input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding:0 14px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}
 
 /* lot 5 (08/12/2026) : « Dans la fiche : », « Voir la fiche › », index alphabétique */
-.card .indl{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--muted)}
+.card .indl{margin:auto 0 0;padding-top:12px;font-size:13px;font-weight:600;color:var(--muted)}
 .card .indrow{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .card .indl+.indrow{margin-top:6px}
 .card .indrow .inds{margin-top:0;padding-top:0}
@@ -396,3 +396,16 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .az~.grp h2{top:calc(var(--hdr,60px) + var(--azh,49px))}
 .az~.grp{scroll-margin-top:calc(var(--hdr,60px) + var(--azh,49px))}
 @media (max-width:640px){.az{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.az::-webkit-scrollbar{display:none}.az a,.az span{min-width:34px;flex:none}}
+
+/* 09/12/2026 : les cartes d'une même rangée s'alignent ligne à ligne (nom, nom complet, commune, « Dans la fiche », pictos) */
+@supports (grid-template-rows:subgrid){
+.grid>.card{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
+.grid>.card>.body{display:contents}
+.grid>.card>.body>*{margin-left:16px;margin-right:16px}
+.grid>.card h3{padding-top:8px}
+.grid>.card .full{margin-top:2px}
+.grid>.card .full:empty{margin-top:0}
+.grid>.card .com{margin-top:2px;align-self:start}
+.grid>.card .indl{margin-top:0;padding-top:12px;align-self:end}
+.grid>.card .indrow{margin-top:6px;margin-bottom:14px;align-self:end}
+}

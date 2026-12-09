@@ -89,10 +89,10 @@
     return '<article class="card" style="--c:' + COL[c.type] + '">' + banner(c) +
       '<div class="medrow">' + medal(c, 72) + '<span>' + d + (c.ffa ? ' <span class="tagffa">FFA</span>' : '') + '</span></div>' +
       '<div class="body"><h3><a href="/clubs/' + esc(c.id) + '/" data-club="' + esc(c.id) + '">' + esc(c.nom) + '</a></h3>' +
-      (c.complet ? '<p class="full">' + esc(c.complet) + '</p>' : '') +
+      '<p class="full">' + esc(c.complet || '') + '</p>' +   // always there (empty when none): the cards of a row line up (subgrid)
       '<p class="com">' + esc(c.commune) + '</p>' +
       // lot 5 (08/12/2026) : « Dans la fiche : » visible au-dessus des pictos (ce ne sont pas des boutons) et repère « Voir la fiche › »
-      (i ? '<p class="indl">Dans la fiche :</p>' : '') +
+      '<p class="indl">' + (i ? 'Dans la fiche :' : '') + '</p>' +
       '<div class="indrow"><div class="inds">' + (i || '<span class="none">Contact à venir</span>') + '</div><span class="voir" aria-hidden="true">Voir la fiche ›</span></div></div></article>';
   }
   function render() {
