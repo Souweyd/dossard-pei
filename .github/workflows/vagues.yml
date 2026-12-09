@@ -1,0 +1,25 @@
+name: Vagues d'inscription
+# Courses dont les inscriptions ouvrent en plusieurs vagues (champ « vagues » de data.json) : à :50 chaque heure,
+# tools/vagues.py s'arrête aussitôt s'il n'y a rien à suivre ; sinon il lit la page d'inscription toutes les
+# 5 minutes jusqu'à « Complet » et l'enregistre (le site lit data.json en direct).
+on:
+  schedule:
+    - cron: "50 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vagues
+  cancel-in-progress: false
+jobs:
+  vagues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: "Suivi des vagues d'inscription"
+        run: |
+          git config user.name "Dossard Pei"; git config user.email "noreply@dossardpei.re"
+          python tools/vagues.py
