@@ -17,6 +17,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write  # lance le suivi des vagues d'inscription (vagues.yml)
   issues: write   # alarm: an issue (e-mailed by GitHub) when a source fails 3 runs in a row
 concurrency:
   group: course-pages
@@ -47,6 +48,11 @@ jobs:
       - name: "Conditions autour des courses (rundata.re, cyclone, volcan, sentiers fermés, air, crues, mer)"
         continue-on-error: true
         run: python tools/conditions.py
+      - name: "Vagues d'inscription : lance le suivi toutes les 5 min si une vague ouvre dans l'heure"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if python tools/vagues.py --check; then gh workflow run vagues.yml --ref main; fi
       - name: Tri pour la mise à jour Claude (sources modifiées)
         run: python tools/triage.py
       - name: Résumé quotidien des petits problèmes (une fois par jour)

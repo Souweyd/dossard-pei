@@ -2,7 +2,8 @@
 """Inscriptions en plusieurs vagues (Trail des Anglais 2027 : 4 vagues, chacune complète en quelques minutes).
 
 data.json : race["vagues"] = [{"at": "2026-12-09T10:00", "places": 400, "complet": true}, ...]   (heure de La Réunion)
-Lancé toutes les heures à :50 par .github/workflows/vagues.yml. Si une vague ouvre dans les 20 minutes ou est ouverte
+Lancé par la synchro horaire (sync-sources.yml, étape « vagues ») quand une vague ouvre dans l'heure : les tâches
+planifiées de GitHub ne partent pas sur ce dépôt (09/12/2026, vague de 19 h manquée). Si une vague ouvre dans les 75 minutes ou est ouverte
 depuis moins de 3 heures sans être complète, on lit la page d'inscription toutes les 5 minutes jusqu'à « Complet »
 (étiquette data-heat-tag="completed" de Klikego sur toutes les épreuves), puis on enregistre « complet » sur la vague
 (et sur les vagues précédentes), et sur les épreuves après la dernière vague. Sinon on s'arrête tout de suite.
@@ -12,7 +13,7 @@ import datetime as dt, json, re, subprocess, sys, time, urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=4))
 UA = {"user-agent": "DossardPei/1.0 (+https://dossardpei.re)"}
-STEP, BEFORE, AFTER = 300, dt.timedelta(minutes=20), dt.timedelta(hours=3)
+STEP, BEFORE, AFTER = 300, dt.timedelta(minutes=75), dt.timedelta(hours=3)
 
 
 def now():
@@ -61,6 +62,7 @@ def save(rid, i):
 
 def main():
     d = json.load(open("data.json", encoding="utf-8"))
+    check = "--check" in sys.argv   # code 0 s'il y a une vague à suivre (la synchro lance alors le suivi), 1 sinon
     todo = []
     for r in d["races"]:
         v, url = r.get("vagues") or [], r.get("inscription") or ""
@@ -68,7 +70,9 @@ def main():
             if not w.get("complet") and at(w) - BEFORE <= now() <= at(w) + AFTER and url:
                 todo.append((r["id"], r["nom"], i, w, url)); break
     if not todo:
-        print("aucune vague en cours"); return
+        print("aucune vague en cours"); sys.exit(1 if check else 0)
+    if check:
+        print(f"vague à suivre : {todo[0][1]}, vague {todo[0][2] + 1} ({todo[0][3]['at']})"); return
     rid, nom, i, w, url = todo[0]
     print(f"{nom} : vague {i + 1} ({w['at']}, {w.get('places', '?')} places)")
     if now() < at(w):
