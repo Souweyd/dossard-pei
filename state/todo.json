@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T10:06+04:00",
+ "at": "2026-12-09T11:02+04:00",
  "since": "2026-12-09T07:35:53+04:00",
  "rien": false,
  "sources": [
@@ -9,6 +9,12 @@
    "changed": "2026-12-09T09:15+04:00"
   }
  ],
- "avenir": [],
+ "avenir": [
+  {
+   "id": "trail-de-la-crete-2027-02",
+   "url": "https://chronorun974.re/trail-de-la-crete-2027/",
+   "changed": "2026-12-09T11:02+04:00"
+  }
+ ],
  "illisibles": []
 }
