@@ -1,20 +1,8 @@
 {
- "at": "2026-12-09T11:02+04:00",
- "since": "2026-12-09T07:35:53+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "grandraid",
-   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
-   "changed": "2026-12-09T09:15+04:00"
-  }
- ],
- "avenir": [
-  {
-   "id": "trail-de-la-crete-2027-02",
-   "url": "https://chronorun974.re/trail-de-la-crete-2027/",
-   "changed": "2026-12-09T11:02+04:00"
-  }
- ],
+ "at": "2026-12-09T12:05+04:00",
+ "since": "2026-12-09T11:35:50+04:00",
+ "rien": true,
+ "sources": [],
+ "avenir": [],
  "illisibles": []
 }
