@@ -453,7 +453,7 @@ async function sendRun(env, opts = {}) {
     const r = races[e.id];
     if (e.t === "ajout" && r && !r.hidden) msgs.push({ kind: "nouveau", race: e.id, fav: false, title: `Nouveau dossard : ${r.nom}`, body: `${fdate(r.date)} · ${r.commune}${dist(r) ? " · " + dist(r) : ""}`, url: url(e.id, "nouveau"), image: r.poster_lg ? `${SITE}/${r.poster_lg}` : undefined });
     else if (e.t === "ouverture" && r) msgs.push({ kind: "ouverture", race: e.id, fav: true, title: r.nom, body: `Les inscriptions sont ouvertes${dist(r) ? " · " + dist(r) : ""}`, url: url(e.id, "ouverture"), ins: r.inscription });
-    else if (e.t === "réouvert" && r && !r.complet && !(await lastSent("places", e.id, 12))) {
+    else if (e.t === "réouvert" && r && !r.complet && !r.vagues && !(await lastSent("places", e.id, 12))) {   // inscriptions en vagues : annoncées à part (2 bis)
       // anti yo-yo : la course doit être encore ouverte maintenant, et au plus un message toutes les 12 h
       const age = Date.now() - Date.parse(e.at);
       if (age < 50 * 60e3) continue;   // trop récent : on revérifiera à la prochaine heure
@@ -471,6 +471,20 @@ async function sendRun(env, opts = {}) {
   // 2. annulations (repérées dans les données : la course reste affichée avec le tampon)
   const ann = new Set((await getState(env, "annules")) || []);
   for (const r of data.races || []) if (r.annule && !ann.has(r.id)) { ann.add(r.id); if ((r.fin || r.date) >= today) msgs.push({ kind: "annul", race: r.id, fav: true, title: r.nom, body: "Course annulée par l'organisateur", url: url(r.id, "annul"), urgency: "high" }); }
+  // 2 bis. inscriptions en plusieurs vagues (data.json « vagues », 09/12/2026) : la tâche de :20 prévient les favoris
+  // dans l'heure qui précède chaque vague (vers 18 h 20 pour 19 h, 9 h 20 pour 10 h), une seule fois par vague
+  const vs = new Set((await getState(env, "vagues")) || []), nowS = now.toISOString().slice(0, 16), in70 = reu(Date.now() + 70 * 60e3).toISOString().slice(0, 16);
+  for (const r of data.races || []) {
+    if (r.hidden || r.annule || r.annulee || r.clos || !Array.isArray(r.vagues)) continue;
+    r.vagues.forEach((w, k) => {
+      const id = `${r.id}|${w.at}`;
+      if (vs.has(id) || !(w.at > nowS && w.at <= in70)) return;
+      vs.add(id);
+      const hh = `${+w.at.slice(11, 13)} h${w.at.slice(14, 16) === "00" ? "" : " " + w.at.slice(14, 16)}`;
+      msgs.push({ kind: "ouverture", race: r.id, fav: true, title: r.nom, body: `Vague ${k + 1} sur ${r.vagues.length} à ${hh}${w.places ? `, ${w.places} places` : ""}`, url: url(r.id, "vague"), ins: r.inscription });
+    });
+  }
+  await setState(env, "vagues", [...vs].slice(-200));
   // 3. à 18 h : clôture des inscriptions demain, et rappel 2 jours avant la course
   if (h === 18 || opts.evening) {
     const done = (await getState(env, "soir")) || "";
