@@ -480,6 +480,22 @@
 "page": "http://www.randorunoi.com",
 "until": "2027-05-27"
 },
+"magik-run-2026-12": {
+"commune": "Bras-Panon",
+"date": "2026-12-09",
+"epreuves": [
+{
+"km": 2,
+"nom": "Magik Run",
+"type": "jeunes"
+}
+],
+"lieu": "Champ de foire de Bras-Panon",
+"nom": "Magik Run",
+"org": "JMJ Pro Organisation",
+"page": "https://www.sportpro.re/courses/02206-magik-run/",
+"until": "2027-06-07"
+},
 "marathon-relais-sb": {
 "commune": "Saint-Benoît",
 "date": "2026-11-11",
