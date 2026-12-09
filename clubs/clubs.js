@@ -413,7 +413,7 @@
     } else mp.hidden = true;
   }
   function setFull(on) {
-    document.body.classList.toggle('mapfull', on); $('#map-full').hidden = on; $('#map-fullx').hidden = !on;
+    document.body.classList.toggle('mapfull', on); if (!on) document.body.classList.remove('tabmap'); $('#map-full').hidden = on; $('#map-fullx').hidden = !on;
     document.documentElement.classList.toggle('noscroll', on || !!document.querySelector('dialog[open]'));
     drawMap();
   }
@@ -461,7 +461,11 @@
   function tabMenu() {
     // barre du bas (09/12/2026) : un appui = une vue ; elle s'efface en descendant et revient en remontant (ou en haut, ou en bas de page)
     var tb = $('#tabbar'), quiet = 0, py = scrollY;
-    tb.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; quiet = Date.now() + 800; tb.classList.remove('hide'); if (b.dataset.tab !== view) { setView(b.dataset.tab); scrollTo({ top: $('#main').offsetTop - 70, behavior: 'auto' }); } });
+    tb.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; quiet = Date.now() + 800; tb.classList.remove('hide');
+      // Carte : en plein écran comme sur l'accueil, la barre reste et sert à en sortir (09/12/2026)
+      if (b.dataset.tab === 'carte') { if (view !== 'carte') setView('carte'); document.body.classList.add('tabmap'); if (!full()) setFull(true); return; }
+      if (full()) setFull(false);
+      if (b.dataset.tab !== view) { setView(b.dataset.tab); scrollTo({ top: $('#main').offsetTop - 70, behavior: 'auto' }); } });
     addEventListener('scroll', function () { var y = scrollY, d = y - py; py = y; if (Date.now() < quiet) return; var end = y + innerHeight >= document.documentElement.scrollHeight - 4; if (y < 40 || end || d < -3) tb.classList.remove('hide'); else if (d > 3) tb.classList.add('hide'); }, { passive: true });
     syncTabs();
   }

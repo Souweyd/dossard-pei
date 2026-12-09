@@ -418,3 +418,6 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
   :root[data-theme="dark"] .tabbar button[aria-current="page"] { color: #fff !important; background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tabbar { background: var(--glass-solid) !important } }
 @media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
+
+/* Carte ouverte depuis la barre : plein écran, la barre reste (sans ✕), comme sur l'accueil */
+@media (max-width:760px){body.mapfull.tabmap:not(:has(dialog[open])) .tabbar{display:flex!important}body.mapfull.tabmap #map-fullx{display:none!important}body.mapfull.tabmap .mpop{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
