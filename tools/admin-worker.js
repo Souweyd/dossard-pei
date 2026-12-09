@@ -481,7 +481,7 @@ async function sendRun(env, opts = {}) {
       if (vs.has(id) || !(w.at > nowS && w.at <= in70)) return;
       vs.add(id);
       const hh = `${+w.at.slice(11, 13)} h${w.at.slice(14, 16) === "00" ? "" : " " + w.at.slice(14, 16)}`;
-      msgs.push({ kind: "ouverture", race: r.id, fav: true, title: r.nom, body: `Vague ${k + 1} sur ${r.vagues.length} à ${hh}${w.places ? `, ${w.places} places` : ""}`, url: url(r.id, "vague"), ins: r.inscription });
+      msgs.push({ kind: "ouverture", race: r.id, fav: true, title: r.nom, body: `Vague ${k + 1}/${r.vagues.length} à ${hh}${w.places ? `, ${w.places} places` : ""}`, url: url(r.id, "vague"), ins: r.inscription });
     });
   }
   await setState(env, "vagues", [...vs].slice(-200));
