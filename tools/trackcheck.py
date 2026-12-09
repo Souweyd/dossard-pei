@@ -6,7 +6,8 @@ by tools/digest.py (morning summary: « Tracés à vérifier », also for the tr
 A track fits when its measured length is close (± max(1.5 km, 15 %)) to one of:
   - the distance of an épreuve;
   - one leg or one loop written in an épreuve name (« Relais 5 × 3,7 km », « 2 boucles » of a 10 km);
-  - the sum of all the tracks of the race (a long race given in several pieces).
+  - the sum of all the tracks of the race (a long race given in several pieces);
+  - the whole route of a relay: « 7 relais de 2,5 à 3,6 km » accepts a track between 7 × 2,5 and 7 × 3,6 km (± the same margin).
 Races whose épreuves have no distance are not checked.
 """
 import re
@@ -32,17 +33,36 @@ def targets(eps):
     return out
 
 
+def relays(eps):
+    """(min km, max km, épreuve) of the whole route for « N relais de X à Y km » (or « N relais de X km »)"""
+    out = []
+    for e in eps:
+        txt = (e.get("nom") or "") + " " + (e.get("note") or "")
+        m = re.search(r"(\d+)\s*(?:relais|relayeurs?|tron[çc]ons?)\s+(?:de\s+)?(\d+(?:[.,]\d+)?)(?:\s*(?:à|-)\s*(\d+(?:[.,]\d+)?))?\s*km", txt, re.I)
+        if m and int(m.group(1)) > 1:
+            n, a = int(m.group(1)), _num(m.group(2))
+            out.append((n * a, n * _num(m.group(3) or m.group(2)), e))
+    return out
+
+
+def near(a, b):
+    return abs(a - b) <= max(1.5, .15 * a) + 1e-6   # a gap exactly at the limit passes (rounding)
+
+
 def fits(km, eps, total=None):
     """(True/False/None, closest épreuve); None when nothing can be compared"""
     tg = targets(eps)
     if not tg or not km:
         return None, None
+    for lo, hi, e in relays(eps):
+        if lo - max(1.5, .15 * lo) <= km <= hi + max(1.5, .15 * hi):
+            return True, e
     if total:
-        tg = tg + [(k, e) for k, e in tg if abs(k - total) <= max(1.5, .15 * k)]
+        tg = tg + [(k, e) for k, e in tg if near(k, total)]
     best = min(tg, key=lambda x: abs(x[0] - km))
-    if abs(best[0] - km) <= max(1.5, .15 * best[0]):
+    if near(best[0], km):
         return True, best[1]
-    if total and any(abs(k - total) <= max(1.5, .15 * k) for k, e in tg):   # pieces of one long race
+    if total and any(near(k, total) for k, e in tg):   # pieces of one long race
         return True, best[1]
     return False, best[1]
 
