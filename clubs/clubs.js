@@ -481,6 +481,7 @@
       // Carte : en plein écran comme sur l'accueil, la barre reste et sert à en sortir (09/12/2026)
       if (b.dataset.tab === 'carte') { if (view !== 'carte') setView('carte'); document.body.classList.add('tabmap'); if (!full()) setFull(true); return; }
       if (full()) setFull(false);
+      if (b.dataset.tab === view) { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }   // Liste déjà active : retour en haut
       if (b.dataset.tab !== view) { setView(b.dataset.tab); scrollTo({ top: $('#main').offsetTop - 70, behavior: 'auto' }); } });
     addEventListener('scroll', function () { var y = scrollY, d = y - py; py = y; if (Date.now() < quiet) return; var end = y + innerHeight >= document.documentElement.scrollHeight - 4; if (y < 40 || end || d < -3) tb.classList.remove('hide'); else if (d > 3) tb.classList.add('hide'); }, { passive: true });
     syncTabs();
