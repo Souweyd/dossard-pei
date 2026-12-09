@@ -547,6 +547,19 @@ def ad_sportinnovation(page):
 
 
 def ad_klikego(page):
+    """Klikego: each format (« épreuve ») of the page carries its own tags, <span data-heat-tag="completed"> when it
+    is full (09/12/2026, Trail des Anglais : the « S'inscrire » button stays at the top of the page even when
+    every format is full, so it no longer decides alone)"""
+    heats = []
+    for blk in re.split(r'<h3 class="flex-1[^"]*">', page)[1:]:
+        if "</h3>" not in blk: continue
+        nm, rest = blk.split("</h3>", 1)
+        tags = set(re.findall(r'data-heat-tag="([^"]+)"', rest.split("<h3", 1)[0][:4000]))
+        etat = "complet" if "completed" in tags else "clos" if tags & {"closed", "finished", "ended", "registration-closed"} else "ouvert"
+        km = re.search(r"(\d+(?:[.,]\d+)?)\s*km", rest[:600], re.I)
+        heats.append({"nom": html.unescape(re.sub(r"<[^>]+>", "", nm)).strip(), "km": float(km.group(1).replace(",", ".")) if km else None, "etat": etat})
+    if heats and not CLOSED.search(plain(page)):
+        return heats
     t = plain(page)
     if CLOSED.search(t): return [{"nom": "", "km": None, "etat": "clos"}]
     if re.search(r"(?i)\bcomplet\b", t) and "S'inscrire" not in t: return [{"nom": "", "km": None, "etat": "complet"}]
