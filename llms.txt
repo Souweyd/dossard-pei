@@ -34,7 +34,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis-2026-12/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; complet
 - [Trophée des champions sur route – Finale](https://dossardpei.re/course/trophee-champions-route-finale-2026-12/) : samedi 19 décembre 2026, Sainte-Marie ; route, 15 km (115 m D+), 10 km (71 m D+), 5 km (36 m D+) ; inscriptions ouvertes jusqu’au 10 décembre
 - [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons-2026-12/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions ouvertes jusqu’au 16 décembre
-- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; inscriptions ouvertes
+- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
 - [Trail Charrette](https://dossardpei.re/course/charrette/) : dimanche 20 décembre 2026, Saint-Paul ; trail, 22 km (850 m D+), 15 km (200 m D+) ; complet
 - [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail-2027-01/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
 - [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge-2027-01/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
@@ -53,7 +53,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Les Foulées des Amoureux](https://dossardpei.re/course/foulees-des-amoureux-2027-02/) : dimanche 14 février 2027, Sainte-Suzanne ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 7 février
 - [TRI97.4](https://dossardpei.re/course/tri974-2027-02/) : dimanche 14 février 2027, Saint-Leu ; multisport, 102,6 km, 97,4 km ; inscriptions ouvertes
 - [Bois d'Olives Urban Trail](https://dossardpei.re/course/bois-d-olives-urban-trail-2027-02/) : samedi 20 février 2027, Saint-Pierre ; trail, 19 km (299 m D+), 10 km, 5 km (90 m D+) ; inscriptions ouvertes jusqu’au 14 février
-- [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions ouvertes jusqu’au 7 février
+- [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; complet
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe-2027-03/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
 - [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh-2027-03/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
 - [La Trans'Réunion](https://dossardpei.re/course/trans-reunion-2027-03/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
