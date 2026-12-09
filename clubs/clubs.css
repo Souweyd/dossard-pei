@@ -410,14 +410,17 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
   .tabbar { background: rgba(255,255,255,.28) !important; -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.06) !important; backdrop-filter: blur(22px) saturate(200%) brightness(1.06) !important;
     border: 1px solid rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 1px rgba(255,255,255,.25), inset 0 0 18px rgba(255,255,255,.18), 0 8px 28px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08) !important; color: #14181a !important }
   .tabbar button { opacity: .82 }
-  .tabbar button[aria-current="page"] { color: #14181a !important; opacity: 1; background: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 8px rgba(0,0,0,.08) }
+  .tabbar button[aria-current="page"] { color: var(--accent) !important; opacity: 1; background: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 8px rgba(0,0,0,.08) }
 }
 @media (max-width: 760px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabbar { background: rgba(28,32,40,.32) !important; border-color: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 18px rgba(255,255,255,.05), 0 8px 28px rgba(0,0,0,.4) !important; color: #f4f1ec !important }
-  :root:not([data-theme="light"]) .tabbar button[aria-current="page"] { color: #fff !important; background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) } }
+  :root:not([data-theme="light"]) .tabbar button[aria-current="page"] { color: var(--accent) !important; background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) } }
 @media (max-width: 760px) { :root[data-theme="dark"] .tabbar { background: rgba(28,32,40,.32) !important; border-color: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 18px rgba(255,255,255,.05), 0 8px 28px rgba(0,0,0,.4) !important; color: #f4f1ec !important }
-  :root[data-theme="dark"] .tabbar button[aria-current="page"] { color: #fff !important; background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) } }
+  :root[data-theme="dark"] .tabbar button[aria-current="page"] { color: var(--accent) !important; background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tabbar { background: var(--glass-solid) !important } }
 @media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
 
 /* Carte ouverte depuis la barre : plein écran, la barre reste (sans ✕), comme sur l'accueil */
 @media (max-width:760px){body.mapfull.tabmap:not(:has(dialog[open])) .tabbar{display:flex!important}body.mapfull.tabmap #map-fullx{display:none!important}body.mapfull.tabmap .mpop{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+/* icônes de la barre : contour au repos, pleine et en couleur sur la vue active (09/12/2026) */
+.tabbar .if { display: none } .tabbar button[aria-current="page"] .io { display: none } .tabbar button[aria-current="page"] .if { display: inline }
+@media (max-width: 760px) { .tabbar button[aria-current="page"], :root .tabbar button[aria-current="page"] { color: var(--accent) !important } .tabbar button:not([aria-current]) { opacity: .7 } }
