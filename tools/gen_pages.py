@@ -840,8 +840,10 @@ def app_page(idx, static_doc, rid):
     j = head.find("<style>")
     if j < 0: j = head.find('<link rel="stylesheet" href="assets/')
     head = head[:j] + tags + "\n" + head[j:] if j >= 0 else head + tags
-    if rid and su(rid) != rid and "</title>" in head:
-        head = head.replace("</title>", f'</title><script src="/course/ouvrir.js" data-c="{esc(rid)}"></script>', 1)
+    if rid and su(rid) != rid:
+        tag = f'<script src="/course/ouvrir.js" data-c="{esc(rid)}"></script>'
+        head = head.replace(OPEN_TAG, tag, 1) if OPEN_TAG in head else head.replace("</title>", "</title>" + tag, 1)
+        body = body.replace(OPEN_TAG + "\n", "", 1).replace(OPEN_TAG, "", 1)   # loaded once, in the head, with the race to open
     if not m:
         return head + body
     blk = (f'<style>{FICHE_CSS}</style><section class="cfiche" aria-label="Fiche de la course">{m.group(1)}</section>\n')
@@ -896,10 +898,25 @@ CLUBS, CLUBNAME = {}, {}
 # - state/slugs.json remembers id -> slug, so the old address of a finished race follows its « Course terminée » page.
 SLUG = {}
 SLUGS_FILE = "state/slugs.json"
-OPEN_JS = """/* Dossard Péi: a race page at its permanent address /course/<slug>/ tells the app which race to open (S3). */
-(function () { var s = document.currentScript, c = s && s.getAttribute("data-c");
-  if (c && !/^#/.test(location.hash)) try { history.replaceState(history.state, "", location.pathname + location.search + "#c-" + c); } catch (e) {} })();
+OPEN_JS = r"""/* Dossard Péi, permanent race addresses (S3, written by tools/gen_pages.py).
+   1. The app writes /course/<id>/ in the address bar when it opens a race: it becomes /course/<slug>/, the address to share.
+   2. At /course/<slug>/, data-c gives the app the race to open (#c-<id>, read before the address). */
+(function () {
+  var M = __MAP__;
+  ["pushState", "replaceState"].forEach(function (k) {
+    var f = history[k];
+    if (!f || f.dpS3) return;
+    history[k] = function (st, t, u) {
+      if (typeof u === "string") { var m = /^\/course\/([a-z0-9-]+)\/(.*)$/.exec(u); if (m && M[m[1]]) u = "/course/" + M[m[1]] + "/" + m[2]; }
+      return f.call(this, st, t, u);
+    };
+    history[k].dpS3 = 1;
+  });
+  var s = document.currentScript, c = s && s.getAttribute("data-c");
+  if (c && !/^#/.test(location.hash)) try { history.replaceState(history.state, "", location.pathname + location.search + "#c-" + c); } catch (e) {}
+})();
 """
+OPEN_TAG = '<script src="/course/ouvrir.js"></script>'
 
 
 def su(rid):
@@ -1049,6 +1066,8 @@ def main():
     if '<footer class="sitefoot">' in idx2: idx2 = idx2.replace('<footer class="sitefoot">', blk + '<footer class="sitefoot">', 1)
     # title of the home page: 70 characters at most (the site's source writes a longer one at each sync)
     idx2 = re.sub(r"<title>[^<]*</title>", f"<title>{HOME_TITLE}</title>", idx2, count=1)
+    if OPEN_TAG not in idx2 and '<script src="assets/app.' in idx2:   # S3: before the app's script
+        idx2 = idx2.replace('<script src="assets/app.', OPEN_TAG + '\n<script src="assets/app.', 1)
     if idx2 != idx:
         open("index.html", "w", encoding="utf-8").write(idx2); idx = idx2
     m = re.search(r'<svg class="logo biglogo".*?</svg>', idx, re.S)
@@ -1151,7 +1170,7 @@ def main():
             keep.add(i)
     HIST = {i: sl for i, sl in HIST.items() if i in in_data or sl in keep}
     keep.add("ouvrir.js")
-    write_if_changed("course/ouvrir.js", OPEN_JS)
+    write_if_changed("course/ouvrir.js", OPEN_JS.replace("__MAP__", json.dumps({i: sl for i, sl in sorted(HIST.items()) if i != sl and sl in keep}, separators=(",", ":"))))
     os.makedirs("state", exist_ok=True)
     js_h = json.dumps(HIST, ensure_ascii=False, indent=0, sort_keys=True)
     write_if_changed(SLUGS_FILE, js_h)
