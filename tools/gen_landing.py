@@ -59,7 +59,7 @@ def rows(rs):
         kms = sorted({e["km"] for e in r.get("epreuves", []) if e.get("km")}, reverse=True)
         k = ", ".join(f"{G.fmt_km(x)} km" for x in kms[:3])
         st = "Complet" if r.get("complet") else ""
-        out.append(f'<li><a href="/course/{esc(r["id"])}/"><span class="d"><small>{JOURS[d.weekday()]}</small><b>{d.day}</b><small>{MOIS_C[d.month - 1]}</small></span>'
+        out.append(f'<li><a href="/course/{esc(G.su(r["id"]))}/"><span class="d"><small>{JOURS[d.weekday()]}</small><b>{d.day}</b><small>{MOIS_C[d.month - 1]}</small></span>'
                    f'<span class="t"><b>{esc(r["nom"])}</b><span>{esc(r.get("commune", ""))}, {G.DISC[G.disc_of(r)]}{(", " + st) if st else ""}</span></span><span class="k">{k}</span></a></li>')
     return "".join(out)
 
@@ -142,7 +142,7 @@ def build(races, logo):
     # crawlable list for the home page
     home = (f'<section class="seolist" aria-labelledby="seo-h"><h2 id="seo-h">Calendrier des courses à La Réunion</h2>'
             + "".join(f'<h3>{G.MOIS[int(m[5:]) - 1].capitalize()} {m[:4]}</h3><ul>' + "".join(
-                f'<li><a href="/course/{esc(r["id"])}/">{esc(r["nom"])}</a>, {G.d_of(r["date"]).day} {G.MOIS[G.d_of(r["date"]).month - 1]}, {esc(r.get("commune", ""))}</li>'
+                f'<li><a href="/course/{esc(G.su(r["id"]))}/">{esc(r["nom"])}</a>, {G.d_of(r["date"]).day} {G.MOIS[G.d_of(r["date"]).month - 1]}, {esc(r.get("commune", ""))}</li>'
                 for r in up if r["date"].startswith(m)) + "</ul>" for m in months)
             + '<p class="seonav">' + ", ".join(f'<a href="/{s}/">{esc(v[2])}</a>' for s, v in DISC_PAGES.items()) + "</p>"
             + '<p class="seonav">' + ", ".join(f'<a href="/courses/{slug(c)}/">{esc(c)}</a>' for c in coms) + "</p></section>")

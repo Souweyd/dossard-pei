@@ -283,7 +283,7 @@ def related(r, races):
     same_com = [x for x in up if x.get("commune") == r.get("commune") and x not in same_we]
     def block(title, xs):
         if not xs: return ""
-        items = "".join(f'<li><a href="/course/{esc(x["id"])}/"><b>{esc(x["nom"])}</b><span>{d_of(x["date"]).day} {MOIS[d_of(x["date"]).month - 1]}, {esc(x.get("commune", ""))}{(", " + summary(x)) if summary(x) else ""}</span></a></li>' for x in sorted(xs, key=lambda x: x["date"])[:6])
+        items = "".join(f'<li><a href="/course/{esc(su(x["id"]))}/"><b>{esc(x["nom"])}</b><span>{d_of(x["date"]).day} {MOIS[d_of(x["date"]).month - 1]}, {esc(x.get("commune", ""))}{(", " + summary(x)) if summary(x) else ""}</span></a></li>' for x in sorted(xs, key=lambda x: x["date"])[:6])
         return f'<section class="rel"><h2>{title}</h2><ul>{items}</ul></section>'
     out = block("Le même week-end" if wd >= 5 else "Le même jour", same_we) + block(f"Aussi à {esc(r.get('commune', ''))}", same_com)
     return f'<div class="rels">{out}</div>' if out else ""
@@ -335,7 +335,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
 
 def page(r, logo, has_og, has_trk, races=(), data_date=None):
-    rid = r["id"]; url = f"{SITE}/course/{rid}/"
+    rid = r["id"]; url = f"{SITE}/course/{su(rid)}/"
     disc = disc_of(r); dl = date_range(r)
     md = len({e.get("date") for e in r.get("epreuves", []) if e.get("date")}) > 1
     s = summary(r)
@@ -524,7 +524,7 @@ def ended_page(rid, t, logo, races):
     nxt = next((r for r in up if norm_name(r["nom"]) == nn and r["date"] > t["date"]), None)
     near = [r for r in up if r.get("commune") == t.get("commune") and r is not nxt][:3]
     soon = [r for r in up if r is not nxt and r not in near][:6 - len(near)]
-    li = lambda r: (f'<li><a href="/course/{esc(r["id"])}/"><b>{esc(r["nom"])}</b><span>{esc(date_range(r))}, {esc(r.get("commune", ""))}</span></a></li>')
+    li = lambda r: (f'<li><a href="/course/{esc(su(r["id"]))}/"><b>{esc(r["nom"])}</b><span>{esc(date_range(r))}, {esc(r.get("commune", ""))}</span></a></li>')
     eps = ", ".join(esc(e.get("nom", "")) + (f" ({fmt_km(e['km'])} km)" if e.get("km") else "") for e in t.get("epreuves", []))
     ann = bool(t.get("annule"))   # a cancelled race whose date has passed: same page, « Course annulée »
     title = f"{t['nom']} {a.year}, course {'annulée' if ann else 'terminée'} | Dossard Péi"
@@ -553,7 +553,7 @@ ul.up span{{color:#636368;font-size:.92rem}} h2{{font-size:1.15rem;margin:26px 0
 <p class="where">{esc(t.get('commune', ''))}{', ' + esc(t['lieu']) if t.get('lieu') and t.get('lieu') != t.get('commune') else ''}{', organisé par ' + esc(t['org']) if t.get('org') else ''}</p>
 {f'<p>{eps}</p>' if eps else ''}
 <p>{'Cette course a été annulée.' if ann else 'Cette course a eu lieu.'} {f'{"Prochaine édition" if ann else "Résultats et prochaine édition"} : voir <a href="{esc(t["page"])}" rel="noopener">le site de l’organisateur</a>.' if t.get('page') else ''}</p>
-{f'<p class="nx">Prochaine édition : <a href="/course/{esc(nxt["id"])}/">{esc(nxt["nom"])}, {esc(date_range(nxt))}</a></p>' if nxt else ''}
+{f'<p class="nx">Prochaine édition : <a href="/course/{esc(su(nxt["id"]))}/">{esc(nxt["nom"])}, {esc(date_range(nxt))}</a></p>' if nxt else ''}
 {f'<h2>Prochaines courses {esc(a_commune(t.get("commune", "")))}</h2><ul class="up">' + "".join(li(r) for r in near) + '</ul>' if near else ''}
 {'<h2>Prochaines courses à La Réunion</h2><ul class="up">' + "".join(li(r) for r in soon) + '</ul>' if soon else ''}
 <div class="cta"><a class="btn main" href="/">Voir toutes les courses à venir</a></div>
@@ -573,7 +573,7 @@ def all_races_block(races, today):
     parts = []
     for ym, rs in by.items():
         y, m = ym.split("-")
-        li = "".join(f'<li><a href="/course/{esc(r["id"])}/">{esc(r["nom"])}</a> <span>{d_of(r["date"]).day}'
+        li = "".join(f'<li><a href="/course/{esc(su(r["id"]))}/">{esc(r["nom"])}</a> <span>{d_of(r["date"]).day}'
                      f'{"–" + str(d_of(r["fin"]).day) if r.get("fin") and r["fin"] != r["date"] and r["fin"][:7] == ym else ""}'
                      f', {esc(r.get("commune", ""))}{" (annulée)" if r.get("annule") else ""}</span></li>' for r in rs)
         sl = f"{MSLUG[int(m) - 1]}-{y}"
@@ -624,7 +624,7 @@ def cal_list(rs, today, now_reu, group=True):
             y, m = k.split("-"); h = (f'<a href="/{CAL}/{MSLUG[int(m) - 1]}-{y}/">{MOIS[int(m) - 1].capitalize()} {y}</a>' if f"{MSLUG[int(m) - 1]}-{y}" in TH_SLUGS
                  else f"{MOIS[int(m) - 1].capitalize()} {y}")
         li = "".join(
-            f'<li><a href="/course/{esc(r["id"])}/"><b>{esc(r["nom"])}</b>'
+            f'<li><a href="/course/{esc(su(r["id"]))}/"><b>{esc(r["nom"])}</b>'
             f'<span>{"" if group else str(d_of(r["date"]).day) + " " + MOIS[d_of(r["date"]).month - 1] + ", "}'
             f'{esc(r.get("commune", ""))}, {esc(DISC[disc_of(r)])}{(", " + summary(r)) if summary(r) else ""}'
             f', {race_state(r, today, now_reu)}</span></a></li>' for r in xs)
@@ -658,7 +658,7 @@ def longest(rs):
 def theme_page(slug, title, desc, h1, intro, body, nav, logo, rs):
     url = f"{SITE}/{CAL}/{slug + '/' if slug else ''}"
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "url": url, "numberOfItems": len(rs),
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/course/{r['id']}/", "name": r["nom"]} for i, r in enumerate(rs)]}
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/course/{su(r['id'])}/", "name": r["nom"]} for i, r in enumerate(rs)]}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     upd = f"Informations mises à jour le {day_month(UPDATED)} {UPDATED[:4]}." if UPDATED else ""
     return f"""<!doctype html>
@@ -736,7 +736,7 @@ def llms_txt(races):
     for r in up:
         st = race_state(r, today, now_reu)
         sm = summary(r)
-        out.append(f"- [{r['nom']}]({SITE}/course/{r['id']}/) : {date_range(r)}, {r.get('commune', '')} ; {DISC[disc_of(r)].lower()}"
+        out.append(f"- [{r['nom']}]({SITE}/course/{su(r['id'])}/) : {date_range(r)}, {r.get('commune', '')} ; {DISC[disc_of(r)].lower()}"
                    + (f", {sm}" if sm else "") + f" ; {st}")
     out += ["", "## Clubs", "",
             f"- [Clubs péi]({SITE}/clubs/) : annuaire des clubs de course à pied et de trail de La Réunion (coordonnées, lieux d’entraînement, courses organisées)",
@@ -835,10 +835,13 @@ def app_page(idx, static_doc, rid):
     if i < 0:
         return static_doc
     head, body = HOME_HEAD.sub("", idx[:i]), idx[i:]
-    # the site opens the race of /course/<id>/ itself (it reads the address), so no inline script is needed here
+    # the site opens the race of /course/<id>/ itself (it reads the address); at the permanent address /course/<slug>/,
+    # /course/ouvrir.js gives it the id first (#c-<id>, which the app reads before the address)
     j = head.find("<style>")
     if j < 0: j = head.find('<link rel="stylesheet" href="assets/')
     head = head[:j] + tags + "\n" + head[j:] if j >= 0 else head + tags
+    if rid and su(rid) != rid and "</title>" in head:
+        head = head.replace("</title>", f'</title><script src="/course/ouvrir.js" data-c="{esc(rid)}"></script>', 1)
     if not m:
         return head + body
     blk = (f'<style>{FICHE_CSS}</style><section class="cfiche" aria-label="Fiche de la course">{m.group(1)}</section>\n')
@@ -881,13 +884,68 @@ html[data-mood] .cfiche{display:none}
 CLUBS, CLUBNAME = {}, {}
 
 
+# ---------------------------------------------------------------- S3: one permanent address per race
+# The address of a race no longer carries its edition: /course/trail-de-la-crete/ instead of /course/trail-de-la-crete-2027-02/,
+# so it stays the same from one year to the next and keeps what it has earned in search engines (S3, 10/12/2026).
+# The race keeps its id everywhere else (data.json, admin, notifications, favourites, tracks, posters, og images, GoatCounter).
+# - slug = the race's own "slug" field if set (admin correction), else its id without the final « -AAAA-MM »;
+# - races whose id has no edition suffix (charrette, pace…) keep their address; then, by date, the first race claims a slug,
+#   a later one with the same slug keeps its id as address until the earlier one has left the data;
+# - /course/<id>/ (the old address, and the one the app writes when it opens a race) becomes a redirect page to /course/<slug>/,
+#   with the race's calendar file kept there for the app's « Agenda du téléphone » link;
+# - state/slugs.json remembers id -> slug, so the old address of a finished race follows its « Course terminée » page.
+SLUG = {}
+SLUGS_FILE = "state/slugs.json"
+OPEN_JS = """/* Dossard Péi: a race page at its permanent address /course/<slug>/ tells the app which race to open (S3). */
+(function () { var s = document.currentScript, c = s && s.getAttribute("data-c");
+  if (c && !/^#/.test(location.hash)) try { history.replaceState(history.state, "", location.pathname + location.search + "#c-" + c); } catch (e) {} })();
+"""
+
+
+def su(rid):
+    """permanent address (slug) of a race id"""
+    return SLUG.get(rid, rid)
+
+
+def compute_slugs(races):
+    """id -> slug for the races of data.json (same result at every run for the same data)"""
+    ok = lambda x: bool(x) and re.fullmatch(r"[a-z0-9-]+", x) is not None
+    rs = [r for r in races if ok(r.get("id")) and r.get("date")]
+    out, claimed = {}, set()
+    for r in rs:   # ids without an edition suffix keep their address (they have always been there)
+        if not re.search(r"-\d{4}-\d{2}$", r["id"]) and not ok(r.get("slug")):
+            out[r["id"]] = r["id"]; claimed.add(r["id"])
+    for r in sorted(rs, key=lambda r: (r["date"], r["id"])):
+        if r["id"] in out: continue
+        base = r["slug"] if ok(r.get("slug")) else re.sub(r"-\d{4}-\d{2}$", "", r["id"])
+        sl = base if ok(base) and base not in claimed else r["id"]
+        if sl in claimed: sl = r["id"]
+        out[r["id"]] = sl; claimed.add(sl)
+    return out
+
+
+def redirect_page(target):
+    url = f"{SITE}/course/{target}/"
+    return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Redirection…</title>'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="noindex">'
+            # keeps ?ref=… (notifications, GoatCounter) and #… of the old link; the meta refresh is for browsers without JavaScript
+            f'<script>location.replace("/course/{target}/"+location.search+location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0;url=/course/{target}/"></head>'
+            f'<body><a href="/course/{target}/">Voir la course</a></body></html>')
+
+
+def write_if_changed(p, out, newline=None):
+    if not os.path.exists(p) or open(p, encoding="utf-8", newline=newline).read() != out:
+        open(p, "w", encoding="utf-8", newline=newline).write(out)
+
+
 
 def ics(r, today=None):
     """Calendar file of a race (course/<id>/course.ics): the race with a reminder 2 days before, the closing of
     registrations with a reminder the day before at 18:00, their opening when it is announced. Times are local
     (La Réunion, UTC+4, no summer time) written in UTC; whole days are floating dates."""
     today = today or date.today().isoformat()
-    rid = r["id"]; url = f"{SITE}/course/{rid}/"
+    rid = r["id"]; url = f"{SITE}/course/{su(rid)}/"
     def tx(v):
         return str(v or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     def fold(line):
@@ -949,10 +1007,15 @@ def main():
     data = json.load(open("data.json", encoding="utf-8"))
     global CLUBS, CLUBNAME, UPDATED
     UPDATED = (data.get("updatedAt") or "")[:10] or None
+    global SLUG
+    SLUG = compute_slugs(data.get("races", []))
+    try: HIST = json.load(open(SLUGS_FILE, encoding="utf-8"))
+    except Exception: HIST = {}
+    HIST.update(SLUG)
     try:   # Clubs péi: race <-> club links and the static club pages (tools/gen_clubs.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import gen_clubs
-        CLUBS = gen_clubs.main(data)
+        CLUBS = gen_clubs.main(data, SLUG)
         CLUBNAME = {c["id"]: c["nom"] for c in json.load(open("clubs/clubs.json", encoding="utf-8"))["clubs"]}
     except Exception as e:
         print(f"clubs : {e}", file=sys.stderr)
@@ -1024,30 +1087,31 @@ def main():
             if not has_og or not os.path.exists(sigp) or open(sigp).read() != sig:
                 has_og = og_image(r, ogp, fonts) or has_og
                 if has_og: open(sigp, "w").write(sig)
-            os.makedirs(f"course/{rid}", exist_ok=True)
+            sl = su(rid); keep.add(sl)
+            os.makedirs(f"course/{sl}", exist_ok=True)
             out = app_page(idx, nbsp_html(page(r, logo, has_og, rid in tracks, races, FIRST.get(rid))), rid)
-            p = f"course/{rid}/index.html"
-            if not os.path.exists(p) or open(p, encoding="utf-8").read() != out:
-                open(p, "w", encoding="utf-8").write(out)
+            write_if_changed(f"course/{sl}/index.html", out)
+            if sl != rid:   # old address -> permanent address
+                os.makedirs(f"course/{rid}", exist_ok=True)
+                write_if_changed(f"course/{rid}/index.html", redirect_page(sl))
+            dirs = [sl] + ([rid] if sl != rid else [])
             if not r.get("approx") and not r.get("annule"):   # calendar file (reminders of the race and of the closing of registrations)
-                ci, cp = ics(r), f"course/{rid}/course.ics"
-                if not os.path.exists(cp) or open(cp, encoding="utf-8", newline="").read() != ci:
-                    open(cp, "w", encoding="utf-8", newline="").write(ci)
+                ci = ics(r)
+                for d in dirs: write_if_changed(f"course/{d}/course.ics", ci, newline="")
+            else:
+                for d in dirs:
+                    if os.path.exists(f"course/{d}/course.ics"): os.remove(f"course/{d}/course.ics")
         except Exception as e:
             print(f"page {rid} non générée ({e.__class__.__name__}: {e})")
     # races merged into an event ("alias": old id -> event id) keep a page that redirects to the event,
     # so links already shared or indexed still work
     for old, new in (data.get("alias") or {}).items():
         # the event may be finished: its « Course terminée » page still exists for a few months, the old address follows it
+        new = su(new)
         if (new not in keep and not os.path.exists(f"course/{new}/index.html")) or old in keep or not re.fullmatch(r"[a-z0-9-]+", old):
             continue
-        url = f"{SITE}/course/{new}/"
         os.makedirs(f"course/{old}", exist_ok=True)
-        open(f"course/{old}/index.html", "w", encoding="utf-8").write(
-            f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Redirection…</title>'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="noindex">'
-            f'<meta http-equiv="refresh" content="0;url=/course/{new}/"></head>'
-            f'<body><a href="/course/{new}/">Voir la course</a></body></html>')
+        write_if_changed(f"course/{old}/index.html", redirect_page(new))
         keep.add(old + "#alias")
     # finished races: their page stays a few months as « Course terminée » (instead of a 404 for shared or indexed links)
     keep |= {k[:-6] for k in keep if k.endswith("#alias")}
@@ -1065,7 +1129,7 @@ def main():
         for d in os.listdir("course"):
             if d in keep or d in term or d in in_data or not re.fullmatch(r"[a-z0-9-]+", d):
                 continue
-            r = snapshot_race(f"course/{d}/index.html", d)
+            r = snapshot_race(f"course/{d}/index.html", next((i for i, x in HIST.items() if x == d and i not in in_data), d))
             if r and r.get("date") and (r.get("fin") or r["date"]) < today_s:
                 term[d] = {**term_record(r), **({"annule": True} if r.get("annule") else {})}
     for d in sorted(term):
@@ -1079,13 +1143,24 @@ def main():
             keep.add(d)
         except Exception as e:
             print(f"page terminée {d} non générée ({e.__class__.__name__}: {e})")
+    for i, sl in sorted(HIST.items()):
+        if i == sl or i in keep or not re.fullmatch(r"[a-z0-9-]+", i): continue
+        if sl in keep and os.path.exists(f"course/{sl}/index.html"):
+            os.makedirs(f"course/{i}", exist_ok=True)
+            write_if_changed(f"course/{i}/index.html", redirect_page(sl))
+            keep.add(i)
+    HIST = {i: sl for i, sl in HIST.items() if i in in_data or sl in keep}
+    keep.add("ouvrir.js")
+    write_if_changed("course/ouvrir.js", OPEN_JS)
     os.makedirs("state", exist_ok=True)
+    js_h = json.dumps(HIST, ensure_ascii=False, indent=0, sort_keys=True)
+    write_if_changed(SLUGS_FILE, js_h)
     if not os.path.exists(TERM) or json.load(open(TERM, encoding="utf-8")) != term:
         json.dump(term, open(TERM, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     # drop pages of races that left the data (and whose « terminée » page has expired)
     if os.path.isdir("course"):
         for d in os.listdir("course"):
-            if d not in keep: shutil.rmtree(f"course/{d}", ignore_errors=True)
+            if d not in keep and os.path.isdir(f"course/{d}"): shutil.rmtree(f"course/{d}", ignore_errors=True)
     for f in os.listdir("og"):
         base = f[1:-4] if f.startswith(".") else f[:-4]
         if f != "home.jpg" and base not in keep: os.remove(f"og/{f}")
@@ -1123,7 +1198,7 @@ def main():
     for cid in CLUBS.get("ids", []):
         urls.append(f"<url><loc>{SITE}/clubs/{cid}/</loc><lastmod>{lm(f'clubs/{cid}/index.html')}</lastmod><changefreq>monthly</changefreq></url>")
     for r in sorted(races, key=lambda r: r["date"]):
-        urls.append(f"<url><loc>{SITE}/course/{r['id']}/</loc><lastmod>{lm('course/' + r['id'] + '/index.html')}</lastmod><changefreq>weekly</changefreq></url>")
+        urls.append(f"<url><loc>{SITE}/course/{su(r['id'])}/</loc><lastmod>{lm('course/' + su(r['id']) + '/index.html')}</lastmod><changefreq>weekly</changefreq></url>")
     os.makedirs("state", exist_ok=True)
     js = json.dumps(LM, ensure_ascii=False, indent=0, sort_keys=True)
     if not os.path.exists("state/lastmod.json") or open("state/lastmod.json", encoding="utf-8").read() != js:

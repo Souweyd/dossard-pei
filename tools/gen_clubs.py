@@ -50,7 +50,7 @@ def links(clubs, races):
     for cid, rs in by_club.items():
         c = next(x for x in clubs if x["id"] == cid)
         autres = [x for x in c.get("courses", []) if not any(same_race(x, r["nom"]) for r in rs)]
-        out_clubs[cid] = {"r": [[r["id"], r["nom"], r["date"]] for r in rs], "autres": autres}
+        out_clubs[cid] = {"r": [[SLUG.get(r["id"], r["id"]), r["nom"], r["date"]] for r in rs], "autres": autres}   # [0] = address of the race page (S3)
     return {"courses": by_race, "clubs": out_clubs, "noms": {c["id"]: c["nom"] for c in clubs if c["id"] in by_club}}
 
 
@@ -161,7 +161,12 @@ BH_CSS = ("<style>.hero2 .big .bh{font-family:var(--display);text-transform:none
           ":root[data-mood=soir] .hero2 .big .bh{color:#fff;text-shadow:0 1px 8px rgba(14,24,48,.55)}</style>")
 
 
-def main(data=None):
+SLUG = {}   # race id -> permanent address, given by gen_pages.py (S3)
+
+
+def main(data=None, slugs=None):
+    global SLUG
+    SLUG = slugs or {}
     if not os.path.exists("clubs/clubs.json") or not os.path.exists("clubs/index.html"):
         return {"courses": {}, "clubs": {}}
     data = data or json.load(open("data.json", encoding="utf-8"))
