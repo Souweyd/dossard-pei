@@ -378,7 +378,16 @@ async function encrypt(p256dh, auth, text) {
   return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([65]), asPub, ct);   // en-tête : sel, taille d'enregistrement 4096, clé
 }
 // envoie un message à un abonnement ; "gone" = l'appareil n'existe plus (on supprime l'abonnement)
+// iOS ajoute « from Dossard Péi » sous le titre : le titre est donc le nom du site, et le sujet passe dans le texte
+function asApp(msg) {
+  const t = String(msg.title || "").replace(/\s*🔔$/, ""), b = String(msg.body || "").replace(/ · /g, ", ");
+  if (!t || t === "Dossard Péi") return { ...msg, title: "Dossard Péi", body: b };
+  const low = b && !/^.[A-ZÀ-Ý]/.test(b) ? b.charAt(0).toLowerCase() + b.slice(1) : b;
+  return { ...msg, title: "Dossard Péi", body: b ? t + (t.includes(" : ") ? ", " : " : ") + low : t };
+}
+
 async function pushOne(env, s, msg) {
+  msg = asApp(msg);
   try {
     const r = await fetch(s.endpoint, {
       method: "POST",
@@ -446,7 +455,8 @@ async function sendRun(env, opts = {}) {
   if (!seen) { await setState(env, "seen", journal.map(key)); return { init: journal.length }; }   // première fois : on ne rejoue pas le passé
   const S = new Set(seen), fresh = journal.filter(e => !S.has(key(e)));
   const msgs = [];   // { kind, race, fav: bool, title, body, url, ins }
-  const url = (id, k) => `/course/${id}/?ref=notif-${k}`;
+  const slugs = await getJSON("state/slugs.json").catch(() => ({})) || {};   // adresse permanente de la course (S3, 10/12/2026)
+  const url = (id, k) => `/course/${slugs[id] || id}/?ref=notif-${k}`;
   const lastSent = async (kind, race, hours) => !!(await D.prepare("SELECT 1 FROM sends WHERE kind = ? AND race = ? AND at > ? LIMIT 1").bind(kind, race, new Date(Date.now() - hours * 3600e3).toISOString()).first());
   const chg = {};
   for (const e of fresh) {
