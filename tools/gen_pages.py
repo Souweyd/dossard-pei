@@ -900,18 +900,24 @@ SLUG = {}
 SLUGS_FILE = "state/slugs.json"
 OPEN_JS = r"""/* Dossard Péi, permanent race addresses (S3, written by tools/gen_pages.py).
    1. The app writes /course/<id>/ in the address bar when it opens a race: it becomes /course/<slug>/, the address to share.
-   2. At /course/<slug>/, data-c gives the app the race to open (#c-<id>, read before the address). */
+   2. At /course/<slug>/, data-c gives the app the race to open (#c-<id>, read before the address).
+   3. The « Partager » button shares https://dossardpei.re/course/<id>/?ref=partage: the link shared is the permanent one. */
 (function () {
   var M = __MAP__;
+  var fx = function (u) {
+    return typeof u !== "string" ? u : u.replace(/(^|https:\/\/dossardpei\.re)\/course\/([a-z0-9-]+)\//g, function (a, h, i) { return M[i] ? h + "/course/" + M[i] + "/" : a; });
+  };
   ["pushState", "replaceState"].forEach(function (k) {
     var f = history[k];
     if (!f || f.dpS3) return;
-    history[k] = function (st, t, u) {
-      if (typeof u === "string") { var m = /^\/course\/([a-z0-9-]+)\/(.*)$/.exec(u); if (m && M[m[1]]) u = "/course/" + M[m[1]] + "/" + m[2]; }
-      return f.call(this, st, t, u);
-    };
+    history[k] = function (st, t, u) { return f.call(this, st, t, fx(u)); };
     history[k].dpS3 = 1;
   });
+  try {
+    var n = navigator, sh = n.share, cb = n.clipboard, wt = cb && cb.writeText;
+    if (sh && !sh.dpS3) { n.share = function (d) { if (d && d.url) { var c = {}; for (var k in d) c[k] = d[k]; c.url = fx(d.url); d = c; } return sh.call(n, d); }; n.share.dpS3 = 1; }
+    if (wt && !wt.dpS3) { cb.writeText = function (t) { return wt.call(cb, fx(t)); }; cb.writeText.dpS3 = 1; }
+  } catch (e) {}
   var s = document.currentScript, c = s && s.getAttribute("data-c");
   if (c && !/^#/.test(location.hash)) try { history.replaceState(history.state, "", location.pathname + location.search + "#c-" + c); } catch (e) {}
 })();
