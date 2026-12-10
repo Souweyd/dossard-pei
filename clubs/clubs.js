@@ -194,7 +194,7 @@
     $('#fbt').textContent = c.nom; $('#dclub .fbar').style.setProperty('--tp', '0');
     var d = $('#dclub'); if (!d.open) d.showModal(); $('#club').scrollTop = 0; fiche(); fades($('#club'));
     document.title = (c.id === T0[1] ? T0[0] : c.nom + ' – Clubs péi – Dossard Péi');   // the club's own page keeps its full title (same as the HTML)
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/clubs/' + c.id, title: c.nom, event: false });
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/clubs/' + c.id, title: c.nom, event: false, referrer: 'interne' });
   }
   /* grand écran : fiche plus large, en deux colonnes (identité, boutons et courses à gauche ; coordonnées et section jeunes à droite) */
   function wideClub() {

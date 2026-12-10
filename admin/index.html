@@ -971,7 +971,7 @@ const TXT = {
   clics: "Actions faites sur le site et suivies une par une : favoris, ajout à l'agenda, clics vers les organisateurs, raccourcis, partages, changement de mode Liste / Scroll…\n\nComptées comme les visites : une personne par action et par jour.",
   sortie: "Personnes qui ont quitté le site vers la page d'un organisateur ou d'une plateforme d'inscription (une fois par destination et par jour). C'est le service rendu par le site : envoyer les coureurs s'inscrire.",
   favoris: "Courses ajoutées à « Mes courses » (l'étoile). Les favoris restent sur le téléphone de la personne ; on ne compte que le geste.",
-  provenance: "D'où arrivent les visiteurs : Google, Facebook, Instagram, l'appli installée sur l'écran d'accueil…\n\n« Accès direct » : adresse tapée, favori du navigateur, lien dans une messagerie (WhatsApp, Messenger) ou une appli qui ne dit pas d'où elle vient.",
+  provenance: "D'où arrivent les visiteurs : Google, Facebook, Instagram, l'appli installée sur l'écran d'accueil…\n\n« Accès direct » : adresse tapée, favori du navigateur, lien dans une messagerie (WhatsApp, Messenger) ou une appli qui ne dit pas d'où elle vient.\n\nDepuis le 10/12/2026, une personne compte une fois, à son arrivée. Avant, chaque page ou action vue pendant sa visite comptait aussi.",
   modes: "Comparaison des deux façons de parcourir l'accueil. « Mode choisi » : quand quelqu'un change de mode. « Mode affiché à l'arrivée » : le mode dans lequel la personne a trouvé le site.",
   vitesse: "Vitesse mesurée chez les vrais visiteurs (pas en laboratoire), par l'outil de mesure de Cloudflare.\n\nLCP : temps pour que le contenu principal s'affiche (bon : 2,5 s ou moins).\nCLS : la page bouge-t-elle pendant le chargement (bon : 0,10 ou moins).\nINP : temps de réaction quand on touche un bouton (bon : 200 ms ou moins).\n\nC'est la valeur atteinte par 75 % des visites, comme le fait Google pour classer les sites. « – » : pas encore assez de mesures.",
   requetes: "Tout ce que Cloudflare a servi : chaque page, image, affiche, fichier de données compte une requête. Une seule visite en fait facilement 20 à 50.\n\nRobots compris (Google, réseaux sociaux, scanners) : ce chiffre sert à surveiller la charge, pas à compter les visiteurs.",
@@ -1069,6 +1069,7 @@ async function statsGC(P, Pp, G, Gp) {
     const tot = await gcGet("stats/total", G); await pause();
     const totp = await gcGet("stats/total", Gp).catch(() => null); await pause();
     const refs = await gcGet("stats/toprefs", { ...G, limit: 100 }).catch(() => ({})); await pause();
+    if (refs.stats) refs.stats = refs.stats.filter(r => !/^interne$/i.test(r.name || ""));   // comptages faits pendant la visite (10/12/2026) : pas une arrivée
     const sizes = await gcGet("stats/sizes", G).catch(() => ({})); await pause();
     const locs = await gcGet("stats/locations", { ...G, limit: 12 }).catch(() => ({})); await pause();
     const brw = await gcGet("stats/browsers", { ...G, limit: 10 }).catch(() => ({})); await pause();
@@ -1173,7 +1174,7 @@ async function ddDetail(kind, id, label, P, G) {
 async function pageDetail(h, P, G, title) {
   if (!h) return;
   let refs = [];
-  try { const r = await gcGet(`stats/hits/${h.path_id}`, { ...G, limit: 10 }); refs = r.refs || r.stats || []; } catch (e) { }
+  try { const r = await gcGet(`stats/hits/${h.path_id}`, { ...G, limit: 10 }); refs = (r.refs || r.stats || []).filter(x => !/^interne$/i.test(x.name || "")); } catch (e) { }
   const byDay = {}; for (const st of h.stats || []) byDay[st.day] = st.daily || 0;
   let pts;
   if (P.single) { const hr = Array(24).fill(0); for (const st of h.stats || []) if (st.day === P.from) (st.hourly || []).forEach((n, i) => hr[i] += n); pts = bars(hr.map((n, i) => ({ h: i, n })), { hours: true }); }

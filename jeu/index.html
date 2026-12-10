@@ -2648,7 +2648,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     return `<div class="defib"><small>Défi</small><b>${esc(d.n)} : ${esc(fmtT(d.t))} sur le ${FORMATS[d.fid].short}</b><p>${CAREER.perso ? (isOpen(d.fid) ? 'Tu fais mieux ?' : `Tu dois d'abord ouvrir ce ${FORMATS[d.fid].short}.`) : 'Choisis ton coureur et fais mieux.'}</p></div>`;
   }
   /* Mesure anonyme sur dossardpei.re : aucun prénom ni identifiant, seulement l'étape atteinte */
-  function compte(ev) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'jeu/' + ev, title: 'Jeu : ' + ev, event: true }); } catch (e) {} }
+  function compte(ev) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'jeu/' + ev, title: 'Jeu : ' + ev, event: true, referrer: 'interne' }); } catch (e) {} }
   let atResult = false;
   const pauseB = document.createElement('button');
   pauseB.className = 'pauseb'; pauseB.type = 'button'; pauseB.hidden = true; pauseB.setAttribute('aria-label', 'Mettre la course en pause');
