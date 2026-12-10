@@ -11,10 +11,10 @@ SUMMARY:Marmailles Masters Trail
 DTSTART:20261213T020000Z
 DURATION:PT5H
 LOCATION:Stade des Makes\, Saint-Louis\, La Réunion
-URL:https://dossardpei.re/course/marmailles-masters-trail-2026-12/
+URL:https://dossardpei.re/course/marmailles-masters-trail/
 DESCRIPTION:Formats :\n- Trail des Masters : 06h00\n\nFiche : https://doss
- ardpei.re/course/marmailles-masters-trail-2026-12/\nInscription : https:/
- /chronometrage.com/events/marmaillesmasterstrail2026
+ ardpei.re/course/marmailles-masters-trail/\nInscription : https://chronom
+ etrage.com/events/marmaillesmasterstrail2026
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D

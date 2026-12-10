@@ -12,10 +12,10 @@ DTSTART:20270109T130000Z
 DURATION:PT5H
 LOCATION:Kiosque des Goyaviers (près de la mairie)\, La Plaine-des-Palmis
  tes\, La Réunion
-URL:https://dossardpei.re/course/atp-urban-trail-2027-01/
+URL:https://dossardpei.re/course/atp-urban-trail/
 DESCRIPTION:Formats :\n- ATP Urban Trail : 17h00\n- Rando 5 km : 17h30\n\n
- Fiche : https://dossardpei.re/course/atp-urban-trail-2027-01/\nInscriptio
- n : https://www.sportpro.re/courses/02205-atp-urban-trail/
+ Fiche : https://dossardpei.re/course/atp-urban-trail/\nInscription : http
+ s://www.sportpro.re/courses/02205-atp-urban-trail/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -31,7 +31,7 @@ DTEND;VALUE=DATE:20270106
 URL:https://www.sportpro.re/courses/02205-atp-urban-trail/
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02205-atp-urban-trail/\nFiche : 
- https://dossardpei.re/course/atp-urban-trail-2027-01/
+ https://dossardpei.re/course/atp-urban-trail/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

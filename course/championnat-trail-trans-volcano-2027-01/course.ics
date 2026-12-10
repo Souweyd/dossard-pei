@@ -11,11 +11,11 @@ SUMMARY:Trails du Volcan : Tangue et Transvolcano
 DTSTART:20270122T230000Z
 DURATION:PT5H
 LOCATION:Plaine des Cafres\, Le Tampon\, La Réunion
-URL:https://dossardpei.re/course/championnat-trail-trans-volcano-2027-01/
+URL:https://dossardpei.re/course/championnat-trail-trans-volcano/
 DESCRIPTION:Formats :\n- Transvolcano 67 km : 03h00\n- Transvolcano 40 km 
  : 05h00\n- Trail Tangue 22 km : 07h00\n\nFiche : https://dossardpei.re/co
- urse/championnat-trail-trans-volcano-2027-01/\nInscription : https://in.n
- juko.com/trail-du-volcan-piton-de-la-fournaise-edition-20271786463374301
+ urse/championnat-trail-trans-volcano/\nInscription : https://in.njuko.com
+ /trail-du-volcan-piton-de-la-fournaise-edition-20271786463374301
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D

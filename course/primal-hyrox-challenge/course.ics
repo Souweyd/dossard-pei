@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Primal Hyrox Challenge
+BEGIN:VEVENT
+UID:primal-hyrox-challenge-2027-01-course@dossardpei.re
+DTSTAMP:20270109T000000Z
+SUMMARY:Primal Hyrox Challenge
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+LOCATION:77 avenue de Bourbon\, L'Ermitage-les-Bains\, Saint-Paul\, La Ré
+ union
+URL:https://dossardpei.re/course/primal-hyrox-challenge/
+DESCRIPTION:Formats :\n- Hyrox Challenge\n\nFiche : https://dossardpei.re/
+ course/primal-hyrox-challenge/\nInscription : https://scoring.fit/PRIMAL-
+ HYROX-CHALLENGE-JANVIER-27
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:Primal Hyrox Challenge dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

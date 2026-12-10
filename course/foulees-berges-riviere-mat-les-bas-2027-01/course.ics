@@ -11,12 +11,11 @@ SUMMARY:Les Foulées des Berges de la Rivière du Mât Les Bas
 DTSTART:20270131T023000Z
 DURATION:PT5H
 LOCATION:Case Rivière du Mât Les Bas\, Saint-André\, La Réunion
-URL:https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas-2027-0
- 1/
+URL:https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas/
 DESCRIPTION:Formats :\n- Les Foulées des Berges : 06h30\n\nFiche : https:
- //dossardpei.re/course/foulees-berges-riviere-mat-les-bas-2027-01/\nInscr
- iption : https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-
- la-riviere-du-mat-les-bas/
+ //dossardpei.re/course/foulees-berges-riviere-mat-les-bas/\nInscription :
+  https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-la-rivie
+ re-du-mat-les-bas/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -36,7 +35,7 @@ URL:https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-la-riv
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-
  la-riviere-du-mat-les-bas/\nFiche : https://dossardpei.re/course/foulees-
- berges-riviere-mat-les-bas-2027-01/
+ berges-riviere-mat-les-bas/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

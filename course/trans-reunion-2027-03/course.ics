@@ -12,11 +12,11 @@ DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270321
 LOCATION:Stade de Basse-Vallée (arrivée stade de la Redoute\, Saint-Deni
  s)\, Saint-Philippe\, La Réunion
-URL:https://dossardpei.re/course/trans-reunion-2027-03/
+URL:https://dossardpei.re/course/trans-reunion/
 DESCRIPTION:Formats :\n- Course par étapes (5 étapes)\n- Trek (5 étapes
- )\n\nFiche : https://dossardpei.re/course/trans-reunion-2027-03/\nInscrip
- tion : https://travelconceptsport.com/produit/la-trans-reunion-course-par
- -etapes-15-au-22-mars-2027/
+ )\n\nFiche : https://dossardpei.re/course/trans-reunion/\nInscription : h
+ ttps://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-
+ 15-au-22-mars-2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
@@ -34,7 +34,7 @@ URL:https://travelconceptsport.com/produit/la-trans-reunion-course-par-eta
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://travelconceptsport.com/produit/la-trans-reunion-course-p
  ar-etapes-15-au-22-mars-2027/\nFiche : https://dossardpei.re/course/trans
- -reunion-2027-03/
+ -reunion/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

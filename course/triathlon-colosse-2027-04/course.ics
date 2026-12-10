@@ -11,11 +11,11 @@ SUMMARY:Triathlon / Duathlon du Colosse
 DTSTART:20270425T040000Z
 DURATION:PT5H
 LOCATION:Parc du Colosse\, Saint-André\, La Réunion
-URL:https://dossardpei.re/course/triathlon-colosse-2027-04/
+URL:https://dossardpei.re/course/triathlon-colosse/
 DESCRIPTION:Formats :\n- Triathlon M : 08h00\n- Duathlon M : 08h00\n- Tria
  thlon XS : 10h45\n\nFiche : https://dossardpei.re/course/triathlon-coloss
- e-2027-04/\nInscription : https://www.tcsa-974.fr/evenements/2027/04/25/t
- riathlonduathlon-du-colosse-2027-2565375
+ e/\nInscription : https://www.tcsa-974.fr/evenements/2027/04/25/triathlon
+ duathlon-du-colosse-2027-2565375
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D

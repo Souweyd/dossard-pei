@@ -12,10 +12,10 @@ DTSTART:20261219T023000Z
 DURATION:PT5H
 LOCATION:Plateau sportif du Verval\, La Rivière\, Saint-Louis\, La Réuni
  on
-URL:https://dossardpei.re/course/foulees-verval-2026-12/
+URL:https://dossardpei.re/course/foulees-verval/
 DESCRIPTION:Formats :\n- Trail 10 km : 06h30\n\nFiche : https://dossardpei
- .re/course/foulees-verval-2026-12/\nInscription : https://www.topchrono.r
- un/evenements/les-foulees-du-verval-2026/
+ .re/course/foulees-verval/\nInscription : https://www.topchrono.run/evene
+ ments/les-foulees-du-verval-2026/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D

@@ -12,10 +12,10 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 LOCATION:77 avenue de Bourbon\, L'Ermitage-les-Bains\, Saint-Paul\, La Ré
  union
-URL:https://dossardpei.re/course/primal-hyrox-challenge-2027-01/
+URL:https://dossardpei.re/course/primal-hyrox-challenge/
 DESCRIPTION:Formats :\n- Hyrox Challenge\n\nFiche : https://dossardpei.re/
- course/primal-hyrox-challenge-2027-01/\nInscription : https://scoring.fit
- /PRIMAL-HYROX-CHALLENGE-JANVIER-27
+ course/primal-hyrox-challenge/\nInscription : https://scoring.fit/PRIMAL-
+ HYROX-CHALLENGE-JANVIER-27
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H

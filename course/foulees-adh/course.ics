@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Les Foulées de l'ADH
+BEGIN:VEVENT
+UID:foulees-adh-2027-03-course@dossardpei.re
+DTSTAMP:20270307T000000Z
+SUMMARY:Les Foulées de l'ADH
+DTSTART:20270307T023000Z
+DURATION:PT5H
+LOCATION:Stade de la Chaloupe\, Saint-Leu\, La Réunion
+URL:https://dossardpei.re/course/foulees-adh/
+DESCRIPTION:Formats :\n- Semi-marathon de la Chaloupe : 06h30\n- 10 km de 
+ l'ADH : 07h30\n\nFiche : https://dossardpei.re/course/foulees-adh/\nInscr
+ iption : https://chronorun974.re/les-foulees-de-ladh-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Les Foulées de l'ADH dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:foulees-adh-2027-03-cloture@dossardpei.re
+DTSTAMP:20270307T000000Z
+SUMMARY:Clôture des inscriptions : Les Foulées de l'ADH
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+URL:https://chronorun974.re/les-foulees-de-ladh-2027/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://chronorun974.re/les-foulees-de-ladh-2027/\nFiche : https
+ ://dossardpei.re/course/foulees-adh/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Les Foulées de l'ADH : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

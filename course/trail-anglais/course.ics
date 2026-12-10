@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trail des Anglais
+BEGIN:VEVENT
+UID:trail-anglais-2027-02-course@dossardpei.re
+DTSTAMP:20270228T000000Z
+SUMMARY:Trail des Anglais
+DTSTART:20270228T013000Z
+DURATION:PT5H
+LOCATION:Gymnase COTUR\, Lycée Jean Hinglo\, Le Port\, La Réunion
+URL:https://dossardpei.re/course/trail-anglais/
+DESCRIPTION:Formats :\n- Trail des Anglais : 05h30\n\nFiche : https://doss
+ ardpei.re/course/trail-anglais/\nInscription : https://www.klikego.com/in
+ scription/trail-des-anglais-2027/course-a-pied-running/1699481084702-18
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Trail des Anglais dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -11,11 +11,11 @@ SUMMARY:Les Foulées des Amoureux
 DTSTART:20270214T030000Z
 DURATION:PT5H
 LOCATION:Centre Zelindor\, La Marine\, Sainte-Suzanne\, La Réunion
-URL:https://dossardpei.re/course/foulees-des-amoureux-2027-02/
+URL:https://dossardpei.re/course/foulees-des-amoureux/
 DESCRIPTION:Formats :\n- 10 km solo : 07h00\n- 10 km duo : 07h00\n- 5 km s
  olo : 07h30\n- 5 km duo : 07h30\n\nFiche : https://dossardpei.re/course/f
- oulees-des-amoureux-2027-02/\nInscription : https://www.sportpro.re/cours
- es/02209-les-foulees-des-amoureux/
+ oulees-des-amoureux/\nInscription : https://www.sportpro.re/courses/02209
+ -les-foulees-des-amoureux/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -31,7 +31,7 @@ DTEND;VALUE=DATE:20270208
 URL:https://www.sportpro.re/courses/02209-les-foulees-des-amoureux/
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02209-les-foulees-des-amoureux/\
- nFiche : https://dossardpei.re/course/foulees-des-amoureux-2027-02/
+ nFiche : https://dossardpei.re/course/foulees-des-amoureux/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

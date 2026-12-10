@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trail de Minuit
+BEGIN:VEVENT
+UID:trail-minuit-2027-05-course@dossardpei.re
+DTSTAMP:20270515T000000Z
+SUMMARY:Trail de Minuit
+DTSTART:20270515T195900Z
+DURATION:PT5H
+LOCATION:Place Festival\, La Possession (départ) \; arrivée au club CAPO
+ SS\, Sainte-Thérèse\, La Possession\, La Réunion
+URL:https://dossardpei.re/course/trail-minuit/
+DESCRIPTION:Formats :\n- Trail de Minuit : 23h59\n\nFiche : https://dossar
+ dpei.re/course/trail-minuit/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Trail de Minuit dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

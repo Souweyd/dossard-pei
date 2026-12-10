@@ -12,9 +12,9 @@ DTSTART:20270515T195900Z
 DURATION:PT5H
 LOCATION:Place Festival\, La Possession (départ) \; arrivée au club CAPO
  SS\, Sainte-Thérèse\, La Possession\, La Réunion
-URL:https://dossardpei.re/course/trail-minuit-2027-05/
+URL:https://dossardpei.re/course/trail-minuit/
 DESCRIPTION:Formats :\n- Trail de Minuit : 23h59\n\nFiche : https://dossar
- dpei.re/course/trail-minuit-2027-05/
+ dpei.re/course/trail-minuit/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D

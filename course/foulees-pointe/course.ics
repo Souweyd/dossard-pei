@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Les Foulées de la Pointe
+BEGIN:VEVENT
+UID:foulees-pointe-2027-03-course@dossardpei.re
+DTSTAMP:20270306T000000Z
+SUMMARY:Les Foulées de la Pointe
+DTSTART:20270306T120000Z
+DURATION:PT5H
+LOCATION:Parcours de santé de la Pointe\, Le Tampon\, La Réunion
+URL:https://dossardpei.re/course/foulees-pointe/
+DESCRIPTION:Formats :\n- 16 km : 16h00\n- Rando : 16h00\n\nFiche : https:/
+ /dossardpei.re/course/foulees-pointe/\nInscription : https://www.sportpro
+ .re/courses/02207-les-foulees-de-la-pointe/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Les Foulées de la Pointe dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:foulees-pointe-2027-03-cloture@dossardpei.re
+DTSTAMP:20270306T000000Z
+SUMMARY:Clôture des inscriptions : Les Foulées de la Pointe
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+URL:https://www.sportpro.re/courses/02207-les-foulees-de-la-pointe/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02207-les-foulees-de-la-pointe/\
+ nFiche : https://dossardpei.re/course/foulees-pointe/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Les Foulées de la Pointe : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

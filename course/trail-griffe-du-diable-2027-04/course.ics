@@ -11,11 +11,11 @@ SUMMARY:Trail Griffe du Diable
 DTSTART:20270410T030000Z
 DURATION:PT5H
 LOCATION:Pas de Bellecombe-Jacob\, Sainte-Rose\, La Réunion
-URL:https://dossardpei.re/course/trail-griffe-du-diable-2027-04/
+URL:https://dossardpei.re/course/trail-griffe-du-diable/
 DESCRIPTION:Formats :\n- Griffe du Diable 27 km : 07h00\n- Griffe du Diabl
  e 16 km : 07h00\n\nFiche : https://dossardpei.re/course/trail-griffe-du-d
- iable-2027-04/\nInscription : https://in.njuko.com/trail-100-piton-de-la-
- fournaise-griffe-du-diable-20271795585775760/
+ iable/\nInscription : https://in.njuko.com/trail-100-piton-de-la-fournais
+ e-griffe-du-diable-20271795585775760/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -33,7 +33,7 @@ URL:https://in.njuko.com/trail-100-piton-de-la-fournaise-griffe-du-diable-
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://in.njuko.com/trail-100-piton-de-la-fournaise-griffe-du-d
  iable-20271795585775760/\nFiche : https://dossardpei.re/course/trail-grif
- fe-du-diable-2027-04/
+ fe-du-diable/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

@@ -11,12 +11,12 @@ SUMMARY:Les kms des photographes
 DTSTART:20270822T023000Z
 DURATION:PT5H
 LOCATION:Stade Lucien Simone\, Saint-Benoît\, La Réunion
-URL:https://dossardpei.re/course/les-kms-des-photographes-2027-08/
+URL:https://dossardpei.re/course/les-kms-des-photographes/
 DESCRIPTION:Formats :\n- Le Trail des Photographes : 06h30\n- Le Relais de
  s Photographes : 06h30\n- La Rando des Photographes : 06h45\n- La Marche 
  des Séniors des Photographes : 07h00\n\nFiche : https://dossardpei.re/co
- urse/les-kms-des-photographes-2027-08/\nInscription : https://www.sportpr
- o.re/courses/02192-les-kms-des-photographes/
+ urse/les-kms-des-photographes/\nInscription : https://www.sportpro.re/cou
+ rses/02192-les-kms-des-photographes/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -32,7 +32,7 @@ DTEND;VALUE=DATE:20270816
 URL:https://www.sportpro.re/courses/02192-les-kms-des-photographes/
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02192-les-kms-des-photographes/\
- nFiche : https://dossardpei.re/course/les-kms-des-photographes-2027-08/
+ nFiche : https://dossardpei.re/course/les-kms-des-photographes/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

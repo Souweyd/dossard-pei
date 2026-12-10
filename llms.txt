@@ -20,60 +20,60 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 ## Courses à venir
 
 - [Christmas Run](https://dossardpei.re/course/christmas-run/) : samedi 12 décembre 2026, Saint-Benoît ; route, 5 km ; inscriptions closes
-- [Foulées de la Liberté](https://dossardpei.re/course/foulees-de-la-liberte-2026-12/) : samedi 12 décembre 2026, Saint-Denis ; route, 10 km, 4 km ; inscriptions closes
-- [Foulées nocturnes de Saint-Louis](https://dossardpei.re/course/foulees-nocturnes-saint-louis-2026-12/) : samedi 12 décembre 2026, Saint-Louis ; route, 10 km, 5 km ; complet
+- [Foulées de la Liberté](https://dossardpei.re/course/foulees-de-la-liberte/) : samedi 12 décembre 2026, Saint-Denis ; route, 10 km, 4 km ; inscriptions closes
+- [Foulées nocturnes de Saint-Louis](https://dossardpei.re/course/foulees-nocturnes-saint-louis/) : samedi 12 décembre 2026, Saint-Louis ; route, 10 km, 5 km ; complet
 - [Maloya Trail](https://dossardpei.re/course/maloya/) : samedi 12 décembre 2026, Salazie ; trail, 12 km (556 m D+), 8 km, 2,2 km (49 m D+), 1,6 km (26 m D+) ; annulée
-- [Trail Urbain de Sainte-Marie](https://dossardpei.re/course/trail-urbain-sainte-marie-2026-12/) : samedi 12 décembre 2026, Sainte-Marie ; trail, 15 km (192 m D+) ; complet
-- [Marmailles Masters Trail](https://dossardpei.re/course/marmailles-masters-trail-2026-12/) : dimanche 13 décembre 2026, Saint-Louis ; trail, 22 km (1 500 m D+), 2 km ; inscriptions closes
-- [Relais Trail le Vieux Saint-Paul](https://dossardpei.re/course/relais-trail-vieux-saint-paul-2026-12/) : dimanche 13 décembre 2026, Saint-Paul ; relais, 18,5 km (1 000 m D+) ; complet
+- [Trail Urbain de Sainte-Marie](https://dossardpei.re/course/trail-urbain-sainte-marie/) : samedi 12 décembre 2026, Sainte-Marie ; trail, 15 km (192 m D+) ; complet
+- [Marmailles Masters Trail](https://dossardpei.re/course/marmailles-masters-trail/) : dimanche 13 décembre 2026, Saint-Louis ; trail, 22 km (1 500 m D+), 2 km ; inscriptions closes
+- [Relais Trail le Vieux Saint-Paul](https://dossardpei.re/course/relais-trail-vieux-saint-paul/) : dimanche 13 décembre 2026, Saint-Paul ; relais, 18,5 km (1 000 m D+) ; complet
 - [Trail Nature Sainte-Anne](https://dossardpei.re/course/sainte-anne/) : dimanche 13 décembre 2026, Saint-Benoît ; trail, 24 km (490 m D+), 12 km, 12 km (245 m D+), 9 km ; inscriptions closes
-- [Le Raid des Dalons](https://dossardpei.re/course/raid-dalons-2026-12/) : du vendredi 18 au dimanche 20 décembre 2026, L'Étang-Salé ; trail, 60 km (2 682 m D+) ; annulée
-- [Les Foulées du Verval](https://dossardpei.re/course/foulees-verval-2026-12/) : samedi 19 décembre 2026, Saint-Louis ; trail, 10 km ; complet
+- [Le Raid des Dalons](https://dossardpei.re/course/raid-dalons/) : du vendredi 18 au dimanche 20 décembre 2026, L'Étang-Salé ; trail, 60 km (2 682 m D+) ; annulée
+- [Les Foulées du Verval](https://dossardpei.re/course/foulees-verval/) : samedi 19 décembre 2026, Saint-Louis ; trail, 10 km ; complet
 - [The Pace of Mountain](https://dossardpei.re/course/pace/) : samedi 19 décembre 2026, Salazie ; trail, 71 km (3 900 m D+), 70 km (3 165 m D+), 37 km (1 900 m D+) ; inscriptions ouvertes jusqu’au 14 décembre
-- [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis-2026-12/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; complet
-- [Trophée des champions sur route – Finale](https://dossardpei.re/course/trophee-champions-route-finale-2026-12/) : samedi 19 décembre 2026, Sainte-Marie ; route, 15 km (115 m D+), 10 km (71 m D+), 5 km (36 m D+) ; inscriptions ouvertes jusqu’au 10 décembre
-- [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons-2026-12/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions ouvertes jusqu’au 16 décembre
-- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan-2026-12/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
+- [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; complet
+- [Trophée des champions sur route – Finale](https://dossardpei.re/course/trophee-champions-route-finale/) : samedi 19 décembre 2026, Sainte-Marie ; route, 15 km (115 m D+), 10 km (71 m D+), 5 km (36 m D+) ; inscriptions ouvertes jusqu’au 10 décembre
+- [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions ouvertes jusqu’au 16 décembre
+- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
 - [Trail Charrette](https://dossardpei.re/course/charrette/) : dimanche 20 décembre 2026, Saint-Paul ; trail, 22 km (850 m D+), 15 km (200 m D+) ; complet
-- [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail-2027-01/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
-- [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge-2027-01/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
-- [Relais du Volcan](https://dossardpei.re/course/relais-du-volcan-2027-01/) : dimanche 17 janvier 2027, Le Tampon ; relais, 2,5 km ; inscriptions ouvertes jusqu’au 10 janvier
-- [Foulées de la Côte Ouest](https://dossardpei.re/course/foulees-de-la-cote-ouest-2027-01/) : samedi 23 janvier 2027, Saint-Paul ; trail, 25 km (327 m D+), 12 km ; inscriptions ouvertes jusqu’au 17 janvier
-- [Trails du Volcan : Tangue et Transvolcano](https://dossardpei.re/course/championnat-trail-trans-volcano-2027-01/) : samedi 23 janvier 2027, Le Tampon ; trail, 67 km (1 850 m D+), 40 km (1 240 m D+), 22 km (800 m D+) ; complet
+- [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
+- [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
+- [Relais du Volcan](https://dossardpei.re/course/relais-du-volcan/) : dimanche 17 janvier 2027, Le Tampon ; relais, 2,5 km ; inscriptions ouvertes jusqu’au 10 janvier
+- [Foulées de la Côte Ouest](https://dossardpei.re/course/foulees-de-la-cote-ouest/) : samedi 23 janvier 2027, Saint-Paul ; trail, 25 km (327 m D+), 12 km ; inscriptions ouvertes jusqu’au 17 janvier
+- [Trails du Volcan : Tangue et Transvolcano](https://dossardpei.re/course/championnat-trail-trans-volcano/) : samedi 23 janvier 2027, Le Tampon ; trail, 67 km (1 850 m D+), 40 km (1 240 m D+), 22 km (800 m D+) ; complet
 - [Les Foulées du CFG](https://dossardpei.re/course/cfg/) : samedi 30 janvier 2027, Saint-Benoît ; route, 10 km ; inscriptions ouvertes jusqu’au 26 janvier
-- [VolcaroX](https://dossardpei.re/course/volcarox-2027-01/) : du samedi 30 au dimanche 31 janvier 2027, Le Tampon ; multisport, 8 km, 4 km ; inscriptions ouvertes
-- [Les Foulées des Berges de la Rivière du Mât Les Bas](https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas-2027-01/) : dimanche 31 janvier 2027, Saint-André ; route, 10 km ; inscriptions ouvertes jusqu’au 28 décembre
-- [Festi Trail de Saint-Leu](https://dossardpei.re/course/festi-trail-saint-leu-2027-02/) : dimanche 7 février 2027, Saint-Leu ; trail, 25 km (770 m D+) ; inscriptions ouvertes jusqu’au 31 janvier
-- [Trail de la Crête](https://dossardpei.re/course/trail-de-la-crete-2027-02/) : dimanche 7 février 2027, Saint-Joseph ; trail, 30 km (2 000 m D+), 12 km (600 m D+) ; inscriptions bientôt
-- [Hybrid Challenge](https://dossardpei.re/course/hybrid-challenge-2027-02/) : du vendredi 12 au dimanche 14 février 2027, Saint-Denis ; multisport ; inscriptions ouvertes jusqu’au 10 janvier
-- [Course des Amoureux](https://dossardpei.re/course/course-des-amoureux-2027-02/) : samedi 13 février 2027, Le Tampon ; route, 9 km ; inscriptions ouvertes jusqu’au 7 février
-- [Trail Sclérose en Plaques](https://dossardpei.re/course/trail-sclerose-en-plaques-2027-02/) : samedi 13 février 2027, Les Avirons ; trail, 23 km (1 200 m D+), 8 km ; inscriptions ouvertes jusqu’au 7 février
-- [Ensemb mon zézèr](https://dossardpei.re/course/ensemb-mon-zezer-2027-02/) : dimanche 14 février 2027, Saint-Benoît ; route, 13,5 km ; inscriptions ouvertes jusqu’au 15 janvier
-- [Les Foulées des Amoureux](https://dossardpei.re/course/foulees-des-amoureux-2027-02/) : dimanche 14 février 2027, Sainte-Suzanne ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 7 février
-- [TRI97.4](https://dossardpei.re/course/tri974-2027-02/) : dimanche 14 février 2027, Saint-Leu ; multisport, 102,6 km, 97,4 km ; inscriptions ouvertes
-- [Bois d'Olives Urban Trail](https://dossardpei.re/course/bois-d-olives-urban-trail-2027-02/) : samedi 20 février 2027, Saint-Pierre ; trail, 19 km (299 m D+), 10 km, 5 km (90 m D+) ; inscriptions ouvertes jusqu’au 14 février
-- [Trail des Anglais](https://dossardpei.re/course/trail-anglais-2027-02/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; complet
-- [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe-2027-03/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
-- [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh-2027-03/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
-- [La Trans'Réunion](https://dossardpei.re/course/trans-reunion-2027-03/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
-- [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge-2027-03/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
-- [Les foulées de Saint-André](https://dossardpei.re/course/foulees-saint-andre-2027-03/) : dimanche 28 mars 2027, Saint-André ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 21 mars
-- [Trail des Agriculteurs](https://dossardpei.re/course/trail-des-agriculteurs-2027-04/) : dimanche 4 avril 2027, Le Tampon ; trail, 24 km (660 m D+), 14 km (600 m D+), 10 km ; inscriptions ouvertes jusqu’au 21 mars
-- [Trail Griffe du Diable](https://dossardpei.re/course/trail-griffe-du-diable-2027-04/) : samedi 10 avril 2027, Sainte-Rose ; trail, 27 km (740 m D+), 16 km (360 m D+) ; inscriptions ouvertes jusqu’au 5 avril
-- [Trail des Ananas](https://dossardpei.re/course/trail-des-ananas-2027-04/) : dimanche 11 avril 2027, Saint-Denis ; trail, 21 km (1 100 m D+), 7,4 km ; complet
-- [La Boucle Infernale](https://dossardpei.re/course/la-boucle-infernale-2027-04/) : du samedi 24 au dimanche 25 avril 2027, Saint-Paul ; trail, 6 km ; inscriptions ouvertes
-- [Triathlon / Duathlon du Colosse](https://dossardpei.re/course/triathlon-colosse-2027-04/) : dimanche 25 avril 2027, Saint-André ; multisport, 55 km, 51,5 km, 12,9 km, 4,5 km ; inscriptions bientôt
-- [Ultra Trail des Géants (UTG)](https://dossardpei.re/course/ultra-trail-geants-2027-05/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 15 mars
-- [Trail de Minuit](https://dossardpei.re/course/trail-minuit-2027-05/) : samedi 15 mai 2027, La Possession ; trail, 60 km (3 300 m D+) ; inscriptions bientôt
-- [L'Austral](https://dossardpei.re/course/laustral-2027-06/) : dimanche 6 juin 2027, Saint-Joseph ; trail, 62 km (2 700 m D+), 13 km (300 m D+) ; inscriptions bientôt
-- [Trail Grand Bassin Mollaret](https://dossardpei.re/course/trail-grand-bassin-2027-06/) : samedi 19 juin 2027, Le Tampon ; trail, 22 km (1 170 m D+), 10 km (750 m D+) ; inscriptions bientôt
-- [Ultra Marathon des Cirques (UMC)](https://dossardpei.re/course/ultra-marathon-cirques-2027-06/) : samedi 19 juin 2027, Cilaos ; trail, 64 km (5 000 m D+) ; inscriptions bientôt
-- [Grand Trail de l'Ouest (GTO)](https://dossardpei.re/course/gto-2027-07/) : du vendredi 2 au dimanche 4 juillet 2027, Saint-Paul ; trail, 85 km (4 000 m D+), 50 km (1 900 m D+), 20 km (170 m D+) ; inscriptions ouvertes jusqu’au 25 juin
-- [Leu Oxygène Trail](https://dossardpei.re/course/leu-oxygene-trail-2027-07/) : du vendredi 30 au samedi 31 juillet 2027, Saint-Leu ; trail, 90 km (4 200 m D+), 55 km (3 100 m D+), 35 km (1 500 m D+), 10 km (500 m D+) ; inscriptions bientôt
-- [Trail Boucle Pic Adam](https://dossardpei.re/course/boucle-pic-adam-2027-08/) : samedi 7 août 2027, Saint-Denis ; trail, 25 km (1 100 m D+), 8 km ; inscriptions bientôt
-- [Les kms des photographes](https://dossardpei.re/course/les-kms-des-photographes-2027-08/) : dimanche 22 août 2027, Saint-Benoît ; trail, 22 km (415 m D+), 14 km, 12 km (135 m D+), 6 km ; inscriptions ouvertes jusqu’au 15 août
-- [Réunion Tri Tour](https://dossardpei.re/course/reunion-tri-tour-2027-09/) : samedi 25 septembre 2027, Saint-Leu ; multisport, 271,7 km, 267 km ; inscriptions ouvertes jusqu’au 23 septembre
-- [Grand Raid de La Réunion](https://dossardpei.re/course/grand-raid-2027-10/) : du jeudi 14 au dimanche 17 octobre 2027, Saint-Pierre ; trail, 180 km (10 200 m D+), 160 km (8 460 m D+), 106 km (6 200 m D+), 74 km (3 800 m D+) ; inscriptions bientôt
+- [VolcaroX](https://dossardpei.re/course/volcarox/) : du samedi 30 au dimanche 31 janvier 2027, Le Tampon ; multisport, 8 km, 4 km ; inscriptions ouvertes
+- [Les Foulées des Berges de la Rivière du Mât Les Bas](https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas/) : dimanche 31 janvier 2027, Saint-André ; route, 10 km ; inscriptions ouvertes jusqu’au 28 décembre
+- [Festi Trail de Saint-Leu](https://dossardpei.re/course/festi-trail-saint-leu/) : dimanche 7 février 2027, Saint-Leu ; trail, 25 km (770 m D+) ; inscriptions ouvertes jusqu’au 31 janvier
+- [Trail de la Crête](https://dossardpei.re/course/trail-de-la-crete/) : dimanche 7 février 2027, Saint-Joseph ; trail, 30 km (2 000 m D+), 12 km (600 m D+) ; inscriptions bientôt
+- [Hybrid Challenge](https://dossardpei.re/course/hybrid-challenge/) : du vendredi 12 au dimanche 14 février 2027, Saint-Denis ; multisport ; inscriptions ouvertes jusqu’au 10 janvier
+- [Course des Amoureux](https://dossardpei.re/course/course-des-amoureux/) : samedi 13 février 2027, Le Tampon ; route, 9 km ; inscriptions ouvertes jusqu’au 7 février
+- [Trail Sclérose en Plaques](https://dossardpei.re/course/trail-sclerose-en-plaques/) : samedi 13 février 2027, Les Avirons ; trail, 23 km (1 200 m D+), 8 km ; inscriptions ouvertes jusqu’au 7 février
+- [Ensemb mon zézèr](https://dossardpei.re/course/ensemb-mon-zezer/) : dimanche 14 février 2027, Saint-Benoît ; route, 13,5 km ; inscriptions ouvertes jusqu’au 15 janvier
+- [Les Foulées des Amoureux](https://dossardpei.re/course/foulees-des-amoureux/) : dimanche 14 février 2027, Sainte-Suzanne ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 7 février
+- [TRI97.4](https://dossardpei.re/course/tri974/) : dimanche 14 février 2027, Saint-Leu ; multisport, 102,6 km, 97,4 km ; inscriptions ouvertes
+- [Bois d'Olives Urban Trail](https://dossardpei.re/course/bois-d-olives-urban-trail/) : samedi 20 février 2027, Saint-Pierre ; trail, 19 km (299 m D+), 10 km, 5 km (90 m D+) ; inscriptions ouvertes jusqu’au 14 février
+- [Trail des Anglais](https://dossardpei.re/course/trail-anglais/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; complet
+- [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
+- [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
+- [La Trans'Réunion](https://dossardpei.re/course/trans-reunion/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
+- [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
+- [Les foulées de Saint-André](https://dossardpei.re/course/foulees-saint-andre/) : dimanche 28 mars 2027, Saint-André ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 21 mars
+- [Trail des Agriculteurs](https://dossardpei.re/course/trail-des-agriculteurs/) : dimanche 4 avril 2027, Le Tampon ; trail, 24 km (660 m D+), 14 km (600 m D+), 10 km ; inscriptions ouvertes jusqu’au 21 mars
+- [Trail Griffe du Diable](https://dossardpei.re/course/trail-griffe-du-diable/) : samedi 10 avril 2027, Sainte-Rose ; trail, 27 km (740 m D+), 16 km (360 m D+) ; inscriptions ouvertes jusqu’au 5 avril
+- [Trail des Ananas](https://dossardpei.re/course/trail-des-ananas/) : dimanche 11 avril 2027, Saint-Denis ; trail, 21 km (1 100 m D+), 7,4 km ; complet
+- [La Boucle Infernale](https://dossardpei.re/course/la-boucle-infernale/) : du samedi 24 au dimanche 25 avril 2027, Saint-Paul ; trail, 6 km ; inscriptions ouvertes
+- [Triathlon / Duathlon du Colosse](https://dossardpei.re/course/triathlon-colosse/) : dimanche 25 avril 2027, Saint-André ; multisport, 55 km, 51,5 km, 12,9 km, 4,5 km ; inscriptions bientôt
+- [Ultra Trail des Géants (UTG)](https://dossardpei.re/course/ultra-trail-geants/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 15 mars
+- [Trail de Minuit](https://dossardpei.re/course/trail-minuit/) : samedi 15 mai 2027, La Possession ; trail, 60 km (3 300 m D+) ; inscriptions bientôt
+- [L'Austral](https://dossardpei.re/course/laustral/) : dimanche 6 juin 2027, Saint-Joseph ; trail, 62 km (2 700 m D+), 13 km (300 m D+) ; inscriptions bientôt
+- [Trail Grand Bassin Mollaret](https://dossardpei.re/course/trail-grand-bassin/) : samedi 19 juin 2027, Le Tampon ; trail, 22 km (1 170 m D+), 10 km (750 m D+) ; inscriptions bientôt
+- [Ultra Marathon des Cirques (UMC)](https://dossardpei.re/course/ultra-marathon-cirques/) : samedi 19 juin 2027, Cilaos ; trail, 64 km (5 000 m D+) ; inscriptions bientôt
+- [Grand Trail de l'Ouest (GTO)](https://dossardpei.re/course/gto/) : du vendredi 2 au dimanche 4 juillet 2027, Saint-Paul ; trail, 85 km (4 000 m D+), 50 km (1 900 m D+), 20 km (170 m D+) ; inscriptions ouvertes jusqu’au 25 juin
+- [Leu Oxygène Trail](https://dossardpei.re/course/leu-oxygene-trail/) : du vendredi 30 au samedi 31 juillet 2027, Saint-Leu ; trail, 90 km (4 200 m D+), 55 km (3 100 m D+), 35 km (1 500 m D+), 10 km (500 m D+) ; inscriptions bientôt
+- [Trail Boucle Pic Adam](https://dossardpei.re/course/boucle-pic-adam/) : samedi 7 août 2027, Saint-Denis ; trail, 25 km (1 100 m D+), 8 km ; inscriptions bientôt
+- [Les kms des photographes](https://dossardpei.re/course/les-kms-des-photographes/) : dimanche 22 août 2027, Saint-Benoît ; trail, 22 km (415 m D+), 14 km, 12 km (135 m D+), 6 km ; inscriptions ouvertes jusqu’au 15 août
+- [Réunion Tri Tour](https://dossardpei.re/course/reunion-tri-tour/) : samedi 25 septembre 2027, Saint-Leu ; multisport, 271,7 km, 267 km ; inscriptions ouvertes jusqu’au 23 septembre
+- [Grand Raid de La Réunion](https://dossardpei.re/course/grand-raid/) : du jeudi 14 au dimanche 17 octobre 2027, Saint-Pierre ; trail, 180 km (10 200 m D+), 160 km (8 460 m D+), 106 km (6 200 m D+), 74 km (3 800 m D+) ; inscriptions bientôt
 
 ## Clubs
 

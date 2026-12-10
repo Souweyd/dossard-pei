@@ -12,14 +12,14 @@ DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270510
 LOCATION:Stade de Basse-Vallée (arrivée La Redoute\, Saint-Denis)\, Sain
  t-Philippe\, La Réunion
-URL:https://dossardpei.re/course/ultra-trail-geants-2027-05/
+URL:https://dossardpei.re/course/ultra-trail-geants/
 DESCRIPTION:Formats :\n- Ultra Terrestre : 06h00\n- Ultra Trail des Géant
  s : 12h00\n- Ultra Trail des Géants relais : 12h00\n- Speed'Goat solo : 
  14h00\n- Speed'Goat duo : 14h00\n- Mega Trail de l'Ouest : 05h00\n- Mega 
  Trail de l'Ouest relais : 05h00\n- Trail des Pétrels : 07h00\n- Trail du
   Colorado : 07h00\n\nFiche : https://dossardpei.re/course/ultra-trail-gea
- nts-2027-05/\nInscription : https://utoi-inscriptions.com/evenements/ultr
- a-trail-des-geants?annee=2027
+ nts/\nInscription : https://utoi-inscriptions.com/evenements/ultra-trail-
+ des-geants?annee=2027
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
@@ -36,8 +36,7 @@ URL:https://utoi-inscriptions.com/evenements/ultra-trail-des-geants?annee=
  2027
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://utoi-inscriptions.com/evenements/ultra-trail-des-geants?
- annee=2027\nFiche : https://dossardpei.re/course/ultra-trail-geants-2027-
- 05/
+ annee=2027\nFiche : https://dossardpei.re/course/ultra-trail-geants/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

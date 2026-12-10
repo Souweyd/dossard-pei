@@ -12,11 +12,11 @@ DTSTART:20270213T030000Z
 DURATION:PT5H
 LOCATION:Plateau couvert Joseph Lacaille\, Le Tévelave\, Les Avirons\, La
   Réunion
-URL:https://dossardpei.re/course/trail-sclerose-en-plaques-2027-02/
+URL:https://dossardpei.re/course/trail-sclerose-en-plaques/
 DESCRIPTION:Formats :\n- Trail Sclérose en Plaques : 07h00\n- Rando 8 km 
  : 07h30\n\nFiche : https://dossardpei.re/course/trail-sclerose-en-plaques
- -2027-02/\nInscription : https://chronometrage.com/events/trailscleroseen
- plaques-2
+ /\nInscription : https://chronometrage.com/events/trailscleroseenplaques-
+ 2
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -32,7 +32,7 @@ DTEND;VALUE=DATE:20270208
 URL:https://chronometrage.com/events/trailscleroseenplaques-2
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://chronometrage.com/events/trailscleroseenplaques-2\nFiche
-  : https://dossardpei.re/course/trail-sclerose-en-plaques-2027-02/
+  : https://dossardpei.re/course/trail-sclerose-en-plaques/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

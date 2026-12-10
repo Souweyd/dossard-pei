@@ -12,10 +12,10 @@ DTSTART:20270213T033000Z
 DURATION:PT5H
 LOCATION:Belvédère de Bois-Court (Plaine des Cafres)\, Le Tampon\, La R
  éunion
-URL:https://dossardpei.re/course/course-des-amoureux-2027-02/
+URL:https://dossardpei.re/course/course-des-amoureux/
 DESCRIPTION:Formats :\n- Course des Amoureux (duo) : 07h30\n\nFiche : http
- s://dossardpei.re/course/course-des-amoureux-2027-02/\nInscription : http
- s://www.sportpro.re/courses/02213-course-des-amoureux/
+ s://dossardpei.re/course/course-des-amoureux/\nInscription : https://www.
+ sportpro.re/courses/02213-course-des-amoureux/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -31,7 +31,7 @@ DTEND;VALUE=DATE:20270208
 URL:https://www.sportpro.re/courses/02213-course-des-amoureux/
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02213-course-des-amoureux/\nFich
- e : https://dossardpei.re/course/course-des-amoureux-2027-02/
+ e : https://dossardpei.re/course/course-des-amoureux/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

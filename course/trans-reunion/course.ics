@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:La Trans'Réunion
+BEGIN:VEVENT
+UID:trans-reunion-2027-03-course@dossardpei.re
+DTSTAMP:20270316T000000Z
+SUMMARY:La Trans'Réunion
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270321
+LOCATION:Stade de Basse-Vallée (arrivée stade de la Redoute\, Saint-Deni
+ s)\, Saint-Philippe\, La Réunion
+URL:https://dossardpei.re/course/trans-reunion/
+DESCRIPTION:Formats :\n- Course par étapes (5 étapes)\n- Trek (5 étapes
+ )\n\nFiche : https://dossardpei.re/course/trans-reunion/\nInscription : h
+ ttps://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-
+ 15-au-22-mars-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:La Trans'Réunion dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trans-reunion-2027-03-cloture@dossardpei.re
+DTSTAMP:20270316T000000Z
+SUMMARY:Clôture des inscriptions : La Trans'Réunion
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+URL:https://travelconceptsport.com/produit/la-trans-reunion-course-par-eta
+ pes-15-au-22-mars-2027/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://travelconceptsport.com/produit/la-trans-reunion-course-p
+ ar-etapes-15-au-22-mars-2027/\nFiche : https://dossardpei.re/course/trans
+ -reunion/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions La Trans'Réunion : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -12,12 +12,12 @@ DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270215
 LOCATION:Stade de l'Est (Jean Ivoula)\, Sainte-Clotilde\, Saint-Denis\, La
   Réunion
-URL:https://dossardpei.re/course/hybrid-challenge-2027-02/
+URL:https://dossardpei.re/course/hybrid-challenge/
 DESCRIPTION:Formats :\n- Solo 1000 (femme / homme)\n- Solo 500 (femme / ho
  mme)\n- Duo femmes 1000\n- Duo femmes 500\n- Team Fun (4 personnes)\n- Du
  o hommes 1000\n- Duo hommes 500\n- Duo mixte 1000\n- Duo mixte 500\n\nFic
- he : https://dossardpei.re/course/hybrid-challenge-2027-02/\nInscription 
- : https://competitioncorner.net/events/22662/details
+ he : https://dossardpei.re/course/hybrid-challenge/\nInscription : https:
+ //competitioncorner.net/events/22662/details
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
@@ -33,7 +33,7 @@ DTEND;VALUE=DATE:20270111
 URL:https://competitioncorner.net/events/22662/details
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://competitioncorner.net/events/22662/details\nFiche : http
- s://dossardpei.re/course/hybrid-challenge-2027-02/
+ s://dossardpei.re/course/hybrid-challenge/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

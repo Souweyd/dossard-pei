@@ -11,10 +11,10 @@ SUMMARY:Festi Trail de Saint-Leu
 DTSTART:20270207T020000Z
 DURATION:PT5H
 LOCATION:Mairie de Saint-Leu\, Saint-Leu\, La Réunion
-URL:https://dossardpei.re/course/festi-trail-saint-leu-2027-02/
+URL:https://dossardpei.re/course/festi-trail-saint-leu/
 DESCRIPTION:Formats :\n- Festi Trail de Saint-Leu : 06h00\n\nFiche : https
- ://dossardpei.re/course/festi-trail-saint-leu-2027-02/\nInscription : htt
- ps://www.sportpro.re/courses/02191-festi-trail-de-saint-leu/
+ ://dossardpei.re/course/festi-trail-saint-leu/\nInscription : https://www
+ .sportpro.re/courses/02191-festi-trail-de-saint-leu/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
@@ -30,7 +30,7 @@ DTEND;VALUE=DATE:20270201
 URL:https://www.sportpro.re/courses/02191-festi-trail-de-saint-leu/
 DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
  iption : https://www.sportpro.re/courses/02191-festi-trail-de-saint-leu/\
- nFiche : https://dossardpei.re/course/festi-trail-saint-leu-2027-02/
+ nFiche : https://dossardpei.re/course/festi-trail-saint-leu/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT6H

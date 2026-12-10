@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Les foulées de Saint-André
+BEGIN:VEVENT
+UID:foulees-saint-andre-2027-03-course@dossardpei.re
+DTSTAMP:20270328T000000Z
+SUMMARY:Les foulées de Saint-André
+DTSTART:20270328T024500Z
+DURATION:PT5H
+LOCATION:Stade Sarda Garriga\, Saint-André\, La Réunion
+URL:https://dossardpei.re/course/foulees-saint-andre/
+DESCRIPTION:Formats :\n- 10km de Saint-André : 07h00\n- 5km de Saint-Andr
+ é : 06h45\n\nFiche : https://dossardpei.re/course/foulees-saint-andre/\n
+ Inscription : https://www.sportpro.re/courses/02211-les-foulees-de-saint-
+ andre/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Les foulées de Saint-André dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:foulees-saint-andre-2027-03-cloture@dossardpei.re
+DTSTAMP:20270328T000000Z
+SUMMARY:Clôture des inscriptions : Les foulées de Saint-André
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+URL:https://www.sportpro.re/courses/02211-les-foulees-de-saint-andre/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02211-les-foulees-de-saint-andre
+ /\nFiche : https://dossardpei.re/course/foulees-saint-andre/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Les foulées de Saint-André : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

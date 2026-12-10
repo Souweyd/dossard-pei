@@ -12,13 +12,13 @@ DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 LOCATION:Gymnase Jean Max Fontaine\, 23e km\, Plaine-des-Cafres\, Le Tampo
  n\, La Réunion
-URL:https://dossardpei.re/course/volcarox-2027-01/
+URL:https://dossardpei.re/course/volcarox/
 DESCRIPTION:Formats :\n- Duo Family (parent + enfant 7-14 ans)\n- Indiv Sc
  aled (femme / homme)\n- Duo Scaled (femme / homme / mixte)\n- Indiv Open 
  (femme / homme)\n- Duo Open (femme / homme / mixte)\n- Team Fun (4 person
- nes)\n\nFiche : https://dossardpei.re/course/volcarox-2027-01/\nInscripti
- on : https://www.helloasso.com/associations/walkyrie-sports-events/evenem
- ents/volcarox-2
+ nes)\n\nFiche : https://dossardpei.re/course/volcarox/\nInscription : htt
+ ps://www.helloasso.com/associations/walkyrie-sports-events/evenements/vol
+ carox-2
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H

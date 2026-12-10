@@ -12,11 +12,11 @@ DTSTART:20270619T030000Z
 DURATION:PT5H
 LOCATION:Belvédère de Grand Bassin\, Bois Court\, Le Tampon\, La Réunio
  n
-URL:https://dossardpei.re/course/trail-grand-bassin-2027-06/
+URL:https://dossardpei.re/course/trail-grand-bassin/
 DESCRIPTION:Formats :\n- Trail du Grand-Bassin/Mollaret : 07h00\n- Foulée
  s du Grand-Bassin : 07h30\n\nFiche : https://dossardpei.re/course/trail-g
- rand-bassin-2027-06/\nInscription : https://www.aajm.re/courses/trail-gra
- nd-bassin/
+ rand-bassin/\nInscription : https://www.aajm.re/courses/trail-grand-bassi
+ n/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
