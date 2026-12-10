@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin · Dossard Péi</title>
+<title>Admin, Dossard Péi</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -183,6 +183,33 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .dlg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg>div{background:var(--card);border-radius:16px;max-width:520px;width:100%;padding:16px 18px;max-height:85vh;overflow:auto}
 .dlg ul{margin:8px 0;padding-left:20px;font-size:14px}.dlg .bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+
+/* 10/12/2026 : mêmes codes que le site (barre du bas en capsule « liquid glass », icônes seules et remplies quand actives,
+   recherche en pilule avec loupe, cartes à ombre douce, en-tête vitré) */
+.search{border-radius:999px !important;padding-left:40px !important;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px 50%/18px no-repeat !important;border:0 !important;box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(0,0,0,.05)}
+.search:focus{outline:none;box-shadow:0 0 0 2px var(--ink)}
+.row{border:0 !important;box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(0,0,0,.05);transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+.row img,.row .ph{border-radius:10px}
+@media(hover:none){.row:active{transform:scale(.98)}}
+.top{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:rgba(17,28,48,.7);border-bottom-color:rgba(255,255,255,.08)}}
+:root[data-theme="dark"] .top{background:rgba(17,28,48,.7);border-bottom-color:rgba(255,255,255,.08)}
+@media(max-width:999px){
+  .tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;gap:2px;padding:5px;border-radius:30px;
+    background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(22px) saturate(200%) brightness(1.06);backdrop-filter:blur(22px) saturate(200%) brightness(1.06);
+    border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 18px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);color:#14181a}
+  .tabs button{min-height:46px;justify-content:center;padding:4px 2px;border-radius:24px;font-size:0;color:inherit;opacity:.72;max-width:none}
+  .tabs button svg,.tabs button[aria-selected=true] svg,.tabs .more.on svg{width:24px;height:24px;padding:0;background:none;stroke-width:2}
+  .tabs button[aria-selected=true],.tabs .more.on{opacity:1;color:var(--teal);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 8px rgba(0,0,0,.08)}
+  .tabs button[aria-selected=true] svg,.tabs .more.on svg{fill:color-mix(in srgb,currentColor 22%,transparent);stroke-width:2.2}
+  .tabs button .bd{top:4px;left:calc(50% + 4px);font-size:10px}
+  .tmenu{bottom:calc(76px + env(safe-area-inset-bottom));border-radius:20px}
+  body main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  @media (hover:none){.tabs button:active{transform:scale(.94)}}
+}
+@media(max-width:999px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs{background:rgba(28,32,40,.32);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 18px rgba(255,255,255,.05),0 8px 28px rgba(0,0,0,.4);color:#f4f1ec}
+  :root:not([data-theme="light"]) .tabs button[aria-selected=true],:root:not([data-theme="light"]) .tabs .more.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}}
+@media (prefers-reduced-transparency:reduce){.tabs,.top{background:var(--card) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
 </style>
 </head>
 <body>
@@ -324,7 +351,7 @@ function rowRace(r) {
   const ov = ovOf(r.id), n = ov.fields.length;
   const b = [r.annule ? `<span class="bd a">Annulée</span>` : r.hidden ? `<span class="bd h">Masquée</span>` : "", r.complet ? `<span class="bd c">Complet</span>` : "", r.manual ? `<span class="bd l">À la main</span>` : n ? `<span class="bd l" title="${esc(ov.fields.map(lab).join(", "))}">🔒 ${n}</span>` : "", (r.fin || r.date) < TODAY ? `<span class="bd h">Passée</span>` : ""].join("");
   const img = r.poster_xs || r.poster;
-  return `<button class="row" data-id="${esc(r.id)}">${img ? `<img src="/${esc(img)}" alt="" loading="lazy">` : `<span class="ph"></span>`}<span class="t"><span class="n">${esc(r.nom)}${b}</span><span class="m">${fd(r.date)}${r.fin && r.fin !== r.date ? " → " + fd(r.fin) : ""} · ${esc(r.commune)}${r.org ? " · " + esc(r.org) : ""}</span></span></button>`;
+  return `<button class="row" data-id="${esc(r.id)}">${img ? `<img src="/${esc(img)}" alt="" loading="lazy">` : `<span class="ph"></span>`}<span class="t"><span class="n">${esc(r.nom)}${b}</span><span class="m">${fd(r.date)}${r.fin && r.fin !== r.date ? " → " + fd(r.fin) : ""}, ${esc(r.commune)}${r.org ? ", " + esc(r.org) : ""}</span></span></button>`;
 }
 
 /* ---------- éditeur de course ---------- */
@@ -462,7 +489,7 @@ function epField(i, k, label, type = "text", attrs = "") { const e = ED.d.epreuv
 function drawEps() {
   const d = ED.d, box = $("#eps");
   box.innerHTML = (d.epreuves || []).map((e, i) => `<div class="ep" data-i="${i}">
-    <div class="eh"><b>${esc(e.nom || "Nouvelle épreuve")}${e.km ? ` · ${String(e.km).replace(".", ",")} km` : ""}</b>
+    <div class="eh"><b>${esc(e.nom || "Nouvelle épreuve")}${e.km ? `, ${String(e.km).replace(".", ",")} km` : ""}</b>
       <button class="btn s" data-mv="-1" ${i ? "" : "disabled"} title="Monter">↑</button><button class="btn s" data-mv="1" ${i < d.epreuves.length - 1 ? "" : "disabled"} title="Descendre">↓</button><button class="btn s d" data-rm title="Supprimer">✕</button></div>
     <div class="grid">
       <div class="f" style="grid-column:span 2">${'<label>Nom</label>'}<input data-e="${i}" data-ek="nom" value="${esc(e.nom)}"></div>
@@ -479,7 +506,7 @@ function drawEps() {
   box.oninput = box.onchange = ev => {
     const t = ev.target, i = t.dataset.e; if (i == null) return; const e = d.epreuves[+i];
     if (t.dataset.eb) { if (t.checked) e[t.dataset.eb] = true; else if (t.dataset.eb in e) e[t.dataset.eb] = false; }
-    else { const k = t.dataset.ek; let v = t.value; if (k === "km" || k === "dp") { v = v.replace(",", ".").trim(); v = v === "" ? null : +v; if (v !== null && !isFinite(v)) return; } if (v === "" || v === null) delete e[k]; else e[k] = v; if (k === "nom" || k === "km") { const b = t.closest(".ep").querySelector(".eh b"); b.textContent = (e.nom || "Nouvelle épreuve") + (e.km ? ` · ${String(e.km).replace(".", ",")} km` : ""); } }
+    else { const k = t.dataset.ek; let v = t.value; if (k === "km" || k === "dp") { v = v.replace(",", ".").trim(); v = v === "" ? null : +v; if (v !== null && !isFinite(v)) return; } if (v === "" || v === null) delete e[k]; else e[k] = v; if (k === "nom" || k === "km") { const b = t.closest(".ep").querySelector(".eh b"); b.textContent = (e.nom || "Nouvelle épreuve") + (e.km ? `, ${String(e.km).replace(".", ",")} km` : ""); } }
     refreshChg();
   };
   box.onclick = ev => {
@@ -601,7 +628,7 @@ async function viewMessages() {
   v.innerHTML = `<h2>Messages</h2>
   <div class="note">Les messages envoyés depuis le site (contact, corrections, clubs). Ils s'effacent tout seuls un an après leur envoi.</div>
   <div class="chips">${[["nouveau", "À traiter"], ["traite", "Traités"], ["tous", "Tous"]].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${MF === k}">${l} <span style="opacity:.7">${MSGS.filter(t[k]).length}</span></button>`).join("")}<button class="chip" id="mref">↻ Actualiser</button></div>
-  <div class="list">${list.map(m => `<button class="row" data-id="${esc(m.id)}"><span class="ph" style="display:flex;align-items:center;justify-content:center;font-size:20px;background:${m.etat === "traite" ? "var(--chip)" : "var(--soft)"}">${m.type === "contact" ? "✉️" : "🏃"}</span><span class="t"><span class="n">${m.etat !== "traite" ? `<span class="bd a" style="margin:0 6px 0 0">Nouveau</span>` : ""}${esc(m.t || MTYPE[m.type] || "Message")}</span><span class="m">${when(m.at)} · ${esc(MTYPE[m.type] || m.type)}${m.c ? " · " + esc(m.c) : ""}</span><span class="m" style="color:var(--mut)">${esc(m.x || "")}</span></span></button>`).join("") || `<div class="empty">${MF === "nouveau" ? "Aucun message à traiter 👍" : "Aucun message"}</div>`}</div>`;
+  <div class="list">${list.map(m => `<button class="row" data-id="${esc(m.id)}"><span class="ph" style="display:flex;align-items:center;justify-content:center;font-size:20px;background:${m.etat === "traite" ? "var(--chip)" : "var(--soft)"}">${m.type === "contact" ? "✉️" : "🏃"}</span><span class="t"><span class="n">${m.etat !== "traite" ? `<span class="bd a" style="margin:0 6px 0 0">Nouveau</span>` : ""}${esc(m.t || MTYPE[m.type] || "Message")}</span><span class="m">${when(m.at)}, ${esc(MTYPE[m.type] || m.type)}${m.c ? ", " + esc(m.c) : ""}</span><span class="m" style="color:var(--mut)">${esc(m.x || "")}</span></span></button>`).join("") || `<div class="empty">${MF === "nouveau" ? "Aucun message à traiter 👍" : "Aucun message"}</div>`}</div>`;
   $$(".chip[data-f]", v).forEach(c => c.onclick = () => { MF = c.dataset.f; viewMessages(); });
   $("#mref").onclick = () => { MSGS = null; viewMessages(); };
   $$(".row[data-id]", v).forEach(r => r.onclick = () => openMsg(r.dataset.id));
@@ -613,13 +640,13 @@ async function openMsg(id) {
   const ch = Object.entries(m.champs || {}).filter(([k]) => k !== "Champs modifiés").sort((a, b) => mod.includes(b[0]) - mod.includes(a[0]));
   const subj = "Re : " + (m.sujet || m.objet || "ton message sur Dossard Péi");
   const quote = `\n\n—\nTon message du ${when(m.at)} :\n> ` + (m.message || ch.map(([k, x]) => `${k} : ${x}`).join("\n")).replace(/\n/g, "\n> ");
-  const r = await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${when(m.at)} · ${esc(MTYPE[m.type] || m.type)}</div>
+  const r = await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${when(m.at)}, ${esc(MTYPE[m.type] || m.type)}</div>
     <h3 style="margin:4px 0 8px;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px">${esc(m.sujet || m.objet || "Message")}</h3>
-    ${m.course || m.club ? `<p style="margin:0 0 8px"><b>${esc(m.course || m.club)}</b>${m.page ? ` · <a href="${esc(m.page)}" target="_blank" rel="noopener">voir ↗</a>` : ""}</p>` : ""}
+    ${m.course || m.club ? `<p style="margin:0 0 8px"><b>${esc(m.course || m.club)}</b>${m.page ? `, <a href="${esc(m.page)}" target="_blank" rel="noopener">voir ↗</a>` : ""}</p>` : ""}
     ${m.message ? `<div style="white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14.5px">${esc(m.message)}</div>` : ""}
     ${m.logo ? `<div style="display:flex;align-items:center;gap:12px;margin-top:8px"><img src="/admin/api/messages/${encodeURIComponent(id)}/logo" alt="Logo envoyé par le club" style="max-width:140px;max-height:140px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px"><a href="/admin/api/messages/${encodeURIComponent(id)}/logo" download="logo-${esc((m.club || "club").toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">Télécharger le logo</a></div>` : ""}
     ${ch.length ? `<table class="t" style="margin-top:8px">${ch.map(([k, x]) => `<tr${mod.includes(k) ? ' style="background:var(--soft)"' : ""}><th style="width:38%">${esc(k)}${mod.includes(k) ? `<br><span class="bd l" style="margin:2px 0 0">modifié</span>` : ""}</th><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x)}</td></tr>`).join("")}</table>${mod.length ? `<p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0">Infos changées par l'expéditeur : en premier, sur fond vert.</p>` : ""}` : ""}
-    <p style="font-size:13.5px;margin:10px 0 0">De : ${esc(m.nom || "–")} · ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : "pas d'e-mail"}</p>`,
+    <p style="font-size:13.5px;margin:10px 0 0">De : ${esc(m.nom || "–")}, ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : "pas d'e-mail"}</p>`,
     [{ label: "Supprimer", v: "del", cls: "d" }, ...(target ? [{ label: target[1] === "course" ? "Ouvrir la course" : "Ouvrir le club", v: "fiche" }] : []), ...(m.email ? [{ label: "Répondre", v: "rep" }] : []), { label: m.etat === "traite" ? "Remettre à traiter" : "Marquer traité", v: "etat", cls: "p" }]);
   if (!r) return;
   try {
@@ -652,7 +679,7 @@ function viewClubs() {
     const p = c.logo && sp && sp.pos[c.logo], k = 44 / sp.tile;
     const logo = p ? `<span class="ph" style="background:url(/clubs/logos.webp) -${p[0] * k}px -${p[1] * k}px/${sp.w * k}px ${sp.h * k}px;background-color:#fff"></span>` : `<span class="ph"></span>`;
     const miss = ["tel", "mail", "site", "adresse", "entrainement"].filter(k => !c[k]).length;
-    return `<button class="row" data-id="${esc(c.id)}">${logo}<span class="t"><span class="n">${esc(c.nom)}${c.ffa ? `<span class="bd">FFA</span>` : ""}${miss >= 4 ? `<span class="bd h">peu d'infos</span>` : ""}</span><span class="m">${esc(c.commune)} · ${esc(c.secteur)} · ${esc(c.type)}</span></span></button>`;
+    return `<button class="row" data-id="${esc(c.id)}">${logo}<span class="t"><span class="n">${esc(c.nom)}${c.ffa ? `<span class="bd">FFA</span>` : ""}${miss >= 4 ? `<span class="bd h">peu d'infos</span>` : ""}</span><span class="m">${esc(c.commune)}, ${esc(c.secteur)}, ${esc(c.type)}</span></span></button>`;
   }).join("") || `<div class="empty">Aucun club</div>`}</div>`;
   $("#kq").addEventListener("input", e => { KQ = e.target.value; const p = e.target.selectionStart; viewClubs(); const i = $("#kq"); i.focus(); i.setSelectionRange(p, p); });
   $("#addc").onclick = () => editClub(null);
@@ -751,10 +778,10 @@ function viewSaison() {
   const S = F["saison2027.json"].obj, v = $("#view"), q = slug(SQ);
   const ev = S.evenements.map((e, i) => ({ e, i })).filter(({ e }) => !q || slug(`${e.nom} ${e.club} ${e.nature}`).includes(q)).sort((a, b) => a.e.date.localeCompare(b.e.date));
   const ids = races().map(r => r.id);
-  v.innerHTML = `<h2>Saison 2027 <span style="color:var(--mut);font-weight:500;font-size:15px">${S.evenements.length} dates · mis à jour le ${fd(S.maj)}</span></h2>
+  v.innerHTML = `<h2>Saison 2027 <span style="color:var(--mut);font-weight:500;font-size:15px">${S.evenements.length} dates, mis à jour le ${fd(S.maj)}</span></h2>
   <div class="note">Calendrier provisoire affiché replié par mois dans la Liste. Une date reliée à une course du site (« fiche ») renvoie vers sa fiche.</div>
   <div class="bar"><input class="search" id="sq" type="search" placeholder="Chercher…" value="${esc(SQ)}"><button class="btn p" id="adds">+ Ajouter une date</button></div>
-  <div class="list">${ev.map(({ e, i }) => `<button class="row" data-i="${i}"><span class="ph" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--teal);background:var(--soft)">${e.date.slice(8)}/${e.date.slice(5, 7)}</span><span class="t"><span class="n">${esc(e.nom)}${e.champ ? `<span class="bd c">Championnat</span>` : ""}${e.id ? `<span class="bd ok">fiche</span>` : ""}</span><span class="m">${esc(e.nature || "")} · ${esc(e.club || "")}</span></span></button>`).join("")}</div>`;
+  <div class="list">${ev.map(({ e, i }) => `<button class="row" data-i="${i}"><span class="ph" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--teal);background:var(--soft)">${e.date.slice(8)}/${e.date.slice(5, 7)}</span><span class="t"><span class="n">${esc(e.nom)}${e.champ ? `<span class="bd c">Championnat</span>` : ""}${e.id ? `<span class="bd ok">fiche</span>` : ""}</span><span class="m">${esc(e.nature || "")}, ${esc(e.club || "")}</span></span></button>`).join("")}</div>`;
   $("#sq").addEventListener("input", e => { SQ = e.target.value; const p = e.target.selectionStart; viewSaison(); const i = $("#sq"); i.focus(); i.setSelectionRange(p, p); });
   const edit = async i => {
     const e = i == null ? { nom: "", nature: "Trail", club: "", date: "2027-01-01" } : clone(S.evenements[i]);
@@ -767,7 +794,7 @@ function viewSaison() {
         <div class="f"><label>Nature</label><input id="s-nat" list="dlnat" value="${esc(e.nature || "")}"><datalist id="dlnat">${nat.map(n => `<option value="${n}">`).join("")}</datalist></div>
         <div class="f"><label>Club / organisateur</label><input id="s-club" value="${esc(e.club || "")}"></div>
         <div class="f w"><label>Info</label><input id="s-info" value="${esc(e.info || "")}"></div>
-        <div class="f w"><label>Fiche sur le site (si la course y est déjà)</label><select id="s-id"><option value="">Aucune</option>${races().slice().sort((a, b) => a.date.localeCompare(b.date)).map(r => `<option value="${esc(r.id)}" ${r.id === e.id ? "selected" : ""}>${fd(r.date)} · ${esc(r.nom)}</option>`).join("")}${e.id && !ids.includes(e.id) ? `<option selected value="${esc(e.id)}">${esc(e.id)}</option>` : ""}</select></div>
+        <div class="f w"><label>Fiche sur le site (si la course y est déjà)</label><select id="s-id"><option value="">Aucune</option>${races().slice().sort((a, b) => a.date.localeCompare(b.date)).map(r => `<option value="${esc(r.id)}" ${r.id === e.id ? "selected" : ""}>${fd(r.date)}, ${esc(r.nom)}</option>`).join("")}${e.id && !ids.includes(e.id) ? `<option selected value="${esc(e.id)}">${esc(e.id)}</option>` : ""}</select></div>
         <div class="f w"><label class="ck"><input type="checkbox" id="s-ch" ${e.champ ? "checked" : ""}>Championnat</label></div>
       </div>`, [...(i != null ? [{ label: "Supprimer", v: "del", cls: "d" }] : []), { label: "Annuler", v: null }, { label: "Enregistrer", v: "ok", cls: "p" }].map(b => {
       if (b.v !== "ok") return b;
@@ -831,7 +858,7 @@ function period() {
   if (from > to) [from, to] = [to, from];
   if (to > t) to = t;
   const n = nDays(from, to);
-  return { from, to, n, single: n === 1, label: n === 1 ? fdl(from) + (from === t ? " (aujourd'hui, jusqu'à maintenant)" : "") : `du ${fd(from)} au ${fd(to)} · ${n} jours` };
+  return { from, to, n, single: n === 1, label: n === 1 ? fdl(from) + (from === t ? " (aujourd'hui, jusqu'à maintenant)" : "") : `du ${fd(from)} au ${fd(to)}, ${n} jours` };
 }
 const prevPeriod = P => ({ from: addD(P.from, -P.n), to: addD(P.from, -1), n: P.n });
 // heures exactes : minuit à La Réunion -> minuit du lendemain (ou maintenant pour aujourd'hui)
@@ -855,8 +882,8 @@ function bars(pts, { unit = "visite", clickDay = false, hours = false } = {}) {
   const avg = Math.round(pts.reduce((a, d) => a + d.n, 0) / Math.max(1, n));
   return `<div class="chartw"><svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${hours ? "Par heure" : "Par jour"}">
     <line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/><line x1="0" x2="${W}" y1="${y(top)}" y2="${y(top)}" stroke-dasharray="2 4"/>
-    ${pts.map((d, i) => { const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = i * bw + 1, w = Math.max(1, bw - 2); const we = !hours && [0, 6].includes(new Date(d.day + "T12:00:00Z").getUTCDay()); return `<rect class="${we ? "we" : ""}${clickDay ? " clk" : ""}" ${clickDay ? `data-day="${d.day}"` : ""} data-tip="${esc(lab(d))} : ${pl(d.n)}${clickDay ? " · toucher pour le détail" : ""}" x="${x}" y="${y(0) - h}" width="${w}" height="${h}" rx="${Math.min(4, w / 2)}"/><rect class="hit${clickDay ? " clk" : ""}" ${clickDay ? `data-day="${d.day}"` : ""} data-tip="${esc(lab(d))} : ${pl(d.n)}${clickDay ? " · toucher pour le détail" : ""}" x="${i * bw}" y="0" width="${bw}" height="${H}"/>`; }).join("")}
-  </svg><div class="axis">${ticks.map(([p, t]) => `<span style="left:${p}%">${esc(t)}</span>`).join("")}<b>max. ${nf(max)} · moy. ${nf(avg)}${hours ? " / heure" : " / jour"}</b></div></div>`;
+    ${pts.map((d, i) => { const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = i * bw + 1, w = Math.max(1, bw - 2); const we = !hours && [0, 6].includes(new Date(d.day + "T12:00:00Z").getUTCDay()); return `<rect class="${we ? "we" : ""}${clickDay ? " clk" : ""}" ${clickDay ? `data-day="${d.day}"` : ""} data-tip="${esc(lab(d))} : ${pl(d.n)}${clickDay ? ", toucher pour le détail" : ""}" x="${x}" y="${y(0) - h}" width="${w}" height="${h}" rx="${Math.min(4, w / 2)}"/><rect class="hit${clickDay ? " clk" : ""}" ${clickDay ? `data-day="${d.day}"` : ""} data-tip="${esc(lab(d))} : ${pl(d.n)}${clickDay ? ", toucher pour le détail" : ""}" x="${i * bw}" y="0" width="${bw}" height="${H}"/>`; }).join("")}
+  </svg><div class="axis">${ticks.map(([p, t]) => `<span style="left:${p}%">${esc(t)}</span>`).join("")}<b>max. ${nf(max)}, moy. ${nf(avg)}${hours ? " / heure" : " / jour"}</b></div></div>`;
 }
 let CHV = "jour";   // vue du graphique d'audience : jour, semaine, compare
 try { CHV = localStorage.getItem("adm-chv") || "jour"; } catch (e) { }
@@ -871,8 +898,8 @@ function weekBars(days) {
   const lab = d => `semaine du ${fd(d.day)}${d.k < 7 ? ` (${d.k} jour${d.k > 1 ? "s" : ""} sur 7)` : ""}`;
   return `<div class="chartw"><svg class="chart" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" role="img" aria-label="Par semaine">
     <line x1="0" x2="${Wd}" y1="${y(0)}" y2="${y(0)}"/><line x1="0" x2="${Wd}" y1="${y(top)}" y2="${y(top)}" stroke-dasharray="2 4"/>
-    ${pts.map((d, i) => { const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = i * bw + 4, w = Math.max(1, bw - 8), tip = `${lab(d)} : ${nf(d.n)} visites · toucher pour voir la semaine`; return `<rect class="clk${d.k < 7 ? " part" : ""}" data-week="${d.day}" data-tip="${esc(tip)}" x="${x}" y="${y(0) - h}" width="${w}" height="${h}" rx="4"/><rect class="hit clk" data-week="${d.day}" data-tip="${esc(tip)}" x="${i * bw}" y="0" width="${bw}" height="${H}"/>`; }).join("")}
-  </svg><div class="axis">${pts.map((d, i) => n <= 8 || i % Math.ceil(n / 6) === 0 ? `<span style="left:${(i + .5) / n * 100}%">${fd(d.day).replace(/ \d{4}$/, "")}</span>` : "").join("")}<b>max. ${nf(max)} / semaine · semaines incomplètes en plus clair</b></div></div>`;
+    ${pts.map((d, i) => { const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = i * bw + 4, w = Math.max(1, bw - 8), tip = `${lab(d)} : ${nf(d.n)} visites, toucher pour voir la semaine`; return `<rect class="clk${d.k < 7 ? " part" : ""}" data-week="${d.day}" data-tip="${esc(tip)}" x="${x}" y="${y(0) - h}" width="${w}" height="${h}" rx="4"/><rect class="hit clk" data-week="${d.day}" data-tip="${esc(tip)}" x="${i * bw}" y="0" width="${bw}" height="${H}"/>`; }).join("")}
+  </svg><div class="axis">${pts.map((d, i) => n <= 8 || i % Math.ceil(n / 6) === 0 ? `<span style="left:${(i + .5) / n * 100}%">${fd(d.day).replace(/ \d{4}$/, "")}</span>` : "").join("")}<b>max. ${nf(max)} / semaine, semaines incomplètes en plus clair</b></div></div>`;
 }
 // comparer les semaines : les 7 jours côte à côte, une barre par semaine (la plus récente la plus foncée)
 function weekCompare(days) {
@@ -884,7 +911,7 @@ function weekCompare(days) {
   const op = i => (0.3 + 0.7 * (i + 1) / k).toFixed(2);
   return `<div class="chartw"><svg class="chart" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" role="img" aria-label="Comparaison des semaines">
     <line x1="0" x2="${Wd}" y1="${y(0)}" y2="${y(0)}"/><line x1="0" x2="${Wd}" y1="${y(top)}" y2="${y(top)}" stroke-dasharray="2 4"/>
-    ${wk.map((m, i) => W[m].map((d, j) => { if (!d) return ""; const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = j * gw + 5 + i * bw, tip = `${fdl(d.day)} (semaine du ${fd(m)}) : ${nf(d.n)} visites · toucher pour le détail`; return `<rect class="clk" style="opacity:${op(i)}" data-day="${d.day}" data-tip="${esc(tip)}" x="${x + 1}" y="${y(0) - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(3, bw / 3)}"/>`; }).join("")).join("")}
+    ${wk.map((m, i) => W[m].map((d, j) => { if (!d) return ""; const h = Math.max(d.n ? 2 : 0, y(0) - y(d.n)), x = j * gw + 5 + i * bw, tip = `${fdl(d.day)} (semaine du ${fd(m)}) : ${nf(d.n)} visites, toucher pour le détail`; return `<rect class="clk" style="opacity:${op(i)}" data-day="${d.day}" data-tip="${esc(tip)}" x="${x + 1}" y="${y(0) - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(3, bw / 3)}"/>`; }).join("")).join("")}
   </svg><div class="axis wk">${JC.map((j, i) => `<span style="left:${(i + .5) / 7 * 100}%">${j}</span>`).join("")}</div></div>
   <div class="lgd">${wk.map((m, i) => `<span><i style="opacity:${op(i)}"></i>sem. du ${fd(m).replace(/ \d{4}$/, "")}${i === k - 1 ? " (la plus récente)" : ""}</span>`).join("")}</div>`;
 }
@@ -899,7 +926,7 @@ function periodBar(P) {
   const range = P.single ? fdl(P.from).replace(/^./, c => c.toUpperCase()) : (P.from.slice(0, 4) === P.to.slice(0, 4) ? fd(P.from).replace(/ \d{4}$/, "") : fd(P.from)) + " – " + fd(P.to);
   const lastD = addD(addD(P.from.slice(0, 8) + "28", 4).slice(0, 8) + "01", -1), fullM = P.from.endsWith("-01") && P.to === lastD && !["month", "lastmonth"].includes(ST.p);
   const mName = new Date(P.from + "T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
-  const sub = `${fullM ? mName.replace(/^./, c => c.toUpperCase()) : PNAME[ST.p] || PNAME[30]}${P.single && P.from === TODAY ? " · jusqu'à maintenant" : ""} · comparé ${P.single ? "à la veille" : `aux ${P.n} jours d'avant`}`;
+  const sub = `${fullM ? mName.replace(/^./, c => c.toUpperCase()) : PNAME[ST.p] || PNAME[30]}${P.single && P.from === TODAY ? ", jusqu'à maintenant" : ""}, comparé ${P.single ? "à la veille" : `aux ${P.n} jours d'avant`}`;
   const quick = [["7", "7 j"], ["30", "30 j"], ["90", "90 j"]];
   return `<div class="pbar2">
     <div class="pgrp"><button type="button" class="pnav" id="pprev" aria-label="Période précédente">‹</button>
@@ -956,7 +983,7 @@ const TXT = {
 };
 const THR = [[/^bic/, "Robot sans identité de navigateur"], [/^(macro|ip)\.|reputation/, "Adresse réputée malveillante"], [/^user\./, "Bloqué par une règle"], [/^hot/, "Vol d'images (hotlink)"], [/^ctry|country/, "Pays bloqué"], [/waf/, "Attaque connue (pare-feu)"], [/^ua\./, "Robot identifié"], [/challenge|chl/, "Vérification anti-robot échouée"]];
 const thrName = n => (THR.find(([r]) => r.test(n)) || [0, "Autre (" + n + ")"])[1];
-function kpi(k, v, s, inf, d) { return `<div class="kpi"><div class="k">${k}${inf ? " " + info(k, inf) : ""}</div><div class="v">${v}</div><div class="s">${d || ""}${d && s ? " · " : ""}${s || ""}</div></div>`; }
+function kpi(k, v, s, inf, d) { return `<div class="kpi"><div class="k">${k}${inf ? " " + info(k, inf) : ""}</div><div class="v">${v}</div><div class="s">${d || ""}${d && s ? ", " : ""}${s || ""}</div></div>`; }
 
 const TECHOPEN = () => { try { return localStorage.getItem("dp-tech") === "1"; } catch (e) { return false; } };
 async function viewStats() {
@@ -999,7 +1026,7 @@ function area(days, unit = "visite") {
     ${days.map((d, i) => wk(d.day) ? `<rect class="wkb" x="${(X(i) - cw / 2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>` : "").join("")}
     <line class="gl" x1="0" x2="${W}" y1="${Y(top)}" y2="${Y(top)}" stroke-dasharray="2 4"/><line class="gl" x1="0" x2="${W}" y1="${Y(top / 2)}" y2="${Y(top / 2)}" stroke-dasharray="2 4"/><line class="gl" x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/>
     <path class="ar" d="M${line}L${X(n - 1)},${Y(0)}L${X(0)},${Y(0)}Z"/>${n >= 14 ? `<path class="ma" d="M${ma.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("L")}"/>` : ""}<path class="ln" d="M${line}"/>
-    ${days.map((d, i) => `<rect class="hit clk" data-day="${d.day}" data-i="${i}" data-x="${(X(i) / W * 100).toFixed(2)}" data-y="${(Y(d.n) / H * 100).toFixed(2)}" data-tip="${esc(fdl(d.day))}\n${pl(d.n)}${n >= 14 ? ` · moyenne 7 j : ${nf(Math.round(ma[i]))}` : ""}\ntoucher pour le détail heure par heure" x="${(X(i) - cw / 2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>`).join("")}
+    ${days.map((d, i) => `<rect class="hit clk" data-day="${d.day}" data-i="${i}" data-x="${(X(i) / W * 100).toFixed(2)}" data-y="${(Y(d.n) / H * 100).toFixed(2)}" data-tip="${esc(fdl(d.day))}\n${pl(d.n)}${n >= 14 ? `, moyenne 7 j : ${nf(Math.round(ma[i]))}` : ""}\ntoucher pour le détail heure par heure" x="${(X(i) - cw / 2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>`).join("")}
   </svg><span class="xh"></span><span class="xd"></span>
   <div class="axis">${ticks.map(i => `<span style="left:${X(i) / W * 100}%">${fd(days[i]?.day).replace(/ \d{4}$/, "")}</span>`).join("")}<b>repère haut : ${nf(top)} / jour</b></div></div>
   <div class="lgd2"><span><i></i>Visites de pages</span>${n >= 14 ? `<span><i class="d"></i>Moyenne sur 7 jours</span>` : ""}<span><i class="w"></i>Week-end</span></div>`;
@@ -1116,9 +1143,9 @@ async function statsGC(P, Pp, G, Gp) {
       <div class="card"><h3 style="margin-top:2px">Sur quel appareil ?</h3>${segs(SCR.map((l, i) => ({ l, n: scr[l] || 0, c: i + 1 })).filter(x => x.n))}
         <p class="hint" style="margin:12px 0 4px">Système :</p>${segs(sysO, x => x.id ? `data-dd="systems" data-id="${esc(x.id)}" data-lab="${esc(x.l)}"` : "")}</div>
     </div>
-    <div class="card"><h3 style="margin-top:2px">Pages les plus vues</h3><div class="tp">${pages.slice(0, 12).map(h => `<span class="lb" data-pid="${h.path_id}" title="${esc(h.title || h.path)}">${esc(h.path === "/" ? "Accueil" : h.path.replace(/^\/course\//, "course · "))}</span>${P.single ? "<span></span>" : spark(daily([h]))}<span class="n">${nf(h.count)}</span>`).join("")}</div><p class="hint">Touche une page pour son détail jour par jour et sa provenance.${pages.length > 12 ? ` <button type="button" class="lk" id="allp">Voir les ${pages.length} pages</button>` : ""}</p></div>
+    <div class="card"><h3 style="margin-top:2px">Pages les plus vues</h3><div class="tp">${pages.slice(0, 12).map(h => `<span class="lb" data-pid="${h.path_id}" title="${esc(h.title || h.path)}">${esc(h.path === "/" ? "Accueil" : h.path.replace(/^\/course\//, "course, "))}</span>${P.single ? "<span></span>" : spark(daily([h]))}<span class="n">${nf(h.count)}</span>`).join("")}</div><p class="hint">Touche une page pour son détail jour par jour et sa provenance.${pages.length > 12 ? ` <button type="button" class="lk" id="allp">Voir les ${pages.length} pages</button>` : ""}</p></div>
     ${(grp.mode || []).length || (grp.arrivee || []).length ? `<div class="card"><h3 style="margin-top:2px">Liste ou Scroll ? ${info("Liste ou Scroll", TXT.modes)}</h3>${(grp.mode || []).length ? `<p class="hint" style="margin:0 0 4px">Mode choisi :</p>${hbars(grp.mode.map(x => ({ ...x, l: cap(x.l) })).sort((a, b) => b.n - a.n))}` : ""}${(grp.arrivee || []).length ? `<p class="hint" style="margin:10px 0 4px">Mode affiché à l'arrivée :</p>${hbars(grp.arrivee.map(x => ({ ...x, l: cap(x.l) })).sort((a, b) => b.n - a.n))}` : ""}</div>` : ""}
-    <div class="card"><h3 style="margin-top:2px">Clics suivis ${info("Clics suivis", TXT.clics)}</h3>${Object.entries(grp).filter(([g]) => g !== "mode" && g !== "arrivee").sort((a, b) => sum(b[1]) - sum(a[1])).map(([g, it]) => `<details class="grp"><summary><b>${esc(EVG[g] || g)}</b><span>${nf(sum(it))} · ${it.length} élément${it.length > 1 ? "s" : ""}</span></summary>${hbars(it.sort((a, b) => b.n - a.n).slice(0, 60), 0, x => `data-eid="${x.id}"`)}${it.length > 60 ? `<p class="hint">+ ${it.length - 60} autres</p>` : ""}</details>`).join("") || `<div class="empty">Aucun clic suivi sur la période</div>`}</div>
+    <div class="card"><h3 style="margin-top:2px">Clics suivis ${info("Clics suivis", TXT.clics)}</h3>${Object.entries(grp).filter(([g]) => g !== "mode" && g !== "arrivee").sort((a, b) => sum(b[1]) - sum(a[1])).map(([g, it]) => `<details class="grp"><summary><b>${esc(EVG[g] || g)}</b><span>${nf(sum(it))}, ${it.length} élément${it.length > 1 ? "s" : ""}</span></summary>${hbars(it.sort((a, b) => b.n - a.n).slice(0, 60), 0, x => `data-eid="${x.id}"`)}${it.length > 60 ? `<p class="hint">+ ${it.length - 60} autres</p>` : ""}</details>`).join("") || `<div class="empty">Aucun clic suivi sur la période</div>`}</div>
     <div class="two">
       <div class="card"><h3 style="margin-top:2px">Pays</h3>${hbars((locs.stats || []).map(s => ({ l: s.name || s.id, n: s.count, id: s.id })), 0, x => `data-dd="locations" data-id="${esc(x.id)}" data-lab="${esc(x.l)}"`)}</div>
       <div class="card"><h3 style="margin-top:2px">Navigateurs</h3>${hbars((brw.stats || []).filter(s => s.count).map(s => ({ l: s.name || "Inconnu", n: s.count, id: s.id ?? s.name })), 0, x => `data-dd="browsers" data-id="${esc(x.id)}" data-lab="${esc(x.l)}"`)}</div>
@@ -1126,7 +1153,7 @@ async function statsGC(P, Pp, G, Gp) {
     ${(camp.stats || []).length ? `<div class="card"><h3 style="margin-top:2px">Campagnes ${info("Campagnes", "Liens marqués d'une campagne (paramètre « utm_campaign » ou « ref ») : par exemple un lien mis dans un post Instagram ou une story. Permet de savoir quel post a amené du monde.")}</h3>${hbars(camp.stats.map(s => ({ l: s.name || "(sans nom)", n: s.count, id: s.id ?? s.name })), 0, x => `data-dd="campaigns" data-id="${esc(x.id)}" data-lab="${esc(x.l)}"`)}</div>` : ""}
     <p class="hint">Touche une ligne (provenance, système, pays, navigateur) pour descendre d'un niveau.</p>`;
     $$("[data-pid]", gb).forEach(el => el.onclick = () => pageDetail(pages.find(h => String(h.path_id) === el.dataset.pid), P, G));
-    $$("[data-eid]", gb).forEach(el => el.onclick = () => { const h = evs.find(x => String(x.path_id) === el.dataset.eid); const p = h.path.replace(/^\//, ""), g = p.startsWith("arrivee-partage") ? "arrivee-partage" : p.split("/")[0]; pageDetail(h, P, G, `${EVG[g] || g} · ${p.slice(g.length).replace(/^\//, "") || p}`); });
+    $$("[data-eid]", gb).forEach(el => el.onclick = () => { const h = evs.find(x => String(x.path_id) === el.dataset.eid); const p = h.path.replace(/^\//, ""), g = p.startsWith("arrivee-partage") ? "arrivee-partage" : p.split("/")[0]; pageDetail(h, P, G, `${EVG[g] || g}, ${p.slice(g.length).replace(/^\//, "") || p}`); });
     $$("[data-dd]", gb).forEach(el => el.onclick = () => ddDetail(el.dataset.dd, el.dataset.id, el.dataset.lab, P, G));
     const ap = $("#allp"); if (ap) ap.onclick = async () => {
       const r = await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${esc(P.label)}</div><h3 style="margin:4px 0 8px;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px">Toutes les pages (${pages.length})</h3><input class="search" id="apq" placeholder="Filtrer…" style="width:100%;margin-bottom:8px"><div id="apl">${hbars(pages.map(h => ({ l: h.path === "/" ? "Accueil" : h.path, n: h.count, id: h.path_id })), 0, x => `data-apid="${x.id}"`)}</div>`, [{ label: "Fermer", v: null, cls: "p" }]);
@@ -1141,7 +1168,7 @@ async function ddDetail(kind, id, label, P, G) {
   let r = {};
   try { r = await gcGet(`stats/${kind}/${encodeURIComponent(id)}`, { ...G, limit: 30 }); } catch (e) { toast("Détail indisponible : " + e.message, true); return; }
   const it = (r.stats || r.refs || []).map(x => ({ l: x.name || x.id || "(inconnu)", n: x.count }));
-  await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${esc(P.label)}</div><h3 style="margin:4px 0 8px;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px">${esc(label)} · ${esc(DD[kind] || "Détail")}</h3>${it.length ? hbars(it) : `<p class="hint">Pas de détail.</p>`}`, [{ label: "Fermer", v: 1, cls: "p" }]);
+  await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${esc(P.label)}</div><h3 style="margin:4px 0 8px;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px">${esc(label)}, ${esc(DD[kind] || "Détail")}</h3>${it.length ? hbars(it) : `<p class="hint">Pas de détail.</p>`}`, [{ label: "Fermer", v: 1, cls: "p" }]);
 }
 async function pageDetail(h, P, G, title) {
   if (!h) return;
@@ -1154,7 +1181,7 @@ async function pageDetail(h, P, G, title) {
   const m = h.path.match(/^\/course\/([a-z0-9-]+)/), race = m && races().find(r => r.id === m[1]);
   const r = await dialog(`<div style="font-size:12.5px;color:var(--ink2)">${esc(P.label)}</div>
     <h3 style="margin:4px 0 6px;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px">${esc(title || (race ? race.nom : h.path === "/" ? "Accueil" : h.title || h.path))}</h3>
-    <p style="margin:0 0 6px;font-size:13px;color:var(--ink2)">${esc(h.path)} · <b>${nf(h.count)}</b> visite${h.count > 1 ? "s" : ""}</p>${pts}
+    <p style="margin:0 0 6px;font-size:13px;color:var(--ink2)">${esc(h.path)}, <b>${nf(h.count)}</b> visite${h.count > 1 ? "s" : ""}</p>${pts}
     ${refs.length ? `<h3 style="font-size:13px">${h.event ? "Depuis quelle provenance" : "Provenance de cette page"}</h3>${hbars(refs.map(x => ({ l: x.name || "Accès direct", n: x.count })))}` : ""}`,
     [...(race ? [{ label: "Ouvrir la fiche dans l'admin", v: "ed" }] : []), ...(h.event ? [] : [{ label: "Voir la page ↗", v: "go" }]), { label: "Fermer", v: null, cls: "p" }]);
   if (r === "go") window.open(h.path, "_blank");
@@ -1296,7 +1323,7 @@ async function viewSante() {
     </div>
     <div class="two">
       <div class="card"><h3 style="margin-top:2px">À compléter</h3>
-        ${[["Sans affiche", noPoster], ["Sans position", noLL], ["Sans lien d'inscription", noIns]].map(([t, l]) => `<details><summary style="cursor:pointer;padding:5px 0;display:flex;justify-content:space-between"><b style="font-weight:600">${t}</b><span>${l.length}</span></summary>${l.map(r => `<button class="row" data-id="${esc(r.id)}" style="padding:6px 10px;margin:3px 0"><span class="t"><span class="n" style="font-size:14px">${esc(r.nom)}</span><span class="m">${fd(r.date)} · ${esc(r.commune)}</span></span></button>`).join("")}</details>`).join("")}
+        ${[["Sans affiche", noPoster], ["Sans position", noLL], ["Sans lien d'inscription", noIns]].map(([t, l]) => `<details><summary style="cursor:pointer;padding:5px 0;display:flex;justify-content:space-between"><b style="font-weight:600">${t}</b><span>${l.length}</span></summary>${l.map(r => `<button class="row" data-id="${esc(r.id)}" style="padding:6px 10px;margin:3px 0"><span class="t"><span class="n" style="font-size:14px">${esc(r.nom)}</span><span class="m">${fd(r.date)}, ${esc(r.commune)}</span></span></button>`).join("")}</details>`).join("")}
       </div>
       <div class="card"><h3 style="margin-top:2px">Derniers changements détectés</h3><table class="t">${J.slice(-15).reverse().map(x => `<tr><td style="white-space:nowrap;color:var(--ink2)">${esc((x.at || "").slice(8, 10) + "/" + (x.at || "").slice(5, 7))}</td><td><span class="bd">${esc(KJ[x.t] || x.t)}</span></td><td>${esc(x.nom)}${x.de ? ` <small style="color:var(--ink2)">${esc(x.de)} → ${esc(x.a)}</small>` : ""}</td></tr>`).join("")}</table></div>
     </div>
