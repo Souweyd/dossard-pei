@@ -314,8 +314,8 @@ async function message(env, req, id) {
 // ---------- notifications (Web Push) ----------
 // Base D1 (liaison DB) : abonnements, journal des envois, état. Les clés d'envoi (VAPID) sont créées par le service
 // lui-même au premier usage et gardées dans la base : aucune clé à saisir.
-// Tâche horaire (déclencheur cron « 20 * * * * ») : lit le journal des changements du site et envoie, entre 7 h et 21 h
-// (heure de La Réunion) ; rappels et clôtures à 18 h. Plus de 3 nouveaux dossards d'un coup : une seule notification.
+// Tâche horaire (déclencheur cron « 20 * * * * ») : lit le journal des changements du site et envoie, à toute heure
+// (plus de pause la nuit depuis le 10/12/2026) ; rappels et clôtures à 18 h. Plus de 3 nouveaux dossards d'un coup : une seule notification.
 const SITE = "https://dossardpei.re";
 const TZ = 4 * 3600e3;   // La Réunion, UTC+4, sans heure d'été
 const PREFS = { nouveau: 1, ouverture: 1, places: 1, cloture: 1, changement: 1, annul: 1, rappel: 1 };
@@ -445,7 +445,6 @@ const getJSON = async u => (await fetch(`${SITE}/${u}?c=${Date.now()}`, { header
 
 async function sendRun(env, opts = {}) {
   const now = reu(), h = now.getUTCHours(), today = dayStr(now);
-  if (!opts.force && (h < 7 || h >= 21)) return { skipped: "nuit" };   // silence la nuit : le journal attendra 7 h
   const D = await db(env);
   const [journal, data] = [await getJSON("state/journal.json"), await getJSON("data.json")];
   const races = Object.fromEntries((data.races || []).map(r => [r.id, r]));
