@@ -47,7 +47,7 @@
     s.innerHTML = '<div class="bgb" style="background-image:url(\'' + URL + 'affiche.jpg\')"></div>'
       + '<div class="rcard"><img class="pimg" src="' + URL + 'affiche.jpg" alt="Affiche du jeu Une histoire de dossard" loading="lazy" decoding="async"><span class="rst">Nouveau</span></div>'
       + '<div class="shdt"></div><div class="shd"></div>'
-      + '<div class="rinfo"><div class="rm">Gratuit, sur ton téléphone</div><h2>Une histoire de dossard</h2>'
+      + '<div class="rinfo"><div class="rm">Le jeu de Dossard Péi</div><h2>Une histoire de dossard</h2>'
       + '<div class="rpills"><span style="--dc:var(--c-trail)"><i></i>Le jeu de trail de Dossard Péi</span><span>6 courses</span><span>2 coureurs</span></div></div>'
       + '<div class="rmore"><a class="rv dpjeu-go" href="' + URL + '?ref=scroll">Jouer</a></div>';
     first.insertAdjacentElement('afterend', s);
