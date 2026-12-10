@@ -10,7 +10,7 @@
   "echecs": 0,
   "etat": "ok",
   "ref": {
-   "pages": 5
+   "pages": 10
   }
  },
  "sportpro": {
@@ -37,10 +37,8 @@
   }
  },
  "topchrono": {
-  "depuis": "2026-12-10T03:01+04:00",
-  "echecs": 1,
-  "erreur": "HTTPError: HTTP Error 403: Forbidden",
-  "etat": "ko",
+  "echecs": 0,
+  "etat": "ok",
   "ref": {
    "pages": 115
   }
