@@ -1417,5 +1417,28 @@
 "id": "trail-anglais-2027-02",
 "nom": "Trail des Anglais",
 "date": "2027-02-28"
+},
+{
+"at": "2026-12-11T11:01+04:00",
+"t": "heure",
+"id": "sainte-anne",
+"nom": "Trail Nature Sainte-Anne – 24 km",
+"de": "08h00",
+"a": "08h15"
+},
+{
+"at": "2026-12-11T11:01+04:00",
+"t": "heure",
+"id": "sainte-anne",
+"nom": "Trail Nature Sainte-Anne – Relais à 2",
+"de": "08h00",
+"a": "08h15"
+},
+{
+"at": "2026-12-11T11:01+04:00",
+"t": "réouvert",
+"id": "trail-urbain-letchis-2026-12",
+"nom": "Trail Urbain des Letchis",
+"date": "2026-12-19"
 }
 ]
