@@ -2294,7 +2294,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     sock: [{ n: 'De départ' }, { n: 'Blanches', c: '#fff', h: 0 }, { n: 'Noires', c: '#20262a', h: 0 }, { n: 'Manchons rouges', c: '#c62828', h: 1 }, { n: 'Manchons bleus', c: '#1d4f9c', h: 1 }, { n: 'Manchons noirs', c: '#20262a', h: 1 }],
     pose: [{ n: 'Bras croisés' }, { n: 'Mains sur les hanches' }, { n: 'Poing levé' }, { n: 'Bras levés' }, { n: 'Le saut' }],
     skin: [{ n: 'Teinte de départ' }, { n: 'Très claire', c: '#f1c9a5' }, { n: 'Claire', c: '#d9a27a' }, { n: 'Foncée', c: '#8d5a3a' }, { n: 'Très foncée', c: '#5e3a24' }],
-    hair: [{ n: 'Noirs' }, { n: 'Bruns', c: '#3d3029' }, { n: 'Châtains', c: '#5e4636' }, { n: 'Roux', c: '#a5532e' }, { n: 'Gris', c: '#9aa0a3' }, { n: 'Grisonnants ou noirs' }, { n: 'Blonds', c: '#a07a48' }, { n: 'Blond platine', c: '#d2bb9c' }],
+    hair: [{ n: 'Noirs' }, { n: 'Bruns', c: '#3d3029' }, { n: 'Châtains', c: '#5e4636' }, { n: 'Roux', c: '#a5532e' }, { n: 'Gris', c: '#9aa0a3' }, { n: 'Grisonnants' }, { n: 'Blonds', c: '#a07a48' }, { n: 'Blond platine', c: '#d2bb9c' }],
     glass: [{ n: 'De départ' }, { n: 'Miroir orange', f: '#ff7a1a', a: '#ffd08a' }, { n: 'Miroir violet', f: '#6b3fd1', a: '#c9b0ff' }, { n: 'Noirs', f: '#0c1013', a: '#3a4a52' }, { n: 'Jaunes', f: '#ffc400', a: '#fff3a0' }, { n: 'Lunettes Grand Bouchon', f: 'url(#irisX)', a: '#ffffff', o: 'd25' }]
   };
   const EXPLOITS = { toutes: 'finis les six courses', noel: 'finis une course en décembre 2026', letchi: 'en décembre 2026, croise le gramoun aux letchis et finis la course' };
@@ -2317,6 +2317,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       if (k === 'beard') return ['3 jours', 'Rasé', 'Barbe', 'Bouc'][L.beard];
       if (k === 'deco') return ['Rien', "Boucles d'oreilles", 'Créoles', 'Piercing au nez'][L.deco];
       if (k === 'cut') return (nad ? ['Queue de cheval', 'Tresses', 'Carré'] : ['Courte', 'Crépue', 'Rasée'])[L.cut];
+      if (k === 'hair' && (L.hair === 0 || L.hair === 5)) return (L.hair === 0) === !!nad ? 'Grisonnants' : 'Noirs';   // Ana part avec des cheveux gris, Sam avec des noirs (12/12/2026)
       return LOOK[k][L[k]].n; };
     const fl = (k, t, d) => `<button type="button" class="lkar ${d < 0 ? 'g' : 'd'}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? 'Précédent' : 'Suivant'} pour ${t}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     const lkDots = r => { const k = r[0], cur = k === 'cap' ? Math.max(0, HEADS.indexOf(CAREER.look.cap)) : CAREER.look[k]; return Array.from({ length: r[2] }, (_, i) => { const v = k === 'cap' ? HEADS[i] : i; return `<i class="${i === cur ? 'on' : ''}${lockOf(k, v) ? ' lk' : ''}"></i>`; }).join(''); };
