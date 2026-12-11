@@ -378,12 +378,22 @@ async function encrypt(p256dh, auth, text) {
   return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([65]), asPub, ct);   // en-tête : sel, taille d'enregistrement 4096, clé
 }
 // envoie un message à un abonnement ; "gone" = l'appareil n'existe plus (on supprime l'abonnement)
-// iOS ajoute « from Dossard Péi » sous le titre : le titre est donc le nom du site, et le sujet passe dans le texte
+// iOS ajoute toujours « from Dossard Péi » sous le titre : le titre dit donc le type de notification (11/12/2026),
+// et le texte commence par la course
 function asApp(msg) {
   const t = String(msg.title || "").replace(/\s*🔔$/, ""), b = String(msg.body || "").replace(/ · /g, ", ");
-  if (!t || t === "Dossard Péi") return { ...msg, title: "Dossard Péi", body: b };
-  const low = b && !/^.[A-ZÀ-Ý]/.test(b) ? b.charAt(0).toLowerCase() + b.slice(1) : b;
-  return { ...msg, title: "Dossard Péi", body: b ? t + (t.includes(" : ") ? ", " : " : ") + low : t };
+  const low = x => x && !/^.[A-ZÀ-Ý]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x;
+  const out = (title, body) => ({ ...msg, title, body });
+  switch (msg.kind) {
+    case "nouveau": return msg.race ? out("Nouveau dossard", `${t.replace(/^Nouveau dossard : /, "")}, ${b}`) : out(t, b);
+    case "ouverture": return /^Vague /.test(b) ? out("Vague d'inscription", `${t} : ${low(b)}`) : out("Inscriptions ouvertes", t + b.replace(/^Les inscriptions sont ouvertes/, ""));
+    case "places": return out("Places libérées", `${t} : inscriptions rouvertes`);
+    case "changement": return out("Changement", `${t.replace(/^Changement : /, "")}, ${low(b)}`);
+    case "annul": return out("Course annulée", t);
+    case "cloture": return out("Clôture demain", `${t} : dernier jour pour t'inscrire`);
+    case "rappel": { const m = t.match(/^(\S+) : (.*)$/); return m ? out(`Rappel : ${m[1].toLowerCase()}`, `${m[2]}, ${low(b)}`) : out("Rappel", `${t}, ${low(b)}`); }
+    default: return out(t || "Dossard Péi", b);
+  }
 }
 
 async function pushOne(env, s, msg) {
@@ -528,7 +538,7 @@ async function sendRun(env, opts = {}) {
       const list = nv.length <= 3 ? mine : [...mine.filter(m => m.kind !== "nouveau"), { kind: "nouveau", race: "", title: `${nv.length} nouveaux dossards`, body: nv.map(m => m.title.replace(/^Nouveau dossard : /, "")).slice(0, 4).join(", ") + (nv.length > 4 ? "…" : ""), url: "/?ref=notif-nouveau" }];
       let n = 0, gone = false;
       for (const m of list) {
-        const st = await pushOne(env, s, { title: m.title, body: m.body, url: m.url, ins: m.ins, image: m.image, tag: m.race ? `${m.kind}-${m.race}` : m.kind, topic: m.race ? (m.kind + m.race).replace(/[^\w-]/g, "").slice(-32) : undefined, urgency: m.urgency });
+        const st = await pushOne(env, s, { kind: m.kind, title: m.title, body: m.body, url: m.url, ins: m.ins, image: m.image, tag: m.race ? `${m.kind}-${m.race}` : m.kind, topic: m.race ? (m.kind + m.race).replace(/[^\w-]/g, "").slice(-32) : undefined, urgency: m.urgency });
         const t = tally[m.kind + "|" + m.race] = tally[m.kind + "|" + m.race] || { m, sent: 0, ok: 0, gone: 0 };
         t.sent++; res.envois++;
         if (st === "ok") { t.ok++; res.ok++; n++; } else if (st === "gone") { t.gone++; gone = true; break; }
