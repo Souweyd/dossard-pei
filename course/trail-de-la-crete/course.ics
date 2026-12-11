@@ -39,17 +39,4 @@ TRIGGER:-PT6H
 DESCRIPTION:Inscriptions Trail de la Crête : clôture demain
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:trail-de-la-crete-2027-02-ouverture@dossardpei.re
-DTSTAMP:20270207T000000Z
-SUMMARY:Ouverture des inscriptions : Trail de la Crête
-DTSTART:20261210T140000Z
-DURATION:PT30M
-URL:https://chronometrage.com/events/traildelacrete2027
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions Trail de la Crête : ouverture
-END:VALARM
-END:VEVENT
 END:VCALENDAR
