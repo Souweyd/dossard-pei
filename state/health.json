@@ -10,7 +10,7 @@
   "echecs": 0,
   "etat": "ok",
   "ref": {
-   "pages": 10
+   "pages": 5
   }
  },
  "sportpro": {
@@ -37,8 +37,10 @@
   }
  },
  "topchrono": {
-  "echecs": 0,
-  "etat": "ok",
+  "depuis": "2026-12-11T13:01+04:00",
+  "echecs": 1,
+  "erreur": "HTTPError: HTTP Error 522: <none>",
+  "etat": "ko",
   "ref": {
    "pages": 115
   }
