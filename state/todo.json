@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:08+04:00",
+ "at": "2026-12-12T01:06+04:00",
  "since": "2026-12-11T22:30:51+04:00",
  "rien": false,
  "sources": [
@@ -10,16 +10,5 @@
   }
  ],
  "avenir": [],
- "illisibles": [
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
-   "erreur": "URLError"
-  }
- ]
+ "illisibles": []
 }
