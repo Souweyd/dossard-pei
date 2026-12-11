@@ -88,7 +88,7 @@
 "at": "2026-12-11T20:04+04:00",
 "changed": "2026-12-11T20:04+04:00",
 "h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
-"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
+"pending": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
 "since": "2026-12-11T21:06+04:00"
 },
 "https://www.gtoreunion.com/": {
@@ -102,11 +102,9 @@
 "h": "2c6d07e1d90b6873b3a590d69c261ebade4ed28e8ce0082a5f19969a94699903"
 },
 "https://www.saint-benoit.re/evenements/general": {
-"at": "2026-12-10T18:05+04:00",
-"changed": "2026-12-10T18:05+04:00",
-"h": "822a12e45796bb41e4b66aa488f0d6c7012c6100acc2caf8bdd590111bbcd80e",
-"pending": "6310187a13318e7e82188fff39c99b7977dd71019cc6a3986bfe6832d2ee9369",
-"since": "2026-12-11T21:06+04:00"
+"at": "2026-12-11T22:07+04:00",
+"changed": "2026-12-11T22:07+04:00",
+"h": "6310187a13318e7e82188fff39c99b7977dd71019cc6a3986bfe6832d2ee9369"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-06T03:36+04:00",
