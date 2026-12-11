@@ -48,10 +48,11 @@
 "id": "cfg"
 },
 {
-"nom": "Challenge UTOI Plaine-des-Palmistes",
+"nom": "Trophée des champions sur route – 1re manche",
 "nature": "Route",
 "club": "Asso.Culturelle et Sportive de la Réunion",
-"date": "2027-01-31"
+"date": "2027-01-30",
+"id": "trophee-champions-route-1re-manche-2027-01"
 },
 {
 "nom": "Les Foulées des Berges de la Rivière du Mât Les Bas",
