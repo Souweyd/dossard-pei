@@ -1,8 +1,24 @@
 {
- "at": "2026-12-11T12:06+04:00",
+ "at": "2026-12-11T14:06+04:00",
  "since": "2026-12-11T11:30:52+04:00",
  "rien": true,
  "sources": [],
  "avenir": [],
- "illisibles": []
+ "illisibles": [
+  {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
+   "id": "tcsa",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "erreur": "URLError"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
+  }
+ ]
 }
