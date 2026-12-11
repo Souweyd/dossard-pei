@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 11 décembre 2026 (30 trails, 13 courses sur route, 7 épreuves multisport et 3 relais). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 54 courses à venir au 11 décembre 2026 (30 trails, 14 courses sur route, 7 épreuves multisport et 3 relais). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -41,6 +41,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Foulées de la Côte Ouest](https://dossardpei.re/course/foulees-de-la-cote-ouest/) : samedi 23 janvier 2027, Saint-Paul ; trail, 25 km (327 m D+), 12 km ; inscriptions ouvertes jusqu’au 17 janvier
 - [Trails du Volcan : Tangue et Transvolcano](https://dossardpei.re/course/championnat-trail-trans-volcano/) : samedi 23 janvier 2027, Le Tampon ; trail, 67 km (1 850 m D+), 40 km (1 240 m D+), 22 km (800 m D+) ; complet
 - [Les Foulées du CFG](https://dossardpei.re/course/cfg/) : samedi 30 janvier 2027, Saint-Benoît ; route, 10 km ; inscriptions ouvertes jusqu’au 26 janvier
+- [Trophée des champions sur route – 1re manche](https://dossardpei.re/course/trophee-champions-route-1re-manche/) : samedi 30 janvier 2027, La Plaine-des-Palmistes ; route, 15 km (305 m D+), 10 km (193 m D+), 5 km (52 m D+) ; inscriptions ouvertes jusqu’au 15 janvier
 - [VolcaroX](https://dossardpei.re/course/volcarox/) : du samedi 30 au dimanche 31 janvier 2027, Le Tampon ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Les Foulées des Berges de la Rivière du Mât Les Bas](https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas/) : dimanche 31 janvier 2027, Saint-André ; route, 10 km ; inscriptions ouvertes jusqu’au 28 décembre
 - [Festi Trail de Saint-Leu](https://dossardpei.re/course/festi-trail-saint-leu/) : dimanche 7 février 2027, Saint-Leu ; trail, 25 km (770 m D+) ; inscriptions ouvertes jusqu’au 31 janvier

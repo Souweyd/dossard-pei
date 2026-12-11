@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trophée des champions sur route – 1re manche
+BEGIN:VEVENT
+UID:trophee-champions-route-1re-manche-2027-01-course@dossardpei.re
+DTSTAMP:20270130T000000Z
+SUMMARY:Trophée des champions sur route – 1re manche
+DTSTART:20270130T140000Z
+DURATION:PT5H
+LOCATION:Stade de La Plaine-des-Palmistes\, La Plaine-des-Palmistes\, La R
+ éunion
+URL:https://dossardpei.re/course/trophee-champions-route-1re-manche/
+DESCRIPTION:Formats :\n- 15 km : 18h00\n- 10 km : 18h00\n- 5 km : 18h00\n\
+ nFiche : https://dossardpei.re/course/trophee-champions-route-1re-manche/
+ \nInscription : https://utoi-inscriptions.com/evenements/1ere-manche-du-t
+ rophee-des-champions-sur-route-30-01-2027-plaine-des-palmistes
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Trophée des champions sur route – 1re manche dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trophee-champions-route-1re-manche-2027-01-cloture@dossardpei.re
+DTSTAMP:20270130T000000Z
+SUMMARY:Clôture des inscriptions : Trophée des champions sur route – 1
+ re manche
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+URL:https://utoi-inscriptions.com/evenements/1ere-manche-du-trophee-des-ch
+ ampions-sur-route-30-01-2027-plaine-des-palmistes
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://utoi-inscriptions.com/evenements/1ere-manche-du-trophee-
+ des-champions-sur-route-30-01-2027-plaine-des-palmistes\nFiche : https://
+ dossardpei.re/course/trophee-champions-route-1re-manche/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Trophée des champions sur route – 1re manche :
+  clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

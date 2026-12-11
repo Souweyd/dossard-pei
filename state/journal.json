@@ -1461,5 +1461,12 @@
 "id": "trail-urbain-letchis-2026-12",
 "nom": "Trail Urbain des Letchis",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-11T19:32+04:00",
+"t": "ajout",
+"id": "trophee-champions-route-1re-manche-2027-01",
+"nom": "Trophée des champions sur route – 1re manche",
+"date": "2027-01-30"
 }
 ]

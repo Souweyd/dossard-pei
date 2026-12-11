@@ -16,12 +16,12 @@
 "2026-12-10"
 ],
 "calendrier/index.html": [
-"d6d225914edb9f8f",
-"2026-12-10"
+"5764e7cffb129a12",
+"2026-12-11"
 ],
 "calendrier/janvier-2027/index.html": [
-"00e21dc0f1f21e42",
-"2026-12-10"
+"393db014eb71a19e",
+"2026-12-11"
 ],
 "calendrier/mai-2027/index.html": [
 "2a7170c09f566f15",
@@ -36,7 +36,7 @@
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"aa2f845a584082d2",
+"ba8e4d71de672dc1",
 "2026-12-11"
 ],
 "calendrier/trail/index.html": [
@@ -404,8 +404,8 @@
 "2026-12-10"
 ],
 "course/cfg/index.html": [
-"8ac73a4baeb39733",
-"2026-12-10"
+"2d3b0bb34df7b481",
+"2026-12-11"
 ],
 "course/championnat-trail-trans-volcano-2027-01/index.html": [
 "d9999733c34ab6a5",
@@ -452,8 +452,8 @@
 "2026-12-08"
 ],
 "course/ensemb-mon-zezer/index.html": [
-"6e68802548a205a0",
-"2026-12-10"
+"a2dd8c1c00194c44",
+"2026-12-11"
 ],
 "course/festi-trail-saint-leu-2027-02/index.html": [
 "92af281c8eee5f2e",
@@ -476,8 +476,8 @@
 "2026-12-08"
 ],
 "course/foulees-berges-riviere-mat-les-bas/index.html": [
-"c1e68a56e68d1b4a",
-"2026-12-10"
+"3f8a8ce596711142",
+"2026-12-11"
 ],
 "course/foulees-cite-volcan-2026-12/index.html": [
 "ffea2f1ea9315beb",
@@ -508,7 +508,7 @@
 "2026-12-09"
 ],
 "course/foulees-des-amoureux/index.html": [
-"a1890e7c9e2915ef",
+"044e1dd76d551445",
 "2026-12-11"
 ],
 "course/foulees-nocturnes-saint-louis-2026-12/index.html": [
@@ -792,8 +792,8 @@
 "2026-12-08"
 ],
 "course/tri974/index.html": [
-"5a379609aea23014",
-"2026-12-10"
+"c5ab84a8756c801a",
+"2026-12-11"
 ],
 "course/triathlon-colosse-2027-04/index.html": [
 "c6940a31c4994f61",
@@ -802,6 +802,10 @@
 "course/triathlon-colosse/index.html": [
 "7d8d94824b1e55c5",
 "2026-12-10"
+],
+"course/trophee-champions-route-1re-manche/index.html": [
+"dd3dd86dd0aec62e",
+"2026-12-11"
 ],
 "course/trophee-champions-route-finale-2026-12/index.html": [
 "07a2950d2a7351a3",
@@ -836,7 +840,7 @@
 "2026-12-08"
 ],
 "course/volcarox/index.html": [
-"8c39d145105d3940",
-"2026-12-10"
+"57e848d5d47e5f4b",
+"2026-12-11"
 ]
 }
