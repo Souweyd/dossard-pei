@@ -87,7 +87,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-11T20:04+04:00",
 "changed": "2026-12-11T20:04+04:00",
-"h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb"
+"h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
+"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
+"since": "2026-12-11T21:06+04:00"
 },
 "https://www.gtoreunion.com/": {
 "at": "2026-12-07T16:26+04:00",
@@ -102,7 +104,9 @@
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-10T18:05+04:00",
 "changed": "2026-12-10T18:05+04:00",
-"h": "822a12e45796bb41e4b66aa488f0d6c7012c6100acc2caf8bdd590111bbcd80e"
+"h": "822a12e45796bb41e4b66aa488f0d6c7012c6100acc2caf8bdd590111bbcd80e",
+"pending": "6310187a13318e7e82188fff39c99b7977dd71019cc6a3986bfe6832d2ee9369",
+"since": "2026-12-11T21:06+04:00"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-06T03:36+04:00",
