@@ -77,7 +77,8 @@ def badge(r):
     return 'Inscriptions ouvertes', lab.replace('Inscriptions ', ''), '#2e7d32'
 
 
-def rows(r):
+def rows(r, raw=False):
+    """(discipline, nom, heure, distance, D+) par format ; raw=True ajoute km et D+ bruts (compteurs de la vidéo). Utilisé aussi par post_lundi et ouverture."""
     eps = r.get('epreuves', [])
     eps = sorted(eps, key=lambda e: (-(e.get('km') or 0)))
     out = []
@@ -87,7 +88,7 @@ def rows(r):
         fig = f"{fmt_km(e['km'])}<small> km</small>" if e.get('km') else ''
         dp = f"{e['dp']:,}".replace(',', ' ') + ' D+' if e.get('dp') else ''
         out.append((t, nm, e.get('h') or '', fig, dp, e.get('km'), e.get('dp')))
-    return out
+    return out if raw else [x[:5] for x in out]
 
 
 def page(r):
@@ -112,7 +113,7 @@ def page(r):
     img = (poster or art_path(r)).as_uri()
     b1, b2, bc = badge(r)
     nm = r['nom']; nfs = 96 if len(nm) <= 20 else (80 if len(nm) <= 30 else 66); fs = 68 if len(nm) <= 20 else (58 if len(nm) <= 30 else 48)
-    rw = rows(r); more = 0
+    rw = rows(r, raw=True); more = 0
     if len(rw) > 4:                     # 4 lignes au plus pour rester dans la zone de sécurité (safe.py)
         more = len(rw) - 3; rw = rw[:3]
     lieu = r.get('lieu') or ''
