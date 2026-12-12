@@ -21,7 +21,10 @@ async def _view(pg, name):
     tab = {"Liste": "liste", "Calendrier": "calendrier", "Carte": "carte"}[name]
     loc = pg.locator(f'.reels button:has-text("{name}")')
     pill = pg.locator('#tbpill')
-    if await pill.count() and await pill.first.is_visible():     # phones: the bar at the bottom (since November 2026)
+    bar = pg.locator(f'.tabbar [data-tab={tab}]')
+    if await bar.count() and await bar.first.is_visible():       # phones: capsule with the 4 views always visible (since December 2026)
+        await bar.first.click()
+    elif await pill.count() and await pill.first.is_visible():   # phones: the bar at the bottom (November 2026)
         await pill.first.click(); await pg.wait_for_timeout(400)
         await pg.locator(f'.tabbar [data-tab={tab}]').click()
     elif await loc.count() and await loc.first.is_visible():
