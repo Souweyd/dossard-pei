@@ -71,6 +71,22 @@ def page(P, body):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}html,body{{width:{P["W"]}px;height:{P["H"]}px}}</style></head><body>{body}</body></html>'
 
 
+def traces(rs, k, w=4.5):
+    """parcours du site (GPX, le plus long de chaque course) en fin trait jaune, pour les couvertures (12/12/2026) ;
+    épaisseur constante à l'écran (w px) quel que soit le zoom k ; rien pour une course sans tracé"""
+    import json
+    from core import gpx_tracks, load
+    data = load()[0]; out = []
+    for r in rs:
+        for t in sorted(gpx_tracks(data, r['id']), key=lambda q: -(q.get('km') or 0))[:1]:
+            pts = t['pts'] if isinstance(t['pts'], list) else json.loads(t['pts']); st = max(1, len(pts) // 300)
+            out.append('<path d="M' + 'L'.join('%.1f %.1f' % P_xy(q[0], q[1]) for q in pts[::st]) + '"/>')
+    if not out:
+        return ''
+    return (f'<g fill="none" stroke="#ffd400" stroke-width="{w / k:.2f}" stroke-linejoin="round" stroke-linecap="round" '
+            f'style="filter:drop-shadow(0 0 {2 / k:.2f}px rgba(0,0,0,.55))">{"".join(out)}</g>')
+
+
 def world(k, cx, cy, sx, sy, extra='', sea=True):
     """the island (sea picture + relief + commune borders) with map point (cx, cy) at screen (sx, sy), zoom k"""
     M = MAP()
@@ -511,7 +527,7 @@ def cover_v2(P, n, kicker, title, sub, mood, rs, ref, communes=None, numbered=Fa
     arrow = (f'<div class="abs" style="right:{P["R"] - 6}px;bottom:{P["B"] - 20}px;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center">'
              f'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
     fade = ambiance(P, mood)   # the post's sky, fading into the sea and the island
-    return page(P, world(kf, cx, cy0, W / 2, sy) + fade + pins + head + chrome(P, 1, n) + arrow + (type_tag(P, kind) if kind else ''))
+    return page(P, world(kf, cx, cy0, W / 2, sy, traces(rs, kf)) + fade + pins + head + chrome(P, 1, n) + arrow + (type_tag(P, kind) if kind else ''))
 
 
 TYPE_TAG = {'weekend': 'Au programme', 'theme': 'Le thème de la semaine', 'region': 'Près de chez toi', 'mois': 'Les courses du mois'}
@@ -828,7 +844,7 @@ def cover_region_v2(P, n, name, sub, rs, communes):
     arrow = (f'<div class="abs" style="right:{P["R"] - 6}px;bottom:{P["B"] - 20}px;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center">'
              f'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
     fade = ambiance(P, "lagon", 690 if P['H'] <= 1500 else 950)   # the post's sky, fading into the sea and the island
-    return page(P, world(kf, cx, cy, W / 2, sy, extra) + fade + leaders + pins + labs + head + chrome(P, 1, n) + arrow + type_tag(P, 'region'))
+    return page(P, world(kf, cx, cy, W / 2, sy, extra + traces(rs, kf, 5.5)) + fade + leaders + pins + labs + head + chrome(P, 1, n) + arrow + type_tag(P, 'region'))
 
 
 # ------------------------------------------------------------------ theme covers (16/11/2026)
@@ -973,7 +989,7 @@ def cover_weekend_v2(P, n, rs, ref, lab):
     arrow = (f'<div class="abs" style="right:{P["R"] - 6}px;bottom:{P["B"] - 20}px;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center">'
              f'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>')
     fade = ambiance(P, "matin", 620 if not tt else 900)   # the post's sky, ending above the island
-    return page(P, world(kf, cx, cy, W / 2, sy) + fade + leaders + pins + labs + head + chrome(P, 1, n) + arrow + type_tag(P, 'weekend'))
+    return page(P, world(kf, cx, cy, W / 2, sy, traces(rs, kf)) + fade + leaders + pins + labs + head + chrome(P, 1, n) + arrow + type_tag(P, 'weekend'))
 
 _LAND = {}
 
