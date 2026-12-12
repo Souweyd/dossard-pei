@@ -5,7 +5,7 @@ Usage (depuis la racine du dépôt) :
   python3 social/annule.py --a-annoncer   → courses annulées à venir absentes de state/annules.json
   python3 social/annule.py <id> ["motif court"] ["info pratique"]
 La course peut être masquée (annule/hidden) : on la lit directement dans data.json.
-Sortie : social/out/annule/<id>.mp4 (vidéo de 9 s), <id>-couverture.jpg et <id>.jpg ; affiche le texte du post.
+Sortie : social/out/annule/<id>.mp4 (vidéo de 7 s), <id>-couverture.jpg et <id>.jpg ; affiche le texte du post.
 """
 import sys, asyncio, json, datetime as D
 from core import ROOT, SOC, poster_path, art_path
@@ -95,7 +95,7 @@ def post_text(r, motif='', info=''):
     return '\n'.join(lines)
 
 
-DUR = 9.0
+DUR = 7.0        # 9 s avant le 12/12/2026 : fin fixe ramenée de 4,5 s à 2,5 s
 
 
 def html_video(r, motif='', info=''):

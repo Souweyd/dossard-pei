@@ -2,6 +2,8 @@
 Modèle validé le 14/11/2026 : « Météo des courses » et les dates sur la carte floutée, puis vue d'ensemble de l'île ;
 course après course (ordre chronologique), un point se pose sur le départ, un trait en part vers son cadre météo
 (nom, temps et température pendant la course, jour et heure, commune, terrain glissant, pluie, vent).
+Depuis le 12/12/2026 : températures en compteurs, pictos animés (soleil qui tourne, picto qui flotte) et, à la fin,
+chaque cadre se soulève à son tour dans l'ordre des départs (anneau sur son point) au lieu d'une image fixe.
 Cadres au-dessus de l'île pour les courses du nord, en dessous pour celles du sud ; 7 courses au plus (4 au-dessus, 3 en dessous)
 (au-delà : 6 + « + N autres courses »). Une course sur deux jours n'a qu'un cadre (son premier jour).
 Usage (depuis la racine du dépôt) : python3 social/meteo.py <date du vendredi>   ex. python3 social/meteo.py 2026-11-13
@@ -131,27 +133,38 @@ def page(friday):
     title = (f"{JOURS[dset[0].weekday()]} {dset[0].day} {MOIS[dset[0].month - 1]}" if len(dset) == 1
              else f"{JOURS_C[dset[0].weekday()]} {dset[0].day} et {JOURS_C[dset[1].weekday()]} {dset[1].day} {MOIS[dset[1].month - 1]}")
     title = title[0].upper() + title[1:]
-    lines, pins, cards = [], [], []
+    lines, pins, cards, xcss = [], [], [], []
+    tf = T0 + len(items) * STEP + .2
+    TK = tf + .9; GAPK = min(.7, (DUR - TK - .4) / max(1, len(items)))      # fin : un cadre après l'autre
+
+    def cnt(name, val, t0, dur=.7):
+        stops = ' '.join(f'{p(t0 + dur * k / 12)}{{--n:{round(val * (1 - (1 - k / 12) ** 3))}}}' for k in range(13))
+        xcss.append(f'.{name}{{animation:{name} {DUR}s linear both}} @keyframes {name}{{0%{{--n:0}} {stops} 100%{{--n:{val}}}}}')
+        return f'<span class="cnt {name}"></span>'
     for k, i in enumerate(seq):
         ds, h, r, x = items[i]; t = T0 + k * STEP
         px, py = P[i]; cx, cy = slot[i]
         ey = cy + CH if cy == TOP_Y else cy                       # attach to the card edge facing the island
         kd = kind(x['start']['sym']); g = GRAD[kd]; w = x['window']
+        tp = TK + k * GAPK
+        xcss.append(f'@keyframes hk{k}{{0%,{p(tp)}{{scale:1;translate:0 0}} {p(tp + .18)}{{scale:1.1;translate:0 -10px}} {p(tp + .6)},100%{{scale:1;translate:0 0}}}}'
+                    f'@keyframes pr{k}{{0%,{p(tp)}{{opacity:0;transform:scale(.6)}} {p(tp + .06)}{{opacity:.95;transform:scale(1)}} {p(tp + .8)},100%{{opacity:0;transform:scale(3.4)}}}}')
         lines.append(f'<line class="ln anim" style="animation-delay:{t + .15:.2f}s" x1="{px:.0f}" y1="{py:.0f}" x2="{cx:.0f}" y2="{ey:.0f}" pathLength="1"/>')
-        pins.append(f'<div class="pin anim" style="left:{px:.0f}px;top:{py:.0f}px;animation-delay:{t:.2f}s;--c:{g[1]}"></div>')
+        pins.append(f'<div class="pin anim" style="left:{px:.0f}px;top:{py:.0f}px;animation-delay:{t:.2f}s;--c:{g[1]}"></div>'
+                    f'<div class="pr anim" style="left:{px:.0f}px;top:{py:.0f}px;animation-name:pr{k}"></div>')
         d = D.date.fromisoformat(ds)
         hh = re.sub(r'^0(?=\d)', '', (x.get('h') or '').replace('h00', 'h'))
-        temp = f"{w['tmin']}–{w['tmax']}°" if w['tmin'] != w['tmax'] else f"{w['tmin']}°"
+        temp = (f"{cnt(f't{k}a', w['tmin'], t + .45)}–{cnt(f't{k}b', w['tmax'], t + .45)}°" if w['tmin'] != w['tmax']
+                else f"{cnt(f't{k}a', w['tmin'], t + .45)}°")
         txt = WXT.get(x['start']['sym'].replace('andthunder', ''), 'Orages' if kd == 'storm' else '')
         extra = f'<div class="wet">{svg(SMALL["wet"], 16, "#fff", 2)}Terrain glissant</div>' if x.get('veille') else ''
-        cards.append(f'''<div class="card anim" style="left:{cx - CW / 2:.0f}px;top:{cy}px;animation-delay:{t + .35:.2f}s;background:linear-gradient(150deg,{g[0]},{g[1]})">
+        cards.append(f'''<div class="card anim" style="left:{cx - CW / 2:.0f}px;top:{cy}px;z-index:5;animation-name:cin,hk{k};animation-delay:{t + .35:.2f}s,0s;background:linear-gradient(150deg,{g[0]},{g[1]})">
       <div class="cn s">{esc(r['nom'])}</div>
       <div class="ct">{svg(ICON[kd][0], 36, '#fff', 1.8)}<b>{temp}</b></div>
       <div class="cs"><b>{JOURS_C[d.weekday()].capitalize()} {hh}</b></div><div class="cs cc">{esc(r['commune'])}</div>
       {extra}
       <div class="cw"><span>{svg(SMALL['drop'], 16, '#fff', 2)}{mm(w['rain'])}</span><span>{svg(SMALL['wind'], 16, '#fff', 2)}{w['w']} km/h</span></div></div>''')
     at = D.datetime.fromisoformat(wx['at'])
-    tf = T0 + len(items) * STEP + .2
     allc = ''.join(f'<path vector-effect="non-scaling-stroke" d="{c["d"]}"/>' for c in M['communes'])
     html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:S;font-weight:800;src:url('{F}/SairaCondensed-800.woff2')}}
@@ -186,6 +199,11 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
 .cnd{{font-size:19px;opacity:.9}}
 .wet{{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;background:rgba(0,0,0,.22);border-radius:8px;padding:1px 7px;align-self:flex-start}}
 .cw{{margin-top:auto;display:flex;gap:9px;font-size:17px;font-weight:700;white-space:nowrap}} .cw span{{display:flex;align-items:center;gap:3px}}
+@property --n{{syntax:'<integer>';inherits:false;initial-value:0}} .cnt{{counter-reset:n var(--n)}} .cnt::after{{content:counter(n)}}
+.ct svg .rays{{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}} @keyframes spin{{to{{transform:rotate(360deg)}}}}
+.ct svg{{animation:bob 1.8s ease-in-out infinite alternate}} @keyframes bob{{from{{translate:0 -2px}}to{{translate:0 2px}}}}
+.pr{{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:5px solid #fff}}
+{''.join(xcss)}
 #foot{{position:absolute;left:{safe.X0}px;right:{W - safe.X1}px;top:{safe.Y1 - 66}px;height:62px;display:flex;align-items:center;justify-content:center;gap:22px;animation-name:foot}}
 @keyframes foot{{0%,{p(tf)}{{opacity:0;transform:translateY(20px)}} {p(tf + .5)},100%{{opacity:1;transform:none}}}}
 #foot .b{{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border:4px solid {INK};border-radius:999px;padding:4px 20px 4px 8px}}
@@ -201,7 +219,9 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
  <div class="src">{f"+ {more} autres courses sur dossardpei.re<br>" if more else ""}Prévisions {SRC} du {at.day:02d}/{at.month:02d} à {at.hour}h</div></div>
 </body></html>'''
     page.n = len(items) + more
-    page.ev = [(.25, 'pop', 520), (.6, 'pop', 700), (1.45, 'whoosh', 1.4)] + [e for k in range(len(items)) for e in ((T0 + k * STEP, 'pop', 620, .1, .4), (T0 + k * STEP + .15, 'tick', 1400, .05, .15), (T0 + k * STEP + .35, 'pop', 900, .1, .3))] + [(tf, 'chime')]
+    page.ev = [(.25, 'pop', 520), (.6, 'pop', 700), (1.45, 'whoosh', 1.4)] + [e for k in range(len(items)) for e in ((T0 + k * STEP, 'pop', 620, .1, .4), (T0 + k * STEP + .15, 'tick', 1400, .05, .15), (T0 + k * STEP + .35, 'pop', 900, .1, .3))] + [(tf, 'chime')] + \
+              [(T0 + k * STEP + .45 + j * .07, 'tick', 1700, .02, .07) for k in range(len(items)) for j in range(6)] + \
+              [(TK + k * GAPK, 'pop', 640 + 50 * k, .07, .2) for k in range(len(items))]
     return html, DUR
 
 

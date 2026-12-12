@@ -1,15 +1,18 @@
 """Story / TikTok « Nouveau dossard » : vidéo 1080x1920 de 11 s (modèle validé le 14/11/2026).
 0-1,5 s : « Nouveau dossard » + nom de la course sur la carte de l'île floutée ;
 1,5-3,5 s : la carte se précise et zoome sur le lieu de départ (commune entourée, repère, lieu) ;
+3,5-4,5 s : le plus long parcours du site (GPX) se trace en jaune sur la carte ;
 4-7 s : la carte de la course monte (affiche, nom, date, lieu, statut, une ligne par course :
-discipline, nom, heure, distance, D+), puis le logo ; image fixe jusqu'à 11 s.
+discipline, nom, heure, distance et D+ en compteurs), puis le logo ;
+7-11 s : plus de plan fixe (validé le 12/12/2026) : la carte et le repère dérivent lentement, le parcours pulse,
+le statut d'inscription s'anime.
 
 Usage (depuis la racine du dépôt) : python3 social/nouveau.py <id> [<id> ...]
 Sortie : social/out/nouveau/<id>.mp4 ; affiche le texte du post pour chaque course.
 Requiert Playwright (Chromium préinstallé), Pillow et ffmpeg.
 """
-import sys, re, pathlib, html, datetime as D
-from core import load, status, MAP, P_xy, _same, poster_path, art_path, fmt_km, JOURS, JOURS_C, MOIS, MOIS_C, TYPE_COL, TYPE_EMO, ROOT, SOC
+import sys, re, json, pathlib, html, datetime as D
+from core import load, status, MAP, P_xy, _same, gpx_tracks, poster_path, art_path, fmt_km, JOURS, JOURS_C, MOIS, MOIS_C, TYPE_COL, TYPE_EMO, ROOT, SOC
 import rec, sfx, picto, safe
 
 OUT = SOC / 'out' / 'nouveau'
@@ -83,7 +86,7 @@ def rows(r):
         nm = re.sub(r'\s*\((%s)\)$' % '|'.join(TLAB.values()), '', e['nom'], flags=re.I)
         fig = f"{fmt_km(e['km'])}<small> km</small>" if e.get('km') else ''
         dp = f"{e['dp']:,}".replace(',', ' ') + ' D+' if e.get('dp') else ''
-        out.append((t, nm, e.get('h') or '', fig, dp))
+        out.append((t, nm, e.get('h') or '', fig, dp, e.get('km'), e.get('dp')))
     return out
 
 
@@ -117,10 +120,31 @@ def page(r):
     communes = ''.join(f'<path d="{c["d"]}"/>' for c in M['communes'] if not _same(c['nom'], [r['commune']]))
     mine = ''.join(f'<path d="{c["d"]}"/>' for c in M['communes'] if _same(c['nom'], [r['commune']]))
     allc = ''.join(f'<path d="{c["d"]}"/>' for c in M['communes'])
+    cnt_css = []
+
+    def cnt(name, val, t0, dur=.9):
+        """compteur calé image par image (comme reel_theme) ; valeur non entière : texte fixe"""
+        if not val or not float(val).is_integer():
+            return None
+        val = int(val)
+        stops = ' '.join(f'{p(t0 + dur * k / 12)}{{--n:{round(val * (1 - (1 - k / 12) ** 3))}}}' for k in range(13))
+        cnt_css.append(f'.{name}{{animation:{name} {DUR}s linear both}} @keyframes {name}{{0%{{--n:0}} {stops} 100%{{--n:{val}}}}}')
+        return f'<span class="cnt {name}"></span>'
+
+    def figs(i, f, dp, km, dpv):
+        t0 = 5.6 + i * .14
+        k, d = cnt(f'ck{i}', km, t0), cnt(f'cd{i}', dpv, t0 + .1)
+        return (f'{k}<small> km</small>' if k else f), (f'{d} D+' if d else esc(dp))
+
+    rw = [(t, n, h, *figs(i, f, dp, km, dpv)) for i, (t, n, h, f, dp, km, dpv) in enumerate(rw)]
+    trace = ''
+    for t in sorted(gpx_tracks(load()[0], r['id']), key=lambda t: -(t.get('km') or 0))[:1]:     # le plus long parcours : lisible à cette échelle
+        pts = t['pts'] if isinstance(t['pts'], list) else json.loads(t['pts'])
+        trace = '<path class="anim tr" pathLength="1" vector-effect="non-scaling-stroke" d="M' + 'L'.join('%.2f %.2f' % P_xy(q[0], q[1]) for q in pts) + '"/>'
     rows_html = ''.join(f'''<div class="row" style="animation-delay:{5.5 + i * .14:.2f}s">
       <span class="chip" style="background:{TCOL.get(t, '#666')}">{esc(TLAB.get(t, 'Course'))}</span>
       <span class="rn">{esc(n)}</span><span class="rh">{esc(h)}</span>
-      <span class="rf">{f}{f'<em>{esc(dp)}</em>' if dp else ''}</span></div>''' for i, (t, n, h, f, dp) in enumerate(rw))
+      <span class="rf">{f}{f'<em>{dp}</em>' if dp else ''}</span></div>''' for i, (t, n, h, f, dp) in enumerate(rw))
     if more:
         rows_html += f'<div class="row more" style="animation-delay:{5.5 + 3 * .14:.2f}s">+ {more} autres formats</div>'
     ncourses = len(r.get('epreuves', []))
@@ -194,20 +218,37 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
 .rf em{{display:block;font-family:I;font-style:normal;font-weight:600;font-size:22px;color:{MUTED};margin-top:4px}}
 .more{{display:block;line-height:72px;color:{MUTED};font-size:26px;font-weight:600}}
 #brand{{margin-top:20px;display:flex;justify-content:center;animation-name:brand}}
+@property --n{{syntax:'<integer>';inherits:false;initial-value:0}}
+@property --k{{syntax:'<integer>';inherits:true;initial-value:0}}
+@property --u{{syntax:'<integer>';inherits:true;initial-value:0}}
+@counter-style p3{{system:extends decimal;pad:3 "0"}}
+.cnt{{display:inline-grid;justify-items:end;--k:round(down,var(--n)/1000,1);--u:mod(var(--n),1000);counter-reset:n var(--n) k var(--k) u var(--u)}}
+.cnt::before,.cnt::after{{grid-area:1/1}} .cnt::before{{content:counter(n);opacity:calc(1 - min(var(--k),1))}}
+.cnt::after{{content:counter(k) "\\202F" counter(u,p3);opacity:min(var(--k),1)}}
+.trc{{filter:drop-shadow(0 0 1.5px rgba(255,212,0,.95)) drop-shadow(0 0 4px rgba(255,190,0,.7))}}
+.tr{{fill:none;stroke:#ffd400;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation-name:tr}}
+@keyframes tr{{0%,{p(3.55)}{{stroke-dashoffset:1;opacity:1}} {p(3.55)}{{animation-timing-function:cubic-bezier(.3,0,.2,1)}} {p(4.4)},{p(7.4)}{{stroke-dashoffset:0;opacity:1}}
+  {p(7.75)}{{stroke-dashoffset:0;opacity:.5}} {p(8.1)},{p(9.0)}{{stroke-dashoffset:0;opacity:1}} {p(9.35)}{{stroke-dashoffset:0;opacity:.5}} {p(9.7)},100%{{stroke-dashoffset:0;opacity:1}}}}
+#kb{{position:absolute;inset:0;transform-origin:50% 25%;animation-name:kb}}
+@keyframes kb{{0%,{p(6.7)}{{transform:none}} {p(6.7)}{{animation-timing-function:cubic-bezier(.4,0,.6,1)}} 100%{{transform:scale(1.08) translateY(-14px)}}}}
+.st{{transform-origin:0 50%}} .st.f{{animation-name:f,stp;animation-duration:{DUR}s;animation-delay:5.25s,0s;animation-fill-mode:both}}
+@keyframes stp{{0%,{p(8.4)}{{transform:none}} {p(8.6)}{{transform:scale(1.1)}} {p(8.85)},{p(9.9)}{{transform:none}} {p(10.1)}{{transform:scale(1.07)}} {p(10.3)},100%{{transform:none}}}}
+{''.join(cnt_css)}
 #brand>div{{display:flex;align-items:center;gap:14px;background:#fff;border:5px solid {INK};border-radius:999px;padding:6px 28px 6px 10px;box-shadow:0 14px 26px rgba(29,37,35,.22)}}
 @keyframes brand{{0%,{p(6.2)}{{opacity:0;transform:translateY(30px)}} {p(6.7)},100%{{opacity:1;transform:none}}}}
 </style></head><body>
-<div id="lens" class="anim"><div id="world" class="anim"><img src="{OCEAN}"><img src="{island()}">
+<div id="kb" class="anim"><div id="lens" class="anim"><div id="world" class="anim"><img src="{OCEAN}"><img src="{island()}">
  <svg width="{M['W']}" height="{M['H']}" viewBox="0 0 {M['W']} {M['H']}">
   <g class="anim dim" fill="{CREAM}" fill-opacity=".55">{communes}</g>
   <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" vector-effect="non-scaling-stroke" style="vector-effect:non-scaling-stroke">{allc.replace('<path ', '<path vector-effect="non-scaling-stroke" ')}</g>
   <g class="anim hl" fill="none" stroke="{TEAL}" stroke-width="6" stroke-linejoin="round">{mine.replace('<path ', '<path vector-effect="non-scaling-stroke" ')}</g>
+  <g class="trc">{trace}</g>
  </svg></div></div>
 <div id="veil" class="anim"></div>
 <div id="pin" class="anim"><div class="drop anim">
   <div class="ring anim"></div>
   <svg class="mk" viewBox="0 0 60 82"><path d="M30 80C30 80 4 48 4 28a26 26 0 0 1 52 0c0 20-26 52-26 52z" fill="{TEAL}" stroke="#fff" stroke-width="5"/><circle cx="30" cy="28" r="10" fill="#fff"/></svg></div>
-  <div class="lab anim"><b>{esc(r['commune'])}</b>{f'<i>{esc(lieu)}</i>' if lieu else ''}</div></div>
+  <div class="lab anim"><b>{esc(r['commune'])}</b>{f'<i>{esc(lieu)}</i>' if lieu else ''}</div></div></div>
 <div id="tag" class="anim">{picto.badge("nouveau")}<div class="s t">Nouveau dossard</div><div class="s n anim">{esc(nm)}</div></div>
 <div id="stack"><div id="card" class="anim">
  <div class="top"><div class="post anim"><img src="{img}"></div>
@@ -215,7 +256,7 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
    <div class="nm s f anim" style="animation-delay:4.75s;animation-duration:{DUR}s">{esc(nm)}</div>
    <div class="ln f anim" style="animation-delay:4.95s"><svg viewBox="0 0 24 24" fill="none" stroke="{TEAL}" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>{esc(when(r))}</span></div>
    <div class="ln f anim" style="animation-delay:5.1s"><svg viewBox="0 0 24 24" fill="none" stroke="{TEAL}" stroke-width="2.2"><path d="M12 22s-7-7.5-7-13a7 7 0 0 1 14 0c0 5.5-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>{esc(r['commune'])}{f'<small>{esc(lieu)}</small>' if lieu else ''}</span></div>
-   <div class="st f anim" style="background:{bc};animation-delay:5.25s">{esc(b1)}{f'<small>{esc(b2)}</small>' if b2 else ''}</div>
+   <div class="st f anim" style="background:{bc};animation-delay:5.25s,0s">{esc(b1)}{f'<small>{esc(b2)}</small>' if b2 else ''}</div>
   </div></div>
  <div class="ph2"><div class="ph f anim" style="animation-delay:5.4s">{esc(head)}</div>{f'<div class="spk anim">{spark}</div>' if spark else ''}</div>
  {rows_html}
@@ -303,7 +344,8 @@ def main(ids):
         rec.record(f, tmp, DUR, stills=[(1.2, OUT / f'{rid}-couverture.jpg')])
         n = min(len(rows(r)), 4)
         ev = [(.25, 'pop', 520), (.6, 'pop', 700), (1.45, 'whoosh', 1.8), (3.45, 'thud'), (3.9, 'whoosh', .75, .4),
-              (4.55, 'pop', 480, .12, .35)] + [(5.5 + i * .14, 'tick', 1500 + 120 * i) for i in range(n)] + [(6.2, 'chime')]
+              (3.55, 'whoosh', .9, .3), (4.55, 'pop', 480, .12, .35)] + [(5.6 + i * .14 + k * .08, 'tick', 1500 + 120 * i, .03, .08) for i in range(n) for k in range(8)]
+        ev += [(6.2, 'chime'), (8.45, 'pop', 700, .08, .25), (9.95, 'pop', 700, .08, .2)]
         wav = OUT / f'_{rid}.wav'; sfx.track(ev, DUR, wav); sfx.mux(tmp, wav); wav.unlink()
         tmp.replace(OUT / f'{rid}.mp4'); f.unlink()
         print(f'=== {OUT / (rid + ".mp4")}\n=== couverture : {OUT / (rid + "-couverture.jpg")}\n{post_text(r)}\n')
