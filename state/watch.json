@@ -42,7 +42,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-12T21:05+04:00",
 "changed": "2026-12-12T21:05+04:00",
-"h": "d9322aca76840227a48de479ab162c4dda73ac18de92c0467e871b7f1a3c2861"
+"h": "d9322aca76840227a48de479ab162c4dda73ac18de92c0467e871b7f1a3c2861",
+"pending": "def0b2e4cde8e8d71eede74c2134e13cc4f53d4aae6d25e0399fddbfc23af41e",
+"since": "2026-12-13T00:05+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -87,7 +89,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-12T22:59+04:00",
 "changed": "2026-12-12T22:59+04:00",
-"h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb"
+"h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
+"pending": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
+"since": "2026-12-13T00:05+04:00"
 },
 "https://www.gtoreunion.com/": {
 "at": "2026-12-07T16:26+04:00",

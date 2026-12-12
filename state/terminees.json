@@ -160,6 +160,26 @@
 "page": "https://utoi.re/product-category/saison-2026/boucle-du-coeur-de-lest-2026/",
 "until": "2027-06-03"
 },
+"christmas-run": {
+"commune": "Saint-Benoît",
+"date": "2026-12-12",
+"epreuves": [
+{
+"km": 5,
+"nom": "Course et marche 5 km",
+"type": "route"
+},
+{
+"nom": "Course Marmay",
+"type": "jeunes"
+}
+],
+"lieu": "Stade Lucien Simone",
+"nom": "Christmas Run",
+"org": "Bertel Events",
+"page": "https://www.sportpro.re/courses/02177-christmas-run/",
+"until": "2027-06-10"
+},
 "course-inclusive-maladies-rares-2026-11": {
 "commune": "Saint-Benoît",
 "date": "2026-11-29",
@@ -341,6 +361,48 @@
 "page": "https://www.sportpro.re/courses/02161-relais-aux-flambeaux-/",
 "until": "2027-05-05"
 },
+"foulees-de-la-liberte": {
+"commune": "Saint-Denis",
+"date": "2026-12-12",
+"epreuves": [
+{
+"km": 10,
+"nom": "Les Foulées de la Liberté",
+"type": "route"
+},
+{
+"km": 4,
+"nom": "Handisport – Les Foulées de la Liberté",
+"type": "route"
+}
+],
+"lieu": "Stade de La Redoute",
+"nom": "Foulées de la Liberté",
+"org": "Handisport Club Saint-Denis",
+"page": "https://www.sportpro.re/courses/02185-foulees-de-la-liberte/",
+"until": "2027-06-10"
+},
+"foulees-nocturnes-saint-louis": {
+"commune": "Saint-Louis",
+"date": "2026-12-12",
+"epreuves": [
+{
+"km": 10,
+"nom": "10 km nocturne (2 boucles)",
+"type": "route"
+},
+{
+"km": 5,
+"nom": "Marche 5 km",
+"type": "marche"
+}
+],
+"lieu": "Devant la mairie de Saint-Louis",
+"nom": "Foulées nocturnes de Saint-Louis",
+"org": "Team La Rivière (TLR)",
+"page": "https://www.topchrono.run/evenements/foulees-nocturnes-de-saint-louis-2026/",
+"until": "2027-06-10"
+},
 "foulees-solidaires-entre-deux-2026-11": {
 "commune": "Entre-Deux",
 "date": "2026-11-14",
@@ -495,6 +557,41 @@
 "org": "JMJ Pro Organisation",
 "page": "https://www.sportpro.re/courses/02206-magik-run/",
 "until": "2027-06-07"
+},
+"maloya": {
+"annule": true,
+"commune": "Salazie",
+"date": "2026-12-12",
+"epreuves": [
+{
+"dp": 556,
+"km": 12,
+"nom": "Maloya Trail",
+"type": "trail"
+},
+{
+"km": 8,
+"nom": "Rando Maloya",
+"type": "marche"
+},
+{
+"dp": 49,
+"km": 2.2,
+"nom": "Maloya Marmay 2010-2013",
+"type": "jeunes"
+},
+{
+"dp": 26,
+"km": 1.6,
+"nom": "Maloya Marmay 2014-2017",
+"type": "jeunes"
+}
+],
+"lieu": "Hell-Bourg (champ de foire)",
+"nom": "Maloya Trail",
+"org": "Sport PRO Réunion",
+"page": "https://www.sportpro.re/courses/02063-maloya-trail/",
+"until": "2027-06-10"
 },
 "marathon-relais-sb": {
 "commune": "Saint-Benoît",
@@ -825,6 +922,23 @@
 "org": "OxyJeunes",
 "page": "https://www.topchrono.run/evenements/trail-urbain-de-saint-pierre-2026/",
 "until": "2027-05-27"
+},
+"trail-urbain-sainte-marie": {
+"commune": "Sainte-Marie",
+"date": "2026-12-12",
+"epreuves": [
+{
+"dp": 192,
+"km": 15,
+"nom": "Trail urbain 15 km",
+"type": "trail"
+}
+],
+"lieu": "Parking de la mairie de Sainte-Marie",
+"nom": "Trail Urbain de Sainte-Marie",
+"org": "Omni Trail 974",
+"page": "https://www.topchrono.run/evenements/trail-urbain-de-sainte-marie-2026/",
+"until": "2027-06-10"
 },
 "tri-salazes": {
 "commune": "Saint-Benoît",
