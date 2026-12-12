@@ -96,6 +96,22 @@ def find_org(r):
     return None
 
 
+def trim_white(im):
+    """Poster saved on an A4 page with white bands around it (12/12/2026): crop the bands so the poster fills its
+    thumbnail. Only when each cut side is at least 3 % and the poster stays portrait (a logo on white is left as is)."""
+    from PIL import Image, ImageChops
+    mask = ImageChops.difference(im, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 22 else 0)
+    bb = mask.getbbox()
+    if not bb:
+        return im
+    l, t, r, b = bb
+    w, h = r - l, b - t
+    side = min(l, im.width - r) >= .03 * im.width or min(t, im.height - b) >= .03 * im.height
+    if not side or not (1.15 <= h / w <= 2.2):
+        return im
+    return im.crop(bb)
+
+
 def main(today, now):
     from PIL import Image
     data = json.load(open("data.json"))
@@ -125,6 +141,7 @@ def main(today, now):
                     im = bg
                 else:
                     im = im.convert("RGB")
+                im = trim_white(im)
                 for name, width, q in ((f"posters/{r['id']}.webp", 420, 78), (f"posters/{r['id']}_lg.webp", 1100, 82)):
                     k = min(1, width / im.width)
                     im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(name, "WEBP", quality=q)
@@ -167,6 +184,7 @@ def main(today, now):
                 im = im.convert("RGB")
             if im.width > 4 * im.height or (org and min(im.size) < 300):   # banner, or icon-sized image
                 continue
+            im = trim_white(im)
             for name, width, q in ((f"posters/{r['id']}.webp", 420, 78), (f"posters/{r['id']}_lg.webp", 1100, 82)):
                 k = min(1, width / im.width)
                 im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(name, "WEBP", quality=q)
