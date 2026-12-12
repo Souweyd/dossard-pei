@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:07+04:00",
+ "at": "2026-12-12T13:07+04:00",
  "since": "2026-12-12T11:30:42+04:00",
  "rien": false,
  "sources": [
@@ -7,6 +7,11 @@
    "id": "runninglife",
    "url": "https://running.life/calendrier-course-a-pied/reunion",
    "changed": "2026-12-12T12:07+04:00"
+  },
+  {
+   "id": "grandraid",
+   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
+   "changed": "2026-12-12T13:07+04:00"
   }
  ],
  "avenir": [],
