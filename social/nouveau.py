@@ -77,6 +77,35 @@ def badge(r):
     return 'Inscriptions ouvertes', lab.replace('Inscriptions ', ''), '#2e7d32'
 
 
+def hints(r):
+    """2-3 pastilles dessinées (picto + mot) sous le nom pendant l'intro, tirées des données et jamais du nom (12/12/2026) :
+    discipline (montagne + D+ pour un trail à 1 000 m D+ ou plus, sinon « Trail », chaussure « Route », duo « Relais »),
+    horaire (lune « En soirée » si un départ à 17 h ou plus, « De nuit » à 21 h ou plus ou avant 5 h), distance (chrono « Dès 5 km » si 10 km ou moins)"""
+    ep = [e for e in r.get('epreuves', []) if not e.get('type') == 'jeunes']
+    ts = {e.get('type') for e in ep}
+    dp = max([e.get('dp') or 0 for e in ep] + [0])
+    out = []
+    if 'trail' in ts:
+        out.append(('theme-mont', f"{dp:,} m D+".replace(',', '\u202f') if dp >= 1000 else 'Trail'))
+    elif 'route' in ts:
+        out.append(('theme-shoe', 'Route'))
+    if 'relais' in ts:
+        out.append(('theme-duo', 'Relais'))
+    hs = []
+    for e in ep:
+        m = re.match(r'(\d{1,2})h', e.get('h') or '')
+        if m:
+            hs.append(int(m.group(1)))
+    if any(h >= 21 or h < 5 for h in hs):
+        out.append(('lune', 'De nuit'))
+    elif any(h >= 17 for h in hs):
+        out.append(('lune', 'En soirée'))
+    kms = [e['km'] for e in ep if e.get('km')]
+    if kms and min(kms) <= 10 and len(out) < 3:
+        out.append(('chrono', f'Dès {fmt_km(min(kms))} km'))
+    return out[:3]
+
+
 def rows(r, raw=False):
     """(discipline, nom, heure, distance, D+) par format ; raw=True ajoute km et D+ bruts (compteurs de la vidéo). Utilisé aussi par post_lundi et ouverture."""
     eps = r.get('epreuves', [])
@@ -179,6 +208,10 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
   {p(.8)}{{transform:translateY(700px) scale(1);opacity:1}} {p(1.5)}{{transform:translateY(700px) scale(1);opacity:1;animation-timing-function:cubic-bezier(.6,0,.2,1)}}
   {p(2.4)}{{transform:translateY(250px) scale(.62);opacity:1}} 100%{{transform:translateY(250px) scale(.62);opacity:1}}}}
 {picto.badge_css(p)}
+.hints{{display:flex;justify-content:center;gap:20px;margin-top:26px}}
+.hn{{display:flex;align-items:center;gap:14px;background:#fff;border:6px solid {INK};border-radius:999px;padding:8px 30px 8px 10px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation-name:hn;animation-delay:0s}}
+.hn i{{display:block;width:78px;height:78px}} .hn b{{font-size:50px;line-height:1;color:{INK};white-space:nowrap}}
+@keyframes hn{{0%{{opacity:0;transform:scale(.3)}} {p(.25)}{{opacity:1;transform:none;animation-timing-function:ease-in}} {p(.75)}{{opacity:1;transform:none}} {p(1.0)},100%{{opacity:0;transform:scale(.7)}}}}
 #tag .n{{margin-top:22px;max-width:{safe.BTN_X - (W - safe.BTN_X)}px;background:{SURF};color:{INK};font-weight:800;font-size:{nfs}px;line-height:.98;text-align:center;padding:14px 40px 18px;border-radius:22px;box-shadow:0 18px 40px rgba(29,37,35,.3);animation-name:nm}}
 @keyframes nm{{0%,{p(.55)}{{opacity:0;transform:translateY(30px)}} {p(.55)}{{animation-timing-function:cubic-bezier(.2,.9,.3,1)}} {p(1.0)},{p(3.7)}{{opacity:1;transform:none}} {p(4.1)},100%{{opacity:0;transform:translateY(-10px)}}}}
 #pin{{position:absolute;left:0;top:0;animation-name:pinmove}}
@@ -250,7 +283,8 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
   <div class="ring anim"></div>
   <svg class="mk" viewBox="0 0 60 82"><path d="M30 80C30 80 4 48 4 28a26 26 0 0 1 52 0c0 20-26 52-26 52z" fill="{TEAL}" stroke="#fff" stroke-width="5"/><circle cx="30" cy="28" r="10" fill="#fff"/></svg></div>
   <div class="lab anim"><b>{esc(r['commune'])}</b>{f'<i>{esc(lieu)}</i>' if lieu else ''}</div></div></div>
-<div id="tag" class="anim">{picto.badge("nouveau")}<div class="s t">Nouveau dossard</div><div class="s n anim">{esc(nm)}</div></div>
+<div id="tag" class="anim">{picto.badge("nouveau")}<div class="s t">Nouveau dossard</div><div class="s n anim">{esc(nm)}</div>
+ <div class="hints">{''.join(f'<div class="hn anim" style="animation-delay:{.75 + k * .1:.2f}s"><i>{picto.picto(kd)}</i><b class="s">{esc(lb)}</b></div>' for k, (kd, lb) in enumerate(hints(r)))}</div></div>
 <div id="stack"><div id="card" class="anim">
  <div class="top"><div class="post anim"><img src="{img}"></div>
   <div class="info">
@@ -345,7 +379,7 @@ def main(ids):
         rec.record(f, tmp, DUR, stills=[(1.2, OUT / f'{rid}-couverture.jpg')])
         n = min(len(rows(r)), 4)
         ev = [(.25, 'pop', 520), (.6, 'pop', 700), (1.45, 'whoosh', 1.8), (3.45, 'thud'), (3.9, 'whoosh', .75, .4),
-              (3.55, 'whoosh', .9, .3), (4.55, 'pop', 480, .12, .35)] + [(5.6 + i * .14 + k * .08, 'tick', 1500 + 120 * i, .03, .08) for i in range(n) for k in range(8)]
+              (3.55, 'whoosh', .9, .3)] + [(.78 + k * .1, 'pop', 760 + 90 * k, .08, .25) for k in range(len(hints(r)))] + [ (4.55, 'pop', 480, .12, .35)] + [(5.6 + i * .14 + k * .08, 'tick', 1500 + 120 * i, .03, .08) for i in range(n) for k in range(8)]
         ev += [(6.2, 'chime'), (8.45, 'pop', 700, .08, .25), (9.95, 'pop', 700, .08, .2)]
         wav = OUT / f'_{rid}.wav'; sfx.track(ev, DUR, wav); sfx.mux(tmp, wav); wav.unlink()
         tmp.replace(OUT / f'{rid}.mp4'); f.unlink()

@@ -60,6 +60,12 @@ def picto(kind):
                      f'<path d="M16 102c0-21 11-34 26-34s26 13 26 34z" fill="{TEAL}" {_S}/><circle cx="42" cy="42" r="16" fill="{TEAL}" {_S}/>')
     if kind.startswith('theme'):   # chaussure
         return _wrap(f'<g transform="translate(3 12) scale(3.3)" stroke-linejoin="round"><path d="M3 10q4 3 8 1l3-5 7 7q3 3 8 4 3 1 3 5v3q0 2-2 2H5q-3 0-3-3z" fill="#ff5a36" stroke="{INK}" stroke-width="1.6"/><path d="M2 24h31" stroke="{INK}" stroke-width="1.6"/><path d="M15 13l-3 3M19 16l-3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>')
+    if kind == 'lune':        # départ en soirée ou de nuit
+        return _wrap(f'<path d="M78 16a44 44 0 1 0 26 66 36 36 0 0 1-26-66z" fill="{SUN}" {_S}/>'
+                     f'<path d="M92 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" {_S} stroke-width="3.5"/>')
+    if kind == 'chrono':      # petite distance : accessible
+        return _wrap(f'<path d="M52 12h16M60 12v12M90 30l7-7" {_S}/><circle cx="60" cy="68" r="40" fill="#fff" {_S}/>'
+                     f'<path d="M60 68V44" {_S} stroke-width="7"/><path d="M60 68 76 78" {_S}/><circle cx="60" cy="68" r="5" fill="{INK}"/>')
     if kind == 'meteo-sun':
         body = _sun(60, 60, 22)
     elif kind == 'meteo-rain':
