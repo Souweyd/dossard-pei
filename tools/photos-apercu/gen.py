@@ -40,6 +40,8 @@ def page(path, title, desc, tagl, find, main, script, canon, course_id=""):
 
 demo = json.load(open(S + "/photos/demo/trail-villele-2026-11.json"))
 T = json.load(open(RT + "/state/terminees.json"))
+MO = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
+def dfr(d): y, m, j = d.split('-'); return f"{int(j)} {MO[int(m)-1]} {y}"
 RECENT = sorted(T.items(), key=lambda kv: kv[1]["date"], reverse=True)[:14]
 
 # ---------- données de départ de l'aperçu (photos/demo/seed.json) ----------
@@ -69,7 +71,9 @@ sig = [
   {"id": "g2", "k": "retirer", "photo": find("villele", ph[6]["f"])["id"], "course": "villele", "at": "2026-12-12T09:40:00+04:00", "etat": "ouvert", "raison": "C'est moi et je ne veux pas qu'elle soit en ligne", "mail": "", "enfant": False},
   {"id": "g3", "k": "moi", "photo": find("villele", ph[12]["f"])["id"], "course": "villele", "at": "2026-12-12T08:05:00+04:00", "etat": "ouvert", "dos": 412},
 ]
-seed = {"v": 1, "courses": [{"id": k, "nom": v["nom"], "date": v["date"], "commune": v["commune"]} for k, v in RECENT],
+def affiche(k):
+    return {"poster": f"posters/{k}.webp", "poster_lg": f"posters/{k}_lg.webp"} if os.path.exists(f"{RT}/posters/{k}.webp") else {}
+seed = {"v": 2, "courses": [dict({"id": k, "nom": v["nom"], "date": v["date"], "commune": v["commune"]}, **affiche(k)) for k, v in RECENT],
         "photographes": PHS, "series": series, "photos": photos, "sig": sig}
 json.dump(seed, open(S + "/photos/demo/seed.json", "w"), ensure_ascii=False, separators=(",", ":"))
 for old in ["/photos/index.json"] + [f"/photos/{x}/photos.json" for x in ("villele", "possession", "trail-urbain-saint-pierre-2026-11")]:
@@ -87,9 +91,10 @@ page("/photos/index.html", "Photos péi : les photos des courses de La Réunion"
 # --- course (une page par course récente, avec ou sans photos)
 for cid, c in RECENT:
     page(f"/photos/{cid}/index.html", f"Photos : {c['nom']}", f"Les photos de {c['nom']} ({c['commune']}). Cherche ton numéro de dossard.",
-         f'<a class="back" href="/photos/">Photos péi</a><span class="ctitle">{c["nom"]}</span><span class="csub" id="csub"></span>',
+         '<a class="back" href="/photos/">Photos péi</a><span class="ctag">Cherche tes photos</span>',
          f'''<div class="hfind"><div class="sbar">{SEARCH}<input type="search" id="bib" inputmode="numeric" pattern="[0-9]*" placeholder="Ton n° de dossard" aria-label="Chercher un numéro de dossard" autocomplete="off"></div>
     <div class="qchips" role="group" aria-label="Photographes" id="phchips"></div></div>''',
+         f'<header class="chead" id="chead"><button type="button" class="cposter" id="cposter" hidden aria-label="Voir l’affiche en grand"></button><div class="ctxt"><p class="cdate" id="cdate">{dfr(c["date"])} · {c["commune"]}</p><h1 class="cname">{c["nom"]}</h1><p class="cstats" id="cstats"></p><a class="clink" href="/course/{cid}/">Fiche de la course</a></div></header>'
          '<div id="bibinfo" class="bibinfo" aria-live="polite"></div><div id="plist"></div><p class="src">Chaque photo appartient à son photographe. Pour la réutiliser, contacte-le. Une photo te gêne ? Ouvre-la et appuie sur « Retirer cette photo ».</p>',
          "course", f"/photos/{cid}/", cid)
 # --- dépôt

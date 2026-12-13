@@ -6,6 +6,10 @@ shutil.copytree(R + "/photos", D + "/photos")
 for f in ["clubs/site-hero.css", "clubs/clubs.css", "clubs/mood.js", "admin/photos.js", "admin/photos.css", "favicon.svg"]:
     os.makedirs(os.path.dirname(D + "/" + f), exist_ok=True); shutil.copy(R + "/" + f, D + "/" + f)
 shutil.copy(D + "/photos/index.html", D + "/index.html")
+import json
+for c in json.load(open(R + "/photos/demo/seed.json"))["courses"]:
+    for k in ("poster", "poster_lg"):
+        if c.get(k): os.makedirs(D + "/posters", exist_ok=True); shutil.copy(R + "/" + c[k], D + "/" + c[k])
 LOCAL = ("photos/", "clubs/site-hero.css", "clubs/clubs.css", "clubs/mood.js", "admin/photos.", "favicon.svg")
 def fix(path):
     s = open(path).read(); up = "../" * (os.path.relpath(path, D).count("/"))

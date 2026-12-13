@@ -50,7 +50,8 @@
       q = (q || "").toLowerCase();
       var L2 = d.courses.filter(function (c) { return !q || (c.nom + " " + c.commune).toLowerCase().indexOf(q) >= 0; });
       $("#clist").innerHTML = L2.map(function (c) {
-        return '<a class="pcard" href="' + L("photos/" + c.id + "/") + '"><div class="cov" style="background-image:url(\'' + esc(c.cover) + '\')"><span>' + plur(c.n, "photo") + '</span></div><div class="pb"><h3>' + esc(c.nom) + "</h3><p>" + dfr(c.date) + " · " + esc(c.commune) + "</p><p>" + plur(c.np, "photographe") + "</p></div></a>";
+        return '<a class="pcard" href="' + L("photos/" + c.id + "/") + '"><div class="cov' + (c.poster ? " aff" : "") + '">' + (c.poster ? '<img src="' + esc(c.poster) + '" alt="Affiche : ' + esc(c.nom) + '" loading="lazy">' : '<img src="' + esc(c.cover) + '" alt="" loading="lazy">') +
+          '<span class="nb">' + plur(c.n, "photo") + '</span></div><div class="minis" aria-hidden="true">' + c.minis.map(function (m) { return '<i style="background-image:url(\'' + esc(m) + '\')"></i>'; }).join("") + '</div><div class="pb"><h3>' + esc(c.nom) + "</h3><p>" + dfr(c.date) + " · " + esc(c.commune) + "</p><p>" + plur(c.np, "photographe") + "</p></div></a>";
       }).join("") || '<p class="empty">Aucune course ne correspond.</p>';
     }
     draw(); $("#q").addEventListener("input", function (e) { draw(e.target.value); });
@@ -70,7 +71,7 @@
     };
     chips.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; sel = b.dataset.ph; drawChips(); draw(); };
     var draw = function () {
-      $("#csub").textContent = dfr(D.date) + " · " + D.commune + " · " + plur(D.photos.length, "photo");
+      $("#cstats").textContent = D.photos.length ? plur(D.photos.length, "photo") + " · " + plur(D.photographes.length, "photographe") : "";
       cur = D.photos.filter(function (p) { return (!sel || p.ph === sel) && (!bib || p.dos.indexOf(+bib) >= 0); });
       var info = $("#bibinfo");
       if (!D.photos.length) {
@@ -99,7 +100,7 @@
     };
     lb.onclick = function (e) {
       var t = e.target.closest("button"); if (!t) return;
-      if (t.hasAttribute("data-x")) lb.close(); else if (t.hasAttribute("data-p")) open(at - 1); else if (t.hasAttribute("data-n")) open(at + 1);
+      if (t.hasAttribute("data-x")) lb.close(); else if (!cur.length || !lb.querySelector(".lbb")) return; else if (t.hasAttribute("data-p")) open(at - 1); else if (t.hasAttribute("data-n")) open(at + 1);
       else if (t.hasAttribute("data-me")) moi(); else if (t.hasAttribute("data-rm")) retirer();
       else if (t.dataset.ph) { lb.close(); sel = t.dataset.ph; bib = ""; $("#bib").value = ""; drawChips(); draw(); }
     };
@@ -136,7 +137,12 @@
         });
     };
     $("#bib").addEventListener("input", function (e) { bib = e.target.value.replace(/\D/g, ""); draw(); });
-    load().then(function () { drawChips(); draw(); var m = /^#lb(\d+)$/.exec(location.hash); if (m) open(+m[1]); });
+    var cp = $("#cposter");
+    var poster = function () {
+      if (!D.poster) return; cp.hidden = false; cp.innerHTML = '<img src="' + esc(D.poster) + '" alt="Affiche : ' + esc(D.nom) + '">';
+      cp.onclick = function () { lb.innerHTML = '<div class="lbin"><div class="lbt"><span>Affiche · ' + esc(D.nom) + '</span><button class="ib" data-x aria-label="Fermer">×</button></div><div class="lbimg"><img src="' + esc(D.posterLg || D.poster) + '" alt="Affiche : ' + esc(D.nom) + '"></div><div></div></div>'; lb.showModal(); };
+    };
+    load().then(function () { poster(); drawChips(); draw(); var m = /^#lb(\d+)$/.exec(location.hash); if (m) open(+m[1]); });
     $("#plist").onclick = function (e) { var b = e.target.closest(".th"); if (b) open(+b.dataset.i); };
   }
 

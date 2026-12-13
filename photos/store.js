@@ -12,7 +12,7 @@
   "use strict";
   var me = document.currentScript && document.currentScript.src || "";
   var ROOT = me.replace(/photos\/store\.js.*$/, "") || "/";
-  var DB = "photospei-apercu", VER = 1, KEY = "etat-v1";
+  var DB = "photospei-apercu", VER = 1, KEY = "etat-v2";
   var S = null, db = null, urls = {}, persist = true;
 
   function idb() {
@@ -64,7 +64,7 @@
     return S.courses.map(function (c) {
       var L = S.photos.filter(function (p) { return p.course === c.id && p.etat === "en_ligne"; });
       var phs = {}; L.forEach(function (p) { phs[p.ph] = 1; });
-      return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, n: L.length, np: Object.keys(phs).length, cover: L[Math.min(3, L.length - 1)] };
+      return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, n: L.length, np: Object.keys(phs).length, cover: L[Math.min(3, L.length - 1)], recent: L.slice(-3), poster: c.poster ? ROOT + c.poster : "" };
     });
   }
   var API = {
@@ -75,10 +75,10 @@
     accueil: function () {
       return ready.then(function () {
         var L = courses().filter(function (c) { return c.n; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-        return loadBlobs(L.map(function (c) { return c.cover; })).then(function () {
+        return loadBlobs([].concat.apply([], L.map(function (c) { return c.recent; }))).then(function () {
           var cnt = {}; S.photos.forEach(function (p) { if (p.etat !== "en_ligne") return; var o = cnt[p.ph] = cnt[p.ph] || { n: 0, c: {} }; o.n++; o.c[p.course] = 1; });
           return {
-            courses: L.map(function (c) { return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, n: c.n, np: c.np, cover: src(c.cover) }; }),
+            courses: L.map(function (c) { return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, n: c.n, np: c.np, poster: c.poster, cover: src(c.cover), minis: c.recent.map(function (p) { return src(p); }) }; }),
             photographes: S.photographes.filter(function (p) { return cnt[p.id]; }).map(function (p) { return Object.assign(pub(p), { n: cnt[p.id].n, courses: Object.keys(cnt[p.id].c).length }); }).sort(function (a, b) { return b.n - a.n; })
           };
         });
@@ -90,7 +90,7 @@
         var L = S.photos.filter(function (p) { return p.course === id && p.etat === "en_ligne"; }).sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
         return loadBlobs(L).then(function () {
           var phs = []; L.forEach(function (p) { if (phs.indexOf(p.ph) < 0) phs.push(p.ph); });
-          return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, photographes: phs.map(function (i) { return pub(PHx(i)); }), photos: L.map(view) };
+          return { id: c.id, nom: c.nom, date: c.date, commune: c.commune, poster: c.poster ? ROOT + c.poster : "", posterLg: c.poster_lg ? ROOT + c.poster_lg : "", photographes: phs.map(function (i) { return pub(PHx(i)); }), photos: L.map(view) };
         });
       });
     },

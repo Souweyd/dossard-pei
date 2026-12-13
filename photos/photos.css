@@ -131,3 +131,40 @@
 #ptoast.on{opacity:1;transform:translateX(-50%)}
 @media (prefers-reduced-motion:reduce){#ptoast,.pcard{transition:none}}
 .flist .fn{align-items:baseline}.flist .fn span{white-space:nowrap;flex:none}
+/* --- affiches (13/12, retour du propriétaire) --- */
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+@media (max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pcard .cov{aspect-ratio:210/297;background:#d6dbe2;overflow:hidden}
+.pcard .cov img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pcard .cov:not(.aff) img{object-position:center}
+.pcard .cov .nb{position:absolute;right:8px;top:8px;bottom:auto;padding:4px 10px;border-radius:99px;background:rgba(13,22,38,.78);color:#fff;font-size:.8rem;font-weight:700}
+.pcard .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.pcard .minis i{aspect-ratio:3/2;background:#ccd center/cover}
+.pcard .pb{padding:10px 12px 12px}
+.pcard h3{font-size:1.05rem;line-height:1.2}
+@media (max-width:600px){.pcard h3{font-size:.95rem}.pcard p{font-size:.8rem}.pcard .pb{padding:8px 10px 10px}}
+.ctag{display:block;margin-top:4px;font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+.chead{display:flex;gap:18px;align-items:center;max-width:900px;margin:18px auto 0;padding:16px;border-radius:22px;background:var(--surface)}
+.cposter{all:unset;cursor:zoom-in;flex:none;width:120px;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.cposter img{display:block;width:100%;height:auto}
+.cposter:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ctxt{min-width:0}
+.cdate{margin:0;color:var(--accent-ink);font-weight:700;font-size:.95rem}
+.cname{margin:2px 0 4px;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;color:var(--fg)}
+.cstats{margin:0 0 8px;color:var(--muted);font-weight:600}
+.clink{font-weight:700;color:var(--accent-ink)}
+.clink::after{content:" ›"}
+@media (max-width:600px){.chead{gap:12px;padding:12px;margin-top:12px}.cposter{width:84px}.cname{font-size:1.45rem}}
+.hero2 .back{gap:6px;margin-top:12px;padding:8px 16px 8px 12px;min-height:40px;box-sizing:border-box;border-radius:99px;background:var(--surface);color:var(--fg);text-shadow:none;font-size:1rem;font-weight:700;box-shadow:0 2px 10px rgba(14,24,48,.18)}
+.hero2 .back::before{font-size:1.4em;margin-top:-2px}
+.hero2 .back:hover{background:var(--bg)}
+.hero2 .back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero2 .ctag{color:#fff;text-shadow:0 1px 10px rgba(14,24,48,.6)}
+.pcard .cov .nb{top:auto;bottom:8px}
+/* photo ouverte : l'image reste dans sa zone, le bandeau du photographe n'est jamais recouvert */
+.lb{height:100%;max-height:100dvh;overflow:hidden}
+.lb .lbin{height:100%;max-height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+.lb .lbimg{position:relative;overflow:hidden;min-height:120px}
+.lb .lbimg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.lb .lbimg .nav{z-index:2}
+.lb .lbb{position:relative;z-index:3}
