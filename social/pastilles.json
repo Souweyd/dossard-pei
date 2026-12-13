@@ -1,0 +1,17 @@
+{
+ "_comment": "Pastilles choisies à la main pour une course (sinon nouveau.hints les tire des données). [picto de picto.py, mot]",
+ "odyssea-reunion-2027-05": [
+  [
+   "ruban",
+   "Contre le cancer du sein"
+  ],
+  [
+   "theme-shoe",
+   "Course ou marche"
+  ],
+  [
+   "theme-duo",
+   "Seul ou en groupe"
+  ]
+ ]
+}

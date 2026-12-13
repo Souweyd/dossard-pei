@@ -81,6 +81,9 @@ def hints(r):
     """2-3 pastilles dessinées (picto + mot) sous le nom pendant l'intro, tirées des données et jamais du nom (12/12/2026) :
     discipline (montagne + D+ pour un trail à 1 000 m D+ ou plus, sinon « Trail », chaussure « Route », duo « Relais »),
     horaire (lune « En soirée » si un départ à 17 h ou plus, « De nuit » à 21 h ou plus ou avant 5 h), distance (chrono « Dès 5 km » si 10 km ou moins)"""
+    man = json.loads((SOC / 'pastilles.json').read_text()).get(r['id']) if (SOC / 'pastilles.json').exists() else None
+    if man:                      # pastilles choisies à la main pour une course (social/pastilles.json), prioritaires
+        return [tuple(x) for x in man][:3]
     ep = [e for e in r.get('epreuves', []) if not e.get('type') == 'jeunes']
     ts = {e.get('type') for e in ep}
     dp = max([e.get('dp') or 0 for e in ep] + [0])
@@ -223,7 +226,7 @@ body{{font-family:I,sans-serif;color:{INK};position:relative}} .s{{font-family:S
   {p(.8)}{{transform:translateY(700px) scale(1);opacity:1}} {p(1.5)}{{transform:translateY(700px) scale(1);opacity:1;animation-timing-function:cubic-bezier(.6,0,.2,1)}}
   {p(2.4)}{{transform:translateY(250px) scale(.62);opacity:1}} 100%{{transform:translateY(250px) scale(.62);opacity:1}}}}
 {picto.badge_css(p)}
-.hints{{display:flex;justify-content:center;gap:20px;margin-top:26px}}
+.hints{{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 20px;margin-top:26px;max-width:{safe.BTN_X - (W - safe.BTN_X)}px}}
 .hn{{display:flex;align-items:center;gap:14px;background:#fff;border:6px solid {INK};border-radius:999px;padding:8px 30px 8px 10px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation-name:hn;animation-delay:0s}}
 .hn i{{display:block;width:78px;height:78px}} .hn b{{font-size:50px;line-height:1;color:{INK};white-space:nowrap}}
 @keyframes hn{{0%{{opacity:0;transform:scale(.3)}} {p(.25)}{{opacity:1;transform:none;animation-timing-function:ease-in}} {p(.75)}{{opacity:1;transform:none}} {p(1.0)},100%{{opacity:0;transform:scale(.7)}}}}
