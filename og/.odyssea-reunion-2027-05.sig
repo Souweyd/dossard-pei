@@ -1,1 +1,1 @@
-["Odysséa Réunion", "2027-05-22", "L'Étang-Salé", [{"nom": "Courses et marches Odysséa", "type": "autre", "note": "Course contre le cancer du sein, en individuel, en groupe ou à distance."}], null, null, "art1"]
+["Odysséa Réunion", "2027-05-22", "L'Étang-Salé", [{"nom": "Courses et marches Odysséa", "type": "autre", "note": "Course contre le cancer du sein, en individuel, en groupe ou à distance."}], "posters/odyssea-reunion-2027-05.webp", "posters/odyssea-reunion-2027-05_lg.webp", "art1"]
