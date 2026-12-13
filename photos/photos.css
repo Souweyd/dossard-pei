@@ -168,3 +168,71 @@
 .lb .lbimg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 .lb .lbimg .nav{z-index:2}
 .lb .lbb{position:relative;z-index:3}
+/* --- au plus près du site (13/12 soir) --- */
+.num,.ldt2 b{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+/* pastilles sous la recherche, comme « Saison 2027 » et « Clubs péi » */
+.pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.pchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:8px 13px;border-radius:99px;font-size:14px;font-weight:700;text-decoration:none;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pchip .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pchip.dep{background:#00807a}.pchip.all{background:#6a4fc9}
+.pchip:hover{filter:brightness(1.08)}
+/* blocs de section, comme « Prochains départs » */
+body[data-page] .grp{background:var(--surface);border-radius:18px;padding:16px 16px 14px;box-shadow:inset 0 0 0 1px var(--line);margin:18px 0}
+body[data-page] .grp>h2{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;padding:0;border:0;line-height:1.25}
+body[data-page] .grp>h2::after,body[data-page] .grp>h2::before{display:none}
+@media (max-width:600px){body[data-page] .grp{padding:14px 12px 12px}}
+/* cartes de course, comme la liste du site */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+@media (max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr);gap:10px}}
+.lcd2{position:relative;display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 1px 3px #0000000d;color:var(--fg);text-decoration:none;min-height:136px;box-sizing:border-box;min-width:0}
+.grp .lcd2{background:var(--bg)}
+.lcd2:hover{box-shadow:0 0 0 2px var(--accent),0 1px 3px #0000000d}
+.lpost2{position:relative;flex:none;width:84px;height:112px;border-radius:12px;background:color-mix(in srgb,var(--fg) 7%,var(--surface))}
+.lpost2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.ldt2{position:absolute;top:-12px;left:-12px;width:52px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px 0 14px;background:#0d6b67;color:#fff;line-height:1}
+.ldt2 small{font-size:11.5px;font-weight:600;color:#ffffffe6}
+.ldt2 b{font-size:25.6px;font-weight:800;margin-top:1px}
+.lbody2{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lnm2{font-weight:700;font-size:1.04rem;line-height:1.28}
+.lmt2{color:var(--muted);font-size:.9rem;line-height:1.4}
+.lst2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--muted);font-size:.85rem;margin-top:2px}
+.pstate{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;border-radius:7px;background:#00807a;color:#fff;font-weight:700;font-size:.78rem}
+.minis2{display:grid;grid-template-columns:repeat(3,minmax(0,52px));gap:4px;margin-top:6px}
+.minis2 i{aspect-ratio:3/2;border-radius:6px;background:#ccd center/cover}
+/* photographes et appel au dépôt dans le même style */
+.phlist .ph{background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.cta2{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+/* page course : en-tête comme une carte de la liste */
+.chead{border-radius:16px;box-shadow:0 0 0 1px var(--line),0 1px 3px #0000000d}
+.cposter{border-radius:12px}
+/* dépôt : blocs encadrés comme le site */
+.depot fieldset{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.depot legend{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.okbox{box-shadow:inset 0 0 0 1px var(--line)}
+/* croix d'une photo : dans la ligne du nom, jamais sur le champ du dossard */
+.flist li{position:relative;grid-template-columns:72px minmax(0,1fr)!important;align-items:start}
+.flist img{margin-top:2px}
+.flist .fn{padding-right:34px;min-width:0}
+.flist .fn b{min-width:0}
+.flist .rmf{position:absolute;top:2px;right:2px;width:34px;height:34px}
+.flist input{width:100%;box-sizing:border-box}
+/* barres d'envoi animées */
+.flist progress,.gprog progress{-webkit-appearance:none;appearance:none;border:0;height:8px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.flist progress{height:6px}
+.flist progress::-webkit-progress-bar,.gprog progress::-webkit-progress-bar{background:transparent}
+.flist progress::-webkit-progress-value,.gprog progress::-webkit-progress-value{background-color:#2ccfc6;border-radius:99px;transition:width .2s}
+.flist progress::-moz-progress-bar,.gprog progress::-moz-progress-bar{background-color:#2ccfc6;border-radius:99px}
+.flist li.going progress::-webkit-progress-value,.depot.busy .gprog progress::-webkit-progress-value{background-image:linear-gradient(-45deg,rgba(255,255,255,.45) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.45) 50%,rgba(255,255,255,.45) 75%,transparent 75%);background-size:18px 18px;animation:ppbar .7s linear infinite}
+.flist li.going progress::-moz-progress-bar,.depot.busy .gprog progress::-moz-progress-bar{background-image:linear-gradient(-45deg,rgba(255,255,255,.45) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.45) 50%,rgba(255,255,255,.45) 75%,transparent 75%);background-size:18px 18px;animation:ppbar .7s linear infinite}
+@keyframes ppbar{to{background-position:18px 0}}
+.flist li.going{box-shadow:0 0 0 2px #2ccfc6}
+.flist li.done .st{color:#1e8a4c;font-weight:700}
+.gprog{background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.18)}
+.spin{display:inline-block;width:18px;height:18px;margin-right:10px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ppspin .8s linear infinite;vertical-align:-3px}
+@keyframes ppspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flist li.going progress::-webkit-progress-value,.depot.busy .gprog progress::-webkit-progress-value,.spin{animation-duration:2.5s}}
+.nb2{position:absolute;right:-6px;bottom:-6px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:99px;background:#00807a;color:#fff;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:15px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.nb2 svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
+body[data-page] .grp>h2{position:static!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.pchips{flex-wrap:nowrap}
+@media (max-width:380px){.pchip{padding:8px 10px;font-size:13px}}
