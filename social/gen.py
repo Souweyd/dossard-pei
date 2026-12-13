@@ -51,7 +51,10 @@ for _t in THEMES:          # l'événement entre dans le thème s'il a au moins 
     _t['pred'] = (lambda f: lambda r: _has(r, f))(_t['ep'])
 
 
-THEME_ANCHOR = D.date(2026, 12, 16)    # premier mercredi de la rotation « après le dernier thème » (13/12/2026)
+THEME_ANCHOR = D.date(2026, 12, 16)
+# Mercredis sans thème automatique (un autre post est préparé à part) : aucun post thème ce jour-là, et la rotation
+# reprend la semaine suivante là où elle en était.
+THEME_OFF = {D.date(2026, 12, 30): 'remplacé par le post « Les grands rendez-vous 2027 » (décision du 13/12/2026)'}    # premier mercredi de la rotation « après le dernier thème » (13/12/2026)
 
 
 def pick_theme(ref, races):
@@ -67,6 +70,8 @@ def pick_theme(ref, races):
         days.append(ref)
     last = found = None
     for day in days:
+        if day in THEME_OFF:
+            found = None; continue
         horizon = upcoming(races, day, day + D.timedelta(days=70))
         k0 = (THEMES.index(last) + 1) if last else week_index(day) % len(THEMES)
         found = None
@@ -613,8 +618,12 @@ def main():
     data, races = load()
     if kind == 'jour':                      # the post of the day (Mon/Tue/Thu/Fri); the 1st of the month has its own run
         k = {0: 'lundi', 2: 'theme', 4: 'region'}.get(day.weekday())     # Monday, Wednesday, Friday
+        if k == 'theme' and day in THEME_OFF and day.day != 1:
+            k = None; why = THEME_OFF[day]
+        else:
+            why = None
         if day.day == 1 or not k:
-            note = "le 1er du mois, c'est le post du mois (18 h 30)" if day.day == 1 else 'pas de post prévu ce jour-là'
+            note = why or ("le 1er du mois, c'est le post du mois (18 h 30)" if day.day == 1 else 'pas de post prévu ce jour-là')
             report = [{'kind': k or '-', 'date': day.isoformat(), 'ok': False, 'skip': True, 'note': note}]
             OUT.mkdir(parents=True, exist_ok=True)
             (OUT / 'rapport.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
