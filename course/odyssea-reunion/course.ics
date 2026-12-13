@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Odysséa Réunion
+BEGIN:VEVENT
+UID:odyssea-reunion-2027-05-course@dossardpei.re
+DTSTAMP:20270522T000000Z
+SUMMARY:Odysséa Réunion
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+LOCATION:L'Étang-Salé\, L'Étang-Salé\, La Réunion
+URL:https://dossardpei.re/course/odyssea-reunion/
+DESCRIPTION:Formats :\n- Courses et marches Odysséa\n\nFiche : https://do
+ ssardpei.re/course/odyssea-reunion/\nInscription : https://odyssea.info/c
+ ourses/odyssea-reunion/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:Odysséa Réunion dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:odyssea-reunion-2027-05-ouverture@dossardpei.re
+DTSTAMP:20270522T000000Z
+SUMMARY:Ouverture des inscriptions : Odysséa Réunion
+DTSTART:20270103T200000Z
+DURATION:PT30M
+URL:https://odyssea.info/courses/odyssea-reunion/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Odysséa Réunion : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
