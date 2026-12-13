@@ -1483,5 +1483,13 @@
 "nom": "Trail Nature Sainte-Anne – Relais à 2",
 "de": "08h15",
 "a": "14h48"
+},
+{
+"at": "2026-12-13T16:01+04:00",
+"t": "distance",
+"id": "sainte-anne",
+"nom": "Trail Nature Sainte-Anne – Relais à 2",
+"de": "12 km",
+"a": "1 km"
 }
 ]
