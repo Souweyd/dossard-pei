@@ -43,6 +43,19 @@
   }
   function telHref(t) { return 'tel:+262' + String(t).split('/')[0].replace(/\D/g, '').replace(/^0/, ''); }
   function maps(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+  // 13/12/2026 : pendant le défilement, la lettre de la section en cours s'allume dans l'index (pastille turquoise)
+  // et, sur téléphone, l'index défile pour la garder au milieu
+  function azSpy() {
+    var bar = $('#list .az'); if (!bar) return;
+    var grps = Array.prototype.slice.call(document.querySelectorAll('#list .grp[id^="lettre-"]')), cur = null;
+    var top = bar.getBoundingClientRect().bottom + 8, g = grps[0];
+    for (var i = 0; i < grps.length; i++) { if (grps[i].getBoundingClientRect().top <= top) g = grps[i]; else break; }
+    var a = g && bar.querySelector('a[href="#' + g.id + '"]'); if (!a || a.getAttribute('aria-current')) return;
+    Array.prototype.forEach.call(bar.querySelectorAll('a[aria-current]'), function (x) { x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current', 'location');
+    if (bar.scrollWidth > bar.clientWidth) { var bl = bar.getBoundingClientRect(), al = a.getBoundingClientRect(); bar.scrollLeft += al.left - bl.left - (bl.width - al.width) / 2; }
+  }
+  var azT = 0; window.addEventListener('scroll', function () { if (!azT) azT = requestAnimationFrame(function () { azT = 0; azSpy(); }); }, { passive: true });
   function letter(n) { var l = fold(n).replace(/[^a-z0-9]/g, '').charAt(0).toUpperCase() || '#'; return /[0-9]/.test(l) ? '0-9' : l; }
 
   /* ---------- liste ---------- */
@@ -114,6 +127,7 @@
     }
     $('#list').innerHTML = html || '<p class="empty">Aucun club ne correspond. Essaie un autre nom ou une autre commune.</p>';
     { var azn = $('#list .az'); if (azn) $('#list').style.setProperty('--azh', azn.offsetHeight + 'px'); }
+    azSpy();
     var nf = (st.sect ? 1 : 0) + (st.type ? 1 : 0) + (st.commune ? 1 : 0) + (st.ffa !== '' ? 1 : 0) + (st.jeunes ? 1 : 0);
     var b = $('#f-count'); b.hidden = !nf; b.textContent = nf;
     var s = '<span class="pill">' + list.length + (list.length > 1 ? ' clubs' : ' club') + '</span>';

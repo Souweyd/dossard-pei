@@ -383,6 +383,7 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .az a:hover{background:var(--soft2)}
 .az a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .az span{color:var(--muted);opacity:.45}
+.az a[aria-current]{background:var(--accent);color:#fff}
 .az~.grp h2{top:calc(var(--hdr,60px) + var(--azh,49px))}
 .az~.grp{scroll-margin-top:calc(var(--hdr,60px) + var(--azh,49px))}
 @media (max-width:640px){.az{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.az::-webkit-scrollbar{display:none}.az a,.az span{min-width:34px;flex:none}}
