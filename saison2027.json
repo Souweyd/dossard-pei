@@ -239,7 +239,7 @@
 "nom": "Trail Bleu",
 "nature": "Trail",
 "date": "2027-03-28",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Saint-Jo Trail des 2 Rivières",
@@ -277,7 +277,7 @@
 "nom": "Trail du Glacier",
 "nature": "Trail",
 "date": "2027-04-04",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Trail Griffe du Diable",
@@ -407,7 +407,7 @@
 "nom": "Trail Kartyé Pésher",
 "nature": "Trail",
 "date": "2027-05-16",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Odysséa Réunion",
@@ -451,25 +451,25 @@
 "nom": "Les Traces Folles des Laves",
 "nature": "Trail",
 "date": "2027-05-29",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Les Foulées nocturnes de Villèle",
 "nature": "Route",
 "date": "2027-05-29",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Les Foulées Run Justice Péi",
 "nature": "Route",
 "date": "2027-05-29",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Championnat de France universitaire de trail",
 "nature": "Trail",
 "date": "2027-06-04",
-"info": "Cirque de Mafate. Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Cirque de Mafate. Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Relais nocturne de Saint-André",
@@ -585,7 +585,7 @@
 {
 "nom": "Challenge des Cannes Saint-Benoît",
 "date": "2027-06-20",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Cilaos Women Trail",
@@ -628,7 +628,7 @@
 "nature": "Route",
 "club": "Asso. Reunionnaise des Blessés des Armées",
 "date": "2027-06-27",
-"info": "Séparé des Foulées (23/05) dans la base FFA au 13/12/2026"
+"info": "Séparé des Foulées du 23/05 sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Grand Trail de l'Ouest (GTO)",
@@ -686,7 +686,7 @@
 "nom": "Trail K'Frine",
 "nature": "Trail",
 "date": "2027-07-25",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Leu Oxygène Trail",
@@ -897,7 +897,7 @@
 {
 "nom": "Challenge des Cannes Saint-Joseph",
 "date": "2027-09-19",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Océan Trail",
@@ -946,7 +946,7 @@
 "nom": "Trail des 2 Pitons",
 "nature": "Trail",
 "date": "2027-10-03",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Foulées des Florilèges",
@@ -1063,7 +1063,7 @@
 "nom": "Trail des Motards",
 "nature": "Trail",
 "date": "2027-11-11",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Trail du Curcuma",
@@ -1081,7 +1081,7 @@
 "nom": "Trail des Flamboyants",
 "nature": "Trail",
 "date": "2027-11-13",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Diab’Athlétique",
@@ -1112,7 +1112,7 @@
 "nom": "Les Foulées de Bras-Panon",
 "nature": "Route",
 "date": "2027-11-20",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Kalla Nescafé",
@@ -1264,7 +1264,7 @@
 "club": "CASL",
 "date": "2027-12-18",
 "fin": "2027-12-20",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Foulées du Verval",
@@ -1275,7 +1275,7 @@
 {
 "nom": "Challenge des Cannes Saint-Louis",
 "date": "2027-12-19",
-"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+"info": "Annoncée sur le calendrier de la FFA, date à confirmer"
 },
 {
 "nom": "Relais des Marrons",
