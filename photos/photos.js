@@ -20,6 +20,8 @@
   }
   function ini(n) { return String(n).split(" ").filter(Boolean).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase(); }
   var page = document.body.dataset.page;
+  var noKb = function () { var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur(); };
+  window.addEventListener("pageshow", noKb); setTimeout(noKb, 0); setTimeout(noKb, 400);
 
   /* ---------- petit dialogue maison (window.confirm n'existe pas partout) ---------- */
   function dlg(html, wire) {
@@ -49,8 +51,9 @@
       q = (q || "").toLowerCase();
       var L2 = d.courses.filter(function (c) { return !q || (c.nom + " " + c.commune).toLowerCase().indexOf(q) >= 0; });
       $("#clist").innerHTML = L2.map(function (c) {
-        return '<a class="pcard" href="' + L("photos/" + c.id + "/") + '"><div class="cov' + (c.poster ? " aff" : "") + '">' + (c.poster ? '<img src="' + esc(c.poster) + '" data-fb="' + esc(c.cover) + '" alt="Affiche : ' + esc(c.nom) + '" loading="lazy">' : '<img src="' + esc(c.cover) + '" alt="" loading="lazy">') +
-          '<span class="nb">' + plur(c.n, "photo") + '</span></div><div class="minis" aria-hidden="true">' + c.minis.map(function (m) { return '<i style="background-image:url(\'' + esc(m) + '\')"></i>'; }).join("") + '</div><div class="pb"><h3>' + esc(c.nom) + "</h3><p>" + dfr(c.date) + " · " + esc(c.commune) + "</p><p>" + plur(c.np, "photographe") + "</p></div></a>";
+        var d = new Date(c.date + "T12:00:00"), j = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()];
+        return '<a class="lcd2" href="' + L("photos/" + c.id + "/") + '"><span class="lpost2">' + (c.poster ? '<img src="' + esc(c.poster) + '" data-fb="' + esc(c.cover) + '" alt="Affiche : ' + esc(c.nom) + '" loading="lazy">' : '<img src="' + esc(c.cover) + '" alt="" loading="lazy">') +
+          '<span class="ldt2"><small>' + j + '</small><b>' + d.getDate() + '</b></span><span class="nb2" aria-label="' + plur(c.n, "photo") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>' + c.n + '</span></span><span class="lbody2"><span class="lnm2">' + esc(c.nom) + '</span><span class="lmt2">' + esc(c.commune) + " · " + dfr(c.date) + '</span><span class="lst2">' + plur(c.np, "photographe") + "</span></span></a>";
       }).join("") || '<p class="empty">Aucune course ne correspond.</p>';
     }
     draw(); $("#q").addEventListener("input", function (e) { draw(e.target.value); });
@@ -236,7 +239,7 @@
     ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); if (t === "drop") addFiles(e.dataTransfer.files); }); });
     fl.addEventListener("click", function (e) { var b = e.target.closest(".rmf"); if (!b || busy) return; var li = b.closest("li"), k = +li.dataset.k; items = items.filter(function (i) { return i.k !== k; }); li.remove(); count(); });
     fl.addEventListener("input", function (e) { var li = e.target.closest("li"); if (!li) return; var it = items.filter(function (i) { return i.k === +li.dataset.k; })[0]; if (it) it.dosTxt = e.target.value; });
-    var setRow = function (it, st, v) { var li = fl.querySelector('[data-k="' + it.k + '"]'); if (!li) return; if (st != null) li.querySelector(".st").textContent = st; if (v != null) li.querySelector("progress").value = v; };
+    var setRow = function (it, st, v) { var li = fl.querySelector('[data-k="' + it.k + '"]'); if (!li) return; if (st != null) li.classList.toggle("going", /…/.test(st)); if (st != null) li.classList.toggle("done", /✓/.test(st)); if (st != null) li.querySelector(".st").textContent = st; if (v != null) li.querySelector("progress").value = v; };
 
     F.addEventListener("submit", function (e) {
       e.preventDefault(); if (busy) return;
@@ -250,7 +253,7 @@
       if (bad.length) { var b0 = bad[0]; (b0.id === "files" ? $("#drop") : b0).scrollIntoView({ block: "center", behavior: "smooth" }); try { b0.focus({ preventScroll: true }); } catch (x) { } return; }
       var who = { prenom: F.prenom.value.trim(), nom: F.nom.value.trim(), mail: F.mail.value.trim(), ig: F.ig.value.trim(), fb: F.fb.value.trim(), site: F.site.value.trim(), inv: inv };
       try { localStorage.setItem("pp-photographe", JSON.stringify(who)); } catch (x) { }
-      busy = true; F.classList.add("busy"); var btn = $("#send"); btn.disabled = true;
+      busy = true; F.classList.add("busy"); var btn = $("#send"); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Envoi en cours…';
       var done = 0, failed = 0, mark = F.wm.checked ? who.prenom + " " + who.nom : "";
       var bar = $("#gprog"); bar.hidden = false;
       var gp = function () { bar.querySelector("span").textContent = done + " / " + good.length + " photos envoyées" + (failed ? " · " + failed + " en échec" : ""); bar.querySelector("progress").value = Math.round(100 * (done + failed) / good.length); };
@@ -280,7 +283,7 @@
           : "<h2>Merci " + esc(who.prenom) + ", on a bien reçu " + (r.n > 1 ? "tes " + r.n + " photos" : "ta photo") + "</h2><p>C'est ta première série : on la regarde avant la mise en ligne, en général dans la journée. Elle apparaîtra ensuite sur la page de la course. Tes prochaines séries depuis cet appareil seront publiées directement.</p><p class=\"acts2\"><a class=\"btn ghost\" href=\"" + L("photos/depot/") + "\">Déposer une autre course</a></p>";
         ok.scrollIntoView({ block: "start", behavior: "smooth" });
       }).catch(function (err) {
-        window.removeEventListener("beforeunload", warn); busy = false; F.classList.remove("busy"); btn.disabled = false;
+        window.removeEventListener("beforeunload", warn); busy = false; F.classList.remove("busy"); btn.disabled = false; btn.textContent = "Envoyer mes photos";
         toast(err && err.message === "refuse" ? "Ton compte ne peut plus déposer de photos. Écris-nous à contact@dossardpei.re." : "L'envoi s'est arrêté. Vérifie ta connexion et réessaie.");
       });
     });
