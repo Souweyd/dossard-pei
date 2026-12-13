@@ -1,9 +1,9 @@
 {
 "saison": 2027,
 "titre": "Calendrier provisoire running 2027",
-"source": "Ligue réunionnaise d'athlétisme, calendrier provisoire running 2027, complété par les annonces des organisateurs",
+"source": "Ligue réunionnaise d'athlétisme, calendrier provisoire running 2027, mis à jour avec la base FFA (athle.fr) au 13/12/2026 ; les annonces des organisateurs priment",
 "url": "https://reunion.athle.fr",
-"maj": "2026-10-26",
+"maj": "2026-12-13",
 "evenements": [
 {
 "nom": "ATP Urban Trail",
@@ -90,18 +90,18 @@
 "id": "trail-sclerose-en-plaques-2027-02"
 },
 {
-"nom": "Ensemb mon zézèr",
-"nature": "Trail",
-"club": "Bertel Evens",
-"date": "2027-02-14",
-"id": "ensemb-mon-zezer-2027-02"
-},
-{
 "nom": "Course des Amoureux",
 "nature": "Route",
 "club": "CAPC",
 "date": "2027-02-13",
 "id": "course-des-amoureux-2027-02"
+},
+{
+"nom": "Ensemb mon zézèr",
+"nature": "Trail",
+"club": "Bertel Evens",
+"date": "2027-02-14",
+"id": "ensemb-mon-zezer-2027-02"
 },
 {
 "nom": "Les Foulées des Amoureux",
@@ -136,14 +136,6 @@
 "club": "Ilop Sport",
 "date": "2027-02-28",
 "id": "trail-anglais-2027-02"
-},
-{
-"nom": "Trail de l’Eden",
-"nature": "Trail",
-"club": "Athlétic Club de Bras-Panon",
-"date": "2027-02-28",
-"nd": true,
-"info": "date à préciser"
 },
 {
 "nom": "Les Foulées de la Pointe",
@@ -191,6 +183,15 @@
 "champ": "Montagne"
 },
 {
+"nom": "La Trans'Réunion",
+"nature": "Trail",
+"club": "Travel Concept Sport",
+"date": "2027-03-16",
+"fin": "2027-03-20",
+"id": "trans-reunion-2027-03",
+"info": "Course par étapes, 5 étapes de Saint-Philippe à Saint-Denis"
+},
+{
 "nom": "Nocturne de la Ville de Saint-Paul",
 "nature": "Route",
 "club": "Athletic Club de Saint-Paul",
@@ -215,10 +216,11 @@
 "date": "2027-03-21"
 },
 {
-"nom": "Up & Down",
+"nom": "Raid et Semi-Raid 974",
 "nature": "Trail",
-"club": "Asso. Run Run",
-"date": "2027-03-28"
+"club": "Randonnée Réunion",
+"date": "2027-03-27",
+"fin": "2027-03-28"
 },
 {
 "nom": "Les foulées de Saint-André",
@@ -232,6 +234,12 @@
 "nature": "Route",
 "club": "Oxytrail",
 "date": "2027-03-28"
+},
+{
+"nom": "Trail Bleu",
+"nature": "Trail",
+"date": "2027-03-28",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Saint-Jo Trail des 2 Rivières",
@@ -266,6 +274,12 @@
 "date": "2027-04-04"
 },
 {
+"nom": "Trail du Glacier",
+"nature": "Trail",
+"date": "2027-04-04",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
 "nom": "Trail Griffe du Diable",
 "nature": "Trail",
 "club": "Association d’Athlétisme de Jacky Murat",
@@ -273,11 +287,10 @@
 "id": "trail-griffe-du-diable-2027-04"
 },
 {
-"nom": "Raid et Semi-Raid 974",
+"nom": "Up & Down",
 "nature": "Trail",
-"club": "Randonnée Réunion",
-"date": "2027-04-10",
-"fin": "2027-04-11"
+"club": "Asso. Run Run",
+"date": "2027-04-11"
 },
 {
 "nom": "Ronde de Cilaos",
@@ -330,7 +343,7 @@
 "nom": "Ascension du Piton des Neiges",
 "nature": "Course Montagne",
 "club": "Cilaos Trail Addict",
-"date": "2027-05-02"
+"date": "2027-05-01"
 },
 {
 "nom": "Mega Salazienne",
@@ -391,6 +404,12 @@
 "date": "2027-05-16"
 },
 {
+"nom": "Trail Kartyé Pésher",
+"nature": "Trail",
+"date": "2027-05-16",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
 "nom": "Odysséa Réunion",
 "nature": "Route",
 "club": "Run Odysséa",
@@ -405,7 +424,7 @@
 "date": "2027-05-22"
 },
 {
-"nom": "Marathon des Blessés des Armées & Semi-Marathon",
+"nom": "Les Foulées des Blessés des Armées",
 "nature": "Route",
 "club": "Asso. Reunionnaise des Blessés des Armées",
 "date": "2027-05-23"
@@ -427,6 +446,30 @@
 "nature": "Trail",
 "club": "Asso.Tolerans",
 "date": "2027-05-29"
+},
+{
+"nom": "Les Traces Folles des Laves",
+"nature": "Trail",
+"date": "2027-05-29",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
+"nom": "Les Foulées nocturnes de Villèle",
+"nature": "Route",
+"date": "2027-05-29",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
+"nom": "Les Foulées Run Justice Péi",
+"nature": "Route",
+"date": "2027-05-29",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
+"nom": "Championnat de France universitaire de trail",
+"nature": "Trail",
+"date": "2027-06-04",
+"info": "Cirque de Mafate. Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Relais nocturne de Saint-André",
@@ -540,6 +583,11 @@
 "date": "2027-06-20"
 },
 {
+"nom": "Challenge des Cannes Saint-Benoît",
+"date": "2027-06-20",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
 "nom": "Cilaos Women Trail",
 "nature": "Trail",
 "club": "Randonnée Réunion",
@@ -550,6 +598,12 @@
 "nature": "Route",
 "club": "Bertel Evens",
 "date": "2027-06-26"
+},
+{
+"nom": "Trail de l’Eden",
+"nature": "Trail",
+"club": "Athlétic Club de Bras-Panon",
+"date": "2027-06-27"
 },
 {
 "nom": "Trail du Bassin Boeuf",
@@ -568,6 +622,13 @@
 "nature": "Route",
 "club": "CASL",
 "date": "2027-06-27"
+},
+{
+"nom": "Marathon des Blessés des Armées",
+"nature": "Route",
+"club": "Asso. Reunionnaise des Blessés des Armées",
+"date": "2027-06-27",
+"info": "Séparé des Foulées (23/05) dans la base FFA au 13/12/2026"
 },
 {
 "nom": "Grand Trail de l'Ouest (GTO)",
@@ -600,10 +661,8 @@
 "nom": "Semi-marathon de Sainte-Suzanne",
 "nature": "Route",
 "club": "Team Run 974",
-"date": "2027-07-10",
-"nd": true,
-"champ": "Semi-marathon",
-"info": "date à préciser"
+"date": "2027-07-11",
+"champ": "Semi-marathon"
 },
 {
 "nom": "Trail de la Rivière des Galets",
@@ -622,6 +681,12 @@
 "nature": "Trail",
 "club": "AC Trois-Bassins",
 "date": "2027-07-25"
+},
+{
+"nom": "Trail K'Frine",
+"nature": "Trail",
+"date": "2027-07-25",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Leu Oxygène Trail",
@@ -830,6 +895,11 @@
 "date": "2027-09-19"
 },
 {
+"nom": "Challenge des Cannes Saint-Joseph",
+"date": "2027-09-19",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
 "nom": "Océan Trail",
 "nature": "Trail",
 "club": "Asso.Tolerans",
@@ -871,6 +941,12 @@
 "nature": "Route",
 "club": "Ass. Source V Avant",
 "date": "2027-10-03"
+},
+{
+"nom": "Trail des 2 Pitons",
+"nature": "Trail",
+"date": "2027-10-03",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Foulées des Florilèges",
@@ -957,7 +1033,7 @@
 "nom": "La Route du Lait",
 "nature": "Route",
 "club": "Asso. Sportive et Culturelle des Agriculteurs des Hauts",
-"date": "2027-11-07"
+"date": "2027-11-06"
 },
 {
 "nom": "Foulées Nature Niagara Sainte-Suzanne",
@@ -984,6 +1060,12 @@
 "date": "2027-11-11"
 },
 {
+"nom": "Trail des Motards",
+"nature": "Trail",
+"date": "2027-11-11",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
 "nom": "Trail du Curcuma",
 "nature": "Trail",
 "club": "Maison des Associations de St Joseph",
@@ -994,6 +1076,12 @@
 "nature": "Trail",
 "club": "Ass.Lesquilibres",
 "date": "2027-11-13"
+},
+{
+"nom": "Trail des Flamboyants",
+"nature": "Trail",
+"date": "2027-11-13",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Diab’Athlétique",
@@ -1019,6 +1107,12 @@
 "club": "Ilop Sport",
 "date": "2027-11-20",
 "fin": "2027-11-21"
+},
+{
+"nom": "Les Foulées de Bras-Panon",
+"nature": "Route",
+"date": "2027-11-20",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Kalla Nescafé",
@@ -1099,21 +1193,21 @@
 "date": "2027-12-05"
 },
 {
-"nom": "Cross du Parc Boisé USPGA",
-"nature": "Cross",
-"club": "USPGA",
-"date": "2027-12-06"
-},
-{
 "nom": "Kours Ti Bwa",
 "nature": "Trail",
 "club": "Sentier La Renyon",
-"date": "2027-12-06"
+"date": "2027-12-05"
 },
 {
 "nom": "La Trans-Dimitile",
 "nature": "Trail",
 "club": "Dimitile Sport Action",
+"date": "2027-12-05"
+},
+{
+"nom": "Cross du Parc Boisé USPGA",
+"nature": "Cross",
+"club": "USPGA",
 "date": "2027-12-06"
 },
 {
@@ -1129,6 +1223,12 @@
 "date": "2027-12-11"
 },
 {
+"nom": "Finale Challenge UTOI Saint-Denis",
+"nature": "Route",
+"club": "Asso.Culturelle et Sportive de la Réunion",
+"date": "2027-12-11"
+},
+{
 "nom": "Marmailles Masters Trail",
 "nature": "Trail",
 "club": "Randonnée Réunion",
@@ -1138,12 +1238,6 @@
 "nom": "Relais trail Le Vieux Saint-Paul – Laperrière",
 "nature": "Trail",
 "club": "Bois de Nefles Athletisme",
-"date": "2027-12-12"
-},
-{
-"nom": "Finale Challenge UTOI Saint-Denis",
-"nature": "Route",
-"club": "Asso.Culturelle et Sportive de la Réunion",
 "date": "2027-12-12"
 },
 {
@@ -1165,10 +1259,23 @@
 "date": "2027-12-18"
 },
 {
-"nom": "Foulées du Verbal",
+"nom": "Le Raid des Dalons",
+"nature": "Trail",
+"club": "CASL",
+"date": "2027-12-18",
+"fin": "2027-12-20",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
+},
+{
+"nom": "Foulées du Verval",
 "nature": "Route",
 "club": "Asso. Team la Riviere",
 "date": "2027-12-19"
+},
+{
+"nom": "Challenge des Cannes Saint-Louis",
+"date": "2027-12-19",
+"info": "Base FFA (athle.fr) au 13/12/2026, hors calendrier provisoire de la Ligue"
 },
 {
 "nom": "Relais des Marrons",
