@@ -23,13 +23,9 @@ ICON = {'gros-dp': 'theme-mont', 'longues': 'theme-mont', 'rando': 'theme-mont',
 def select(kind, ref, races):
     """Même choix que gen.py (build_mardi / build_jeudi / build_mois). → dict(tag, title, sub, sel, icon, communes) ou None"""
     if kind == 'theme':
-        horizon = upcoming(races, ref, ref + D.timedelta(days=70)); k0 = week_index(ref) % len(THEMES)
-        for k in range(len(THEMES)):
-            t = THEMES[(k0 + k) % len(THEMES)]
-            if t.get('off'):
-                continue
-            s = [r for r in horizon if t['pred'](r)]
-            if len(s) >= 3:
+        from gen import pick_theme
+        t, s = pick_theme(ref, races)        # même choix que le carrousel (rotation après le dernier thème, 13/12/2026)
+        if t:
                 return dict(tag='Le thème de la semaine', title=t['short'], sub='ces 10 prochaines semaines', sel=s[:30], icon=ICON.get(t['id'], 'theme-shoe'), communes=None)
         return None
     if kind == 'region':

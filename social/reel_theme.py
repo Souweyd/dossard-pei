@@ -31,14 +31,9 @@ def nb(v):
 
 def select(ref, races):
     """même choix que gen.build_mardi / reel_post.select('theme') → (thème, courses) ou (None, None)"""
-    horizon = upcoming(races, ref, ref + D.timedelta(days=70)); k0 = week_index(ref) % len(THEMES)
-    for k in range(len(THEMES)):
-        t = THEMES[(k0 + k) % len(THEMES)]
-        if t.get('off'):
-            continue
-        s = [r for r in horizon if t['pred'](r)]
-        if len(s) >= 3:
-            from gen import courses
+    from gen import pick_theme, courses
+    t, s = pick_theme(ref, races)            # rotation après le dernier thème publié (13/12/2026)
+    if t:
             return t, courses(s[:30], t)      # une carte par course du thème, comme le carrousel (02/12/2026)
     return None, None
 

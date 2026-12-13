@@ -51,6 +51,37 @@ for _t in THEMES:          # l'événement entre dans le thème s'il a au moins 
     _t['pred'] = (lambda f: lambda r: _has(r, f))(_t['ep'])
 
 
+THEME_ANCHOR = D.date(2026, 12, 16)    # premier mercredi de la rotation « après le dernier thème » (13/12/2026)
+
+
+def pick_theme(ref, races):
+    """Thème du mercredi → (thème, événements) ou (None, None). Utilisé aussi par reel_post.py et reel_theme.py.
+    Depuis le 13/12/2026, la rotation reprend APRÈS le dernier thème publié : avant, un thème sauté (moins de 3 courses)
+    faisait ressortir le même remplaçant plusieurs semaines de suite. Les tâches ne gardent aucune trace d'une semaine
+    à l'autre : on rejoue donc chaque mercredi depuis THEME_ANCHOR (règle d'origine week_index pour celui-là), chaque
+    semaine partant du thème qui suit celui de la semaine d'avant. Limite : data.json ne garde pas les courses passées,
+    le rejeu des semaines passées se fait avec les courses restantes (même résultat sauf cas limite à 3 courses)."""
+    days = [ref] if ref <= THEME_ANCHOR else \
+        [THEME_ANCHOR + D.timedelta(days=7 * i) for i in range((ref - THEME_ANCHOR).days // 7 + 1)]
+    if days[-1] != ref:
+        days.append(ref)
+    last = found = None
+    for day in days:
+        horizon = upcoming(races, day, day + D.timedelta(days=70))
+        k0 = (THEMES.index(last) + 1) if last else week_index(day) % len(THEMES)
+        found = None
+        for k in range(len(THEMES)):
+            t = THEMES[(k0 + k) % len(THEMES)]
+            if t.get('off'):
+                continue
+            s = [r for r in horizon if t['pred'](r)]
+            if len(s) >= 3:
+                found = (t, s); break
+        if found:
+            last = found[0]
+    return found or (None, None)
+
+
 def courses(sel, th, per=3, maxn=15):
     """Posts thème (demande du 02/12/2026) : une entrée par COURSE du thème, pas par événement. Chaque entrée est une copie de la fiche
     réduite à cette épreuve : nom de la course, _ev = nom de l'événement, ses km / D+ / heure / jour / commune / statut d'inscription.
@@ -360,16 +391,7 @@ def stxt(r, ref):
 
 def build_mardi(ref, data, races):
     """Thème (charte : ambiance couchant) : couverture + liste + capture des filtres + fin."""
-    horizon = upcoming(races, ref, ref + D.timedelta(days=70))
-    k0 = week_index(ref) % len(THEMES)
-    th = sel = None
-    for k in range(len(THEMES)):
-        t = THEMES[(k0 + k) % len(THEMES)]
-        if t.get('off'):
-            continue
-        s = [r for r in horizon if t['pred'](r)]
-        if len(s) >= 3:
-            th, sel = t, s; break
+    th, sel = pick_theme(ref, races)
     if not th:
         return None
     sel = sel[:30]
