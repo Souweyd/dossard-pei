@@ -252,3 +252,10 @@ body[data-page] .grp>h2{position:static!important;background:none!important;-web
 .cdate{color:var(--pp)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pp:#d9487a;--pp-d:#a3245a}}
 .pgrid>.empty{grid-column:1/-1}
+/* retour vers le site des courses, en haut à gauche */
+
+.tocourses{position:absolute;top:10px;left:max(12px,calc((100vw - 1320px)/2));z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:8px 14px 8px 11px;border-radius:99px;background:var(--surface);color:var(--fg);font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 2px 10px rgba(14,24,48,.18)}
+.tocourses span{font-size:1.3em;line-height:1;margin-top:-2px}
+.tocourses:hover{box-shadow:0 0 0 2px var(--fg)}
+header.top .brand{display:none}
+@media (max-width:600px){.hero2{padding-top:56px!important}}
