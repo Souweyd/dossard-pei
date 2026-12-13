@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://dossardpei.goatcounter.com https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://dossardpei.goatcounter.com https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>Photos péi : les photos des courses de La Réunion</title>
 <meta name="description" content="Les photos des courses de La Réunion, déposées par les photographes. Retrouve-toi avec ton numéro de dossard.">
 <link rel="canonical" href="https://dossardpei.re/photos/">
@@ -22,8 +22,9 @@
 <link rel="stylesheet" href="/clubs/clubs.css?v=17">
 <script src="/clubs/mood.js?v=1"></script>
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="/photos/photos.css?v=1">
-<script src="/photos/photos.js?v=1" defer></script>
+<link rel="stylesheet" href="/photos/photos.css?v=2">
+<script src="/photos/store.js?v=1" defer></script>
+<script src="/photos/photos.js?v=2" defer></script>
 </head>
 <body data-page="hub">
 <div class="wrap">
@@ -41,7 +42,7 @@
     </div>
   </section>
 <main id="main">
-<p class="demo">Aperçu : images de démonstration, aucune vraie photo.</p>
+<p class="demo">Aperçu : images de démonstration.</p>
 <section class="grp"><h2>Dernières courses en photos</h2><div class="pgrid" id="clist"></div></section>
 <section class="grp"><h2>Les photographes</h2><div class="phlist" id="phlist"></div></section>
 <section class="cta2"><div><h2>Tu es photographe ?</h2><p>Dépose tes photos de course : elles sont affichées avec ton nom et un lien vers tes réseaux. Elles restent à toi.</p></div><a class="btn" href="/photos/depot/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>Déposer mes photos</a></section>

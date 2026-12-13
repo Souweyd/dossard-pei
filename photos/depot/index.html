@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://dossardpei.goatcounter.com https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://dossardpei.goatcounter.com https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>Déposer des photos de course : Photos péi</title>
 <meta name="description" content="Photographe ? Dépose tes photos de course sur Dossard Péi, avec ton nom et tes réseaux.">
 <link rel="canonical" href="https://dossardpei.re/photos/depot/">
@@ -22,8 +22,9 @@
 <link rel="stylesheet" href="/clubs/clubs.css?v=17">
 <script src="/clubs/mood.js?v=1"></script>
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="/photos/photos.css?v=1">
-<script src="/photos/photos.js?v=1" defer></script>
+<link rel="stylesheet" href="/photos/photos.css?v=2">
+<script src="/photos/store.js?v=1" defer></script>
+<script src="/photos/photos.js?v=2" defer></script>
 </head>
 <body data-page="depot">
 <div class="wrap">
@@ -41,30 +42,38 @@
     </div>
   </section>
 <main id="main">
-<p class="demo">Aperçu : images de démonstration, aucune vraie photo.</p>
+<p class="demo">Aperçu : images de démonstration.</p>
 <div class="invite" id="invite" hidden></div>
 <form class="depot" id="depot" novalidate>
  <fieldset><legend>Toi</legend>
   <div class="two"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
-  <label>Adresse mail <small>(jamais affichée, pour te prévenir quand c'est en ligne)</small><input name="mail" type="email" required autocomplete="email"></label>
-  <div class="three"><label>Instagram <small>(facultatif)</small><input name="ig" placeholder="@toncompte"></label><label>Facebook <small>(facultatif)</small><input name="fb" placeholder="lien de ta page"></label><label>Site <small>(facultatif)</small><input name="site" placeholder="https://…"></label></div>
+  <p class="ferr" id="ferr-nom" hidden>Indique ton prénom et ton nom : ils sont affichés avec tes photos.</p>
+  <label>Adresse mail <small>(jamais affichée, pour te prévenir quand c'est en ligne)</small><input name="mail" type="email" required autocomplete="email" inputmode="email"></label>
+  <p class="ferr" id="ferr-mail" hidden>Cette adresse mail ne semble pas complète.</p>
+  <div class="three"><label>Instagram <small>(facultatif)</small><input name="ig" placeholder="@toncompte" autocomplete="off"></label><label>Facebook <small>(facultatif)</small><input name="fb" placeholder="lien de ta page" autocomplete="off"></label><label>Site <small>(facultatif)</small><input name="site" placeholder="https://…" autocomplete="url"></label></div>
  </fieldset>
  <fieldset><legend>La course</legend>
-  <label>Course<select name="course"><option value="course-inclusive-maladies-rares-2026-11">Course inclusive des maladies rares · 29/11</option><option value="niagara">Foulées Nature Niagara · 29/11</option><option value="possession">Les Foulées de la Possession · 29/11</option><option value="riviere-mat">Trail des Berges de la Rivière du Mât Les Bas · 29/11</option><option value="villele" selected>Trail de Villèle · 29/11</option><option value="mafate-trail-tour-2026-11">Mafate Trail Tour (MTT) · 28/11</option><option value="trail-urbain-saint-pierre-2026-11">Trail Urbain de Saint-Pierre · 28/11</option><option value="3villages">Les Foulées des 3 Villages · 22/11</option><option value="cross-du-vetyver-2026-11">Cross du Vétyver · 22/11</option><option value="maczheimer">Les Foulées de la Mac'Zheimer · 22/11</option><option value="tropica-dingue-2026-11">Tropica'Dingue · 21/11</option><option value="artichauts">Course des Artichauts · 15/11</option></select></label>
+  <label>Course<select name="course" required><option value="">Choisis la course</option></select></label>
+  <p class="ferr" id="ferr-course" hidden>Choisis la course de tes photos.</p>
   <label class="chk"><input type="checkbox" name="wm"> Ajouter mon nom en petit dans un coin de chaque photo</label>
  </fieldset>
  <fieldset><legend>Tes photos</legend>
-  <label class="drop" id="drop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg><b>Choisir des photos</b><span>ou les glisser ici · JPEG, jusqu'à 300 par envoi</span><input type="file" id="files" accept="image/jpeg,image/png,image/heic" multiple></label>
-  <p class="hint">Elles sont réduites sur ton appareil avant l'envoi (2 000 px). Les numéros de dossard sont lus ensuite par ordinateur : tu peux les corriger ou les ajouter.</p>
+  <label class="drop" id="drop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg><b>Choisir des photos</b><span>ou les glisser ici · jusqu'à 300 par envoi</span><input type="file" id="files" accept="image/*" multiple></label>
+  <p class="ferr" id="ferr-ph" hidden>Ajoute au moins une photo.</p>
+  <p class="hint">Elles sont réduites sur ton appareil avant l'envoi (2 000 px) : 300 photos font environ 150 Mo. L'heure de prise de vue est lue dans chaque photo. Les numéros de dossard sont lus ensuite par ordinateur : tu peux déjà les indiquer, et les corriger plus tard.</p>
+  <p class="fcount" id="fcount" aria-live="polite"></p>
   <ul class="flist" id="flist"></ul>
  </fieldset>
  <fieldset><legend>Conditions</legend>
-  <label class="chk"><input type="checkbox" required> Je suis l'auteur de ces photos.</label>
-  <label class="chk"><input type="checkbox" required> J'autorise Dossard Péi à les afficher gratuitement sur dossardpei.re, avec mon nom et mes liens. Je peux les retirer quand je veux.</label>
-  <p class="hint"><a href="/photos/conditions/">Lire les conditions</a> · Ta première série est vérifiée avant la mise en ligne, les suivantes sont publiées directement.</p>
+  <label class="chk"><input type="checkbox" name="c1" required> Je suis l'auteur de ces photos.</label>
+  <label class="chk"><input type="checkbox" name="c2" required> J'autorise Dossard Péi à les afficher gratuitement sur dossardpei.re, avec mon nom et mes liens. Je peux les retirer quand je veux.</label>
+  <p class="ferr" id="ferr-cond" hidden>Coche les deux cases pour envoyer tes photos.</p>
+  <p class="hint"><a href="/photos/conditions/">Lire les conditions</a> · <span id="premiere">Ta première série est vérifiée avant la mise en ligne, les suivantes sont publiées directement.</span></p>
  </fieldset>
- <button class="btn big" type="submit">Envoyer mes photos</button>
+ <div class="gprog" id="gprog" hidden><span></span><progress max="100" value="0"></progress></div>
+ <button class="btn big" type="submit" id="send">Envoyer mes photos</button>
 </form>
+<div class="okbox" id="ok" hidden tabindex="-1"></div>
 </main>
 <footer class="foot"><a href="/">Toutes les courses de La Réunion</a> · <a href="/clubs/">Clubs péi</a> · <a href="/photos/depot/">Déposer des photos</a> · <a href="mailto:contact@dossardpei.re">contact@dossardpei.re</a></footer>
 <dialog id="dlb" class="lb" aria-label="Photo"></dialog>
