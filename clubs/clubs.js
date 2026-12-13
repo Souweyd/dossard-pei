@@ -96,17 +96,13 @@
     h += '<span class="ind' + ((c.adresse || c.entrainement) ? '' : ' off" aria-hidden="true') + '" title="Adresse">' + NET.pin.s + '</span>';
     return h;
   }
+  // 13/12/2026 : liste annuaire (demande du propriétaire) : petit logo carré, nom, commune ; le reste est dans la fiche
   function card(c) {
     var d = st.near && c._d != null ? '<span class="dist">' + (c._d < 1 ? 'moins d’1 km' : Math.round(c._d) + ' km') + '</span>' : '';
-    var i = ind(c);
-    return '<article class="card" style="--c:' + COL[c.type] + '">' + banner(c) +
-      '<div class="medrow">' + medal(c, 72) + '<span>' + d + (c.ffa ? ' <span class="tagffa">FFA</span>' : '') + '</span></div>' +
-      '<div class="body"><h3><a href="/clubs/' + esc(c.id) + '/" data-club="' + esc(c.id) + '">' + esc(c.nom) + '</a></h3>' +
-      '<p class="full">' + esc(c.complet || '') + '</p>' +   // always there (empty when none): the cards of a row line up (subgrid)
-      '<p class="com">' + esc(c.commune) + '</p>' +
-      // lot 5 (08/12/2026) : « Dans la fiche : » visible au-dessus des pictos (ce ne sont pas des boutons) et repère « Voir la fiche › »
-      '<p class="indl">' + (i ? 'Dans la fiche :' : '') + '</p>' +
-      '<div class="indrow"><div class="inds">' + (i || '<span class="none">Contact à venir</span>') + '</div><span class="voir" aria-hidden="true">Voir la fiche ›</span></div></div></article>';
+    var ini = c.nom.replace(/['’]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+    var lg = c.logo && POS[c.logo] ? '<span class="clg" aria-hidden="true" style="' + spriteStyle(c.logo, 48) + '"></span>' : '<span class="clg ini" aria-hidden="true">' + esc(ini) + '</span>';
+    return '<a class="crow" href="/clubs/' + esc(c.id) + '/" data-club="' + esc(c.id) + '">' + lg +
+      '<span class="ctx"><b>' + esc(c.nom) + '</b><small>' + esc(c.commune) + '</small></span>' + (d || '<span class="cv" aria-hidden="true">›</span>') + '</a>';
   }
   function render() {
     var list = filtered();
@@ -114,7 +110,7 @@
     if (st.near) {
       list.forEach(function (c) { var p = CO[baseCommune(c.commune)]; c._d = p ? km(st.near, p) : 999; });
       list.sort(function (a, b) { return a._d - b._d || a.nom.localeCompare(b.nom, 'fr'); });
-      if (list.length) html = '<section class="grp"><h2>Les plus proches <small>' + list.length + ' clubs</small></h2><div class="grid">' + list.map(card).join('') + '</div></section>';
+      if (list.length) html = '<section class="grp"><h2>Les plus proches <small>' + list.length + ' clubs</small></h2><div class="ulist">' + list.map(card).join('') + '</div></section>';
     } else {
       list.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }); });
       var groups = [];
@@ -123,7 +119,7 @@
       var have = {}; groups.forEach(function (g) { have[g.l] = 1; });
       var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); if (have['0-9']) AZ.unshift('0-9'); if (have['#']) AZ.push('#');
       var az = groups.length > 1 ? '<nav class="az" aria-label="Aller à la lettre">' + AZ.map(function (l) { return have[l] ? '<a href="#lettre-' + encodeURIComponent(l) + '">' + l + '</a>' : '<span aria-hidden="true">' + l + '</span>'; }).join('') + '</nav>' : '';
-      html = az + groups.map(function (g) { return '<section class="grp" id="lettre-' + encodeURIComponent(g.l) + '" aria-label="Clubs en ' + g.l + '"><h2>' + g.l + ' <small>' + g.c.length + (g.c.length > 1 ? ' clubs' : ' club') + '</small></h2><div class="grid">' + g.c.map(card).join('') + '</div></section>'; }).join('');
+      html = az + groups.map(function (g) { return '<section class="grp" id="lettre-' + encodeURIComponent(g.l) + '" aria-label="Clubs en ' + g.l + '"><h2>' + g.l + ' <small>' + g.c.length + (g.c.length > 1 ? ' clubs' : ' club') + '</small></h2><div class="ulist">' + g.c.map(card).join('') + '</div></section>'; }).join('');
     }
     $('#list').innerHTML = html || '<p class="empty">Aucun club ne correspond. Essaie un autre nom ou une autre commune.</p>';
     { var azn = $('#list .az'); if (azn) $('#list').style.setProperty('--azh', azn.offsetHeight + 'px'); }

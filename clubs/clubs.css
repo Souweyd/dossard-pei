@@ -425,3 +425,15 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 /* icônes de la barre : contour au repos, pleine et en couleur sur la vue active (09/12/2026) */
 .tabbar .if { display: none } .tabbar button[aria-current="page"] .io { display: none } .tabbar button[aria-current="page"] .if { display: inline }
 @media (max-width: 760px) { .tabbar button[aria-current="page"], :root .tabbar button[aria-current="page"] { color: var(--accent) !important } .tabbar button:not([aria-current]) { opacity: .7 } }
+
+/* 13/12/2026 : liste annuaire des clubs */
+.ulist{background:var(--surface);border-radius:16px;overflow:hidden;max-width:760px}
+.crow{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line,rgba(0,0,0,.08));color:var(--fg);text-decoration:none;min-height:72px}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:var(--soft2,rgba(0,0,0,.03))}
+.crow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.clg{flex:none;width:48px;height:48px;border-radius:10px;background-color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.clg.ini{display:grid;place-items:center;background:var(--soft2,#e7ebe8);color:var(--muted);font-weight:700;font-size:15px;box-shadow:none}
+.ctx{display:grid;min-width:0}.ctx b{font-size:17px;font-weight:650;line-height:1.25}.ctx small{color:var(--muted);font-size:14px}
+.crow .cv{margin-left:auto;color:var(--muted);font-size:22px;opacity:.7}
+.crow .dist{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
