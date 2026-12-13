@@ -103,6 +103,21 @@ def hints(r):
     kms = [e['km'] for e in ep if e.get('km')]
     if kms and min(kms) <= 10 and len(out) < 3:
         out.append(('chrono', f'Dès {fmt_km(min(kms))} km'))
+    # fiche pauvre (pas de distance, d'horaire ni de discipline connue) : compléter avec ce qu'on sait toujours (13/12/2026)
+    if len(out) < 2:
+        o = r.get('ouverture')
+        if o and not r.get('complet'):
+            try:
+                od = D.date.fromisoformat(o[:10])
+                if od > D.date.today():
+                    out.append(('ouverture-h', f"Ouverture {od.day} {MOIS_C[od.month - 1]}"))
+            except ValueError:
+                pass
+    if len(out) < 2:
+        d0 = D.date.fromisoformat(r['date'][:10])
+        out.append(('mois', f"{d0.day} {MOIS_C[d0.month - 1]}"))
+    if len(out) < 2 and r.get('commune'):
+        out.append(('region', r['commune']))
     return out[:3]
 
 
