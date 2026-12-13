@@ -614,6 +614,28 @@
 "page": "https://www.sportpro.re/courses/02158-marathon-relais-de-saint-benoit/",
 "until": "2027-05-10"
 },
+"marmailles-masters-trail": {
+"commune": "Saint-Louis",
+"date": "2026-12-13",
+"epreuves": [
+{
+"dp": 1500,
+"km": 22,
+"nom": "Trail des Masters",
+"type": "trail"
+},
+{
+"km": 2,
+"nom": "Marmaille Trail",
+"type": "jeunes"
+}
+],
+"lieu": "Stade des Makes",
+"nom": "Marmailles Masters Trail",
+"org": "Randorun Océan Indien",
+"page": "http://www.randorunoi.com/trail-des-masters/",
+"until": "2027-06-11"
+},
 "musees": {
 "commune": "Saint-Leu",
 "date": "2026-12-06",
@@ -736,6 +758,23 @@
 "page": "https://www.sportpro.re/courses/02180-les-foulees-de-la-possession/",
 "until": "2027-05-28"
 },
+"relais-trail-vieux-saint-paul": {
+"commune": "Saint-Paul",
+"date": "2026-12-13",
+"epreuves": [
+{
+"dp": 1000,
+"km": 18.5,
+"nom": "Relais 5 × 3,7 km",
+"type": "relais"
+}
+],
+"lieu": "Bassin Vital, Rivière des Galets",
+"nom": "Relais Trail le Vieux Saint-Paul",
+"org": "Bois de Nèfles Athlétisme (BNA)",
+"page": "https://www.topchrono.run/evenements/relai-trail-le-vieux-saint-paul-2026/",
+"until": "2027-06-11"
+},
 "riviere-mat": {
 "commune": "Saint-André",
 "date": "2026-11-29",
@@ -801,6 +840,39 @@
 "org": "Samsora Tonique Athlé Sainte-Anne",
 "page": "https://www.sportpro.re/courses/02163-le-run-marmailles/",
 "until": "2027-05-05"
+},
+"sainte-anne": {
+"commune": "Saint-Benoît",
+"date": "2026-12-13",
+"epreuves": [
+{
+"dp": 490,
+"km": 24,
+"nom": "24 km",
+"type": "trail"
+},
+{
+"km": 1,
+"nom": "Relais à 2",
+"type": "relais"
+},
+{
+"dp": 245,
+"km": 12,
+"nom": "12 km",
+"type": "trail"
+},
+{
+"km": 9,
+"nom": "Randonnée",
+"type": "marche"
+}
+],
+"lieu": "Sainte-Anne",
+"nom": "Trail Nature Sainte-Anne",
+"org": "Samsora Tonique Athlé Sainte-Anne",
+"page": "https://www.sportpro.re/courses/02155-trail-nature-sainte-anne-/",
+"until": "2027-06-11"
 },
 "swimrun-reunion-2026-11": {
 "commune": "Saint-Leu",
