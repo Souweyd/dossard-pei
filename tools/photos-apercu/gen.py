@@ -16,7 +16,7 @@ def page(path, title, desc, tagl, find, main, script, canon, course_id=""):
     h = h.replace("https://dossardpei.re/clubs/", "https://dossardpei.re" + canon)
     h = re.sub(r'(og:title" content=")[^"]*', r"\g<1>" + title, h)
     h = re.sub(r'(og:description" content=")[^"]*', r"\g<1>" + desc, h)
-    h = re.sub(r'<script src="/clubs/clubs\.js\?v=\d+" defer></script>', '<link rel="stylesheet" href="/fonts/fonts.css">\n<link rel="stylesheet" href="/photos/photos.css?v=4">\n<script src="/photos/store.js?v=2" defer></script>\n<script src="/photos/photos.js?v=4" defer></script>' + ('\n<meta name="pp-mode" content="live">' if LIVE else ''), h)
+    h = re.sub(r'<script src="/clubs/clubs\.js\?v=\d+" defer></script>', '<link rel="stylesheet" href="/fonts/fonts.css">\n<link rel="stylesheet" href="/photos/photos.css?v=5">\n<script src="/photos/store.js?v=2" defer></script>\n<script src="/photos/photos.js?v=5" defer></script>' + ('\n<meta name="pp-mode" content="live">' if LIVE else ''), h)
     assert "/photos/photos.js" in h
     h = h.replace("img-src 'self' data: https:", "img-src 'self' data: blob: https:")
     h = h.replace('<header class="top" id="topbar">', '<header class="top" id="topbar">\n    <a class="tocourses" href="/"><span aria-hidden="true">‹</span> Toutes les courses</a>', 1)
