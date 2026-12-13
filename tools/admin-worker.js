@@ -1,4 +1,5 @@
-// Dossard Péi — service de la page admin (Cloudflare Worker, routes dossardpei.re/admin/api/*, dossardpei.re/api/form et dossardpei.re/api/push/*).
+// Dossard Péi — service de la page admin (Cloudflare Worker, routes dossardpei.re/admin/api/*, dossardpei.re/api/form, dossardpei.re/api/push/*,
+// dossardpei.re/tuiles/*, et pour Photos péi dossardpei.re/api/photos/* et dossardpei.re/photos-img/*).
 //
 // /api/form (public) : reçoit les formulaires du site (contact, clubs, avec logo déposé par un club) et les range dans l'espace MSG,
 // lu seulement par l'admin. Effacés automatiquement au bout d'un an. Si ce service ne répond pas, le site
@@ -22,6 +23,7 @@
 //   CF_API_TOKEN   (secret, facultatif) jeton « Analytics : lecture » (compte et zone)
 //   MSG            espace de stockage KV (liaison « KV namespace ») pour les messages des formulaires
 //   DB             base D1 (liaison « D1 database ») pour les notifications ; déclencheur cron « 20 * * * * »
+//   PHOTOS         compartiment R2 « dossardpei-photos » (liaison « Compartiment R2 ») pour Photos péi
 //   SALT           (secret) texte au hasard, pour compter les envois par appareil sans garder l'adresse IP
 
 const WRITE = /^(data\.json|state\/overrides\.json|clubs\/clubs\.json|saison2027\.json|posters\/in\/[a-z0-9-]+\.(jpg|png))$/;
@@ -58,9 +60,10 @@ async function tuiles(req, url) {
 
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(sendRun(env).catch(e => console.log("notifications", e))); },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith("/tuiles/")) return tuiles(req, url);
+    if (url.pathname.startsWith("/api/photos/") || url.pathname.startsWith("/photos-img/")) return photosPublic(req, env, url, ctx);
     if (url.pathname === "/api/form") return form(req, env);
     if (url.pathname.startsWith("/api/push/")) return pushApi(req, env, url.pathname.slice(10));
     const path = url.pathname.replace(/^\/admin\/api\/?/, "");
@@ -78,6 +81,7 @@ export default {
       if (path.startsWith("gc/")) return await gc(env, path.slice(3), url.searchParams);
       if (path === "cf" && req.method === "POST") return await cf(env, await req.json());
       if (path === "push" || path.startsWith("push/")) return await pushAdmin(req, env, path);
+      if (path === "photos" || path.startsWith("photos/")) return await photosAdmin(req, env, path, url);
       if (path === "messages" && req.method === "GET") return json(await messages(env));
       if (path.startsWith("messages/") && path.endsWith("/logo")) return await msgLogo(env, decodeURIComponent(path.slice(9, -5)));
       if (path.startsWith("messages/")) return await message(env, req, decodeURIComponent(path.slice(9)));
@@ -580,5 +584,285 @@ async function pushAdmin(req, env, path) {
     return json({ ok: st === "ok", statut: st });
   }
   if (path === "push/run" && req.method === "POST") { const b = await req.json().catch(() => ({})); return json(await sendRun(env, { force: true, evening: !!b.soir })); }
+  return json({ error: "inconnu" }, 404);
+}
+
+// ---------- Photos péi (13/12/2026) ----------
+// Liaisons : PHOTOS (compartiment R2 « dossardpei-photos », Union européenne, accès public fermé) et DB (base D1, tables ph_*).
+// Routes à ajouter au Worker : dossardpei.re/api/photos/*  et  dossardpei.re/photos-img/*
+// Public :
+//   GET  /api/photos/accueil                 courses avec photos en ligne + photographes
+//   GET  /api/photos/course/<id>             photos en ligne d'une course
+//   GET  /api/photos/invite?i=<code>         vérifie un lien d'invitation
+//   POST /api/photos/depot                   {who, course, cle?} -> {serie, jeton, statut, cle}
+//   POST /api/photos/depot/<serie>           FormData {jeton, meta, big, thumb} : une photo
+//   POST /api/photos/depot/<serie>/fin       {jeton}
+//   POST /api/photos/signal                  {k:"moi", photo, dos} | {k:"retirer", photo, raison, enfant, mail}
+//   GET  /photos-img/<id>.jpg | <id>_s.jpg   seulement si la photo est en ligne
+// Admin (session de l'admin) : /admin/api/photos/... (voir photosAdmin) ; /admin/api/photos/img/<id>[_s] sert toute photo.
+// Un photographe « de confiance » n'est reconnu qu'avec sa clé (gardée sur son appareil) ou son lien d'invitation, jamais par son seul mail.
+const PH_MAX = 300, PH_BIG = 4_000_000, PH_SMALL = 400_000;
+const PH_ORIGIN = /^https:\/\/(www\.)?dossardpei\.re$/;
+let PHREADY = false;
+async function phdb(env) {
+  if (!env.DB) throw new Error("base D1 non reliée");
+  if (!PHREADY) {
+    await env.DB.batch([
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS ph_courses (id TEXT PRIMARY KEY, nom TEXT, date TEXT, commune TEXT)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS ph_photographes (id TEXT PRIMARY KEY, prenom TEXT, nom TEXT, mail TEXT, ig TEXT, fb TEXT, site TEXT, st TEXT, cle TEXT, inv_code TEXT, inv_exp TEXT, created TEXT)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS ph_series (id TEXT PRIMARY KEY, ph TEXT, course TEXT, at TEXT, statut TEXT, n INTEGER DEFAULT 0, jeton TEXT, direct INTEGER)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS ph_photos (id TEXT PRIMARY KEY, course TEXT, ph TEXT, serie TEXT, t TEXT, dos TEXT, w INTEGER, h INTEGER, etat TEXT, exif TEXT, nom_fichier TEXT, at TEXT)"),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS ph_photos_course ON ph_photos (course, etat)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS ph_sig (id TEXT PRIMARY KEY, k TEXT, photo TEXT, course TEXT, at TEXT, etat TEXT, raison TEXT, mail TEXT, enfant INTEGER, dos INTEGER, action TEXT)"),
+    ]);
+    PHREADY = true;
+  }
+  return env.DB;
+}
+const phid = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, "0")).join("");
+const phnom = p => p ? `${p.prenom || ""} ${p.nom || ""}`.trim() : "";
+const phpub = p => p && { id: p.id, nom: phnom(p), ig: p.ig || "", fb: p.fb || "", site: p.site || "" };
+const phimg = (id, big, admin) => (admin ? "/admin/api/photos/img/" : "/photos-img/") + id + (big ? "" : "_s") + ".jpg";
+const phview = (p, admin) => ({ id: p.id, t: p.t || "", dos: JSON.parse(p.dos || "[]"), ph: p.ph, course: p.course, w: p.w, h: p.h, etat: p.etat, thumb: phimg(p.id, false, admin), src: phimg(p.id, true, admin) });
+const phout = (o, status = 200, cache) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache || "no-store" } });
+const phurl = u => { u = str(u, 200); if (!u) return ""; if (/^@?[\w.]+$/.test(u) && !u.includes(".")) return u.startsWith("@") ? u : "@" + u; if (!/^https?:\/\//.test(u)) u = "https://" + u; return /^https?:\/\/[^\s"<>]+$/.test(u) ? u : ""; };
+
+// courses passées connues du site (state/terminees.json du dépôt), gardées 15 min
+let PH_T = null, PH_T_AT = 0;
+async function phTerminees(env) {
+  if (!PH_T || Date.now() - PH_T_AT > 900e3) {
+    const f = (await files(env, ["state/terminees.json"])).files["state/terminees.json"];
+    if (f && f.text) { PH_T = JSON.parse(f.text); PH_T_AT = Date.now(); }
+  }
+  return PH_T || {};
+}
+// limite par appareil (adresse IP hachée) et par heure, dans l'espace MSG
+async function phLimit(req, env, kind, max) {
+  if (!env.MSG) return true;
+  const h = (await sha((env.SALT || "dp") + (req.headers.get("cf-connecting-ip") || ""))).slice(0, 16), k = `rp:${kind}:${h}:${Math.floor(Date.now() / 3600e3)}`;
+  const n = +(await env.MSG.get(k)) || 0; if (n >= max) return false;
+  await env.MSG.put(k, String(n + 1), { expirationTtl: 3700 }); return true;
+}
+// notification à l'admin (appareils marqués « admin » dans les notifications)
+async function phNotifyAdmin(env, title, body, url) {
+  try {
+    const subs = (await (await db(env)).prepare("SELECT * FROM subs WHERE admin = 1").all()).results || [];
+    await Promise.all(subs.map(s => pushOne(env, s, { title, body, url: url || "/admin/#photos", tag: "photos" })));
+  } catch (e) { console.log("photos notif", e); }
+}
+
+async function photosPublic(req, env, url, ctx) {
+  if (!env.PHOTOS) return phout({ error: "stockage des photos non relié" }, 503);
+  const D = await phdb(env), p = url.pathname;
+  if (p.startsWith("/photos-img/")) {
+    const m = p.match(/^\/photos-img\/([0-9a-f]{24})(_s)?\.jpg$/); if (!m || req.method !== "GET") return new Response("introuvable", { status: 404 });
+    const r = await D.prepare("SELECT etat FROM ph_photos WHERE id = ?").bind(m[1]).first();
+    if (!r || r.etat !== "en_ligne") return new Response("introuvable", { status: 404, headers: { "cache-control": "no-store" } });
+    return phServe(env, m[1] + (m[2] || ""), "public, max-age=3600");
+  }
+  const origin = req.headers.get("origin") || "";
+  if (req.method === "POST" && origin && !PH_ORIGIN.test(origin)) return phout({ error: "refusé" }, 403);
+  const path = p.replace(/^\/api\/photos\/?/, "");
+  try {
+    if (path === "accueil" && req.method === "GET") {
+      const cs = (await D.prepare("SELECT c.id, c.nom, c.date, c.commune, COUNT(*) n, COUNT(DISTINCT p.ph) np FROM ph_photos p JOIN ph_courses c ON c.id = p.course WHERE p.etat = 'en_ligne' GROUP BY c.id ORDER BY c.date DESC").all()).results || [];
+      const courses = [];
+      for (const c of cs) {
+        const L = (await D.prepare("SELECT id FROM ph_photos WHERE course = ? AND etat = 'en_ligne' ORDER BY t DESC LIMIT 4").bind(c.id).all()).results || [];
+        courses.push({ ...c, poster: `/posters/${c.id}.webp`, cover: L[0] ? phimg(L[0].id) : "", minis: L.slice(0, 3).map(x => phimg(x.id)) });
+      }
+      const phs = (await D.prepare("SELECT f.*, COUNT(*) n, COUNT(DISTINCT p.course) courses FROM ph_photos p JOIN ph_photographes f ON f.id = p.ph WHERE p.etat = 'en_ligne' GROUP BY f.id ORDER BY n DESC").all()).results || [];
+      return phout({ courses, photographes: phs.map(f => ({ ...phpub(f), n: f.n, courses: f.courses })) }, 200, "no-store");
+    }
+    if (path.startsWith("course/") && req.method === "GET") {
+      const id = path.slice(7); if (!/^[a-z0-9-]{1,80}$/.test(id)) return phout({ error: "inconnu" }, 404);
+      const L = (await D.prepare("SELECT * FROM ph_photos WHERE course = ? AND etat = 'en_ligne' ORDER BY t, at").bind(id).all()).results || [];
+      const ids = [...new Set(L.map(x => x.ph))];
+      const phs = ids.length ? ((await D.prepare(`SELECT * FROM ph_photographes WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all()).results || []) : [];
+      return phout({ id, photographes: ids.map(i => phpub(phs.find(f => f.id === i))).filter(Boolean), photos: L.map(x => phview(x)) }, 200, "no-store");
+    }
+    if (path === "invite" && req.method === "GET") {
+      const f = await D.prepare("SELECT * FROM ph_photographes WHERE inv_code = ?").bind(String(url.searchParams.get("i") || "")).first();
+      if (!f) return phout({ erreur: "inconnu" });
+      if (f.st === "invitation" && f.inv_exp < new Date().toISOString()) return phout({ erreur: "expire" });
+      return phout({ prenom: f.prenom, nom: f.nom });
+    }
+    if (path === "depot" && req.method === "POST") {
+      if (!(await phLimit(req, env, "depot", 12))) return phout({ error: "trop d'envois, réessaie dans une heure" }, 429);
+      const b = await req.json(), w = b.who || {};
+      const T = await phTerminees(env), c = T[str(b.course, 80)];
+      if (!c) return phout({ error: "course inconnue" }, 400);
+      const who = { prenom: str(w.prenom, 60), nom: str(w.nom, 60), mail: str(w.mail, 200).toLowerCase(), ig: phurl(w.ig), fb: phurl(w.fb), site: phurl(w.site) };
+      if (!who.prenom || !who.nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(who.mail)) return phout({ error: "informations incomplètes" }, 400);
+      let f = null;
+      const inv = str(w.inv, 40), cle = str(b.cle, 64);
+      if (inv) f = await D.prepare("SELECT * FROM ph_photographes WHERE inv_code = ? AND (st != 'invitation' OR inv_exp > ?)").bind(inv, new Date().toISOString()).first();
+      if (!f && cle) f = await D.prepare("SELECT * FROM ph_photographes WHERE cle = ?").bind(cle).first();
+      let known = !!f;   // reconnu par sa clé ou son invitation
+      if (!f) f = await D.prepare("SELECT * FROM ph_photographes WHERE mail = ? ORDER BY created LIMIT 1").bind(who.mail).first();
+      if (f && f.st === "bloque") return phout({ statut: "refuse" });
+      const now = new Date().toISOString();
+      if (!f) { f = { id: phid(8), st: "nouveau", cle: phid(24), created: now }; await D.prepare("INSERT INTO ph_photographes (id, st, cle, created) VALUES (?, ?, ?, ?)").bind(f.id, f.st, f.cle, now).run(); known = true; }
+      if (!f.cle) { f.cle = phid(24); }
+      if (f.st === "invitation" && known) f.st = "invite";
+      if (known) await D.prepare("UPDATE ph_photographes SET prenom = ?, nom = ?, mail = ?, ig = ?, fb = ?, site = ?, st = ?, cle = ? WHERE id = ?").bind(who.prenom, who.nom, who.mail, who.ig, who.fb, who.site, f.st, f.cle, f.id).run();
+      const direct = known && (f.st === "confiance" || f.st === "invite");
+      const serie = { id: phid(8), jeton: phid(16) };
+      await D.batch([
+        D.prepare("INSERT INTO ph_courses (id, nom, date, commune) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET nom = excluded.nom, date = excluded.date, commune = excluded.commune").bind(b.course, c.nom, c.date, c.commune),
+        D.prepare("INSERT INTO ph_series (id, ph, course, at, statut, n, jeton, direct) VALUES (?, ?, ?, ?, 'envoi', 0, ?, ?)").bind(serie.id, f.id, b.course, now, serie.jeton, direct ? 1 : 0),
+      ]);
+      return phout({ serie: serie.id, jeton: serie.jeton, statut: direct ? "publiee" : "attente", cle: known ? f.cle : "" });
+    }
+    let m = path.match(/^depot\/([0-9a-f]{16})(\/fin)?$/);
+    if (m && req.method === "POST") {
+      const s = await D.prepare("SELECT * FROM ph_series WHERE id = ?").bind(m[1]).first();
+      if (!s || s.statut !== "envoi" || Date.now() - Date.parse(s.at) > 6 * 3600e3) return phout({ error: "envoi terminé ou expiré" }, 410);
+      if (m[2]) {
+        const b = await req.json(); if (b.jeton !== s.jeton) return phout({ error: "refusé" }, 403);
+        if (!s.n) { await D.prepare("DELETE FROM ph_series WHERE id = ?").bind(s.id).run(); return phout({ statut: "vide", n: 0 }); }
+        const st = s.direct ? "publiee" : "attente";
+        await D.prepare("UPDATE ph_series SET statut = ?, jeton = NULL WHERE id = ?").bind(st, s.id).run();
+        const f = await D.prepare("SELECT * FROM ph_photographes WHERE id = ?").bind(s.ph).first(), c = await D.prepare("SELECT nom FROM ph_courses WHERE id = ?").bind(s.course).first();
+        const note = phNotifyAdmin(env, st === "attente" ? "Photos à valider" : "Nouvelles photos en ligne", `${phnom(f)} · ${s.n} photo${s.n > 1 ? "s" : ""} · ${c ? c.nom : s.course}`);
+        if (ctx) ctx.waitUntil(note); else await note;
+        return phout({ statut: st, n: s.n, course: s.course });
+      }
+      const fd = await req.formData();
+      if (fd.get("jeton") !== s.jeton) return phout({ error: "refusé" }, 403);
+      if (s.n >= PH_MAX) return phout({ error: "300 photos au plus par envoi" }, 413);
+      const big = fd.get("big"), small = fd.get("thumb");
+      if (!big || !small || typeof big === "string" || big.size > PH_BIG || small.size > PH_SMALL) return phout({ error: "photo trop lourde" }, 413);
+      const head2 = new Uint8Array(await big.slice(0, 3).arrayBuffer()), head3 = new Uint8Array(await small.slice(0, 3).arrayBuffer());
+      if (head2[0] !== 0xFF || head2[1] !== 0xD8 || head3[0] !== 0xFF || head3[1] !== 0xD8) return phout({ error: "JPEG attendu" }, 415);
+      let meta = {}; try { meta = JSON.parse(fd.get("meta") || "{}"); } catch { }
+      const id = phid(12), t = /^\d\d:\d\d$/.test(meta.t || "") ? meta.t : "";
+      const dos = (Array.isArray(meta.dos) ? meta.dos : []).map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 100000).slice(0, 12);
+      const exif = meta.exif && typeof meta.exif === "object" ? JSON.stringify({ date: str(meta.exif.date, 10), t: str(meta.exif.t, 5), gps: Array.isArray(meta.exif.gps) ? meta.exif.gps.slice(0, 2).map(Number) : null }) : null;
+      await env.PHOTOS.put(`p/${id}.jpg`, big.stream(), { httpMetadata: { contentType: "image/jpeg" } });
+      await env.PHOTOS.put(`p/${id}_s.jpg`, small.stream(), { httpMetadata: { contentType: "image/jpeg" } });
+      await D.batch([
+        D.prepare("INSERT INTO ph_photos (id, course, ph, serie, t, dos, w, h, etat, exif, nom_fichier, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, s.course, s.ph, s.id, t, JSON.stringify(dos), +meta.w || 0, +meta.h || 0, s.direct ? "en_ligne" : "attente", exif, str(meta.name, 120), new Date().toISOString()),
+        D.prepare("UPDATE ph_series SET n = n + 1 WHERE id = ?").bind(s.id),
+      ]);
+      return phout({ ok: true, id });
+    }
+    if (path === "signal" && req.method === "POST") {
+      if (!(await phLimit(req, env, "signal", 20))) return phout({ error: "trop d'envois" }, 429);
+      const b = await req.json(), ph = await D.prepare("SELECT * FROM ph_photos WHERE id = ?").bind(str(b.photo, 24)).first();
+      if (!ph || ph.etat !== "en_ligne") return phout({ ok: false }, 404);
+      const g = { id: phid(8), k: b.k === "moi" ? "moi" : "retirer", at: new Date().toISOString() };
+      const enfant = g.k === "retirer" && !!b.enfant, dos = g.k === "moi" ? parseInt(b.dos, 10) : null;
+      if (g.k === "moi" && !(dos > 0 && dos < 100000)) return phout({ error: "dossard" }, 400);
+      const mail = str(b.mail, 200); const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : "";
+      const q = [D.prepare("INSERT INTO ph_sig (id, k, photo, course, at, etat, raison, mail, enfant, dos) VALUES (?, ?, ?, ?, ?, 'ouvert', ?, ?, ?, ?)").bind(g.id, g.k, ph.id, ph.course, g.at, g.k === "retirer" ? str(b.raison, 600) : null, okMail, enfant ? 1 : 0, dos)];
+      if (enfant) q.push(D.prepare("UPDATE ph_photos SET etat = 'masquee' WHERE id = ?").bind(ph.id));
+      await D.batch(q);
+      const note = phNotifyAdmin(env, enfant ? "Retrait urgent : enfant (photo déjà masquée)" : g.k === "moi" ? `« C'est moi » : dossard ${dos}` : "Demande de retrait de photo", "Ouvre Admin › Photos › Signalements");
+      if (ctx) ctx.waitUntil(note); else await note;
+      return phout({ ok: true, masquee: enfant });
+    }
+    return phout({ error: "inconnu" }, 404);
+  } catch (e) { return phout({ error: String(e && e.message || e).slice(0, 200) }, 500); }
+}
+async function phServe(env, key, cache) {
+  const o = await env.PHOTOS.get(`p/${key}.jpg`);
+  if (!o) return new Response("introuvable", { status: 404 });
+  return new Response(o.body, { headers: { "content-type": "image/jpeg", "cache-control": cache, "x-content-type-options": "nosniff" } });
+}
+
+// ----- admin (session vérifiée avant l'appel) -----
+async function photosAdmin(req, env, path, url) {
+  if (!env.PHOTOS) return json({ error: "stockage des photos non relié (liaison PHOTOS)" }, 503);
+  const D = await phdb(env), now = new Date().toISOString();
+  const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const ids = Array.isArray(body.ids) ? body.ids.filter(x => /^[0-9a-f]{24}$/.test(x)).slice(0, 500) : [];
+  const inList = a => a.map(() => "?").join(",");
+  const effacer = async list => {
+    if (!list.length) return;
+    for (const id of list) { await env.PHOTOS.delete([`p/${id}.jpg`, `p/${id}_s.jpg`]); }
+    await D.batch([D.prepare(`DELETE FROM ph_photos WHERE id IN (${inList(list)})`).bind(...list), D.prepare(`DELETE FROM ph_sig WHERE photo IN (${inList(list)})`).bind(...list)]);
+  };
+  let m = path.match(/^photos\/img\/([0-9a-f]{24}(?:_s)?)\.jpg$/);
+  if (m) return phServe(env, m[1], "private, max-age=600");
+  const r = path.replace(/^photos\/?/, "");
+  if (r === "resume") {
+    const one = async q => (await D.prepare(q).first()).n;
+    return json({ attente: await one("SELECT COUNT(*) n FROM ph_series WHERE statut = 'attente'"), sig: await one("SELECT COUNT(*) n FROM ph_sig WHERE etat = 'ouvert'"),
+      enLigne: await one("SELECT COUNT(*) n FROM ph_photos WHERE etat = 'en_ligne'"), photographes: await one("SELECT COUNT(DISTINCT ph) n FROM ph_photos WHERE etat = 'en_ligne'") });
+  }
+  if (r === "attente") {
+    const S = (await D.prepare("SELECT s.*, c.nom cnom FROM ph_series s LEFT JOIN ph_courses c ON c.id = s.course WHERE s.statut = 'attente' ORDER BY s.at").all()).results || [];
+    const out = [];
+    for (const s of S) {
+      const f = await D.prepare("SELECT * FROM ph_photographes WHERE id = ?").bind(s.ph).first();
+      const P = (await D.prepare("SELECT * FROM ph_photos WHERE serie = ? ORDER BY t, at").bind(s.id).all()).results || [];
+      out.push({ id: s.id, at: s.at, photographe: { ...phpub(f), mail: f.mail || "" }, course: s.cnom || s.course, courseId: s.course, photos: P.map(x => phview(x, true)), dos: P.filter(x => x.dos && x.dos !== "[]").length });
+    }
+    return json(out);
+  }
+  if (r === "publier" && req.method === "POST") {
+    const s = await D.prepare("SELECT * FROM ph_series WHERE id = ?").bind(str(body.serie, 16)).first(); if (!s) return json({ error: "série inconnue" }, 404);
+    const ex = (Array.isArray(body.exclus) ? body.exclus : []).filter(x => /^[0-9a-f]{24}$/.test(x));
+    await effacer((await D.prepare(`SELECT id FROM ph_photos WHERE serie = ? AND id IN (${inList(ex.length ? ex : ["-"])})`).bind(s.id, ...(ex.length ? ex : ["-"])).all()).results.map(x => x.id));
+    await D.batch([D.prepare("UPDATE ph_photos SET etat = 'en_ligne' WHERE serie = ? AND etat = 'attente'").bind(s.id), D.prepare("UPDATE ph_series SET statut = 'publiee' WHERE id = ?").bind(s.id),
+      D.prepare("UPDATE ph_photographes SET st = 'confiance' WHERE id = ? AND st = 'nouveau'").bind(s.ph)]);
+    return json({ ok: true });
+  }
+  if (r === "refuser" && req.method === "POST") {
+    const s = await D.prepare("SELECT * FROM ph_series WHERE id = ?").bind(str(body.serie, 16)).first(); if (!s) return json({ error: "série inconnue" }, 404);
+    await effacer(((await D.prepare("SELECT id FROM ph_photos WHERE serie = ?").bind(s.id).all()).results || []).map(x => x.id));
+    await D.prepare("UPDATE ph_series SET statut = 'refusee' WHERE id = ?").bind(s.id).run();
+    return json({ ok: true });
+  }
+  if (r === "courses") {
+    return json(((await D.prepare("SELECT c.id, c.nom, c.date, c.commune, COUNT(*) total FROM ph_photos p JOIN ph_courses c ON c.id = p.course WHERE p.etat IN ('en_ligne','masquee') GROUP BY c.id ORDER BY c.date DESC").all()).results) || []);
+  }
+  if (r === "liste") {
+    const c = str(url.searchParams.get("course"), 80);
+    const L = (await D.prepare("SELECT * FROM ph_photos WHERE course = ? AND etat IN ('en_ligne','masquee') ORDER BY t, at").bind(c).all()).results || [];
+    const F = (await D.prepare("SELECT * FROM ph_photographes").all()).results || [];
+    return json({ photos: L.map(x => phview(x, true)), photographes: F.map(phpub) });
+  }
+  if (r === "masquer" && req.method === "POST") { if (ids.length) await D.prepare(`UPDATE ph_photos SET etat = ? WHERE id IN (${inList(ids)}) AND etat IN ('en_ligne','masquee')`).bind(body.oui ? "masquee" : "en_ligne", ...ids).run(); return json({ ok: true }); }
+  if (r === "supprimer" && req.method === "POST") { await effacer(ids); return json({ ok: true }); }
+  if (r === "dossards" && req.method === "POST") {
+    const dos = (Array.isArray(body.dos) ? body.dos : []).map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 100000).slice(0, 12);
+    await D.prepare("UPDATE ph_photos SET dos = ? WHERE id = ?").bind(JSON.stringify(dos), str(body.id, 24)).run(); return json({ ok: true });
+  }
+  if (r === "photographes") {
+    const F = (await D.prepare("SELECT f.*, (SELECT COUNT(*) FROM ph_photos p WHERE p.ph = f.id AND p.etat = 'en_ligne') n FROM ph_photographes f WHERE f.prenom IS NOT NULL ORDER BY f.created DESC").all()).results || [];
+    return json(F.map(f => ({ ...phpub(f), mail: f.mail || "", st: f.st, n: f.n, inv: f.inv_code ? { code: f.inv_code, exp: f.inv_exp } : null })));
+  }
+  if (r === "statut" && req.method === "POST") {
+    if (!["nouveau", "confiance", "bloque"].includes(body.st)) return json({ error: "statut" }, 400);
+    await D.prepare("UPDATE ph_photographes SET st = ? WHERE id = ?").bind(body.st, str(body.id, 16)).run(); return json({ ok: true });
+  }
+  if (r === "inviter" && req.method === "POST") {
+    const prenom = str(body.prenom, 60), nom = str(body.nom, 60); if (!prenom || !nom) return json({ error: "prénom et nom" }, 400);
+    const code = phid(6), exp = new Date(Date.now() + 30 * 864e5).toISOString();
+    await D.prepare("INSERT INTO ph_photographes (id, prenom, nom, mail, st, inv_code, inv_exp, created) VALUES (?, ?, ?, ?, 'invitation', ?, ?, ?)").bind(phid(8), prenom, nom, str(body.mail, 200).toLowerCase(), code, exp, now).run();
+    return json({ code, exp, lien: `${SITE}/photos/depot/?i=${code}` });
+  }
+  if (r === "annuler-invitation" && req.method === "POST") { await D.prepare("DELETE FROM ph_photographes WHERE id = ? AND st = 'invitation'").bind(str(body.id, 16)).run(); return json({ ok: true }); }
+  if (r === "signalements") {
+    const G = (await D.prepare("SELECT g.*, c.nom cnom FROM ph_sig g LEFT JOIN ph_courses c ON c.id = g.course WHERE g.etat = 'ouvert' ORDER BY g.enfant DESC, g.at DESC").all()).results || [];
+    const out = [];
+    for (const g of G) {
+      const p = await D.prepare("SELECT * FROM ph_photos WHERE id = ?").bind(g.photo).first(), f = p && await D.prepare("SELECT * FROM ph_photographes WHERE id = ?").bind(p.ph).first();
+      out.push({ id: g.id, k: g.k, at: g.at, raison: g.raison, mail: g.mail, enfant: !!g.enfant, dos: g.dos, course: g.cnom || g.course, courseId: g.course, photo: p ? phview(p, true) : null, photographe: phnom(f) });
+    }
+    return json(out);
+  }
+  if (r === "traiter" && req.method === "POST") {
+    const g = await D.prepare("SELECT * FROM ph_sig WHERE id = ?").bind(str(body.id, 16)).first(); if (!g) return json({ error: "inconnu" }, 404);
+    const a = body.action, p = await D.prepare("SELECT * FROM ph_photos WHERE id = ?").bind(g.photo).first();
+    if (a === "supprimer") { if (p) await effacer([p.id]); return json({ ok: true }); }
+    const q = [D.prepare("UPDATE ph_sig SET etat = 'traite', action = ? WHERE id = ?").bind(str(a, 20), g.id)];
+    if (p && a === "ajouter") { const d = JSON.parse(p.dos || "[]"); if (!d.includes(g.dos)) d.push(g.dos); q.push(D.prepare("UPDATE ph_photos SET dos = ? WHERE id = ?").bind(JSON.stringify(d), p.id)); }
+    if (p && a === "masquer") q.push(D.prepare("UPDATE ph_photos SET etat = 'masquee' WHERE id = ?").bind(p.id));
+    if (p && a === "remettre") q.push(D.prepare("UPDATE ph_photos SET etat = 'en_ligne' WHERE id = ?").bind(p.id));
+    await D.batch(q); return json({ ok: true });
+  }
   return json({ error: "inconnu" }, 404);
 }
