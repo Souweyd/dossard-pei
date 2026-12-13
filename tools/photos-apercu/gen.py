@@ -99,7 +99,7 @@ for cid, c in (PASSEES if LIVE else RECENT):
          '<a class="back" href="/photos/">Photos péi</a><span class="ctag">Cherche tes photos</span>',
          f'''<div class="hfind"><div class="sbar">{SEARCH}<input type="search" id="bib" inputmode="numeric" pattern="[0-9]*" placeholder="Ton n° de dossard" aria-label="Chercher un numéro de dossard" autocomplete="off"></div>
     <div class="qchips" role="group" aria-label="Photographes" id="phchips"></div></div>''',
-         f'<header class="chead" id="chead"><button type="button" class="cposter" id="cposter" hidden aria-label="Voir l’affiche en grand"></button><div class="ctxt"><p class="cdate" id="cdate">{dfr(c["date"])} · {c["commune"]}</p><h1 class="cname">{c["nom"]}</h1><p class="cstats" id="cstats"></p><a class="clink" href="/course/{cid}/">Fiche de la course</a></div></header>'
+         f'<header class="chead" id="chead"><button type="button" class="cposter" id="cposter" hidden aria-label="Voir l’affiche en grand"></button><div class="ctxt"><p class="cdate" id="cdate">{dfr(c["date"])} · {c["commune"]}</p><h1 class="cname">{c["nom"]}</h1><p class="cstats" id="cstats"></p></div></header>'
          '<script type="application/json" id="pp-course">' + json.dumps(dict({"id": cid, "nom": c["nom"], "date": c["date"], "commune": c["commune"]}, **affiche(cid)), ensure_ascii=False).replace("<", "\\u003c") + '</script>'
          '<div id="bibinfo" class="bibinfo" aria-live="polite"></div><div id="plist"></div><p class="src">Chaque photo appartient à son photographe. Pour la réutiliser, contacte-le. Une photo te gêne ? Ouvre-la et appuie sur « Retirer cette photo ».</p>',
          "course", f"/photos/{cid}/", cid)
