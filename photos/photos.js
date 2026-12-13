@@ -54,10 +54,12 @@
         var d = new Date(c.date + "T12:00:00"), j = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()];
         return '<a class="lcd2" href="' + L("photos/" + c.id + "/") + '"><span class="lpost2">' + (c.poster ? '<img src="' + esc(c.poster) + '" data-fb="' + esc(c.cover) + '" alt="Affiche : ' + esc(c.nom) + '" loading="lazy">' : '<img src="' + esc(c.cover) + '" alt="" loading="lazy">') +
           '<span class="ldt2"><small>' + j + '</small><b>' + d.getDate() + '</b></span><span class="nb2" aria-label="' + plur(c.n, "photo") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>' + c.n + '</span></span><span class="lbody2"><span class="lnm2">' + esc(c.nom) + '</span><span class="lmt2">' + esc(c.commune) + " · " + dfr(c.date) + '</span><span class="lst2">' + plur(c.np, "photographe") + "</span></span></a>";
-      }).join("") || '<p class="empty">Aucune course ne correspond.</p>';
+      }).join("") || '<p class="empty">' + (q ? "Aucune course ne correspond." : "Aucune photo publiée pour le moment.") + "</p>";
     }
     draw(); $("#q").addEventListener("input", function (e) { draw(e.target.value); });
     $("#clist").addEventListener("error", function (e) { var i = e.target; if (i.tagName === "IMG" && i.dataset.fb && i.src.indexOf(i.dataset.fb) < 0) { i.src = i.dataset.fb; i.alt = ""; i.parentNode.classList.remove("aff"); } }, true);
+    var phs = $("#phlist").closest(".grp"); if (phs) phs.hidden = !d.photographes.length;
+    if (!d.courses.length) { var sb = $("#q") && $("#q").closest(".hfind"); if (sb) sb.hidden = true; }
     $("#phlist").innerHTML = d.photographes.map(function (p) { return '<div class="ph"><span class="av">' + esc(ini(p.nom)) + "</span><span><b>" + esc(p.nom) + "</b><small>" + plur(p.n, "photo") + " · " + plur(p.courses, "course") + "</small></span>" + socs(p) + "</div>"; }).join("");
   });
 

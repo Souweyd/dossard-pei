@@ -236,3 +236,19 @@ body[data-page] .grp>h2::after,body[data-page] .grp>h2::before{display:none}
 body[data-page] .grp>h2{position:static!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .pchips{flex-wrap:nowrap}
 @media (max-width:380px){.pchip{padding:8px 10px;font-size:13px}}
+/* le premier bloc ne passe plus sous le décor */
+#main{position:relative;z-index:1}
+#main{padding-top:30px}
+@media (max-width:600px){#main{padding-top:18px}}
+#main>.grp:first-of-type,#main>.chead,#main>.depot{margin-top:0}
+.grp .empty{padding:18px 8px;margin:0;text-align:center;color:var(--muted)}
+/* couleur propre à Photos péi (rose framboise) : le vert est pour la saison, le mauve pour les clubs */
+:root{--pp:#c2255c;--pp-d:#9e1c4a}
+.pchip.dep{background:var(--pp)}
+.pchip.all{background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--fg);box-shadow:0 2px 8px #00000014}
+.ldt2{background:var(--pp-d)}
+.nb2,.pstate{background:var(--pp)}
+.cta2 .btn{background:var(--pp);color:#fff}
+.cdate{color:var(--pp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pp:#d9487a;--pp-d:#a3245a}}
+.pgrid>.empty{grid-column:1/-1}

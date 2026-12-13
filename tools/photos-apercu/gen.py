@@ -88,7 +88,7 @@ if not LIVE:
 page("/photos/index.html", "Photos péi : les photos des courses de La Réunion",
      "Les photos des courses de La Réunion, déposées par les photographes. Retrouve-toi avec ton numéro de dossard.",
      "Trouv out photo !",
-     f'''<div class="hfind"><div class="sbar">{SEARCH}<input type="search" id="q" placeholder="Course, commune…" aria-label="Rechercher une course" autocomplete="off"></div></div><div class="pchips"><a class="pchip dep" href="/photos/depot/">{CAM}Déposer mes photos <span aria-hidden="true">›</span></a><a class="pchip all" href="/">Les courses <span aria-hidden="true">›</span></a></div>''',
+     f'''<div class="hfind"><div class="sbar">{SEARCH}<input type="search" id="q" placeholder="Course, commune…" aria-label="Rechercher une course" autocomplete="off"></div></div><div class="pchips"><a class="pchip all" href="/">Les courses <span aria-hidden="true">›</span></a></div>''',
      '''<section class="grp"><h2>Dernières courses en photos</h2><div class="pgrid" id="clist"></div></section>
 <section class="grp"><h2>Les photographes</h2><div class="phlist" id="phlist"></div></section>
 <section class="cta2"><div><h2>Tu es photographe ?</h2><p>Dépose tes photos de course : elles sont affichées avec ton nom et un lien vers tes réseaux. Elles restent à toi.</p></div><a class="btn" href="/photos/depot/">''' + CAM + '''Déposer mes photos</a></section>''',
