@@ -1468,5 +1468,12 @@
 "id": "trophee-champions-route-1re-manche-2027-01",
 "nom": "Trophée des champions sur route – 1re manche",
 "date": "2027-01-30"
+},
+{
+"at": "2026-12-13T12:01+04:00",
+"t": "ajout",
+"id": "odyssea-reunion-2027-05",
+"nom": "Odysséa Réunion",
+"date": "2027-05-22"
 }
 ]
