@@ -219,6 +219,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
   <button data-t="courses" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="3"/><path d="M3.5 10h17M8 14.5h3M8 17h6"/><circle cx="7" cy="7.8" r=".6"/><circle cx="17" cy="7.8" r=".6"/></svg><span class="lb">Courses</span></button>
   <button data-t="clubs" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.6-.3 4.2 1.4 4.6 4.3"/></svg><span class="lb">Clubs</span></button>
   <button data-t="saison" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span class="lb">Saison 2027</span></button>
+  <button data-t="photos" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span class="lb">Photos</span><span class="bd a" id="nbp" hidden></span></button>
   <span class="tg">Échanges</span>
   <button data-t="messages"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span class="lb">Messages</span><span class="bd a" id="nbm" hidden></span></button>
   <button data-t="notifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="lb">Notifications</span></button>
@@ -231,6 +232,10 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="sheet" id="sheet" hidden></div>
 <div id="toast"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<meta name="pp-mode" content="live">
+<link rel="stylesheet" href="/admin/photos.css?v=1">
+<script src="/photos/store.js?v=2"></script>
+<script src="/admin/photos.js?v=1"></script>
 <script>
 "use strict";
 /* ============ outils ============ */
@@ -320,7 +325,7 @@ $("#tabs").addEventListener("click", e => {
   goTab(b.dataset.t);
 });
 document.addEventListener("click", e => { if ($(".tmenu") && !e.target.closest(".tmenu,#tmore")) moreClose(); });
-function render() { ({ notifs: viewNotifs, courses: viewCourses, messages: viewMessages, clubs: viewClubs, saison: viewSaison, stats: viewStats, sante: viewSante })[TAB](); }
+function render() { ({ notifs: viewNotifs, courses: viewCourses, messages: viewMessages, clubs: viewClubs, saison: viewSaison, stats: viewStats, sante: viewSante, photos: () => viewPhotos() })[TAB](); }
 
 /* ============================================================
    COURSES
@@ -1363,8 +1368,10 @@ $("#logout").onclick = async e => { e.preventDefault(); await api("logout").catc
     $("#logout").hidden = false;
     await load(["data.json", "state/overrides.json", "clubs/clubs.json", "saison2027.json"]);
     try { const t = localStorage.getItem("adm-tab"); if (t && $(`#tabs [data-t="${t}"]`)) { TAB = t; $$("#tabs button[data-t]").forEach(x => x.setAttribute("aria-selected", x.dataset.t === t)); moreSync(); } } catch (e) { }
+    if (location.hash === "#photos") { TAB = "photos"; $$("#tabs button[data-t]").forEach(x => x.setAttribute("aria-selected", x.dataset.t === "photos")); moreSync(); }
     render();
-    if (TAB !== "messages") loadMsgs().catch(() => { });   // pastille du nombre de messages à traiter
+    if (TAB !== "messages") loadMsgs().catch(() => { });
+    if (TAB !== "photos") PP.admin.resume().then(R => { const n = R.attente + R.sig, b = $("#nbp"); if (b) { b.textContent = n; b.hidden = !n; } }).catch(() => { });   // pastille Photos   // pastille du nombre de messages à traiter
   } catch (e) {
     if (e.status === 401) return;   // écran de connexion affiché
     $("#view").innerHTML = `<div class="card note w" style="margin-top:20px"><b>${e.status === 403 ? "Accès refusé." : "Impossible de charger l'admin."}</b><br>${esc(e.message)}</div>`;
