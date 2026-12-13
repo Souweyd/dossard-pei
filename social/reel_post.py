@@ -6,6 +6,7 @@ Déroulé : pastille + étiquette à la couleur du type + titre sur l'île flout
 (zoom sur la région pour « region »), un point par course dans l'ordre des dates avec sa fiche en bas, puis le total et le logo.
 Depuis le 12/12/2026 (région, mois) : fiches lisibles (1 à 1,2 s par course), parcours du site (GPX) qui s'allument
 avec leur point, total en compteur, puis plus d'image fixe : la carte et les points dérivent, les points pulsent un à un.
+Depuis le 13/12/2026 : 2 s de hook au début (hook.py), couverture inchangée.
 Sortie : social/out/reel/reel-<type>-<JOUR>.mp4 et …-couverture.jpg ; affiche « rien » s'il n'y a pas de quoi faire un reel."""
 import sys, re, json, calendar, datetime as D
 from core import load, gpx_tracks, upcoming, week_index, dist_label, courses_txt, MAP, P_xy, _same, REGIONS, REGION_ORDER, ROOT, SOC, JOURS_C, MOIS, MOIS_C
@@ -182,4 +183,7 @@ if __name__ == '__main__':
     rec.record(f, tmp, dur, stills=[(cover_t, cover)])
     wav = OUT / f'_{kind}.wav'; sfx.track(page.ev, dur, wav); sfx.mux(tmp, wav); wav.unlink()
     tmp.replace(mp4); f.unlink()
+    import hook       # 2 s d'accroche au début de la vidéo ; la couverture (prise ci-dessus) ne change pas (13/12/2026)
+    h = hook.prepend(mp4, kind, ref, races); dur += hook.DUR if h else 0
+    print(f'hook : {h}' if h else 'hook : rien')
     print(f'ok {page.n} course(s) · {page.title} · {dur:.1f} s\n{mp4}\n{cover}')
