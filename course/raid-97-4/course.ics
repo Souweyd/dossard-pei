@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Raid 97.4
+BEGIN:VEVENT
+UID:raid-97-4-2027-03-course@dossardpei.re
+DTSTAMP:20270327T000000Z
+SUMMARY:Raid 97.4
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270329
+LOCATION:Stade Nelson Mandela\, Le Port\, Le Port\, La Réunion
+URL:https://dossardpei.re/course/raid-97-4/
+DESCRIPTION:Formats :\n- Raid 97.4 en solo\n- Raid 97.4 en relais de 2\n- 
+ Semi-Raid 97.4 en solo\n\nFiche : https://dossardpei.re/course/raid-97-4/
+ \nInscription : https://chronometrage.com/events/raid9742027
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:Raid 97.4 dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raid-97-4-2027-03-cloture@dossardpei.re
+DTSTAMP:20270327T000000Z
+SUMMARY:Clôture des inscriptions : Raid 97.4
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+URL:https://chronometrage.com/events/raid9742027
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://chronometrage.com/events/raid9742027\nFiche : https://do
+ ssardpei.re/course/raid-97-4/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Raid 97.4 : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

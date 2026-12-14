@@ -1533,5 +1533,41 @@
 "id": "trail-anglais-2027-02",
 "nom": "Trail des Anglais",
 "date": "2027-02-28"
+},
+{
+"at": "2026-12-14T19:34+04:00",
+"t": "ajout",
+"id": "raid-97-4-2027-03",
+"nom": "Raid 97.4",
+"date": "2027-03-27"
+},
+{
+"at": "2026-12-14T19:34+04:00",
+"t": "ajout",
+"id": "la-ronde-de-cilaos-2027-04",
+"nom": "La Ronde de Cilaos",
+"date": "2027-04-10"
+},
+{
+"at": "2026-12-14T19:34+04:00",
+"t": "ajout",
+"id": "trail-minuit-2027-05",
+"nom": "Trail de Minuit",
+"date": "2027-05-15"
+},
+{
+"at": "2026-12-14T19:34+04:00",
+"t": "dénivelé",
+"id": "trail-minuit-2027-05",
+"nom": "Trail de Minuit – Trail de Minuit",
+"de": "3300 m",
+"a": "3370 m"
+},
+{
+"at": "2026-12-14T19:34+04:00",
+"t": "ouverture",
+"id": "trail-minuit-2027-05",
+"nom": "Trail de Minuit",
+"date": "2027-05-15"
 }
 ]

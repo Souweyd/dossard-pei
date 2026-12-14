@@ -1,7 +1,7 @@
 {
 "calendrier/avril-2027/index.html": [
-"3bde88055d41b01c",
-"2026-12-10"
+"0c955f40de6361dd",
+"2026-12-14"
 ],
 "calendrier/ce-week-end/index.html": [
 "d45e1a1ef246b8ce",
@@ -16,7 +16,7 @@
 "2026-12-14"
 ],
 "calendrier/index.html": [
-"169e1c62f3b64d94",
+"3efbd7160ab27a7c",
 "2026-12-14"
 ],
 "calendrier/janvier-2027/index.html": [
@@ -24,11 +24,11 @@
 "2026-12-11"
 ],
 "calendrier/mai-2027/index.html": [
-"e6ab71f7462a4673",
-"2026-12-13"
+"0116720306b639ab",
+"2026-12-14"
 ],
 "calendrier/mars-2027/index.html": [
-"461ba1f13f583357",
+"10af311b7b5ae205",
 "2026-12-14"
 ],
 "calendrier/novembre-2026/index.html": [
@@ -40,7 +40,7 @@
 "2026-12-13"
 ],
 "calendrier/trail/index.html": [
-"aa69f28e6365c5ff",
+"72aa17679200f925",
 "2026-12-14"
 ],
 "clubs/a2rdg/index.html": [
@@ -176,8 +176,8 @@
 "2026-12-06"
 ],
 "clubs/cilaos-trail-addict/index.html": [
-"ad8925ab392e322e",
-"2026-12-06"
+"f28f0a1eb612cbd1",
+"2026-12-14"
 ],
 "clubs/club-triathlon-bras-panon/index.html": [
 "5d80c54da31dc141",
@@ -532,8 +532,8 @@
 "2026-12-08"
 ],
 "course/foulees-saint-andre/index.html": [
-"64149bbc14ccd78f",
-"2026-12-10"
+"ceebd80a974a55d8",
+"2026-12-14"
 ],
 "course/foulees-verval-2026-12/index.html": [
 "19132ed56b48ebf4",
@@ -574,6 +574,10 @@
 "course/la-boucle-infernale/index.html": [
 "e831dda7a984a247",
 "2026-12-10"
+],
+"course/la-ronde-de-cilaos/index.html": [
+"17cbc973459a8df3",
+"2026-12-14"
 ],
 "course/laustral-2027-06/index.html": [
 "69d5f90a79b37351",
@@ -647,6 +651,10 @@
 "880e85d727c39d58",
 "2026-12-12"
 ],
+"course/raid-97-4/index.html": [
+"126639af2f9549cf",
+"2026-12-14"
+],
 "course/raid-dalons-2026-12/index.html": [
 "e38cb16634c31539",
 "2026-12-08"
@@ -704,7 +712,7 @@
 "2026-12-09"
 ],
 "course/trail-anglais/index.html": [
-"22a3994987708b25",
+"1484027f59969ed5",
 "2026-12-14"
 ],
 "course/trail-de-la-crete-2027-02/index.html": [
@@ -728,8 +736,8 @@
 "2026-12-08"
 ],
 "course/trail-des-ananas/index.html": [
-"8d4c1960c224ff9a",
-"2026-12-10"
+"c5bb6059ba8583a9",
+"2026-12-14"
 ],
 "course/trail-grand-bassin-2027-06/index.html": [
 "cb6b6e1c02a86406",
@@ -744,16 +752,16 @@
 "2026-12-08"
 ],
 "course/trail-griffe-du-diable/index.html": [
-"35d3e846624c1267",
-"2026-12-10"
+"0d8d46fa08aba4d0",
+"2026-12-14"
 ],
 "course/trail-minuit-2027-05/index.html": [
 "c381f08a58027019",
 "2026-12-08"
 ],
 "course/trail-minuit/index.html": [
-"217185238c6f938a",
-"2026-12-12"
+"c7bfc4418c42ecbe",
+"2026-12-14"
 ],
 "course/trail-sclerose-en-plaques-2027-02/index.html": [
 "6c5d2e9bdd027d3a",

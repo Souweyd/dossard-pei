@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:La Ronde de Cilaos
+BEGIN:VEVENT
+UID:la-ronde-de-cilaos-2027-04-course@dossardpei.re
+DTSTAMP:20270410T000000Z
+SUMMARY:La Ronde de Cilaos
+DTSTART:20270410T030000Z
+DURATION:PT5H
+LOCATION:Mairie de Cilaos\, Cilaos\, La Réunion
+URL:https://dossardpei.re/course/la-ronde-de-cilaos/
+DESCRIPTION:Formats :\n- La Ronde de Cilaos : 07h00\n- Résident de Cilaos
+  : 07h00\n\nFiche : https://dossardpei.re/course/la-ronde-de-cilaos/\nIns
+ cription : https://www.sportpro.re/courses/02217-la-ronde-de-cilaos/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:La Ronde de Cilaos dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:la-ronde-de-cilaos-2027-04-ouverture@dossardpei.re
+DTSTAMP:20270410T000000Z
+SUMMARY:Ouverture des inscriptions : La Ronde de Cilaos
+DTSTART:20261216T040000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02217-la-ronde-de-cilaos/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions La Ronde de Cilaos : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
