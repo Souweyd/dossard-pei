@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 48 courses à venir au 14 décembre 2026 (27 trails, 11 courses sur route, 7 épreuves multisport, 2 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 49 courses à venir au 14 décembre 2026 (28 trails, 11 courses sur route, 7 épreuves multisport, 2 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -22,7 +22,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Le Raid des Dalons](https://dossardpei.re/course/raid-dalons/) : du vendredi 18 au dimanche 20 décembre 2026, L'Étang-Salé ; trail, 60 km (2 682 m D+) ; annulée
 - [Les Foulées du Verval](https://dossardpei.re/course/foulees-verval/) : samedi 19 décembre 2026, Saint-Louis ; trail, 10 km ; complet
 - [The Pace of Mountain](https://dossardpei.re/course/pace/) : samedi 19 décembre 2026, Salazie ; trail, 71 km (3 900 m D+), 70 km (3 165 m D+), 37 km (1 900 m D+) ; inscriptions ouvertes jusqu’au 14 décembre
-- [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; inscriptions ouvertes jusqu’au 15 décembre
+- [Trail Urbain des Letchis](https://dossardpei.re/course/trail-urbain-letchis/) : samedi 19 décembre 2026, Saint-Benoît ; trail, 14 km (132 m D+) ; complet
 - [Trophée des champions sur route – Finale](https://dossardpei.re/course/trophee-champions-route-finale/) : samedi 19 décembre 2026, Sainte-Marie ; route, 15 km (115 m D+), 10 km (71 m D+), 5 km (36 m D+) ; inscriptions closes
 - [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions ouvertes jusqu’au 16 décembre
 - [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; complet
@@ -48,6 +48,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail des Anglais](https://dossardpei.re/course/trail-anglais/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions ouvertes jusqu’au 7 février
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
 - [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
+- [Verticale de la Fenêtre - Championnat de Montagne](https://dossardpei.re/course/verticale-de-la-fenetre/) : dimanche 14 mars 2027, Saint-Louis ; trail, 14 km (1 300 m D+), 8,5 km (923 m D+) ; inscriptions bientôt
 - [La Trans'Réunion](https://dossardpei.re/course/trans-reunion/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Les foulées de Saint-André](https://dossardpei.re/course/foulees-saint-andre/) : dimanche 28 mars 2027, Saint-André ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 21 mars

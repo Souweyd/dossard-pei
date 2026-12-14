@@ -1512,5 +1512,19 @@
 "id": "trail-urbain-letchis-2026-12",
 "nom": "Trail Urbain des Letchis",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-14T15:32+04:00",
+"t": "complet",
+"id": "trail-urbain-letchis-2026-12",
+"nom": "Trail Urbain des Letchis",
+"date": "2026-12-19"
+},
+{
+"at": "2026-12-14T15:32+04:00",
+"t": "ajout",
+"id": "verticale-de-la-fenetre-2027-03",
+"nom": "Verticale de la Fenêtre - Championnat de Montagne",
+"date": "2027-03-14"
 }
 ]

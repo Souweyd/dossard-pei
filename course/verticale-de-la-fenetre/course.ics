@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Verticale de la Fenêtre - Championnat de Montagne
+BEGIN:VEVENT
+UID:verticale-de-la-fenetre-2027-03-course@dossardpei.re
+DTSTAMP:20270314T000000Z
+SUMMARY:Verticale de la Fenêtre - Championnat de Montagne
+DTSTART:20270314T030000Z
+DURATION:PT5H
+LOCATION:Mairie de La Rivière\, Saint-Louis\, La Réunion
+URL:https://dossardpei.re/course/verticale-de-la-fenetre/
+DESCRIPTION:Formats :\n- 14 km licenciés compétition : 07h30\n- 14 km no
+ n licenciés et licenciés loisirs : 07h30\n- 8\,5 km licenciés compéti
+ tion : 07h00\n- 8\,5 km non licenciés et licenciés loisirs : 07h00\n\nF
+ iche : https://dossardpei.re/course/verticale-de-la-fenetre/\nInscription
+  : https://www.sportpro.re/courses/02215-verticale-de-la-fenetre-champion
+ nat-de-montagne-/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Verticale de la Fenêtre - Championnat de Montagne dans 2 jour
+ s
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verticale-de-la-fenetre-2027-03-ouverture@dossardpei.re
+DTSTAMP:20270314T000000Z
+SUMMARY:Ouverture des inscriptions : Verticale de la Fenêtre - Championna
+ t de Montagne
+DTSTART:20261216T040000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02215-verticale-de-la-fenetre-champion
+ nat-de-montagne-/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Verticale de la Fenêtre - Championnat de Montagn
+ e : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
