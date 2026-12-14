@@ -22,20 +22,4 @@ TRIGGER:-P2D
 DESCRIPTION:ATP Urban Trail dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:atp-urban-trail-2027-01-cloture@dossardpei.re
-DTSTAMP:20270109T000000Z
-SUMMARY:Clôture des inscriptions : ATP Urban Trail
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-URL:https://www.sportpro.re/courses/02205-atp-urban-trail/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02205-atp-urban-trail/\nFiche : 
- https://dossardpei.re/course/atp-urban-trail/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions ATP Urban Trail : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR

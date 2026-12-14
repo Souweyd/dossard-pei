@@ -1569,5 +1569,12 @@
 "id": "trail-minuit-2027-05",
 "nom": "Trail de Minuit",
 "date": "2027-05-15"
+},
+{
+"at": "2026-12-14T20:01+04:00",
+"t": "complet",
+"id": "atp-urban-trail-2027-01",
+"nom": "ATP Urban Trail",
+"date": "2027-01-09"
 }
 ]
