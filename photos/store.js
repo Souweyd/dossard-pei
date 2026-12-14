@@ -60,7 +60,13 @@
         dossards: function (id, dos) { return postj(ADM + "dossards", { id: id, dos: dos }, 1); },
         photographes: function () { return getj(ADM + "photographes"); },
         statut: function (id, st) { return postj(ADM + "statut", { id: id, st: st }, 1); },
-        annulerInvitation: function (id) { return postj(ADM + "annuler-invitation", { id: id }, 1); },
+        supprimerPhotographe: function (id) {
+      return ready.then(function () { var ids = S.photos.filter(function (p) { return p.ph === id; }).map(function (p) { return p.id; });
+        S.series = S.series.filter(function (x) { return x.ph !== id; }); S.photographes = S.photographes.filter(function (p) { return p.id !== id; });
+        return effacer(ids).then(save).then(function () { return { ok: true, photos: ids.length }; }); });
+    },
+    annulerInvitation: function (id) { return postj(ADM + "annuler-invitation", { id: id }, 1); },
+        supprimerPhotographe: function (id) { return postj(ADM + "supprimer-photographe", { id: id }, 1); },
         inviter: function (p, n, m) { return postj(ADM + "inviter", { prenom: p, nom: n, mail: m }, 1); },
         signalements: function () { return getj(ADM + "signalements"); },
         traiter: function (id, a) { return postj(ADM + "traiter", { id: id, action: a }, 1); }

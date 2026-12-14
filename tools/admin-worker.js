@@ -844,6 +844,15 @@ async function photosAdmin(req, env, path, url) {
     await D.prepare("INSERT INTO ph_photographes (id, prenom, nom, mail, st, inv_code, inv_exp, created) VALUES (?, ?, ?, ?, 'invitation', ?, ?, ?)").bind(phid(8), prenom, nom, str(body.mail, 200).toLowerCase(), code, exp, now).run();
     return json({ code, exp, lien: `${SITE}/photos/depot/?i=${code}` });
   }
+  if (r === "supprimer-photographe" && req.method === "POST") {
+    // supprime le compte, toutes ses photos (site et stockage), ses séries et les signalements liés
+    const id = str(body.id, 16), f = await D.prepare("SELECT id FROM ph_photographes WHERE id = ?").bind(id).first();
+    if (!f) return json({ error: "photographe inconnu" }, 404);
+    const P = ((await D.prepare("SELECT id FROM ph_photos WHERE ph = ?").bind(id).all()).results || []).map(x => x.id);
+    for (let i = 0; i < P.length; i += 100) await effacer(P.slice(i, i + 100));
+    await D.batch([D.prepare("DELETE FROM ph_series WHERE ph = ?").bind(id), D.prepare("DELETE FROM ph_photographes WHERE id = ?").bind(id)]);
+    return json({ ok: true, photos: P.length });
+  }
   if (r === "annuler-invitation" && req.method === "POST") { await D.prepare("DELETE FROM ph_photographes WHERE id = ? AND st = 'invitation'").bind(str(body.id, 16)).run(); return json({ ok: true }); }
   if (r === "signalements") {
     const G = (await D.prepare("SELECT g.*, c.nom cnom FROM ph_sig g LEFT JOIN ph_courses c ON c.id = g.course WHERE g.etat = 'ouvert' ORDER BY g.enfant DESC, g.at DESC").all()).results || [];

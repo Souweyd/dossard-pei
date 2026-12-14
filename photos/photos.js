@@ -47,6 +47,16 @@
   
   /* =============== accueil =============== */
   if (page === "hub") PP.accueil().then(function (d) {
+    /* saison : l'accueil ne montre que la saison en cours ; les saisons passées sont sur /photos/?saison=AAAA */
+    var now = new Date(), cur = String(now.getFullYear()), want = (new URLSearchParams(location.search).get("saison") || "").replace(/\D/g, "") || cur;
+    var years = {}; d.courses.forEach(function (c) { years[c.date.slice(0, 4)] = 1; });
+    d.courses = d.courses.filter(function (c) { return c.date.slice(0, 4) === want; });
+    $("#ctitle").textContent = want === cur ? "Saison " + cur + " en photos" : "Saison " + want + " (archives)";
+    var past = Object.keys(years).filter(function (y) { return y !== want && y !== cur && y < cur; }).sort().reverse();
+    var sz = $("#saisons"), lk = [];
+    if (want !== cur) lk.push('<a href="' + L("photos/") + '">‹ Saison ' + cur + "</a>");
+    if (past.length) lk.push("Saisons précédentes : " + past.map(function (y) { return '<a href="' + L("photos/") + "?saison=" + y + '">' + y + " ›</a>"; }).join(" · "));
+    if (lk.length) { sz.innerHTML = lk.join(" · "); sz.hidden = false; }
     function draw(q) {
       q = (q || "").toLowerCase();
       var L2 = d.courses.filter(function (c) { return !q || (c.nom + " " + c.commune).toLowerCase().indexOf(q) >= 0; });
@@ -159,7 +169,7 @@
     PP.toutesCourses().then(function (L2) {
       var today = new Date(), iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
       var want = q.get("c") || "";
-      F.course.innerHTML = '<option value="">Choisis la course</option>' + L2.filter(function (c) { return c.date <= iso; }).map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === want ? " selected" : "") + ">" + esc(c.nom) + " · " + c.date.slice(8, 10) + "/" + c.date.slice(5, 7) + "</option>"; }).join("");
+      F.course.innerHTML = '<option value="">Choisis la course</option>' + L2.filter(function (c) { var lim = new Date(today.getTime() - 30 * 864e5), lisoo = lim.getFullYear() + "-" + String(lim.getMonth() + 1).padStart(2, "0") + "-" + String(lim.getDate()).padStart(2, "0"); return c.date <= iso && (c.date.slice(0, 4) === iso.slice(0, 4) || c.date >= lisoo); }).map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === want ? " selected" : "") + ">" + esc(c.nom) + " · " + c.date.slice(8, 10) + "/" + c.date.slice(5, 7) + "</option>"; }).join("");
     });
     if (inv) PP.invitation(inv).then(function (r) {
       var iv = $("#invite"); iv.hidden = false;

@@ -259,3 +259,4 @@ body[data-page] .grp>h2{position:static!important;background:none!important;-web
 .tocourses:hover{box-shadow:0 0 0 2px var(--fg)}
 header.top .brand{display:none}
 @media (max-width:600px){.hero2{padding-top:56px!important}}
+.saisons{margin:12px 0 0;text-align:center;font-size:.92rem;color:var(--muted)}.saisons a{color:var(--pp);font-weight:700}

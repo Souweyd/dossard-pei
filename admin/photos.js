@@ -91,8 +91,9 @@
         '<div class="list">' + L.map(function (p) {
           var st = ST[p.st] || ["", p.st], lien = p.inv && p.st === "invitation" ? '<span class="m">Lien valable jusqu\'au ' + jour(p.inv.exp) + (new Date(p.inv.exp) < new Date() ? " (expiré)" : "") + "</span>" : "";
           var acts = { nouveau: [["confiance", "Publier sans vérification"], ["bloque", "Bloquer"]], confiance: [["nouveau", "Revérifier ses séries"], ["bloque", "Bloquer"]], invite: [["nouveau", "Revérifier ses séries"], ["bloque", "Bloquer"]], invitation: [["annuler", "Annuler l'invitation"]], bloque: [["nouveau", "Débloquer"]] }[p.st] || [];
-          return '<div class="row prow"><span class="ph">' + esc(p.nom.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2)) + '</span><span class="t"><span class="n">' + esc(p.nom) + ' <span class="bd ' + st[0] + '">' + esc(st[1]) + '</span></span><span class="m">' + plur(p.n, "photo") + " en ligne" + (p.mail ? " · " + esc(p.mail) : "") + (p.ig ? " · " + esc(p.ig) : "") + "</span>" + lien + '</span><span class="pact">' +
-            acts.map(function (a) { return '<button class="btn s' + (a[0] === "bloque" ? " d" : "") + '" data-st="' + a[0] + '" data-id="' + esc(p.id) + '">' + a[1] + "</button>"; }).join("") + "</span></div>";
+          if (p.st !== "invitation") acts = acts.concat([["supprimer", "Supprimer le compte"]]);
+          return '<div class="row prow" data-pn="' + esc(p.nom) + '" data-pc="' + p.n + '"><span class="ph">' + esc(p.nom.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2)) + '</span><span class="t"><span class="n">' + esc(p.nom) + ' <span class="bd ' + st[0] + '">' + esc(st[1]) + '</span></span><span class="m">' + plur(p.n, "photo") + " en ligne" + (p.mail ? " · " + esc(p.mail) : "") + (p.ig ? " · " + esc(p.ig) : "") + "</span>" + lien + '</span><span class="pact">' +
+            acts.map(function (a) { return '<button class="btn s' + (a[0] === "bloque" || a[0] === "supprimer" ? " d" : "") + '" data-st="' + a[0] + '" data-id="' + esc(p.id) + '">' + a[1] + "</button>"; }).join("") + "</span></div>";
         }).join("") + "</div>";
     });
   }
@@ -153,6 +154,11 @@
       b.onclick = function () {
         var st = b.dataset.st, id = b.dataset.id;
         var go = function () { return (st === "annuler" ? PP.admin.annulerInvitation(id) : PP.admin.statut(id, st)).then(function () { note(st === "bloque" ? "Photographe bloqué : il ne peut plus déposer" : st === "annuler" ? "Invitation annulée" : "Statut modifié"); render(); }); };
+        if (st === "supprimer") {
+          var row = b.closest(".prow"), nm = row.dataset.pn, n = +row.dataset.pc;
+          return ask("Supprimer le compte de " + nm + " ?", "Son compte" + (n ? " et ses " + plur(n, "photo") + " en ligne" : "") + " seront effacés du site et du stockage, avec ses séries en attente, sans retour possible. S'il redépose plus tard, il repassera par la validation.", "Supprimer le compte", true)
+            .then(function (y) { if (y) PP.admin.supprimerPhotographe(id).then(function (r) { note("Compte supprimé" + (r && r.photos ? ", " + plur(r.photos, "photo") + " effacée" + (r.photos > 1 ? "s" : "") : "")); render(); }, function (e) { note(e.message || "Erreur", true); }); });
+        }
         if (st === "bloque") ask("Bloquer ce photographe ?", "Il ne pourra plus déposer de photos. Ses photos déjà en ligne restent : masque-les dans l'onglet Photos si besoin.", "Bloquer", true).then(function (y) { if (y) go(); }); else go();
       };
     });
