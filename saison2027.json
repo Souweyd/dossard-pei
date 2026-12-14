@@ -217,11 +217,12 @@
 "date": "2027-03-21"
 },
 {
-"nom": "Raid et Semi-Raid 974",
+"nom": "Raid 97.4",
 "nature": "Trail",
 "club": "Randonnée Réunion",
 "date": "2027-03-27",
-"fin": "2027-03-28"
+"fin": "2027-03-28",
+"id": "raid-97-4-2027-03"
 },
 {
 "nom": "Les foulées de Saint-André",
@@ -294,10 +295,11 @@
 "date": "2027-04-11"
 },
 {
-"nom": "Ronde de Cilaos",
+"nom": "La Ronde de Cilaos",
 "nature": "Route",
 "club": "Cilaos Trail Addict",
-"date": "2027-04-11"
+"date": "2027-04-11",
+"id": "la-ronde-de-cilaos-2027-04"
 },
 {
 "nom": "Course de côte de Salazie",
