@@ -93,7 +93,7 @@
 "at": "2026-12-15T02:03+04:00",
 "changed": "2026-12-15T02:03+04:00",
 "h": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
-"pending": "30e783f6accd2c0e870dd9d2236b6b53ab504285a4bf1422f33a791fb064dd78",
+"pending": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
 "since": "2026-12-15T13:05+04:00"
 },
 "https://www.gtoreunion.com/": {
@@ -117,11 +117,9 @@
 "h": "85cc68cd375cdecfb74ed852107bd80fce10600870c3dfa02a8090ead0f4a4d2"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
-"at": "2026-12-06T03:36+04:00",
-"changed": "2026-12-06T03:36+04:00",
-"h": "583f91a0afd1bfda470f292b18d5d7a9e113ce78fc30595a57e0bc4fa9d3966a",
-"pending": "e3a404d5a772b402f3064d8ac00287e7762d5aff4f3c55d31b17efb93c4ae2e1",
-"since": "2026-12-15T13:05+04:00"
+"at": "2026-12-15T14:03+04:00",
+"changed": "2026-12-15T14:03+04:00",
+"h": "e3a404d5a772b402f3064d8ac00287e7762d5aff4f3c55d31b17efb93c4ae2e1"
 },
 "https://www.trirun.re/tri974": {
 "at": "2026-11-08T12:08+04:00",
