@@ -1160,12 +1160,40 @@ def njuko_counts(r):
     return out
 
 
+# chronometrage.com (15/12/2026) : each format of the event page gives its places and the places left (per stock) ;
+# registrations = places - places left. A team format counts teams. Formats matched to our épreuves like the states.
+def chrono_counts(r):
+    m = re.search(r"https?://(?:www\.)?chronometrage\.com/events/[A-Za-z0-9_-]+", (r.get("inscription") or "") + " " + (r.get("fiche") or ""))
+    if not m:
+        return None
+    page = net.urlopen(urllib.request.Request(m.group(0), headers=UA), timeout=30).read().decode("utf-8", "replace")
+    nd = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    poi = (json.loads(nd.group(1))["props"]["pageProps"].get("initialPoi") or {}) if nd else {}
+    theirs = []
+    for j in poi.get("jetcodes") or []:
+        stocks = {}
+        for pr in j.get("prices") or []:
+            if (pr.get("id_stock") or -1) > 0 and isinstance(pr.get("total_places"), int) and isinstance(pr.get("remaining_places"), int):
+                stocks[pr["id_stock"]] = (pr["total_places"], pr["remaining_places"], bool(pr.get("is_teams")))
+        if len(stocks) != 1:   # no place count, or several stocks for one format: nothing shown
+            continue
+        tot, left, team = next(iter(stocks.values()))
+        if tot > 0:
+            theirs.append({"nom": j.get("title") or "", "km": None, "n": max(0, tot - left), "max": tot, "eq": team})
+    eps = r.get("epreuves", [])
+    if not theirs or not eps:
+        return {}
+    res = {0: theirs[0]} if len(eps) == 1 and len(theirs) == 1 else match(eps, theirs, r.get("nom", ""))
+    return {eps[k]["nom"]: {"n": t["n"], "max": t["max"], **({"eq": 1} if t["eq"] else {})} for k, t in res.items()}
+
+
 for r in data["races"]:
     if r.get("hidden") or r.get("date", "") < TODAY:
         continue
-    src = "njuko" if "njuko.com" in (r.get("inscription") or "") else "AléKour"
+    ins = (r.get("inscription") or "") + " " + (r.get("fiche") or "")
+    src = "njuko" if "njuko.com" in ins else "chronometrage.com" if "chronometrage.com/events/" in ins else "AléKour"
     try:
-        ep = njuko_counts(r) if src == "njuko" else alekour_counts(r)
+        ep = njuko_counts(r) if src == "njuko" else chrono_counts(r) if src == "chronometrage.com" else alekour_counts(r)
     except Exception as ex:
         errors.append(f"{r['id']}: compteur {src} illisible ({str(ex)[:80]})"); continue
     if ep is None:
