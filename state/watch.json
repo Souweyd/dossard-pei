@@ -27,7 +27,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-14T18:04+04:00",
 "changed": "2026-12-14T18:04+04:00",
-"h": "dad716e33ceb094040a13ce9836256df7976587aff7ce325da060016b6a031ac"
+"h": "dad716e33ceb094040a13ce9836256df7976587aff7ce325da060016b6a031ac",
+"pending": "ba5a986ea1b3e377e0f2e55efa75ff5463927b7a8839a33e5c8748957ac0f22e",
+"since": "2026-12-15T15:05+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-14T17:02+04:00",
 "changed": "2026-12-14T17:02+04:00",
-"h": "70bf89f3cd331eb408dd5037703d273652439800a279c92693ec6e62dbe6b735"
+"h": "70bf89f3cd331eb408dd5037703d273652439800a279c92693ec6e62dbe6b735",
+"pending": "b947f05f29503ed4b5a7f5c87f38a21f69abd62ac30b3bf3df33de4a85df569f",
+"since": "2026-12-15T15:05+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -90,11 +94,9 @@
 "h": "a211a0b030f414bc282e2e54edc71478e75d13bbaf9d4fb20f6919c771f46413"
 },
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
-"at": "2026-12-15T02:03+04:00",
-"changed": "2026-12-15T02:03+04:00",
-"h": "fe6da417621b714d163fdf02d21168dbe43461e6ec5ce453ba777c368b26f793",
-"pending": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
-"since": "2026-12-15T13:05+04:00"
+"at": "2026-12-15T15:05+04:00",
+"changed": "2026-12-15T15:05+04:00",
+"h": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb"
 },
 "https://www.gtoreunion.com/": {
 "at": "2026-12-07T16:26+04:00",
@@ -114,7 +116,9 @@
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-13T13:23+04:00",
 "changed": "2026-12-13T13:23+04:00",
-"h": "85cc68cd375cdecfb74ed852107bd80fce10600870c3dfa02a8090ead0f4a4d2"
+"h": "85cc68cd375cdecfb74ed852107bd80fce10600870c3dfa02a8090ead0f4a4d2",
+"pending": "117d566cc1c906c3954e6376e3fc325c5319c10dbdaeab9643ef7461002e3dc6",
+"since": "2026-12-15T15:05+04:00"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-15T14:03+04:00",

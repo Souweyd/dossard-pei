@@ -1620,5 +1620,29 @@
 "nom": "Raid 97.4 – Raid 97.4 en relais de 2",
 "de": "5600 m",
 "a": "5800 m"
+},
+{
+"at": "2026-12-15T15:00+04:00",
+"t": "heure",
+"id": "trophee-champions-route-finale-2026-12",
+"nom": "Trophée des champions sur route – Finale – 15 km",
+"de": "18h00",
+"a": "18h30"
+},
+{
+"at": "2026-12-15T15:00+04:00",
+"t": "heure",
+"id": "trophee-champions-route-finale-2026-12",
+"nom": "Trophée des champions sur route – Finale – 10 km",
+"de": "18h20",
+"a": "18h15"
+},
+{
+"at": "2026-12-15T15:00+04:00",
+"t": "heure",
+"id": "trophee-champions-route-finale-2026-12",
+"nom": "Trophée des champions sur route – Finale – 5 km",
+"de": "18h30",
+"a": "18h00"
 }
 ]
