@@ -1,22 +1,17 @@
 {
- "at": "2026-12-15T17:02+04:00",
+ "at": "2026-12-15T18:05+04:00",
  "since": "2026-12-15T15:30:43+04:00",
  "rien": false,
  "sources": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "changed": "2026-12-15T16:06+04:00"
-  },
   {
    "id": "saint-benoit",
    "url": "https://www.saint-benoit.re/evenements/general",
    "changed": "2026-12-15T16:06+04:00"
   },
   {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "changed": "2026-12-15T16:06+04:00"
+   "id": "grandraid",
+   "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
+   "changed": "2026-12-15T18:05+04:00"
   },
   {
    "id": "odyssea",
@@ -25,5 +20,21 @@
   }
  ],
  "avenir": [],
- "illisibles": []
+ "illisibles": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "travelconceptsport",
+   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
+   "erreur": "URLError"
+  }
+ ]
 }
