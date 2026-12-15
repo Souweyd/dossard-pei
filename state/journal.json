@@ -1597,5 +1597,28 @@
 "id": "trail-urbain-letchis-2026-12",
 "nom": "Trail Urbain des Letchis",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-15T10:01+04:00",
+"t": "complet",
+"id": "trail-urbain-letchis-2026-12",
+"nom": "Trail Urbain des Letchis",
+"date": "2026-12-19"
+},
+{
+"at": "2026-12-15T10:01+04:00",
+"t": "dénivelé",
+"id": "raid-97-4-2027-03",
+"nom": "Raid 97.4 – Raid 97.4 en solo",
+"de": "5600 m",
+"a": "5800 m"
+},
+{
+"at": "2026-12-15T10:01+04:00",
+"t": "dénivelé",
+"id": "raid-97-4-2027-03",
+"nom": "Raid 97.4 – Raid 97.4 en relais de 2",
+"de": "5600 m",
+"a": "5800 m"
 }
 ]
