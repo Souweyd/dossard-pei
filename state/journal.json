@@ -1672,5 +1672,12 @@
 "id": "10km-nocturne-saint-paul-2027-03",
 "nom": "10 km nocturne de Saint-Paul – Championnat de La Réunion",
 "date": "2027-03-20"
+},
+{
+"at": "2026-12-16T00:00+04:00",
+"t": "clos",
+"id": "trail-urbain-letchis-2026-12",
+"nom": "Trail Urbain des Letchis",
+"date": "2026-12-19"
 }
 ]
