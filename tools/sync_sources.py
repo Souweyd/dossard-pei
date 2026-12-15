@@ -369,7 +369,10 @@ def sp_agenda(page):
 
 # Our épreuves are matched to the agenda ones by distance, then by the words of their names.
 STOP = {"de", "du", "des", "la", "le", "les", "a", "au", "aux", "et", "l", "d", "en"}
-def toks(s): return {t[:-1] if len(t) > 3 and t.endswith("s") else t for t in re.sub(r"(\d+) km\b", r"\1km", norm(s)).split() if t not in STOP}
+def toks(s):
+    # 15/12/2026 : « 97.4 » = « 974 » (nombre écrit avec un point, sauf une distance « 21.1 km ») ; l'année (« RAID 974 2027 ») ne compte pas
+    s = re.sub(r"(\d+)[.,](\d+)(?!\s*km)", r"\1\2", s or "")
+    return {t[:-1] if len(t) > 3 and t.endswith("s") else t for t in re.sub(r"(\d+) km\b", r"\1km", norm(s)).split() if t not in STOP and not re.fullmatch(r"20[2-3]\d", t)}
 def acro(s, ours=False):
     """initials of a race name: « MAFATE TRAIL TOUR » -> mtt; on our side a word already written in capitals
     (an acronym) is kept whole: « Ultra MTT » -> umtt. Lets « MTT » meet « MAFATE TRAIL TOUR »."""
@@ -386,18 +389,19 @@ def match(ours, theirs, event=""):
     """our épreuve -> agenda épreuve; None when unsure. Sportpro writes 0.1 km for an unknown distance."""
     common = set.intersection(*[toks(t["nom"]) for t in theirs]) if len(theirs) > 1 else set()
     common |= toks(event)
-    res = {}
+    res, best_sc = {}, {}
     for i, e in enumerate(ours):
         same = [t for t in theirs if norm(t["nom"]) == norm(e.get("nom"))] or [t for t in theirs if toks(t["nom"]) == toks(e.get("nom"))]
         if len(same) == 1:   # the very same name on both sides (the distances may disagree a little)
-            res[i] = same[0]; continue
+            res[i] = same[0]; best_sc[i] = 10 ** 6; continue
         k = float(e["km"]) if e.get("km") else None
         def near(t):
             if t["km"] is None or t["km"] <= 0.1 or k is None: return True
             return abs(t["km"] - k) <= max(0.15, 0.03 * k)
         c = [t for t in theirs if near(t)]
         w = toks(e.get("nom")) - common
-        ac = acro(e.get("nom"), True)
+        # initials only when our name has a word in capitals (« MTT ») : « Résident de Cilaos » (rc) is not « La Ronde de Cilaos » (15/12/2026)
+        ac = acro(e.get("nom"), True) if re.search(r"\b[A-ZÀ-Ý]{2,}\b", e.get("nom") or "") else None
         same_ac = lambda t: ac is not None and ac == acro(t["nom"])   # « MT » = « MAFATE TRAIL »
         def score(t):
             tw = toks(t["nom"]) - common
@@ -408,9 +412,20 @@ def match(ours, theirs, event=""):
         best = sc[0][1]; tw = toks(best["nom"]) - common
         sure = best["km"] is not None and best["km"] > 0.1 and k is not None
         if w & tw or sure or same_ac(best) or (not w and not tw):   # shared words, a matching distance, or both reduced to the event name
-            res[i] = best
-    used = [id(t) for t in res.values()]
-    return {} if len(used) != len(set(used)) else res
+            res[i] = best; best_sc[i] = sc[0][0]
+    # two of ours on the same platform épreuve : the clearly better one keeps it, the other stays unmatched (15/12/2026 ; before : nothing matched)
+    by = {}
+    for i, t in res.items(): by.setdefault(id(t), []).append(i)
+    for ids in by.values():
+        if len(ids) > 1:
+            top = max(best_sc[i] for i in ids)
+            keep = [i for i in ids if best_sc[i] == top]
+            for i in ids:
+                if len(keep) > 1 or i != keep[0]: res.pop(i)
+    # the last unmatched pair (same rule as the callers)
+    lo = [i for i in range(len(ours)) if i not in res]; lt = [t for t in theirs if all(t is not v for v in res.values())]
+    if len(lo) == 1 and len(lt) == 1 and len(ours) == len(theirs): res[lo[0]] = lt[0]
+    return res
 
 
 # 3b. chronometrage.com (DAG system): each event page embeds its registration data (__NEXT_DATA__):
