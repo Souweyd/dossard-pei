@@ -118,10 +118,11 @@
 "champ": "Cross"
 },
 {
-"nom": "Les Foulées de la Plaine-des-Palmistes",
+"nom": "Les Foulées de la Plaine des Palmistes",
 "nature": "Route",
 "club": "Club Athlétisme de la Plaine des Palmistes",
-"date": "2027-02-20"
+"date": "2027-02-20",
+"id": "foulees-plaine-des-palmistes-2027-02"
 },
 {
 "nom": "Bois d'Olives Urban Trail",
@@ -197,7 +198,8 @@
 "nature": "Route",
 "club": "Athletic Club de Saint-Paul",
 "date": "2027-03-20",
-"champ": "10 km"
+"champ": "10 km",
+"id": "10km-nocturne-saint-paul-2027-03"
 },
 {
 "nom": "Les Foulées nocturnes de la Saint-Jo",
