@@ -112,6 +112,23 @@ def trim_white(im):
     return im.crop(bb)
 
 
+def stem_for(r, im):
+    """file name of a poster (15/12/2026): the race id for a first poster; a NEW name when a poster is replaced
+    (provisional logo, screenshot, admin upload), else browsers and Cloudflare keep showing the old image up to 24 h"""
+    import hashlib
+    old = r.get("poster") or ""
+    if not old and not os.path.exists(f"posters/{r['id']}.webp"):
+        return r["id"]
+    return f"{r['id']}-{hashlib.sha1(im.tobytes()).hexdigest()[:6]}"
+
+
+def drop_old(r, keep):
+    """remove the files of the replaced poster (never the new ones)"""
+    for f in {r.get("poster"), r.get("poster_lg"), r.get("poster_xs")}:
+        if f and f.startswith("posters/") and f not in keep and os.path.exists(f):
+            os.remove(f)
+
+
 def main(today, now):
     from PIL import Image
     data = json.load(open("data.json"))
@@ -142,15 +159,15 @@ def main(today, now):
                 else:
                     im = im.convert("RGB")
                 im = trim_white(im)
-                for name, width, q in ((f"posters/{r['id']}.webp", 420, 78), (f"posters/{r['id']}_lg.webp", 1100, 82)):
+                st = stem_for(r, im)
+                new = (f"posters/{st}.webp", f"posters/{st}_lg.webp")
+                for name, width, q in ((new[0], 420, 78), (new[1], 1100, 82)):
                     k = min(1, width / im.width)
                     im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(name, "WEBP", quality=q)
-                r.update(poster=f"posters/{r['id']}.webp", poster_lg=f"posters/{r['id']}_lg.webp")
+                drop_old(r, new)
+                r.update(poster=new[0], poster_lg=new[1])
                 r.pop("affiche_capture", None)
                 r.pop("poster_xs", None)   # redrawn below
-                xs = f"posters/{r['id']}_xs.webp"
-                if os.path.exists(xs):
-                    os.remove(xs)
                 changed = True
                 print(f"affiche {r['id']} : affiche déposée dans l'admin")
             except Exception as e:
@@ -185,13 +202,16 @@ def main(today, now):
             if im.width > 4 * im.height or (org and min(im.size) < 300):   # banner, or icon-sized image
                 continue
             im = trim_white(im)
-            for name, width, q in ((f"posters/{r['id']}.webp", 420, 78), (f"posters/{r['id']}_lg.webp", 1100, 82)):
+            st = stem_for(r, im)
+            new = (f"posters/{st}.webp", f"posters/{st}_lg.webp")
+            for name, width, q in ((new[0], 420, 78), (new[1], 1100, 82)):
                 k = min(1, width / im.width)
                 im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(name, "WEBP", quality=q)
         except Exception as e:
             print(f"affiche {r['id']} : image illisible ({e.__class__.__name__})")
             continue
-        r.update(affiche=url, poster=f"posters/{r['id']}.webp", poster_lg=f"posters/{r['id']}_lg.webp")
+        drop_old(r, new)
+        r.update(affiche=url, poster=new[0], poster_lg=new[1])
         if cap:
             r.pop("affiche_capture", None); r.pop("poster_xs", None)   # the small thumbnail is redrawn from the new poster below
             print(f"affiche {r['id']} : capture remplacée par l'affiche de l'organisateur")
@@ -203,7 +223,7 @@ def main(today, now):
         src = r.get("poster_lg") or r.get("poster") or ""
         if not re.fullmatch(r"posters/[a-z0-9-]+(?:_lg)?\.webp", src) or not os.path.exists(src):
             continue
-        xs = f"posters/{r['id']}_xs.webp"
+        xs = re.sub(r"(?:_lg)?\.webp$", "_xs.webp", src)   # named after the poster: a new poster gets a new thumbnail name
         if r.get("poster_xs") == xs and os.path.exists(xs):
             continue
         try:
