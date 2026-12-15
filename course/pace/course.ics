@@ -21,20 +21,4 @@ TRIGGER:-P2D
 DESCRIPTION:The Pace of Mountain dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:pace-cloture@dossardpei.re
-DTSTAMP:20261219T000000Z
-SUMMARY:Clôture des inscriptions : The Pace of Mountain
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-URL:https://www.sportpro.re/courses/02113-the-pace-of-mountain-/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02113-the-pace-of-mountain-/\nFi
- che : https://dossardpei.re/course/pace/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions The Pace of Mountain : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
