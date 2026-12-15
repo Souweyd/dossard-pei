@@ -1658,5 +1658,19 @@
 "id": "atp-urban-trail-2027-01",
 "nom": "ATP Urban Trail",
 "date": "2027-01-09"
+},
+{
+"at": "2026-12-15T20:00+04:00",
+"t": "ajout",
+"id": "foulees-plaine-des-palmistes-2027-02",
+"nom": "Les Foulées de la Plaine des Palmistes",
+"date": "2027-02-20"
+},
+{
+"at": "2026-12-15T20:00+04:00",
+"t": "ajout",
+"id": "10km-nocturne-saint-paul-2027-03",
+"nom": "10 km nocturne de Saint-Paul – Championnat de La Réunion",
+"date": "2027-03-20"
 }
 ]
