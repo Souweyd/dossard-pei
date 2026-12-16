@@ -37,7 +37,9 @@
 "https://odyssea.info/courses/odyssea-reunion/": {
 "at": "2026-12-15T17:02+04:00",
 "changed": "2026-12-15T17:02+04:00",
-"h": "da10c13881ee8c9fd0bc0e79c6804dacbcc1a972c91fc68599d88c06821b0e28"
+"h": "da10c13881ee8c9fd0bc0e79c6804dacbcc1a972c91fc68599d88c06821b0e28",
+"pending": "30274222777d2d6d07c1cf32febe4184dd75b6d1080e6e30e4f73d10b82cb798",
+"since": "2026-12-16T18:04+04:00"
 },
 "https://reuniontritour.com/infos/": {
 "at": "2026-11-24T12:05+04:00",
@@ -92,7 +94,9 @@
 "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/": {
 "at": "2026-12-16T17:02+04:00",
 "changed": "2026-12-16T17:02+04:00",
-"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2"
+"h": "8e39dce8d22e3254d6eb240057ab97313264e9a1b5a5e49732627a9e6a8e55f2",
+"pending": "b8a91ffb590abb875ccf763be60b434bf87028d15c5f50d9f63379ea1ac880eb",
+"since": "2026-12-16T18:04+04:00"
 },
 "https://www.gtoreunion.com/": {
 "at": "2026-12-07T16:26+04:00",
