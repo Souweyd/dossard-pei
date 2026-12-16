@@ -26,19 +26,23 @@ DESCRIPTION:Verticale de la Fenêtre - Championnat de Montagne dans 2 jour
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verticale-de-la-fenetre-2027-03-ouverture@dossardpei.re
+UID:verticale-de-la-fenetre-2027-03-cloture@dossardpei.re
 DTSTAMP:20270314T000000Z
-SUMMARY:Ouverture des inscriptions : Verticale de la Fenêtre - Championna
- t de Montagne
-DTSTART:20261216T040000Z
-DURATION:PT30M
+SUMMARY:Clôture des inscriptions : Verticale de la Fenêtre - Championnat
+  de Montagne
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
 URL:https://www.sportpro.re/courses/02215-verticale-de-la-fenetre-champion
  nat-de-montagne-/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02215-verticale-de-la-fenetre-ch
+ ampionnat-de-montagne-/\nFiche : https://dossardpei.re/course/verticale-d
+ e-la-fenetre/
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT15M
+TRIGGER:-PT6H
 DESCRIPTION:Inscriptions Verticale de la Fenêtre - Championnat de Montagn
- e : ouverture
+ e : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -22,16 +22,19 @@ DESCRIPTION:La Ronde de Cilaos dans 2 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:la-ronde-de-cilaos-2027-04-ouverture@dossardpei.re
+UID:la-ronde-de-cilaos-2027-04-cloture@dossardpei.re
 DTSTAMP:20270410T000000Z
-SUMMARY:Ouverture des inscriptions : La Ronde de Cilaos
-DTSTART:20261216T040000Z
-DURATION:PT30M
+SUMMARY:Clôture des inscriptions : La Ronde de Cilaos
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
 URL:https://www.sportpro.re/courses/02217-la-ronde-de-cilaos/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02217-la-ronde-de-cilaos/\nFiche
+  : https://dossardpei.re/course/la-ronde-de-cilaos/
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions La Ronde de Cilaos : ouverture
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions La Ronde de Cilaos : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR
