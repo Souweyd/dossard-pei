@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T13:07+04:00",
+ "at": "2026-12-16T15:05+04:00",
  "since": "2026-12-16T11:30:48+04:00",
  "rien": false,
  "sources": [
@@ -10,5 +10,16 @@
   }
  ],
  "avenir": [],
- "illisibles": []
+ "illisibles": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
+  }
+ ]
 }
