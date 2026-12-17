@@ -1,40 +1,14 @@
 {
- "at": "2026-12-17T07:07+04:00",
- "since": "2026-12-16T22:30:45+04:00",
+ "at": "2026-12-17T08:02+04:00",
+ "since": "2026-12-17T07:30:47+04:00",
  "rien": false,
  "sources": [
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
-   "changed": "2026-12-17T02:03+04:00"
+   "changed": "2026-12-17T08:02+04:00"
   }
  ],
  "avenir": [],
- "illisibles": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "erreur": "HTTPError 403"
-  },
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
-  {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "erreur": "HTTPError 403"
-  },
-  {
-   "id": "travelconceptsport",
-   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
-   "erreur": "URLError"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
-   "erreur": "URLError"
-  }
- ]
+ "illisibles": []
 }
