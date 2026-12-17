@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:02+04:00",
+ "at": "2026-12-17T09:07+04:00",
  "since": "2026-12-17T07:30:47+04:00",
  "rien": false,
  "sources": [
@@ -10,5 +10,26 @@
   }
  ],
  "avenir": [],
- "illisibles": []
+ "illisibles": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
+  }
+ ]
 }
