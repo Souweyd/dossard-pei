@@ -1,16 +1,25 @@
 {
- "at": "2026-12-17T20:03+04:00",
- "since": "2026-12-17T19:30:46+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "odyssea",
-   "url": "https://odyssea.info/courses/odyssea-reunion/",
-   "changed": "2026-12-17T20:03+04:00"
-  }
- ],
+ "at": "2026-12-17T23:03+04:00",
+ "since": "2026-12-17T22:30:54+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
+  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -20,6 +29,16 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
+  },
+  {
+   "id": "travelconceptsport",
+   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
+   "erreur": "URLError"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
