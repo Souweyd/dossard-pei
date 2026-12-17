@@ -1693,5 +1693,13 @@
 "id": "foulee-nocturne-entre-deux-2027-02",
 "nom": "Foulée Nocturne de l'Entre-Deux",
 "date": "2027-02-06"
+},
+{
+"at": "2026-12-17T13:00+04:00",
+"t": "heure",
+"id": "pace",
+"nom": "The Pace of Mountain – Relais 70 km",
+"de": "03h00",
+"a": "00h00"
 }
 ]
