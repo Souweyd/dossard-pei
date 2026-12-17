@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T09:07+04:00",
+ "at": "2026-12-17T10:07+04:00",
  "since": "2026-12-17T07:30:47+04:00",
  "rien": false,
  "sources": [
@@ -7,6 +7,11 @@
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
    "changed": "2026-12-17T08:02+04:00"
+  },
+  {
+   "id": "odyssea",
+   "url": "https://odyssea.info/courses/odyssea-reunion/",
+   "changed": "2026-12-17T10:07+04:00"
   }
  ],
  "avenir": [],
@@ -25,6 +30,11 @@
    "id": "runninglife",
    "url": "https://running.life/calendrier-course-a-pied/reunion",
    "erreur": "HTTPError 403"
+  },
+  {
+   "id": "travelconceptsport",
+   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
+   "erreur": "URLError"
   },
   {
    "id": "trail-grand-bassin-2027-06",
