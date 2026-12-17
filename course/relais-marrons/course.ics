@@ -21,20 +21,4 @@ TRIGGER:-P2D
 DESCRIPTION:Le Relais des Marrons dans 2 jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:relais-marrons-2026-12-cloture@dossardpei.re
-DTSTAMP:20261220T000000Z
-SUMMARY:Clôture des inscriptions : Le Relais des Marrons
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-URL:https://www.sportpro.re/courses/02196-relais-des-marrons/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02196-relais-des-marrons/\nFiche
-  : https://dossardpei.re/course/relais-marrons/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Le Relais des Marrons : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
