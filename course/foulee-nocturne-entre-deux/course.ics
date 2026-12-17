@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Foulée Nocturne de l'Entre-Deux
+BEGIN:VEVENT
+UID:foulee-nocturne-entre-deux-2027-02-course@dossardpei.re
+DTSTAMP:20270206T000000Z
+SUMMARY:Foulée Nocturne de l'Entre-Deux
+DTSTART:20270206T140000Z
+DURATION:PT5H
+LOCATION:Collège Le Dimitile\, L'Entre-Deux\, La Réunion
+URL:https://dossardpei.re/course/foulee-nocturne-entre-deux/
+DESCRIPTION:Formats :\n- 10 km : 19h30\n- 5 km : 18h00\n\nFiche : https://
+ dossardpei.re/course/foulee-nocturne-entre-deux/\nInscription : https://w
+ ww.sportpro.re/courses/02220-foulee-nocturne-de-lentre-deux/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Foulée Nocturne de l'Entre-Deux dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:foulee-nocturne-entre-deux-2027-02-cloture@dossardpei.re
+DTSTAMP:20270206T000000Z
+SUMMARY:Clôture des inscriptions : Foulée Nocturne de l'Entre-Deux
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+URL:https://www.sportpro.re/courses/02220-foulee-nocturne-de-lentre-deux/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02220-foulee-nocturne-de-lentre-
+ deux/\nFiche : https://dossardpei.re/course/foulee-nocturne-entre-deux/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Foulée Nocturne de l'Entre-Deux : clôture demai
+ n
+END:VALARM
+END:VEVENT
+END:VCALENDAR

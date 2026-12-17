@@ -1,24 +1,24 @@
 {
- "at": "2026-12-17T11:02+04:00",
- "since": "2026-12-17T07:30:47+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "saint-benoit",
-   "url": "https://www.saint-benoit.re/evenements/general",
-   "changed": "2026-12-17T11:02+04:00"
-  },
+ "at": "2026-12-17T11:43+04:00",
+ "since": "2026-12-17T11:30:40+04:00",
+ "rien": true,
+ "sources": [],
+ "avenir": [],
+ "illisibles": [
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
-   "changed": "2026-12-17T11:02+04:00"
+   "erreur": "HTTPError 503"
   },
   {
-   "id": "odyssea",
-   "url": "https://odyssea.info/courses/odyssea-reunion/",
-   "changed": "2026-12-17T10:07+04:00"
+   "id": "grandraid-inscriptions",
+   "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
+   "erreur": "Backoff"
+  },
+  {
+   "id": "grand-raid-2027-10",
+   "url": "https://www.grandraid-reunion.com/fr/les-courses/",
+   "erreur": "Backoff"
   }
- ],
- "avenir": [],
- "illisibles": []
+ ]
 }

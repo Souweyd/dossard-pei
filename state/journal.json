@@ -1686,5 +1686,12 @@
 "id": "foulees-verval-2026-12",
 "nom": "Les Foulées du Verval",
 "date": "2026-12-19"
+},
+{
+"at": "2026-12-17T11:32+04:00",
+"t": "ajout",
+"id": "foulee-nocturne-entre-deux-2027-02",
+"nom": "Foulée Nocturne de l'Entre-Deux",
+"date": "2027-02-06"
 }
 ]

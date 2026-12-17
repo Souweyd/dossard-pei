@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 17 décembre 2026 (30 trails, 13 courses sur route, 7 épreuves multisport, 2 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 54 courses à venir au 17 décembre 2026 (30 trails, 14 courses sur route, 7 épreuves multisport, 2 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -36,6 +36,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trophée des champions sur route – 1re manche](https://dossardpei.re/course/trophee-champions-route-1re-manche/) : samedi 30 janvier 2027, La Plaine-des-Palmistes ; route, 15 km (305 m D+), 10 km (193 m D+), 5 km (52 m D+) ; inscriptions ouvertes jusqu’au 15 janvier
 - [VolcaroX](https://dossardpei.re/course/volcarox/) : du samedi 30 au dimanche 31 janvier 2027, Le Tampon ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Les Foulées des Berges de la Rivière du Mât Les Bas](https://dossardpei.re/course/foulees-berges-riviere-mat-les-bas/) : dimanche 31 janvier 2027, Saint-André ; route, 10 km ; inscriptions ouvertes jusqu’au 28 décembre
+- [Foulée Nocturne de l'Entre-Deux](https://dossardpei.re/course/foulee-nocturne-entre-deux/) : samedi 6 février 2027, L'Entre-Deux ; route, 10 km, 5 km, 2 km, 1 km ; inscriptions ouvertes jusqu’au 31 janvier
 - [Festi Trail de Saint-Leu](https://dossardpei.re/course/festi-trail-saint-leu/) : dimanche 7 février 2027, Saint-Leu ; trail, 25 km (770 m D+) ; inscriptions ouvertes jusqu’au 31 janvier
 - [Trail de la Crête](https://dossardpei.re/course/trail-de-la-crete/) : dimanche 7 février 2027, Saint-Joseph ; trail, 30 km (2 000 m D+), 12 km (600 m D+) ; inscriptions ouvertes jusqu’au 1er février
 - [Hybrid Challenge](https://dossardpei.re/course/hybrid-challenge/) : du vendredi 12 au dimanche 14 février 2027, Saint-Denis ; multisport ; inscriptions ouvertes jusqu’au 10 janvier
