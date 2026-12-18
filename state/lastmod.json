@@ -1,7 +1,7 @@
 {
 "calendrier/avril-2027/index.html": [
-"c0e1204268f9a58d",
-"2026-12-16"
+"d0708bd27c332440",
+"2026-12-18"
 ],
 "calendrier/ce-week-end/index.html": [
 "618035e05bff83e9",
@@ -16,16 +16,16 @@
 "2026-12-17"
 ],
 "calendrier/index.html": [
-"af502695e1195b6c",
-"2026-12-17"
+"bb6892c692a96fc1",
+"2026-12-18"
 ],
 "calendrier/janvier-2027/index.html": [
 "393db014eb71a19e",
 "2026-12-17"
 ],
 "calendrier/mai-2027/index.html": [
-"0116720306b639ab",
-"2026-12-14"
+"c00eadd230ec0156",
+"2026-12-18"
 ],
 "calendrier/mars-2027/index.html": [
 "c0b57de048c2a1cb",
@@ -40,8 +40,8 @@
 "2026-12-17"
 ],
 "calendrier/trail/index.html": [
-"50de0e7709dc8b39",
-"2026-12-17"
+"03dfed09c1c6e5f2",
+"2026-12-18"
 ],
 "clubs/a2rdg/index.html": [
 "45089a9e9b1ca9c3",
@@ -68,8 +68,8 @@
 "2026-12-15"
 ],
 "clubs/ac-salazie/index.html": [
-"c76d256d1c0497ca",
-"2026-12-06"
+"c7cd6ec44ad78d66",
+"2026-12-18"
 ],
 "clubs/ac-vanille/index.html": [
 "3b33bf6f4d914ca1",
@@ -256,8 +256,8 @@
 "2026-12-06"
 ],
 "clubs/rando-camelias/index.html": [
-"af463bef9d5f6738",
-"2026-12-10"
+"5bd1ee6075cc6a7f",
+"2026-12-18"
 ],
 "clubs/rcsd/index.html": [
 "254e2bc5dda2bf8e",
@@ -404,8 +404,8 @@
 "2026-12-08"
 ],
 "course/boucle-pic-adam/index.html": [
-"4bf866bfeb8018cb",
-"2026-12-13"
+"d5134de84e46adeb",
+"2026-12-18"
 ],
 "course/cfg/index.html": [
 "2d3b0bb34df7b481",
@@ -576,20 +576,24 @@
 "2026-12-08"
 ],
 "course/hybrid-challenge/index.html": [
-"f4f0df522d6b5ec0",
-"2026-12-13"
+"afe70f7e3868aa85",
+"2026-12-18"
 ],
 "course/la-boucle-infernale-2027-04/index.html": [
 "912a4db496590378",
 "2026-12-08"
 ],
 "course/la-boucle-infernale/index.html": [
-"e831dda7a984a247",
-"2026-12-10"
+"4274f3bb17b28578",
+"2026-12-18"
 ],
 "course/la-ronde-de-cilaos/index.html": [
 "2704afa526f8c0e9",
 "2026-12-16"
+],
+"course/la-salazienne/index.html": [
+"723a17b6fdc5d800",
+"2026-12-18"
 ],
 "course/laustral-2027-06/index.html": [
 "69d5f90a79b37351",
@@ -598,6 +602,10 @@
 "course/laustral/index.html": [
 "3d5b30f006e5664a",
 "2026-12-10"
+],
+"course/le-dtour/index.html": [
+"430cc807715db602",
+"2026-12-18"
 ],
 "course/les-kms-des-photographes-2027-08/index.html": [
 "77c52c827096e911",
@@ -824,8 +832,8 @@
 "2026-12-08"
 ],
 "course/triathlon-colosse/index.html": [
-"7d8d94824b1e55c5",
-"2026-12-10"
+"88ef81f0012f7ee7",
+"2026-12-18"
 ],
 "course/trophee-champions-route-1re-manche/index.html": [
 "dd3dd86dd0aec62e",
@@ -852,8 +860,8 @@
 "2026-12-08"
 ],
 "course/ultra-trail-geants/index.html": [
-"5dfd321c8d87a794",
-"2026-12-12"
+"3e007ce89b65d2d0",
+"2026-12-18"
 ],
 "course/verticale-de-la-fenetre/index.html": [
 "a48c899a6bb8b463",
