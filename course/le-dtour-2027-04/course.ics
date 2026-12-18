@@ -23,16 +23,19 @@ DESCRIPTION:Le D'Tour dans 2 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:le-dtour-2027-04-ouverture@dossardpei.re
+UID:le-dtour-2027-04-cloture@dossardpei.re
 DTSTAMP:20270424T000000Z
-SUMMARY:Ouverture des inscriptions : Le D'Tour
-DTSTART:20261218T140000Z
-DURATION:PT30M
+SUMMARY:Clôture des inscriptions : Le D'Tour
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
 URL:https://www.sportpro.re/courses/02224-le-dtour-2027/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.sportpro.re/courses/02224-le-dtour-2027/\nFiche : ht
+ tps://dossardpei.re/course/le-dtour/
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:Inscriptions Le D'Tour : ouverture
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Le D'Tour : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR

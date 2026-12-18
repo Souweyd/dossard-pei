@@ -1715,5 +1715,19 @@
 "id": "championnat-trail-trans-volcano-2027-01",
 "nom": "Trails du Volcan : Tangue et Transvolcano",
 "date": "2027-01-23"
+},
+{
+"at": "2026-12-18T16:00+04:00",
+"t": "ajout",
+"id": "le-dtour-2027-04",
+"nom": "Le D'Tour",
+"date": "2027-04-24"
+},
+{
+"at": "2026-12-18T16:00+04:00",
+"t": "ajout",
+"id": "la-salazienne-2027-05",
+"nom": "La Salazienne",
+"date": "2027-05-06"
 }
 ]
