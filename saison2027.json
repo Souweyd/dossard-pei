@@ -319,10 +319,12 @@
 "id": "trail-des-ananas-2027-04"
 },
 {
-"nom": "Le Grand D-Tour 65 km",
+"nom": "Le D'Tour",
 "nature": "Course Montagne",
 "club": "Asso Rando Camélias",
-"date": "2027-04-24"
+"date": "2027-04-24",
+"id": "le-dtour-2027-04",
+"fin": "2027-04-25"
 },
 {
 "nom": "La Boucle Infernale",
@@ -352,10 +354,11 @@
 "date": "2027-05-01"
 },
 {
-"nom": "Mega Salazienne",
+"nom": "La Salazienne",
 "nature": "Trail",
 "club": "Athlétic Club de Salazie",
-"date": "2027-05-06"
+"date": "2027-05-06",
+"id": "la-salazienne-2027-05"
 },
 {
 "nom": "Ultra Trail des Géants (UTG)",
