@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T23:03+04:00",
+ "at": "2026-12-20T01:07+04:00",
  "since": "2026-12-19T22:30:50+04:00",
  "rien": false,
  "sources": [
@@ -12,6 +12,11 @@
  "avenir": [],
  "illisibles": [
   {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
    "erreur": "HTTPError 503"
@@ -20,6 +25,16 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
+  },
+  {
+   "id": "travelconceptsport",
+   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
+   "erreur": "URLError"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
