@@ -424,6 +424,22 @@
 "page": "https://www.helloasso.com/associations/dimitile-sports-actions/evenements/les-foulees-solidaires-de-l-entre-deux-tous-contre-la-polio",
 "until": "2027-05-13"
 },
+"foulees-verval": {
+"commune": "Saint-Louis",
+"date": "2026-12-19",
+"epreuves": [
+{
+"km": 10,
+"nom": "Trail 10 km",
+"type": "trail"
+}
+],
+"lieu": "Plateau sportif du Verval, La Rivière",
+"nom": "Les Foulées du Verval",
+"org": "Team La Rivière (TLR)",
+"page": "https://www.topchrono.run/evenements/les-foulees-du-verval-2026/",
+"until": "2027-06-17"
+},
 "kalla-nescafe-2026-11": {
 "commune": "La Possession",
 "date": "2026-11-15",
@@ -721,6 +737,35 @@
 "page": "https://odyssea.info/courses/odyssea-reunion/",
 "until": "2027-05-07"
 },
+"pace": {
+"commune": "Salazie",
+"date": "2026-12-19",
+"epreuves": [
+{
+"dp": 3900,
+"km": 71,
+"nom": "Solo 70 km",
+"type": "trail"
+},
+{
+"dp": 3165,
+"km": 70,
+"nom": "Relais 70 km",
+"type": "relais"
+},
+{
+"dp": 1900,
+"km": 37,
+"nom": "Semi 36 km",
+"type": "trail"
+}
+],
+"lieu": "départ du solo à Sainte-Marie",
+"nom": "The Pace of Mountain",
+"org": "Athlétic Club de Salazie",
+"page": "https://www.sportpro.re/courses/02113-the-pace-of-mountain-/",
+"until": "2027-06-17"
+},
 "pompiers-port": {
 "commune": "Le Port",
 "date": "2026-10-25",
@@ -972,6 +1017,23 @@
 "page": "https://utoi.re/product-category/saison-2026/tour-de-lile-pedestre-2026/",
 "until": "2027-04-29"
 },
+"trail-urbain-letchis": {
+"commune": "Saint-Benoît",
+"date": "2026-12-19",
+"epreuves": [
+{
+"dp": 132,
+"km": 14,
+"nom": "14 km",
+"type": "trail"
+}
+],
+"lieu": "Esplanade de Saint-Benoît",
+"nom": "Trail Urbain des Letchis",
+"org": "Bertel Events",
+"page": "https://www.sportpro.re/courses/02186-trail-urbain-des-letchis/",
+"until": "2027-06-17"
+},
 "trail-urbain-saint-pierre-2026-11": {
 "commune": "Saint-Pierre",
 "date": "2026-11-28",
@@ -1042,6 +1104,35 @@
 "org": "Club de Natation les Z'anguilles de Salazie",
 "page": "https://www.sportpro.re/courses/02112-triathlon-tri-salazes/",
 "until": "2027-04-29"
+},
+"trophee-champions-route-finale": {
+"commune": "Sainte-Marie",
+"date": "2026-12-19",
+"epreuves": [
+{
+"dp": 115,
+"km": 15,
+"nom": "15 km",
+"type": "route"
+},
+{
+"dp": 71,
+"km": 10,
+"nom": "10 km",
+"type": "route"
+},
+{
+"dp": 36,
+"km": 5,
+"nom": "5 km",
+"type": "route"
+}
+],
+"lieu": "Aire de pique-nique du littoral (arrivée au Barachois)",
+"nom": "Trophée des champions sur route – Finale",
+"org": "UTOI / Be Sport",
+"page": "https://utoi.re/",
+"until": "2027-06-17"
 },
 "tropica-dingue-2026-11": {
 "annule": true,
