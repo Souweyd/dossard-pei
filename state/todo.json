@@ -1,14 +1,8 @@
 {
- "at": "2026-12-19T14:04+04:00",
- "since": "2026-12-19T11:30:40+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "changed": "2026-12-19T14:04+04:00"
-  }
- ],
+ "at": "2026-12-19T16:08+04:00",
+ "since": "2026-12-19T15:30:44+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
   {
