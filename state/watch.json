@@ -2,7 +2,9 @@
 "http://www.aajm.re": {
 "at": "2026-11-30T13:06+04:00",
 "changed": "2026-11-30T13:06+04:00",
-"h": "2cafb15dfcc6f998d5639b390d30a5ee25ca23d1a62db23b72824fa31a634a6a"
+"h": "2cafb15dfcc6f998d5639b390d30a5ee25ca23d1a62db23b72824fa31a634a6a",
+"pending": "2338a43a247b0eaf448282920d648344dd142fc571f1d3d48e6755473d389c9b",
+"since": "2026-12-19T20:04+04:00"
 },
 "https://case-des-bancouliers.webnode.fr/": {
 "at": "2026-11-20T08:03+04:00",
@@ -110,11 +112,9 @@
 "h": "2a9e85475051d9f2c35b5762aa3a2a96f68774c5720b6187f72488f51ebc1bee"
 },
 "https://www.saint-benoit.re/evenements/general": {
-"at": "2026-12-17T16:06+04:00",
-"changed": "2026-12-17T16:06+04:00",
-"h": "2d45e276f863f1f166f895f8f7b376e66388eb64bb2905c27d0e5d7ded0b9822",
-"pending": "18a13da8931ce3f29e0129ccb025c8445a61db3bd6fbf5261c9c15e5524152c5",
-"since": "2026-12-19T19:08+04:00"
+"at": "2026-12-19T20:04+04:00",
+"changed": "2026-12-19T20:04+04:00",
+"h": "18a13da8931ce3f29e0129ccb025c8445a61db3bd6fbf5261c9c15e5524152c5"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-15T14:03+04:00",
