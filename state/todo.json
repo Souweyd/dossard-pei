@@ -1,8 +1,14 @@
 {
- "at": "2026-12-20T08:03+04:00",
+ "at": "2026-12-20T10:07+04:00",
  "since": "2026-12-20T07:30:51+04:00",
- "rien": true,
- "sources": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "odyssea",
+   "url": "https://odyssea.info/courses/odyssea-reunion/",
+   "changed": "2026-12-20T10:07+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
   {
