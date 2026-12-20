@@ -160,6 +160,39 @@
 "page": "https://utoi.re/product-category/saison-2026/boucle-du-coeur-de-lest-2026/",
 "until": "2027-06-03"
 },
+"charrette": {
+"commune": "Saint-Paul",
+"date": "2026-12-20",
+"epreuves": [
+{
+"dp": 850,
+"km": 22,
+"nom": "Trail Charrette",
+"type": "trail"
+},
+{
+"dp": 200,
+"km": 15,
+"nom": "Cadets et juniors",
+"type": "trail"
+},
+{
+"dp": 200,
+"km": 15,
+"nom": "Rando Charrette",
+"type": "marche"
+},
+{
+"nom": "Course Marmays 2012-2022",
+"type": "jeunes"
+}
+],
+"lieu": "La Saline",
+"nom": "Trail Charrette",
+"org": "Trail Rando Passion",
+"page": "https://www.sportpro.re/courses/02167-trail-charrette-/",
+"until": "2027-06-18"
+},
 "christmas-run": {
 "commune": "Saint-Benoît",
 "date": "2026-12-12",
@@ -360,6 +393,22 @@
 "org": "Samsora Tonique Athlé Sainte-Anne",
 "page": "https://www.sportpro.re/courses/02161-relais-aux-flambeaux-/",
 "until": "2027-05-05"
+},
+"foulees-cite-volcan": {
+"commune": "Le Tampon",
+"date": "2026-12-20",
+"epreuves": [
+{
+"km": 10,
+"nom": "Course",
+"type": "route"
+}
+],
+"lieu": "Plaine des Cafres",
+"nom": "Les Foulées de la Cité du Volcan",
+"org": "AAJM",
+"page": "http://www.aajm.re",
+"until": "2027-06-18"
 },
 "foulees-de-la-liberte": {
 "commune": "Saint-Denis",
@@ -802,6 +851,47 @@
 "org": "Athlétic Club Possession",
 "page": "https://www.sportpro.re/courses/02180-les-foulees-de-la-possession/",
 "until": "2027-05-28"
+},
+"raid-dalons": {
+"annule": true,
+"commune": "L'Étang-Salé",
+"date": "2026-12-18",
+"epreuves": [
+{
+"dp": 2682,
+"km": 60,
+"nom": "Raid solo (3 étapes)",
+"type": "trail"
+},
+{
+"dp": 2682,
+"km": 60,
+"nom": "Raid duo (3 étapes)",
+"type": "trail"
+}
+],
+"fin": "2026-12-20",
+"lieu": "Forêt de L'Étang-Salé (étape 1)",
+"nom": "Le Raid des Dalons",
+"org": "CASL",
+"page": "https://www.topchrono.run/evenements/le-raid-des-dalons-2026/",
+"until": "2027-06-18"
+},
+"relais-marrons": {
+"commune": "Sainte-Suzanne",
+"date": "2026-12-20",
+"epreuves": [
+{
+"km": 21.1,
+"nom": "Relais des Marrons",
+"type": "relais"
+}
+],
+"lieu": "Mairie de Sainte-Suzanne",
+"nom": "Le Relais des Marrons",
+"org": "Club d'athlétisme de Sainte-Suzanne (CASS)",
+"page": "https://www.sportpro.re/courses/02196-relais-des-marrons/",
+"until": "2027-06-18"
 },
 "relais-trail-vieux-saint-paul": {
 "commune": "Saint-Paul",

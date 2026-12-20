@@ -1,8 +1,19 @@
 {
- "at": "2026-12-20T23:02+04:00",
+ "at": "2026-12-21T00:07+04:00",
  "since": "2026-12-20T22:30:53+04:00",
- "rien": true,
- "sources": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "saint-benoit",
+   "url": "https://www.saint-benoit.re/evenements/general",
+   "changed": "2026-12-21T00:07+04:00"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "changed": "2026-12-21T00:07+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
   {
@@ -14,6 +25,11 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
+  },
+  {
+   "id": "laustral-2027-06",
+   "url": "https://chronorun974.re/laustral/",
+   "erreur": "TimeoutError"
   },
   {
    "id": "grand-raid-2027-10",

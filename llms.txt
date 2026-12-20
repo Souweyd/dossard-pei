@@ -2,13 +2,12 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 52 courses à venir au 20 décembre 2026 (29 trails, 13 courses sur route, 7 épreuves multisport, 2 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 49 courses à venir au 21 décembre 2026 (28 trails, 12 courses sur route, 7 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
 - [Tous les calendriers](https://dossardpei.re/calendrier/) : par week-end, par mois et par discipline
 - [Ce week-end](https://dossardpei.re/calendrier/ce-week-end/) : les courses du prochain week-end
-- [Décembre 2026](https://dossardpei.re/calendrier/decembre-2026/) : les courses de décembre 2026
 - [Janvier 2027](https://dossardpei.re/calendrier/janvier-2027/) : les courses de janvier 2027
 - [Février 2027](https://dossardpei.re/calendrier/fevrier-2027/) : les courses de février 2027
 - [Mars 2027](https://dossardpei.re/calendrier/mars-2027/) : les courses de mars 2027
@@ -19,10 +18,6 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 
 ## Courses à venir
 
-- [Le Raid des Dalons](https://dossardpei.re/course/raid-dalons/) : du vendredi 18 au dimanche 20 décembre 2026, L'Étang-Salé ; trail, 60 km (2 682 m D+) ; annulée
-- [Le Relais des Marrons](https://dossardpei.re/course/relais-marrons/) : dimanche 20 décembre 2026, Sainte-Suzanne ; relais, 21,1 km ; inscriptions closes
-- [Les Foulées de la Cité du Volcan](https://dossardpei.re/course/foulees-cite-volcan/) : dimanche 20 décembre 2026, Le Tampon ; route, 10 km ; inscriptions closes
-- [Trail Charrette](https://dossardpei.re/course/charrette/) : dimanche 20 décembre 2026, Saint-Paul ; trail, 22 km (850 m D+), 15 km (200 m D+) ; inscriptions closes
 - [ATP Urban Trail](https://dossardpei.re/course/atp-urban-trail/) : samedi 9 janvier 2027, La Plaine-des-Palmistes ; trail, 10 km, 5 km ; inscriptions ouvertes jusqu’au 5 janvier
 - [Primal Hyrox Challenge](https://dossardpei.re/course/primal-hyrox-challenge/) : samedi 9 janvier 2027, Saint-Paul ; multisport ; inscriptions ouvertes
 - [Relais du Volcan](https://dossardpei.re/course/relais-du-volcan/) : dimanche 17 janvier 2027, Le Tampon ; relais, 2,5 km ; inscriptions ouvertes jusqu’au 10 janvier
