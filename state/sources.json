@@ -32,12 +32,12 @@
   "at": "2026-10-27T15:40+00:00"
  },
  "https://gotrail.run/calendrier-trails/reunion": {
-  "h": "98750abcdf0cedd2db817f5463e5152a35bd760f08970f9c7976ea9e383819a5",
-  "at": "2026-12-19T07:30+00:00"
+  "h": "7d455edc721fcfc6c33ac489e4324bf95a1e25f9069da0e9de1f28fb416f2594",
+  "at": "2026-12-20T03:31+00:00"
  },
  "https://running.life/calendrier-course-a-pied/reunion": {
-  "h": "e9c0a2b52e5acd92a1b95f959d4c5bccc94920b70ba79276f055431fbe1a4612",
-  "at": "2026-12-19T07:30+00:00"
+  "h": "421f9d66554f804e7c6722514ca7b19496c166eb174e6ef7f904d029299b6ad4",
+  "at": "2026-12-20T03:31+00:00"
  },
  "https://www.topchrono.run/evenements/": {
   "h": "425795c21c84700fe5a12b81284c68f654dcb6560b474a3fedd293eebf3f3ac9",
@@ -82,5 +82,9 @@
  "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/": {
   "h": "64855da0afc558621ecb13ce781429a9c10a75d5869a099658d15e04632fd69d",
   "at": "2026-12-16T07:31+00:00"
+ },
+ "https://www.saint-benoit.re/evenements/general": {
+  "h": "050a06aa855bf09a950e82234e30d615339ab039e8d516c8d7b820873fbe5995",
+  "at": "2026-12-20T03:31+00:00"
  }
 }
