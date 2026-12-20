@@ -47,7 +47,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-20T21:05+04:00",
 "changed": "2026-12-20T21:05+04:00",
-"h": "9a9457f8c62e0926ee7ec317d25c5e35c3c95b475d437c37a521aa69ad0266d7"
+"h": "9a9457f8c62e0926ee7ec317d25c5e35c3c95b475d437c37a521aa69ad0266d7",
+"pending": "421f9d66554f804e7c6722514ca7b19496c166eb174e6ef7f904d029299b6ad4",
+"since": "2026-12-20T23:02+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -112,7 +114,9 @@
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-20T21:05+04:00",
 "changed": "2026-12-20T21:05+04:00",
-"h": "2831ecc5aea6abca5689aa9edad1e12199539cd3b057369a035301738185308b"
+"h": "2831ecc5aea6abca5689aa9edad1e12199539cd3b057369a035301738185308b",
+"pending": "327db547715327c4bfaa87a06092839aed1f110d5fcbfcc42723ef9b5871e72b",
+"since": "2026-12-20T23:02+04:00"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-15T14:03+04:00",
