@@ -17,6 +17,8 @@
 <meta name="description" content="Toutes les courses de La Réunion : trail, route, cross, multisport. Calendrier, carte en relief et liens d'inscription.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/app.a88302d713.css">
+<style>/* phone held upright: the commune's races sit above the tab bar (20/12/2026) */
+@media not ((min-aspect-ratio: 5/4) and (min-width: 600px)) { body.mapfull .mpop { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 6; max-height: 48% } body.mapfull .mapbox:has(.mpop:not([hidden])) :is(.mapmois, .mapattr) { visibility: hidden } }</style>
 
 <script>/* téléphone : la visite s'ouvre sur la Liste (09/12/2026) ; sur Scroll seulement si on l'a choisi pendant la visite ; on le sait avant l'affichage, pour ne pas montrer la Liste vide une seconde */
 (function(){try{var u=new URLSearchParams(location.search),k=["q","quand","type","commune","mois","dist","dp","ffa","ouvert","noreels"],m=null;
