@@ -28,7 +28,7 @@
 "at": "2026-12-20T12:05+04:00",
 "changed": "2026-12-20T12:05+04:00",
 "h": "5d29543b195e632c444cb9ec0dd2812ac5d103681a4ffa66bd894e60c322f324",
-"pending": "7d455edc721fcfc6c33ac489e4324bf95a1e25f9069da0e9de1f28fb416f2594",
+"pending": "cfc1f9b77bd4e23c15a076c4e21d93a34953fde795c42f0f89611fbc9efd6425",
 "since": "2026-12-20T18:05+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
@@ -49,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-20T06:12+04:00",
 "changed": "2026-12-20T06:12+04:00",
-"h": "421f9d66554f804e7c6722514ca7b19496c166eb174e6ef7f904d029299b6ad4"
+"h": "421f9d66554f804e7c6722514ca7b19496c166eb174e6ef7f904d029299b6ad4",
+"pending": "9a9457f8c62e0926ee7ec317d25c5e35c3c95b475d437c37a521aa69ad0266d7",
+"since": "2026-12-20T20:03+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
@@ -114,7 +116,9 @@
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-19T23:03+04:00",
 "changed": "2026-12-19T23:03+04:00",
-"h": "050a06aa855bf09a950e82234e30d615339ab039e8d516c8d7b820873fbe5995"
+"h": "050a06aa855bf09a950e82234e30d615339ab039e8d516c8d7b820873fbe5995",
+"pending": "2831ecc5aea6abca5689aa9edad1e12199539cd3b057369a035301738185308b",
+"since": "2026-12-20T20:03+04:00"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-15T14:03+04:00",
