@@ -119,3 +119,53 @@ button.qb { background: none; border: 0; padding: 0; font: inherit; font-size: .
 .card[data-hl] { cursor: pointer } .card.sel { outline: 3px solid var(--accent); outline-offset: -3px }
 .qlink { font-weight: 700; text-decoration: none } .hint { color: var(--muted); font-size: .78rem; margin-left: 6px }
 @keyframes hlp { 0%, 100% { opacity: 1 } 50% { opacity: .45 } } .hlpulse { animation: hlp 1.2s ease-in-out 3 }
+/* ---------- v2: app layout (21/12/2026) ---------- */
+main { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
+.hd h1 { margin: 6px 0 10px; font-size: 1.7rem }
+input[type=url] { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 12px; width: 100%; min-width: 0 }
+.src { display: grid; gap: 10px }
+.src .btn { width: 100% }
+.urlf { display: flex; gap: 8px }
+.btn2 { flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--accent); background: none; color: var(--accent); font: 700 .95rem var(--body); cursor: pointer }
+#course { width: 100% }
+.src .priv, .src .err { margin: 0 }
+.favs h2 { margin: 0 0 6px; font: 800 1.2rem var(--display) }
+.favs ul { list-style: none; margin: 0; padding: 0 }
+.favs li { display: flex; align-items: center; border-top: 1px solid var(--line) } .favs li:first-child { border-top: 0 }
+.favgo { flex: 1; text-align: start; background: none; border: 0; padding: 10px 0; color: var(--fg); font: inherit; cursor: pointer; display: grid }
+.favgo small { color: var(--muted) }
+.favx { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer }
+.empty { text-align: center; padding: 40px 10px; color: var(--muted) }
+.head { display: grid; gap: 10px }
+.hrow { display: flex; align-items: flex-start; gap: 6px }
+.hrow strong { flex: 1; font: 800 1.35rem/1.1 var(--display) }
+.ic { flex: none; width: 44px; height: 44px; margin-top: -6px; border-radius: 50%; border: 0; background: var(--bg); color: var(--muted); display: grid; place-items: center; cursor: pointer }
+.ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round }
+.ic[aria-pressed="true"] svg { fill: #f2b705; stroke: #c99400 }
+.ic.wa { color: #fff; background: #25d366 } .ic.wa svg { fill: currentColor; stroke: none }
+.dep label { display: grid; gap: 4px; font-weight: 600; font-size: .85rem }
+.pace { display: grid; gap: 4px; font-weight: 600; font-size: .9rem }
+.pace > span { display: flex; justify-content: space-between } .pace > span b { font: 800 1.15rem var(--display) }
+.pace input[type=range] { width: 100%; accent-color: var(--accent); height: 30px }
+.pace small { font-weight: 400 }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; margin: 0 0 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06) }
+.seg button { min-height: 40px; border-radius: 999px; border: 0; background: none; color: var(--muted); font: 800 1rem var(--display); cursor: pointer }
+.seg button[aria-selected="true"] { background: var(--accent); color: #fff }
+.card .hint { grid-column: 2 / 4; font-size: .75rem; color: var(--muted); margin-top: 4px }
+.auto { margin: 0; font-size: .85rem; color: var(--accent-ink); background: var(--accent-soft); padding: 8px 10px; border-radius: 10px }
+.auto:empty { display: none }
+.mapw.osm .leaflet-tile-pane { filter: saturate(.9) }
+body.fsmap .tabs { display: none }
+/* bottom tabs: floating pill (chosen 21/12/2026) */
+.tabs { position: fixed; z-index: 1000; display: grid; grid-template-columns: repeat(3, 1fr) }
+.tabs button { border: 0; background: none; display: grid; justify-items: center; gap: 2px; padding: 6px 0; color: var(--muted); font: 700 .72rem var(--body); cursor: pointer; min-height: 52px }
+.tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.tabs button[aria-selected="true"] { color: var(--accent) }
+.tabs { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: 420px; margin: 0 auto; border-radius: 26px; padding: 4px; background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,.18), 0 0 0 1px var(--line) }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); border-radius: 22px }
+/* right-to-left (Arabic) */
+[dir="rtl"] .hint, [dir="rtl"] .card { text-align: right }
+[dir="rtl"] .card .bar { grid-column: 1 } [dir="rtl"] .sm2 caption, [dir="rtl"] .sm2 th, [dir="rtl"] .sm2 td { text-align: right }
+[dir="rtl"] .sm2 th i { margin: 0 0 0 7px }
+.kaaba { pointer-events: none }
+.chk[hidden] { display: none !important }
