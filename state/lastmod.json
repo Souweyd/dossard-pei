@@ -16,7 +16,7 @@
 "2026-12-21"
 ],
 "calendrier/index.html": [
-"b221b16df065bf53",
+"349bf2ddf2a88097",
 "2026-12-21"
 ],
 "calendrier/janvier-2027/index.html": [
@@ -40,7 +40,7 @@
 "2026-12-21"
 ],
 "calendrier/trail/index.html": [
-"75cadfc29976c518",
+"73e4288f96df6fc2",
 "2026-12-21"
 ],
 "clubs/a2rdg/index.html": [
@@ -244,8 +244,8 @@
 "2026-12-06"
 ],
 "clubs/margot-run/index.html": [
-"08a1688d178b3e8d",
-"2026-12-06"
+"b85a61721855d6ed",
+"2026-12-21"
 ],
 "clubs/ouest-trail-reunion/index.html": [
 "2a2e7cae886c6142",
@@ -404,8 +404,8 @@
 "2026-12-08"
 ],
 "course/boucle-pic-adam/index.html": [
-"d5134de84e46adeb",
-"2026-12-18"
+"f7f941b76fccf66b",
+"2026-12-21"
 ],
 "course/cfg/index.html": [
 "2d3b0bb34df7b481",
@@ -576,8 +576,8 @@
 "2026-12-08"
 ],
 "course/hybrid-challenge/index.html": [
-"afe70f7e3868aa85",
-"2026-12-18"
+"7a83650a6ccd7122",
+"2026-12-21"
 ],
 "course/la-boucle-infernale-2027-04/index.html": [
 "912a4db496590378",
@@ -600,8 +600,8 @@
 "2026-12-08"
 ],
 "course/laustral/index.html": [
-"3d5b30f006e5664a",
-"2026-12-10"
+"25740b6b0b9cc65f",
+"2026-12-21"
 ],
 "course/le-dtour/index.html": [
 "e63ba706de961335",
@@ -742,6 +742,10 @@
 "course/trail-de-la-crete/index.html": [
 "9cd77a24293991db",
 "2026-12-17"
+],
+"course/trail-de-la-roche-ecrite/index.html": [
+"db73f0008818464f",
+"2026-12-21"
 ],
 "course/trail-des-agriculteurs-2027-04/index.html": [
 "7ff55e583c5ec29c",

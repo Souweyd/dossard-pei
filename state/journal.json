@@ -1,12 +1,5 @@
 [
 {
-"at": "2026-10-22T15:01+04:00",
-"t": "complet",
-"id": "artichauts",
-"nom": "Course des Artichauts",
-"date": "2026-11-15"
-},
-{
 "at": "2026-10-23T10:01+04:00",
 "t": "complet",
 "id": "avirons-urbain",
@@ -1684,5 +1677,12 @@
 "id": "atp-urban-trail-2027-01",
 "nom": "ATP Urban Trail",
 "date": "2027-01-09"
+},
+{
+"at": "2026-12-21T15:33+04:00",
+"t": "ajout",
+"id": "trail-de-la-roche-ecrite-2027-06",
+"nom": "Trail de la Roche Écrite",
+"date": "2027-06-06"
 }
 ]
