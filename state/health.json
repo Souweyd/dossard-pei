@@ -37,10 +37,8 @@
   }
  },
  "topchrono": {
-  "depuis": "2026-12-21T06:00+04:00",
-  "echecs": 2,
-  "erreur": "HTTPError: HTTP Error 403: Forbidden",
-  "etat": "ko",
+  "echecs": 0,
+  "etat": "ok",
   "ref": {
    "pages": 115
   }
