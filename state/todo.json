@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T04:07+04:00",
+ "at": "2026-12-21T05:09+04:00",
  "since": "2026-12-20T22:30:53+04:00",
  "rien": false,
  "sources": [
@@ -7,19 +7,24 @@
    "id": "saint-benoit",
    "url": "https://www.saint-benoit.re/evenements/general",
    "changed": "2026-12-21T00:07+04:00"
-  },
-  {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "changed": "2026-12-21T02:37+04:00"
   }
  ],
  "avenir": [],
  "illisibles": [
   {
-   "id": "dimitile",
-   "url": "https://foulee-solidaire-polio.netlify.app/",
-   "erreur": "HTTPError 500"
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
   },
   {
    "id": "grandraid",
@@ -30,6 +35,11 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
