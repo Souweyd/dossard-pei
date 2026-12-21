@@ -182,7 +182,7 @@
     $("#tname").textContent = TR.name;
     $("#tinfo").textContent = `${k1(TR.total)} km, ${nth(TR.dp)} m D+${TR.info ? ", " + TR.info : ""}. Arrivée estimée vers ${hm(R.end)}.`;
     const methodTxt = F.method.options[F.method.selectedIndex].text;
-    $("#chips").innerHTML = [new Date(o.start).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) + ", départ " + hm(o.start), o.useTime ? "Heures de ton GPX" : o.pace + " km-effort/h", "Arrêt " + o.stop + " min", "Marge " + o.margin + " min", "Asr " + (o.madhab === "shafi" ? "chaféite" : "hanafite")].map(x => `<span class="chip">${esc(x)}</span>`).join("");
+    $("#chips").innerHTML = [new Date(o.start).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) + ", départ " + hm(o.start), o.useTime ? "Heures de ton GPX" : o.pace + " km-e/h", "Arrêt " + o.stop + " min", "Marge " + o.margin + " min", "Asr " + (o.madhab === "shafi" ? "chaféite" : "hanafite")].map(x => `<span class="chip">${esc(x)}</span>`).join("");
     // map
     if (!map) {
       map = L.map("map", { zoomControl: true, attributionControl: true, scrollWheelZoom: false });
@@ -242,7 +242,7 @@
         <div class="det">${P[s.i][2] != null ? nth(P[s.i][2]) + " m d'altitude. " : ""}${r ? `Tu es dans cette plage du km ${k1(TR.km[r.i0])} au km ${k1(TR.km[r.i1])}.` : ""}</div>
         ${near.map(x => `<div class="poi">${x}</div>`).join("")}</div>`;
     }).join("") || `<div class="card"><span class="bar" style="background:#9aa3a0"></span><div><h2>Aucune plage</h2></div><span></span><div class="stop">Aucune heure de prière ne commence pendant ta sortie.</div></div>`;
-    $("#note").textContent = `Méthode : ${methodTxt}, Asr ${o.madhab === "shafi" ? "chaféite" : "hanafite"}. ${o.useTime ? "Heures de passage reprises de ton GPX, décalées au départ choisi." : `Heures de passage estimées à ${o.pace} km-effort/h, sans les ravitaillements.`}${POIS.length ? "" : " Les points d'eau et les mosquées ne sont pas encore chargés."}`;
+    $("#note").textContent = `Méthode : ${methodTxt}, Asr ${o.madhab === "shafi" ? "chaféite" : "hanafite"}. ${o.useTime ? "Heures de passage reprises de ton GPX, décalées au départ choisi." : `Heures de passage estimées à ${o.pace} km-e/h, sans les ravitaillements.`}${POIS.length ? "" : " Les points d'eau et les mosquées ne sont pas encore chargés."}`;
     $("#res").hidden = false; estDur();
     const bb = L.latLngBounds(P.map(p => [p[0], p[1]]));
     setTimeout(() => { map.invalidateSize(); map.fitBounds(bb, { padding: [18, 18] }); }, 60);

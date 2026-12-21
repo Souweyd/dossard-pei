@@ -20,11 +20,11 @@
 <meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/salat/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="/salat/salat.css?v=1">
+<link rel="stylesheet" href="/salat/salat.css?v=2">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/salat/adhan.umd.min.js?v=4.4.3" defer></script>
 <script src="/salat/leaflet.js?v=1.9.4" defer></script>
-<script src="/salat/app.js?v=1" defer></script>
+<script src="/salat/app.js?v=2" defer></script>
 </head>
 <body>
 <header class="hd">
@@ -56,9 +56,9 @@
         <label>Départ<input type="time" id="hour" required></label>
       </div>
       <label class="chk" id="usetimewrap" hidden><input type="checkbox" id="usetime" checked> Utiliser les heures de passage de mon GPX</label>
-      <label id="pacewrap">Allure en km-effort par heure
+      <label id="pacewrap">Allure (km-e/h)
         <span class="rng"><input type="range" id="pace" min="3" max="14" step="0.5" value="7"><output id="paceo">7</output></span>
-        <small class="muted">1 km-effort = 1 km à plat ou 100 m de montée. Durée estimée : <b id="dur"></b></small>
+        <small class="muted">1 km-e = 1 km à plat ou 100 m de montée. Durée estimée : <b id="dur"></b></small>
       </label>
       <div class="f2">
         <label>Durée de l'arrêt<select id="stop"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
