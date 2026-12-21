@@ -76,3 +76,25 @@ button.qb { background: none; border: 0; padding: 0; font: inherit; font-size: .
 .dial .top { fill: #fff }
 .cmpm { font-size: 1.15rem; font-weight: 700; margin: 0; min-height: 1.6em }
 .cmpn { font-size: .8rem; opacity: .8; margin: 0; max-width: 320px }
+.mapw { position: relative }
+.mbtn { position: absolute; z-index: 500; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #fff; color: #1d2523; font: 800 .95rem var(--display); box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px }
+.mbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.bfs { left: 10px; bottom: 10px }
+.mapw.fs { position: fixed; inset: 0; z-index: 1800; border-radius: 0; margin: 0; background: #cfd8d4 }
+.mapw.fs #map { height: 100% }
+.mapw.fs .b3d { left: 12px; bottom: calc(52px + env(safe-area-inset-bottom)); font-size: 1.1rem; padding: 0 18px }
+.mapw.fs .bfx { right: 12px; top: max(12px, env(safe-area-inset-top)); font-size: 1.7rem; padding: 0 }
+.mapw.fs .leaflet-top.leaflet-right { top: calc(max(12px, env(safe-area-inset-top)) + 52px) }
+.mapw.fs .leaflet-top.leaflet-left { top: env(safe-area-inset-top) }
+.fsleg { position: absolute; left: 0; right: 0; bottom: 0; z-index: 500; display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: rgba(255,255,255,.92); font-size: .78rem; color: #1d2523 }
+.fsleg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
+.fsleg .poi { display: inline-flex; align-items: center; gap: 4px }
+.mapw.fs .leaflet-control-attribution { margin-bottom: 40px }
+.v3 { position: fixed; inset: 0; z-index: 1900; background: #0b3a59; display: flex; flex-direction: column }
+.v3top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 8px 16px; color: #fff }
+.v3top b { font: 800 1.2rem/1.1 var(--display) }
+.v3x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 1.7rem; cursor: pointer; flex: none }
+.v3map { flex: 1; min-height: 0 }
+.v3leg { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 16px 0; color: #fff; font-size: .8rem }
+.v3leg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
+.v3msg { color: rgba(255,255,255,.8); font-size: .78rem; margin: 4px 16px max(10px, env(safe-area-inset-bottom)) }

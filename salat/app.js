@@ -172,7 +172,7 @@
   function setStart(t) { const d = new Date(t); F.day.value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); F.hour.value = pad(d.getHours()) + ":" + pad(d.getMinutes()); }
 
   // ---------- display ----------
-  let map, layer, qrose;
+  let map, layer, qrose, LAST3D = null;
   const qsvg = deg => `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="var(--bg)"/><text y="-10" text-anchor="middle" font-size="7" fill="currentColor">N</text><g transform="rotate(${deg})"><path d="M0 -14 L5 4 L0 1 L-5 4 Z" fill="var(--accent)"/></g></svg>`;
   const POIN = { e: "fontaine d'eau potable", p: "point d'eau", s: "source (eau non contrôlée)", m: "mosquée" };
   const poiName = q => (q[3] ? esc(q[3]) + ", " : "") + POIN[q[2]];
@@ -195,6 +195,9 @@
     const flush = () => { if (run.length > 1) L.polyline(run, { color: cur ? COL[cur] : "#9aa3a0", weight: cur ? 6 : 4, opacity: .95 }).addTo(layer); };
     R.seg.filter(s => !s.stop).forEach(s => { const p = [P[s.i][0], P[s.i][1]]; if (s.key !== cur) { run.push(p); flush(); run = [p]; cur = s.key; } else run.push(p); });
     flush();
+    LAST3D = { name: TR.name, pts: P, start: P[0], colors: COL, runs: [], stops: R.stops.filter(s => !s.before).map(s => ({ lat: P[s.i][0], lng: P[s.i][1], key: s.key, label: NAMES[s.key] + " vers " + hm(s.t) })),
+      legend: [...KEYS.filter(k => R.seg.some(x => x.key === k)).map(k => [k, NAMES[k]]), [null, "Hors plage"]] };
+    { let rr = [], ck; R.seg.filter(x => !x.stop).forEach(x => { const p = P[x.i]; if (x.key !== ck) { rr.push(p); if (rr.length > 1) LAST3D.runs.push({ key: ck, pts: rr }); rr = [p]; ck = x.key; } else rr.push(p); }); if (rr.length > 1) LAST3D.runs.push({ key: ck, pts: rr }); }
     const icon = (html, sz) => L.divIcon({ className: "", html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
     const shown = new Set();
     TR.near.forEach(nr => [nr.w, nr.m].forEach(x => { if (!x || shown.has(x.q)) return; shown.add(x.q); const q = x.q, m = q[2] === "m";
@@ -248,6 +251,23 @@
     setTimeout(() => { map.invalidateSize(); map.fitBounds(bb, { padding: [18, 18] }); }, 60);
   }
 
+  // ---------- full-screen map, and from there the 3D view ----------
+  function fullscreen(on) {
+    const w = $(".mapw"); w.classList.toggle("fs", on); document.body.style.overflow = on ? "hidden" : "";
+    $("#bfs").hidden = on; $("#b3d").hidden = !on; $("#bfx").hidden = !on; $("#fsleg").hidden = !on;
+    if (on) $("#fsleg").innerHTML = $("#legend").innerHTML;
+    setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(TR.pts.map(p => [p[0], p[1]])), { padding: [30, 30] }); }, 30);
+  }
+  $("#bfs").addEventListener("click", () => fullscreen(true));
+  $("#bfx").addEventListener("click", () => fullscreen(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".mapw").classList.contains("fs") && !document.querySelector(".v3")) fullscreen(false); });
+  // ---------- 3D view, loaded on demand ----------
+  $("#b3d").addEventListener("click", () => {
+    if (!LAST3D) return;
+    const go = () => window.SALAT3D.open(LAST3D);
+    if (window.SALAT3D) return go();
+    const sc = document.createElement("script"); sc.src = "/salat/v3d.js?v=1"; sc.onload = go; document.head.appendChild(sc);
+  });
   // ---------- Qibla compass: the phone's heading turns the arrow; aligned = green ----------
   let QIB = 0, onOri = null;
   const cmp = document.createElement("div"); cmp.className = "cmp"; cmp.hidden = true; cmp.setAttribute("role", "dialog"); cmp.setAttribute("aria-label", "Boussole Qibla");
