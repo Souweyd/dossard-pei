@@ -499,10 +499,11 @@
 "date": "2027-06-06"
 },
 {
-"nom": "Trail de la Roche Ecrite",
+"nom": "Trail de la Roche Écrite",
 "nature": "Trail",
 "club": "Margot Run",
-"date": "2027-06-06"
+"date": "2027-06-06",
+"id": "trail-de-la-roche-ecrite-2027-06"
 },
 {
 "nom": "Urban Trail du Tampon",
