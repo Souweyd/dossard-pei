@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://dossardpei.goatcounter.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Salat sur ma sortie : les heures de prière sur ton parcours</title>
+<meta name="description" content="Charge ton GPX ou le tracé d'une course de La Réunion : le simulateur montre où tu seras à chaque heure de prière, où t'arrêter, les points d'eau et la direction de la Qibla.">
+<link rel="canonical" href="https://dossardpei.re/salat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dossard Péi">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://dossardpei.re/salat/">
+<meta property="og:title" content="Salat sur ma sortie">
+<meta property="og:description" content="Où seras-tu à chaque heure de prière ? Charge ton tracé, on te montre où t'arrêter.">
+<meta property="og:image" content="https://dossardpei.re/og/home.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/salat/leaflet.css?v=1.9.4">
+<link rel="stylesheet" href="/salat/salat.css?v=1">
+<script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/salat/adhan.umd.min.js?v=4.4.3" defer></script>
+<script src="/salat/leaflet.js?v=1.9.4" defer></script>
+<script src="/salat/app.js?v=1" defer></script>
+</head>
+<body>
+<header class="hd">
+  <a class="back" href="/">‹ Dossard Péi</a>
+  <h1>Salat sur ma sortie</h1>
+  <p class="lead">Charge ton tracé : on te montre où tu seras à chaque heure de prière, et où t'arrêter.</p>
+</header>
+
+<main>
+  <section class="box" id="src">
+    <label class="btn" for="gpxfile">Charger mon GPX</label>
+    <input type="file" id="gpxfile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+    <span class="or">ou</span>
+    <select id="course" aria-label="Le tracé d'une course"><option value="">Le tracé d'une course…</option></select>
+    <p class="priv">Ton fichier reste dans ton téléphone : il n'est envoyé nulle part.</p>
+    <p class="err" id="err" hidden></p>
+  </section>
+
+  <section id="res" hidden>
+    <div class="box sum">
+      <div><strong id="tname"></strong><div class="muted" id="tinfo"></div></div>
+      <div class="chips" id="chips"></div>
+      <button type="button" class="link" id="edit" aria-expanded="false" aria-controls="set">Modifier les réglages</button>
+    </div>
+
+    <form class="box set" id="set" hidden>
+      <div class="f2">
+        <label>Jour<input type="date" id="day" required></label>
+        <label>Départ<input type="time" id="hour" required></label>
+      </div>
+      <label class="chk" id="usetimewrap" hidden><input type="checkbox" id="usetime" checked> Utiliser les heures de passage de mon GPX</label>
+      <label id="pacewrap">Allure en km-effort par heure
+        <span class="rng"><input type="range" id="pace" min="3" max="14" step="0.5" value="7"><output id="paceo">7</output></span>
+        <small class="muted">1 km-effort = 1 km à plat ou 100 m de montée. Durée estimée : <b id="dur"></b></small>
+      </label>
+      <div class="f2">
+        <label>Durée de l'arrêt<select id="stop"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
+        <label>Marge de sécurité<select id="margin"><option value="0">aucune</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
+      </div>
+      <label>Où placer l'arrêt
+        <select id="where">
+          <option value="first">Dès que la plage est sûre</option>
+          <option value="flat">Sur le replat le plus proche</option>
+          <option value="water">Au point d'eau le plus proche</option>
+        </select>
+      </label>
+      <div class="f2">
+        <label>Méthode de calcul
+          <select id="method">
+            <option value="MuslimWorldLeague">Ligue islamique mondiale</option>
+            <option value="Egyptian">Égypte</option>
+            <option value="Karachi">Karachi</option>
+            <option value="UmmAlQura">Umm al-Qura</option>
+            <option value="NorthAmerica">ISNA (Amérique du Nord)</option>
+            <option value="MoonsightingCommittee">Moonsighting Committee</option>
+            <option value="France12">France, 12°</option>
+            <option value="France18">France, 18°</option>
+          </select>
+        </label>
+        <label>Asr
+          <select id="madhab"><option value="hanafi">Hanafite</option><option value="shafi">Chaféite</option></select>
+        </label>
+      </div>
+      <button type="submit" class="btn">Calculer</button>
+    </form>
+
+    <div class="mapw"><div id="map" aria-label="Carte du parcours"></div></div>
+    <div class="prof" id="prof"></div>
+    <div class="legend" id="legend"></div>
+    <div class="cards" id="cards"></div>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+<footer class="ft">
+  <p>Horaires calculés en chaque point du parcours, à l'heure où tu y passes, avec une correction d'altitude au lever et au coucher du soleil. Ce n'est pas le calendrier d'une mosquée : pour la prière en commun, suis ta mosquée. Les heures de passage sont des estimations.</p>
+  <p>Fond de carte © IGN. Points d'eau et mosquées © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Calcul des heures : bibliothèque Adhan (licence MIT).</p>
+  <p><a href="/">Le calendrier des courses de La Réunion</a></p>
+</footer>
+</body>
+</html>
