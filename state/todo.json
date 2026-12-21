@@ -1,15 +1,10 @@
 {
- "at": "2026-12-22T00:08+04:00",
+ "at": "2026-12-22T01:07+04:00",
  "since": "2026-12-21T22:30:50+04:00",
  "rien": true,
  "sources": [],
  "avenir": [],
  "illisibles": [
-  {
-   "id": "swimrun-reunion",
-   "url": "https://swimrun-reunion.com",
-   "erreur": "TimeoutError"
-  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -19,6 +14,16 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
+  },
+  {
+   "id": "travelconceptsport",
+   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
+   "erreur": "TimeoutError"
+  },
+  {
+   "id": "laustral-2027-06",
+   "url": "https://chronorun974.re/laustral/",
+   "erreur": "TimeoutError"
   },
   {
    "id": "grand-raid-2027-10",
