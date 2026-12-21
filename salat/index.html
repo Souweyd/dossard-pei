@@ -20,11 +20,11 @@
 <meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/salat/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="/salat/salat.css?v=4">
+<link rel="stylesheet" href="/salat/salat.css?v=6">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/salat/adhan.umd.min.js?v=4.4.3" defer></script>
 <script src="/salat/leaflet.js?v=1.9.4" defer></script>
-<script src="/salat/app.js?v=4" defer></script>
+<script src="/salat/app.js?v=6" defer></script>
 </head>
 <body>
 <header class="hd">
@@ -74,9 +74,9 @@
       <div class="f2">
         <label>Méthode de calcul
           <select id="method">
+            <option value="Karachi" selected>Karachi</option>
             <option value="MuslimWorldLeague">Ligue islamique mondiale</option>
             <option value="Egyptian">Égypte</option>
-            <option value="Karachi">Karachi</option>
             <option value="UmmAlQura">Umm al-Qura</option>
             <option value="NorthAmerica">ISNA (Amérique du Nord)</option>
             <option value="MoonsightingCommittee">Moonsighting Committee</option>
@@ -91,6 +91,7 @@
       <button type="submit" class="btn">Calculer</button>
     </form>
 
+    <div class="sumq" id="sumq"></div>
     <div class="mapw"><div id="map" aria-label="Carte du parcours"></div><button type="button" class="mbtn bfs" id="bfs" aria-label="Carte en plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Plein écran</button><button type="button" class="mbtn b3d" id="b3d" hidden>3D</button><button type="button" class="mbtn bfx" id="bfx" hidden aria-label="Fermer le plein écran">×</button><div class="fsleg" id="fsleg" hidden></div></div>
     <div class="prof" id="prof"></div>
     <div class="legend" id="legend"></div>

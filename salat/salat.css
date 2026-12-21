@@ -34,7 +34,7 @@ select, input[type=date], input[type=time] { font: inherit; color: var(--fg); ba
 .chk input { width: 20px; height: 20px }
 .rng { display: flex; align-items: center; gap: 10px } .rng input { flex: 1 } .rng output { font: 800 1.2rem var(--display); min-width: 2.2em; text-align: right }
 .mapw { border-radius: 18px; overflow: hidden; margin-bottom: 0 }
-#map { height: 340px; background: #cfd8d4 }
+#map { height: 340px; background: #aad3df }
 .prof { background: var(--surface); padding: 6px 8px 2px; margin-top: 8px; border-radius: 18px 18px 0 0 }
 .prof svg { width: 100%; height: 160px; display: block }
 .prof text { font-family: var(--body); fill: var(--muted) } .prof .lb { font: 700 10px var(--display); fill: var(--fg) }
@@ -80,7 +80,7 @@ button.qb { background: none; border: 0; padding: 0; font: inherit; font-size: .
 .mbtn { position: absolute; z-index: 500; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #fff; color: #1d2523; font: 800 .95rem var(--display); box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px }
 .mbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 .bfs { left: 10px; bottom: 10px }
-.mapw.fs { position: fixed; inset: 0; z-index: 1800; border-radius: 0; margin: 0; background: #cfd8d4 }
+.mapw.fs { position: fixed; inset: 0; z-index: 1800; border-radius: 0; margin: 0; background: #aad3df }
 .mapw.fs #map { height: 100% }
 .mapw.fs .b3d { left: 12px; bottom: calc(52px + env(safe-area-inset-bottom)); font-size: 1.1rem; padding: 0 18px }
 .mapw.fs .bfx { right: 12px; top: max(12px, env(safe-area-inset-top)); font-size: 1.7rem; padding: 0 }
@@ -98,3 +98,24 @@ button.qb { background: none; border: 0; padding: 0; font: inherit; font-size: .
 .v3leg { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 16px 0; color: #fff; font-size: .8rem }
 .v3leg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
 .v3msg { color: rgba(255,255,255,.8); font-size: .78rem; margin: 4px 16px max(10px, env(safe-area-inset-bottom)) }
+.tl { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; font: 700 .72rem/1 var(--body); padding: 3px 6px; border-radius: 999px; background: #fff; color: #1d2523; border: 2px solid var(--c); box-shadow: 0 1px 3px rgba(0,0,0,.25) }
+.tl.tn { background: var(--c); color: #fff; border-color: #fff; font: 800 .85rem/1 var(--display); padding: 4px 8px }
+.tl.tn small { font: 600 .72rem var(--body); opacity: .9; margin-left: 3px }
+.tpl { font: 800 13px var(--display); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; letter-spacing: .02em }
+.tl.tb { transform: translate(6px, -120%) }
+.tl.tb::before { content: ""; position: absolute; left: -7px; bottom: -5px; width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 2px solid var(--c) }
+.tl { position: relative }
+.sumq:empty { display: none }
+.sumq { margin-bottom: 12px }
+.sm0, .sm1 { margin: 0; background: var(--surface); border-radius: 18px; padding: 12px 14px; line-height: 1.6; box-shadow: 0 1px 2px rgba(0,0,0,.06) }
+.sk { display: inline-block; font: 800 .85rem/1.3 var(--display); color: #fff; background: var(--c); border-radius: 999px; padding: 1px 8px }
+.sm2 { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06) }
+.sm2 caption { text-align: left; font: 800 1.1rem var(--display); padding: 0 2px 6px }
+.sm2 th, .sm2 td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); font-size: .9rem }
+.sm2 tr:first-child th, .sm2 tr:first-child td { border-top: 0 }
+.sm2 th { font: 800 1rem var(--display) } .sm2 th i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px }
+.sm3 { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; background: var(--accent); color: #fff; border-radius: 18px; padding: 12px 16px }
+.sm3 b { font: 800 2.6rem/1 var(--display); grid-row: 1 / 3 } .sm3 span { font-weight: 700 } .sm3 small { opacity: .9 }
+.card[data-hl] { cursor: pointer } .card.sel { outline: 3px solid var(--accent); outline-offset: -3px }
+.qlink { font-weight: 700; text-decoration: none } .hint { color: var(--muted); font-size: .78rem; margin-left: 6px }
+@keyframes hlp { 0%, 100% { opacity: 1 } 50% { opacity: .45 } } .hlpulse { animation: hlp 1.2s ease-in-out 3 }

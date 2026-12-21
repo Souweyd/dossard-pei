@@ -185,16 +185,43 @@
     $("#chips").innerHTML = [new Date(o.start).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) + ", départ " + hm(o.start), o.useTime ? "Heures de ton GPX" : o.pace + " km-e/h", "Arrêt " + o.stop + " min", "Marge " + o.margin + " min", "Asr " + (o.madhab === "shafi" ? "chaféite" : "hanafite")].map(x => `<span class="chip">${esc(x)}</span>`).join("");
     // map
     if (!map) {
-      map = L.map("map", { zoomControl: true, attributionControl: true, scrollWheelZoom: false });
+      map = L.map("map", { zoomControl: true, attributionControl: true, scrollWheelZoom: false, zoomSnap: .25 });
       map.attributionControl.setPrefix(false);
       L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png", { maxZoom: 18, attribution: "© IGN, OpenStreetMap" }).addTo(map);
     }
-    if (layer) layer.remove();
+    if (layer) layer.remove(); if (hl) { hl.remove(); hl = null; }
     layer = L.layerGroup().addTo(map);
-    let run = [], cur = undefined;
-    const flush = () => { if (run.length > 1) L.polyline(run, { color: cur ? COL[cur] : "#9aa3a0", weight: cur ? 6 : 4, opacity: .95 }).addTo(layer); };
-    R.seg.filter(s => !s.stop).forEach(s => { const p = [P[s.i][0], P[s.i][1]]; if (s.key !== cur) { run.push(p); flush(); run = [p]; cur = s.key; } else run.push(p); });
-    flush();
+    // the track in runs of one colour; each run knows its prayer window and when the runner is on it
+    const runs = []; { let rn = null; R.seg.filter(x => !x.stop).forEach(x => {
+      if (!rn || x.key !== rn.key) { if (rn) rn.idx.push(x.i); rn = { key: x.key, idx: [x.i], t0: x.t }; runs.push(rn); } else rn.idx.push(x.i);
+      rn.t1 = x.t; }); }
+    runs.forEach(rn => { const w = rn.key ? openAt(P[rn.idx[0]], rn.t0, o) : null; rn.win = w && w.key === rn.key ? w.win : null; rn.pts = rn.idx.map(i => [P[i][0], P[i][1]]); });
+    const LV = 3, last = runs.length - 1;
+    runs.forEach((rn, n) => {
+      if (rn.pts.length < 2) return;
+      const pop = rn.key ? `<b>${NAMES[rn.key]}</b><br>Plage : ${hm(rn.win[0])} à ${hm(rn.win[1])}<br>Tu y es du km ${k1(TR.km[rn.idx[0]])} (${hm(rn.t0)}) au km ${k1(TR.km[rn.idx.at(-1)])} (${hm(rn.t1)})` : `<b>Hors plage</b><br>Du km ${k1(TR.km[rn.idx[0]])} (${hm(rn.t0)}) au km ${k1(TR.km[rn.idx.at(-1)])} (${hm(rn.t1)})`;
+      L.polyline(rn.pts, { color: rn.key ? COL[rn.key] : "#9aa3a0", weight: rn.key ? 6 : 4, opacity: .95 }).addTo(layer);
+      L.polyline(rn.pts, { color: "#000", weight: 24, opacity: 0 }).bindPopup(pop).addTo(layer);   // wider area to tap
+      if (!rn.key || !rn.win) return;
+      const lab = (ll, html, cls) => L.marker(ll, { icon: L.divIcon({ className: "", html: `<span class="tl ${cls || ""}" style="--c:${COL[rn.key]}">${html}</span>`, iconSize: null }), interactive: false, zIndexOffset: cls === "tn" ? 320 : 300 }).addTo(layer);
+      const at = f => rn.pts[Math.min(rn.pts.length - 1, Math.round((rn.pts.length - 1) * f))];
+      if (LV === 1) {   // a time at each end of the block, the prayer's name near its start
+        if (n > 0) lab(rn.pts[0], hm(rn.win[0]), "tb");
+        if (n < last) lab(rn.pts.at(-1), hm(rn.win[1]), "tb");
+        lab(at(.18), NAMES[rn.key], "tn");
+      } else if (LV === 3) {   // one label in the middle of the block: name and window
+        lab(at(.5), `${NAMES[rn.key]} <small>${hm(rn.win[0])} à ${hm(rn.win[1])}</small>`, "tn");
+      }
+    });
+    if (LV === 2) setTimeout(() => {   // name and window written along the line, like a street name
+      runs.forEach((rn, n) => { if (!rn.key || !rn.win || rn.pts.length < 4) return;
+        const pts = rn.pts[0][1] > rn.pts.at(-1)[1] ? [...rn.pts].reverse() : rn.pts;
+        const ln = L.polyline(pts, { opacity: 0, weight: 1, interactive: false }).addTo(layer), path = ln._path; if (!path) return;
+        const id = "tp" + n + Math.random().toString(36).slice(2, 6); path.id = id;
+        const NS = "http://www.w3.org/2000/svg", tx = document.createElementNS(NS, "text"), tp = document.createElementNS(NS, "textPath");
+        tx.setAttribute("class", "tpl"); tx.setAttribute("dy", "-7"); tp.setAttribute("href", "#" + id); tp.setAttribute("startOffset", "50%"); tp.setAttribute("text-anchor", "middle");
+        tp.textContent = `${NAMES[rn.key]}  ${hm(rn.win[0])} à ${hm(rn.win[1])}`; tp.style.fill = COL[rn.key]; tx.appendChild(tp); path.parentNode.appendChild(tx);
+      }); }, 0);
     LAST3D = { name: TR.name, pts: P, start: P[0], colors: COL, runs: [], stops: R.stops.filter(s => !s.before).map(s => ({ lat: P[s.i][0], lng: P[s.i][1], key: s.key, label: NAMES[s.key] + " vers " + hm(s.t) })),
       legend: [...KEYS.filter(k => R.seg.some(x => x.key === k)).map(k => [k, NAMES[k]]), [null, "Hors plage"]] };
     { let rr = [], ck; R.seg.filter(x => !x.stop).forEach(x => { const p = P[x.i]; if (x.key !== ck) { rr.push(p); if (rr.length > 1) LAST3D.runs.push({ key: ck, pts: rr }); rr = [p]; ck = x.key; } else rr.push(p); }); if (rr.length > 1) LAST3D.runs.push({ key: ck, pts: rr }); }
@@ -239,24 +266,56 @@
       else if (s.ws && s.ws.length) near.push(`<b>Eau dans la plage</b> : ${s.ws.slice(0, 2).map(w => `${poiName(w.q)} au km ${k1(TR.km[w.k])}`).join(" ; ")}`);
       if (s.mosque) near.push(`<b>Mosquée</b> à ${Math.round(s.mosque.d)} m : ${poiName(s.mosque.q)}`);
       else if (s.ms && s.ms.length) near.push(`<b>Mosquée dans la plage</b> : ${s.ms.slice(0, 2).map(w => `${poiName(w.q)} au km ${k1(TR.km[w.k])}`).join(" ; ")}`);
-      return `<div class="card"><span class="bar" style="background:${COL[s.key]}"></span>
+      return `<div class="card" data-hl="${r ? r.i0 + "-" + r.i1 : ""}" data-key="${s.key}" tabindex="0"><span class="bar" style="background:${COL[s.key]}"></span>
         <div><h2>${NAMES[s.key]}</h2><div class="w">${hm(s.win[0])} à ${hm(s.win[1])}, plage sûre ${hm(s.safe[0])} à ${hm(s.safe[1])}</div></div>${qb}
         <div class="stop">Arrêt au km ${k1(TR.km[s.i])} vers ${hm(s.t)}</div>
         <div class="det">${P[s.i][2] != null ? nth(P[s.i][2]) + " m d'altitude. " : ""}${r ? `Tu es dans cette plage du km ${k1(TR.km[r.i0])} au km ${k1(TR.km[r.i1])}.` : ""}</div>
-        ${near.map(x => `<div class="poi">${x}</div>`).join("")}</div>`;
+        ${near.map(x => `<div class="poi">${x}</div>`).join("")}
+        <div class="poi"><a class="qlink" href="https://www.qiblalocator.com/?lat=${P[s.i][0].toFixed(6)}&amp;lon=${P[s.i][1].toFixed(6)}&amp;zoom=18" target="_blank" rel="noopener">Qibla sur la photo aérienne ›</a> <span class="hint">Touche ce bloc pour le voir sur le tracé</span></div></div>`;
     }).join("") || `<div class="card"><span class="bar" style="background:#9aa3a0"></span><div><h2>Aucune plage</h2></div><span></span><div class="stop">Aucune heure de prière ne commence pendant ta sortie.</div></div>`;
+    const on = R.stops.filter(x => !x.before), bf = R.stops.filter(x => x.before);
+    const where = x => `km ${k1(TR.km[x.i])}, vers ${hm(x.t)}`;
+    let sum = "";
+    if (!on.length && !R.missed.length) sum = `<p class="sm0"><b>Aucune salât pendant la course.</b>${bf.length ? " " + bf.map(x => NAMES[x.key]).join(" et ") + " : avant le départ." : ""}</p>`;
+    else sum = `<table class="sm2"><caption>Les salât de ta sortie</caption>${[...bf.map(x => [x.key, "Avant le départ", ""]), ...on.map(x => [x.key, "km " + k1(TR.km[x.i]), "vers " + hm(x.t)]), ...R.missed.map(m => [m.key, "Hors course", "plage trop courte"])].map(([k, a2, b2]) => `<tr><th><i style="background:${COL[k]}"></i>${NAMES[k]}</th><td>${a2}</td><td>${b2}</td></tr>`).join("")}</table>`;
+    $("#sumq").innerHTML = sum;
     $("#note").textContent = `Méthode : ${methodTxt}, Asr ${o.madhab === "shafi" ? "chaféite" : "hanafite"}. ${o.useTime ? "Heures de passage reprises de ton GPX, décalées au départ choisi." : `Heures de passage estimées à ${o.pace} km-e/h, sans les ravitaillements.`}${POIS.length ? "" : " Les points d'eau et les mosquées ne sont pas encore chargés."}`;
     $("#res").hidden = false; estDur();
     const bb = L.latLngBounds(P.map(p => [p[0], p[1]]));
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(bb, { padding: [18, 18] }); }, 60);
+    setTimeout(() => { map.invalidateSize(); map.fitBounds(bb, { padding: [18, 18] }); declutter(); }, 60);
+    if (!map._dc) { map._dc = 1; map.on("zoomend moveend", () => setTimeout(declutter, 0)); }
+    window.SALATMAP = map;
   }
 
+  // labels on the map: a label that would cover a stop, the start or a label already placed is hidden
+  function declutter() {
+    const box = $("#map"); if (!box) return;
+    const pins = [...box.querySelectorAll(".pin")].map(e => e.getBoundingClientRect()), taken = [];
+    const hit = (a, b) => !(a.right < b.left - 2 || a.left > b.right + 2 || a.bottom < b.top - 2 || a.top > b.bottom + 2);
+    // times first (they say where a window starts and ends), then names; names also keep off the stop pins
+    [...box.querySelectorAll(".tl.tb"), ...box.querySelectorAll(".tl.tn")].forEach(e => {
+      e.style.visibility = ""; const r = e.getBoundingClientRect();
+      if (taken.some(t => hit(r, t)) || (e.classList.contains("tn") && pins.some(t => hit(r, t)))) e.style.visibility = "hidden"; else taken.push(r);
+    });
+  }
+  let hl = null;
+  function highlight(card) {
+    const [i0, i1] = (card.dataset.hl || "").split("-").map(Number); if (!(i1 > i0)) return;
+    const pts = TR.pts.slice(i0, i1 + 1).map(p => [p[0], p[1]]), c = COL[card.dataset.key];
+    if (hl) hl.remove();
+    hl = L.layerGroup([L.polyline(pts, { color: "#fff", weight: 14, opacity: .95, interactive: false }), L.polyline(pts, { color: c, weight: 8, opacity: 1, className: "hlpulse", interactive: false })]).addTo(map);
+    document.querySelectorAll(".card.sel").forEach(x => x.classList.remove("sel")); card.classList.add("sel");
+    $(".mapw").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 16 }), 350);
+  }
+  $("#cards").addEventListener("click", e => { if (e.target.closest(".qb, a")) return; const c = e.target.closest(".card[data-hl]"); if (c) highlight(c); });
+  $("#cards").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".card[data-hl]")) highlight(e.target); });
   // ---------- full-screen map, and from there the 3D view ----------
   function fullscreen(on) {
     const w = $(".mapw"); w.classList.toggle("fs", on); document.body.style.overflow = on ? "hidden" : "";
     $("#bfs").hidden = on; $("#b3d").hidden = !on; $("#bfx").hidden = !on; $("#fsleg").hidden = !on;
     if (on) $("#fsleg").innerHTML = $("#legend").innerHTML;
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(TR.pts.map(p => [p[0], p[1]])), { padding: [30, 30] }); }, 30);
+    requestAnimationFrame(() => requestAnimationFrame(() => { map.invalidateSize({ pan: false }); map.fitBounds(L.latLngBounds(TR.pts.map(p => [p[0], p[1]])), { padding: [40, 40], animate: false }); declutter(); }));
   }
   $("#bfs").addEventListener("click", () => fullscreen(true));
   $("#bfx").addEventListener("click", () => fullscreen(false));
@@ -325,7 +384,7 @@
   function pickCourse(v) {
     if (!v) return;
     const [id, ix] = v.split("|"), r = DATA.races.find(x => x.id === id), g = DATA.gpx[id];
-    const go = tracks => { const tr = tracks[+ix]; loaded(r.nom + (tracks.length > 1 ? ", " + tr.nom : ""), r.commune || "", tr.pts, tr.km, startOf(r, tr)); };
+    const go = tracks => { const tr = tracks[+ix]; loaded(r.nom + (tracks.length > 1 ? ", " + tr.nom : ""), tracks.length > 1 ? "" : r.commune || "", tr.pts, tr.km, startOf(r, tr)); };
     if (g.pts) go([{ nom: g.nom || "", km: g.km, pts: g.pts }]);
     else fetch("/" + g.file).then(x => x.json()).then(j => go(j.tracks)).catch(() => showErr("Le tracé n'a pas pu être chargé."));
   }
