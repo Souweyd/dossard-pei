@@ -116,9 +116,13 @@
     let base = pts[0][2] || 0, acc = 0;
     for (let i = 1; i < pts.length; i++) { const z = pts[i][2]; if (z == null) { up.push(acc); continue; } if (z - base > 3) { acc += z - base; base = z; } else if (base - z > 3) base = z; up.push(acc); }
     const times = pts.every(p => p[3]) && pts[pts.length - 1][3] > pts[0][3];
+    TR = { name, info, src, pts, km, up, times, near: nearOf(pts), total: km[km.length - 1], dp: acc };
+    TZ = tzAt(pts[0]); wcache.clear();
+  }
+  function nearOf(pts) {
     const grid = new Map(), cell = p => Math.floor(p[0] * 100) + ":" + Math.floor(p[1] * 100);
     POIS.forEach(q => { const k = cell(q); (grid.get(k) || grid.set(k, []).get(k)).push(q); });
-    const near = pts.map(p => {
+    return pts.map(p => {
       let w = null, m = null; const a = Math.floor(p[0] * 100), b = Math.floor(p[1] * 100);
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of grid.get((a + i) + ":" + (b + j)) || []) {
         const d = dist(p, q); if (d > NEAR) continue;
@@ -126,8 +130,30 @@
       }
       return { w, m };
     });
-    TR = { name, info, src, pts, km, up, times, near, total: km[km.length - 1], dp: acc };
-    TZ = tzAt(pts[0]); wcache.clear();
+  }
+  // water points and mosques outside La Réunion: asked to OpenStreetMap for the area around the track only
+  // (a rectangle, never the track itself), kept on the phone for 30 days
+  const RE_BOX = [-21.45, -20.85, 55.2, 55.85];
+  async function fetchPois() {
+    const P = TR.pts, la = P.map(p => p[0]), lo = P.map(p => p[1]);
+    const b = [Math.min(...la) - .003, Math.max(...la) + .003, Math.min(...lo) - .003, Math.max(...lo) + .003].map(v => +v.toFixed(3));
+    if (b[0] >= RE_BOX[0] && b[1] <= RE_BOX[1] && b[2] >= RE_BOX[2] && b[3] <= RE_BOX[3]) return;   // the island's file already has them
+    if ((b[1] - b[0]) * (b[3] - b[2]) > 1.2) return;   // a very long track: too large an area to ask
+    const key = "pois:" + b.join(","), kept = store.get(key);
+    let pts = kept && Date.now() - kept.at < 30 * 864e5 ? kept.p : null;
+    if (!pts) {
+      const bb = `(${b[0]},${b[2]},${b[1]},${b[3]})`;
+      const q = `[out:json][timeout:25];(nwr["amenity"="drinking_water"]${bb};nwr["amenity"="water_point"]${bb};nwr["man_made"="water_tap"]${bb};nwr["natural"="spring"]${bb};nwr["amenity"="place_of_worship"]["religion"="muslim"]${bb};);out center tags;`;
+      for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+        try { const r = await fetch(u, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } }); if (!r.ok) continue; const j = await r.json(); pts = j.elements.map(e => { const t = e.tags || {}, k = t.religion === "muslim" ? "m" : t.amenity === "drinking_water" || (t.natural === "spring" && t.drinking_water === "yes") ? "e" : t.natural === "spring" ? "s" : t.drinking_water === "no" ? null : "p"; const a = e.lat ?? (e.center && e.center.lat), o = e.lon ?? (e.center && e.center.lon); return k && a != null ? [+a.toFixed(5), +o.toFixed(5), k, t.name || ""] : null; }).filter(Boolean); break; } catch (e) { /* next server */ }
+      }
+      if (!pts) return;
+      store.set(key, { at: Date.now(), p: pts });
+    }
+    if (!pts.length) return;
+    const have = new Set(POIS.map(q => q[0] + "," + q[1]));
+    pts.forEach(q => { if (!have.has(q[0] + "," + q[1])) POIS.push(q); });
+    TR.near = nearOf(TR.pts); render();
   }
   function parseGPX(text) {
     const x = new DOMParser().parseFromString(text, "application/xml");
@@ -252,7 +278,7 @@
   $("#s-map").addEventListener("click", () => sub("map"));
 
   // ---------- display ----------
-  let map, layer, qrose, hl = null, LAST3D = null, LASTR = null; const BASE = {}; let CAN3D = true;
+  let map, layer, qrose, hl = null, LAST3D = null, LASTR = null; const BASE = {}; let IGN3D = true;
   const KAABA = `<g class="kaaba"><path d="M-9 -4 L0 -8 L9 -4 L9 7 L0 11 L-9 7 Z" fill="#1b1b1b"/><path d="M-9 -4 L0 -8 L9 -4 L0 0 Z" fill="#3a3a3a"/><path d="M-9 -1.2 L0 2.8 L9 -1.2 L9 .6 L0 4.6 L-9 .6 Z" fill="#d4af37"/><path d="M2 5.6 L5 4.3 L5 8.4 L2 9.7 Z" fill="#d4af37"/></g>`;
   const qsvg = deg => `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="var(--bg)"/><g transform="rotate(${deg})"><path d="M0 -17 L4 -11 L0 -12.5 L-4 -11 Z" fill="var(--accent)"/></g><g transform="scale(.8)">${KAABA}</g></svg>`;
   const poiName = q => (q[3] ? esc(q[3]) + ", " : "") + T.poi[q[2]];
@@ -275,7 +301,7 @@
     // base map: IGN in France and its overseas departments, OpenStreetMap elsewhere
     const want = ["re", "fr", "yt"].includes(regionAt(P[0])[0]) ? "ign" : "osm";
     if (BASE.cur !== want) { if (BASE.cur) BASE[BASE.cur].remove(); BASE[want].addTo(map).bringToBack(); BASE.cur = want; $(".mapw").classList.toggle("osm", want === "osm"); }
-    CAN3D = want === "ign";   // IGN photo and relief: France and its overseas departments only
+    IGN3D = want === "ign";   // 3D: IGN in France and its overseas departments, Sentinel-2 and AWS relief elsewhere
     if (layer) layer.remove(); if (hl) { hl.remove(); hl = null; }
     layer = L.layerGroup().addTo(map);
     const runs = []; { let rn = null; R.seg.filter(x => !x.stop).forEach(x => {
@@ -293,7 +319,8 @@
       L.marker(at, { icon: L.divIcon({ className: "", html: `<span class="tl tn" style="--c:${COL[rn.key]}">${NAME(rn.key)} <small>${hm(rn.win[0])} – ${hm(rn.win[1])}</small></span>`, iconSize: null }), interactive: false, zIndexOffset: 320 }).addTo(layer);
     });
     const stops = R.stops.filter(s => !s.before);
-    LAST3D = { name: TR.name, pts: P, start: P[0], colors: COL, stops: stops.map(s => ({ lat: P[s.i][0], lng: P[s.i][1], key: s.key, label: NAME(s.key) + " " + hm(s.t) })),
+    LAST3D = { name: TR.name, pts: P, start: P[0], colors: COL, ign: IGN3D, loading: tr("load3d"), hint3d: tr("hint3d"), no3d: tr("no3d"), fail3d: tr("fail3d"),
+      stops: stops.map(s => ({ lat: P[s.i][0], lng: P[s.i][1], key: s.key, letter: NAME(s.key)[0], label: NAME(s.key) + " " + hm(s.t) })),
       legend: [...KEYS.filter(k => R.seg.some(x => x.key === k)).map(k => [k, NAME(k)]), [null, tr("outside")]], runs: runs.filter(r => r.pts.length > 1).map(r => ({ key: r.key, pts: r.pts })) };
     const icon = (html, sz) => L.divIcon({ className: "", html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
     const shown = new Set();
@@ -377,7 +404,7 @@
   // ---------- full-screen map, and from there the 3D view ----------
   function fullscreen(on) {
     const w = $(".mapw"); w.classList.toggle("fs", on); document.body.classList.toggle("fsmap", on);
-    $("#bfs").hidden = on; $("#b3d").hidden = !on || !CAN3D; $("#bfx").hidden = !on; $("#fsleg").hidden = !on;
+    $("#bfs").hidden = on; $("#b3d").hidden = !on; $("#bfx").hidden = !on; $("#fsleg").hidden = !on;
     if (on) $("#fsleg").innerHTML = $("#legend").innerHTML;
     requestAnimationFrame(() => requestAnimationFrame(() => { map.invalidateSize({ pan: false }); fitAll(); declutter(); }));
   }
@@ -388,7 +415,7 @@
     if (!LAST3D) return;
     const run3 = () => window.SALAT3D.open(LAST3D);
     if (window.SALAT3D) return run3();
-    const sc = document.createElement("script"); sc.src = "/salat/v3d.js?v=2"; sc.onload = run3; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "/salat/v3d.js?v=3"; sc.onload = run3; document.head.appendChild(sc);
   });
 
   // ---------- Qibla compass: the phone's heading turns the dial; the Kaaba is in the middle ----------
@@ -481,6 +508,7 @@
     if (src && src.course && ds && hs && src.fromUrl) { F.day.value = ds; F.hour.value = hs; }
     else { if (typeof start === "function") start = start(); setStart(start || (TR.times ? TR.pts[0][3] : (() => { const n = parts(Date.now()), w = new Date(Date.UTC(n.y, n.m - 1, n.d)).getUTCDay(), dd = (6 - w + 7) % 7 || 7; const g = new Date(Date.UTC(n.y, n.m - 1, n.d + dd)); return localToUtc(g.getUTCFullYear(), g.getUTCMonth() + 1, g.getUTCDate(), 6, 0); })())); }
     showErr(""); sub("list"); render(); if (map) map._fitted = 0;
+    fetchPois();
   }
   $("#gpxfile").addEventListener("change", e => {
     const f = e.target.files[0]; if (!f) return;

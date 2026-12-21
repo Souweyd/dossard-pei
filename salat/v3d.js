@@ -53,13 +53,13 @@
   async function open(d) {
     close();
     box = document.createElement("div"); box.className = "v3"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Vue 3D du parcours");
-    box.innerHTML = `<div class="v3top"><b>${d.name}</b><button type="button" class="v3x" aria-label="Fermer">×</button></div><div class="v3map"></div>
+    box.innerHTML = `<div class="v3top"><b>${d.name}</b><button type="button" class="v3x" aria-label="×">×</button></div><div class="v3map"></div>
       <div class="v3leg">${d.legend.map(([k, n]) => `<span><i style="background:${k ? d.colors[k] : "#c9d0cd"}"></i>${n}</span>`).join("")}</div>
-      <p class="v3msg">Chargement de la photo et du relief IGN…</p>`;
+      <p class="v3msg">${d.loading || ""}</p>`;
     document.body.appendChild(box); document.body.style.overflow = "hidden";
     box.querySelector(".v3x").addEventListener("click", close);
     const msg = box.querySelector(".v3msg");
-    if (!has3D) { msg.textContent = "La 3D n'est pas gérée par cet appareil."; return; }
+    if (!has3D) { msg.textContent = d.no3d || ""; return; }
     try {
       const ml = await loadML(); if (!box) return;
       const lons = d.pts.map(p => p[1]), lats = d.pts.map(p => p[0]);
@@ -69,8 +69,11 @@
         bounds: bb, fitBoundsOptions: { padding: 50 },
         style: { version: 8,
           sources: {
-            ign: { type: "raster", tiles: ["ignphoto://{z}/{x}/{y}"], tileSize: devicePixelRatio > 1.4 ? 128 : 256, maxzoom: 19, bounds: [55.1, -21.5, 55.95, -20.75], attribution: "Photo et relief © IGN" },
-            dem: { type: "raster-dem", tiles: ["ignalt://{z}/{x}/{y}"], tileSize: 256, encoding: "terrarium", minzoom: 8, maxzoom: 15, bounds: ISLAND },
+            // France and its overseas departments: IGN photo and relief; elsewhere Sentinel-2 cloudless (EOX) and AWS Terrain Tiles
+            ign: d.ign ? { type: "raster", tiles: ["ignphoto://{z}/{x}/{y}"], tileSize: devicePixelRatio > 1.4 ? 128 : 256, maxzoom: 19, attribution: "Photo et relief © IGN" }
+              : { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, maxzoom: 15, attribution: "Sentinel-2 cloudless 2020 © EOX IT Services GmbH (Copernicus Sentinel data 2020)" },
+            dem: d.ign ? { type: "raster-dem", tiles: ["ignalt://{z}/{x}/{y}"], tileSize: 256, encoding: "terrarium", minzoom: 8, maxzoom: 15 }
+              : { type: "raster-dem", tiles: ["https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"], tileSize: 256, encoding: "terrarium", maxzoom: 14, attribution: "Relief : AWS Terrain Tiles (Mapzen, SRTM)" },
             trk: { type: "geojson", data: { type: "FeatureCollection", features: d.runs.map(r => ({ type: "Feature", properties: { c: r.key ? d.colors[r.key] : "#e8ecea", w: r.key ? 6 : 4 }, geometry: { type: "LineString", coordinates: r.pts.map(p => [p[1], p[0]]) } })) } }
           },
           layers: [
@@ -85,10 +88,12 @@
       });
       map.addControl(new ml.NavigationControl({ visualizePitch: true }), "top-left");
       const mk = (html, ll) => { const el = document.createElement("div"); el.innerHTML = html; return new ml.Marker({ element: el.firstChild }).setLngLat([ll[1], ll[0]]).addTo(map); };
-      mk(`<div class="pin st">D</div>`, d.start);
-      d.stops.forEach(s => mk(`<div class="pin" style="background:${d.colors[s.key]}" title="${s.label}">${s.key[0].toUpperCase()}</div>`, [s.lat, s.lng]));
-      map.once("idle", () => { if (msg) msg.textContent = "Fais glisser pour tourner, pince pour zoomer."; });
-    } catch (e) { msg.textContent = "La vue 3D n'a pas pu se charger (" + (e.message || e) + ")."; }
+      mk(`<div class="pin st">▶</div>`, d.start);
+      d.stops.forEach(s => mk(`<div class="pin" style="background:${d.colors[s.key]}" title="${s.label}">${s.letter}</div>`, [s.lat, s.lng]));
+      map.once("idle", () => { if (msg) msg.textContent = d.hint3d || ""; });
+      // credits folded behind the (i) button, as on a phone
+      map.once("load", () => { const at = box && box.querySelector(".maplibregl-ctrl-attrib"); if (at) at.classList.remove("maplibregl-compact-show"); });
+    } catch (e) { msg.textContent = (d.fail3d || "") + " (" + (e.message || e) + ")"; }
   }
   window.SALAT3D = { open, close, ok: has3D };
 })();
