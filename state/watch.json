@@ -27,7 +27,9 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-22T17:03+04:00",
 "changed": "2026-12-22T17:03+04:00",
-"h": "426a5a0949207bbd4813d6b423ff4fb6659e540339e9dfa5b4dff686f3e38e70"
+"h": "426a5a0949207bbd4813d6b423ff4fb6659e540339e9dfa5b4dff686f3e38e70",
+"pending": "32ef84943b9636f75f0dbe8b84782cab1f7b178c04804545837f68ab4955bcb8",
+"since": "2026-12-23T01:07+04:00"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -47,7 +49,9 @@
 "https://running.life/calendrier-course-a-pied/reunion": {
 "at": "2026-12-22T16:06+04:00",
 "changed": "2026-12-22T16:06+04:00",
-"h": "bf6b0d1f719b8e4ecb08b933c9b70dc48df4adc171f561797e3d5559474523d3"
+"h": "bf6b0d1f719b8e4ecb08b933c9b70dc48df4adc171f561797e3d5559474523d3",
+"pending": "7683bf506759cb29f837d98bcb864c47f2382097cfe94c795f8ab7ffa41fc264",
+"since": "2026-12-23T01:07+04:00"
 },
 "https://sportinnovation.fr/Evenements/Inscriptions/9096/PRESENTIEL": {
 "at": "2026-10-27T19:08+04:00",
