@@ -1684,5 +1684,13 @@
 "id": "trail-kfrine-2027-07",
 "nom": "Trail K'Frine",
 "date": "2027-07-25"
+},
+{
+"at": "2026-12-22T12:01+04:00",
+"t": "date",
+"id": "la-ronde-de-cilaos-2027-04",
+"nom": "La Ronde de Cilaos",
+"de": "2027-04-10",
+"a": "2027-04-11"
 }
 ]
