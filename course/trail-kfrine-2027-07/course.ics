@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trail K'Frine
+BEGIN:VEVENT
+UID:trail-kfrine-2027-07-course@dossardpei.re
+DTSTAMP:20270725T000000Z
+SUMMARY:Trail K'Frine
+DTSTART:20270725T033000Z
+DURATION:PT5H
+LOCATION:Stade de la Redoute\, Saint-Denis\, La Réunion
+URL:https://dossardpei.re/course/trail-kfrine/
+DESCRIPTION:Formats :\n- Trail K'Frine 25 km : 07h30\n- Trail K'Frine 10 k
+ m : 07h30\n- Rando Ek Margo Run 10 km : 07h30\n- Rando Ek Margo Run 6 km 
+ : 07h30\n\nFiche : https://dossardpei.re/course/trail-kfrine/\nInscriptio
+ n : https://www.topchrono.run/evenements/trail-kfrine-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Trail K'Frine dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

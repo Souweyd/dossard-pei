@@ -1684,5 +1684,12 @@
 "id": "trail-de-la-roche-ecrite-2027-06",
 "nom": "Trail de la Roche Écrite",
 "date": "2027-06-06"
+},
+{
+"at": "2026-12-22T07:33+04:00",
+"t": "ajout",
+"id": "trail-kfrine-2027-07",
+"nom": "Trail K'Frine",
+"date": "2027-07-25"
 }
 ]

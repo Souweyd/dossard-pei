@@ -12,9 +12,11 @@ DTSTART:20270606T023000Z
 DURATION:PT5H
 LOCATION:Château Morange\, Saint-Denis\, La Réunion
 URL:https://dossardpei.re/course/trail-de-la-roche-ecrite/
-DESCRIPTION:Formats :\n- Trail de la Roche Écrite : 06h30\n\nFiche : http
- s://dossardpei.re/course/trail-de-la-roche-ecrite/\nInscription : https:/
- /www.topchrono.run/evenements/trail-de-la-roche-ecrite-2027/
+DESCRIPTION:Formats :\n- Trail de la Roche Écrite : 06h30\n- Duathlon de 
+ la Roche Écrite – solo : 07h00\n- Duathlon de la Roche Écrite – rel
+ ais à 2 : 07h00\n\nFiche : https://dossardpei.re/course/trail-de-la-roch
+ e-ecrite/\nInscription : https://www.topchrono.run/evenements/trail-de-la
+ -roche-ecrite-2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
