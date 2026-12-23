@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:La Up & Down
+BEGIN:VEVENT
+UID:la-up-down-2027-04-course@dossardpei.re
+DTSTAMP:20270411T000000Z
+SUMMARY:La Up & Down
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+LOCATION:Stade Nelson Mandela\, Rivière des Galets\, Le Port\, La Réunio
+ n
+URL:https://dossardpei.re/course/la-up-down/
+DESCRIPTION:Formats :\n- UP\n- DOWN\n\nFiche : https://dossardpei.re/cours
+ e/la-up-down/\nInscription : https://www.topchrono.run/evenements/la-up-d
+ own-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:La Up & Down dans 2 jours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
