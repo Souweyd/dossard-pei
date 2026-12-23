@@ -169,3 +169,4 @@ body.fsmap .tabs { display: none }
 [dir="rtl"] .sm2 th i { margin: 0 0 0 7px }
 .kaaba { pointer-events: none }
 .chk[hidden] { display: none !important }
+.qb,button.qb{font-size:.75rem}.tabs button{font-size:.75rem}

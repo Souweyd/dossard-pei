@@ -438,3 +438,5 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:32px;padding
 .ctx{display:grid;min-width:0}.ctx b{font-size:17px;font-weight:650;line-height:1.25}.ctx small{color:var(--muted);font-size:14px}
 .crow .cv{margin-left:auto;color:var(--muted);font-size:22px;opacity:.7}
 .crow .dist{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+/* « 82 clubs » lisible la nuit et en mode sombre (23/12/2026) */
+:root[data-mood=soir] #state .pill:not(button):not(a){color:#fff!important;text-shadow:0 1px 8px rgba(14,24,48,.55)}
