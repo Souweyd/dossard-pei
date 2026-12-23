@@ -1,9 +1,15 @@
 {
- "at": "2026-12-23T12:05+04:00",
+ "at": "2026-12-23T13:06+04:00",
  "since": "2026-12-23T11:30:40+04:00",
- "rien": true,
+ "rien": false,
  "sources": [],
- "avenir": [],
+ "avenir": [
+  {
+   "id": "la-up-down-2027-04",
+   "url": "https://www.topchrono.run/evenements/la-up-down-2027/",
+   "changed": "2026-12-23T13:06+04:00"
+  }
+ ],
  "illisibles": [
   {
    "id": "grandraid",
