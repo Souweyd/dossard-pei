@@ -1,8 +1,14 @@
 {
- "at": "2026-12-23T14:04+04:00",
+ "at": "2026-12-23T15:05+04:00",
  "since": "2026-12-23T11:30:40+04:00",
  "rien": false,
- "sources": [],
+ "sources": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "changed": "2026-12-23T15:05+04:00"
+  }
+ ],
  "avenir": [
   {
    "id": "la-up-down-2027-04",
@@ -11,16 +17,6 @@
   }
  ],
  "illisibles": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "erreur": "HTTPError 403"
-  },
-  {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "erreur": "HTTPError 403"
-  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",

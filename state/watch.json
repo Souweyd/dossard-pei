@@ -25,11 +25,9 @@
 "h": "8e633ccdc2a48943c4c2169a509823b3616e5d428a2b6b40e2973e18c1ba13d4"
 },
 "https://gotrail.run/calendrier-trails/reunion": {
-"at": "2026-12-23T02:03+04:00",
-"changed": "2026-12-23T02:03+04:00",
-"h": "32ef84943b9636f75f0dbe8b84782cab1f7b178c04804545837f68ab4955bcb8",
-"pending": "6bb774ab4739b6f45daf8b089d9fc599edf74e25b6ac6a25da41a6550d3805ea",
-"since": "2026-12-23T13:06+04:00"
+"at": "2026-12-23T15:05+04:00",
+"changed": "2026-12-23T15:05+04:00",
+"h": "6bb774ab4739b6f45daf8b089d9fc599edf74e25b6ac6a25da41a6550d3805ea"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -114,7 +112,9 @@
 "https://www.saint-benoit.re/evenements/general": {
 "at": "2026-12-21T00:07+04:00",
 "changed": "2026-12-21T00:07+04:00",
-"h": "327db547715327c4bfaa87a06092839aed1f110d5fcbfcc42723ef9b5871e72b"
+"h": "327db547715327c4bfaa87a06092839aed1f110d5fcbfcc42723ef9b5871e72b",
+"pending": "f01b15483361552f319a56c950f970ffe3ce17c1e8d8d10c638f45ac1332b0a1",
+"since": "2026-12-23T15:05+04:00"
 },
 "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375": {
 "at": "2026-12-15T14:03+04:00",
