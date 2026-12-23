@@ -122,7 +122,9 @@
 "https://www.topchrono.run/evenements/la-up-down-2027/": {
 "at": "2026-12-23T08:03+04:00",
 "changed": "2026-12-23T07:31:05+04:00",
-"h": "399597b3a950f2845bcf25d51d3e1aaea43f2358a7931ad3bf70f13a49859c2f"
+"h": "399597b3a950f2845bcf25d51d3e1aaea43f2358a7931ad3bf70f13a49859c2f",
+"pending": "4a44eead2454f9db3414984527ae97c1e1b6c8c4ed38826b39ab7ca3721a6bdd",
+"since": "2026-12-23T12:05+04:00"
 },
 "https://www.topchrono.run/evenements/trail-de-la-roche-ecrite-2027/": {
 "at": "2026-12-21T15:42+04:00",
