@@ -1,12 +1,12 @@
 {
- "at": "2026-12-23T18:04+04:00",
- "since": "2026-12-23T15:30:53+04:00",
+ "at": "2026-12-23T20:03+04:00",
+ "since": "2026-12-23T19:30:47+04:00",
  "rien": false,
  "sources": [
   {
-   "id": "saint-benoit",
-   "url": "https://www.saint-benoit.re/evenements/general",
-   "changed": "2026-12-23T16:07+04:00"
+   "id": "odyssea",
+   "url": "https://odyssea.info/courses/odyssea-reunion/",
+   "changed": "2026-12-23T20:03+04:00"
   }
  ],
  "avenir": [],
