@@ -27,13 +27,13 @@ EXTRA_CSS = """
 .land{max-width:1040px;margin:0 auto;padding:4px 16px 40px}
 .land h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.035em;line-height:1.1;margin:8px 0 10px}
 .land .intro{color:var(--muted);max-width:68ch;margin:0 0 22px}
-.land h2{font-size:1.15rem;letter-spacing:-.02em;margin:26px 0 8px;text-transform:capitalize}
+.land h2{font-size:1.15rem;letter-spacing:-.02em;margin:26px 0 8px}
 .rlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rlist a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;background:var(--surface);border-radius:14px;text-decoration:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
 .rlist a:hover{box-shadow:inset 0 0 0 2px var(--accent)}
-.rlist .d{text-align:center;line-height:1.05}.rlist .d small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase}.rlist .d b{font-size:1.35rem}
+.rlist .d{text-align:center;line-height:1.05}.rlist .d small{display:block;color:var(--muted);font-size:.75rem}.rlist .d b{font-size:1.35rem}
 .rlist .t b{display:block;font-weight:600}.rlist .t span{color:var(--muted);font-size:.86rem}
-.rlist .k{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.rlist .k{font-size:.8rem;font-weight:600;color:var(--accent-ink);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
 .chips a{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:.88rem;color:var(--fg)}
 .chips a:hover{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -93,7 +93,7 @@ def shell(path, title, desc, h1, intro, body, logo, n):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Dossard Péi"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{G.SITE}/og/home.jpg?v=3">
-<meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">{ld}</script>
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

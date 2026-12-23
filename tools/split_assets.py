@@ -11,7 +11,9 @@ Small inline blocks, JSON data (snapshot, structured data) and analytics stay in
 Run on the repository root after index.html is written (gh_sync), before gen_pages.py.
 """
 import base64
+import datetime
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -49,14 +51,54 @@ def minify(body, kind):
     return body
 
 
+def jetons(css):
+    """Couleurs, tailles, arrondis, ombres : une seule source, le bloc JETONS de la page d'accueil. Il est écrit à part dans
+    assets/jetons.css (pages fabriquées par gen_pages.py) et recopié dans clubs/clubs.css (entre /*jetons*/ et /*fin jetons*/)."""
+    m = re.search(r'/\* =+\s+JETONS :.*?\n:root\[data-theme="dark"\] \{.*?\n\}\n', css, re.S)
+    if not m:
+        print("jetons : bloc introuvable dans la feuille de style", file=sys.stderr); return
+    t = minify(m.group(0), "css").strip()
+    open("assets/jetons.css", "w", encoding="utf-8").write(t + "\n")
+    p = "clubs/clubs.css"
+    if os.path.exists(p):
+        a = open(p, encoding="utf-8").read(); b = re.sub(r"/\*jetons\*/.*?/\*fin jetons\*/", lambda _: "/*jetons*/" + t + "/*fin jetons*/", a, count=1, flags=re.S)
+        if b != a: open(p, "w", encoding="utf-8").write(b)
+
+
+def place(page):
+    """Écrit dans la page si « Prochains départs » (courses dans 7 jours) et « Dernière ligne droite » (clôtures dans 7 jours)
+    ont quelque chose à montrer aujourd'hui, pour que rien ne bouge quand la liste arrive. Mêmes règles que renderSoon() ;
+    le petit script de la page refait le calcul à l'ouverture si le jour a changé depuis."""
+    try:
+        races = [r for r in json.load(open("data.json", encoding="utf-8"))["races"] if not r.get("hidden") and not r.get("annulee")]
+        today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date()
+        j = lambda s: (datetime.date.fromisoformat(s[:10]) - today).days
+        races = [r for r in races if j(r["date"]) >= 0]
+        def close(r):
+            l = sorted(x for x in ((e.get("limite") or r.get("limite")) for e in r.get("epreuves") or [] if not e.get("complet") and not e.get("clos")) if x and j(x) >= 0)
+            l = l[0] if l else r.get("limite")
+            return bool(l) and 0 <= j(l) <= 7
+        soon = any(j(r["date"]) <= 7 for r in races)
+        last = any(close(r) for r in races if not r.get("complet") and j(r["date"]) > 7)
+        page = re.sub(r'<section class="soon"( hidden)?', '<section class="soon"' + ("" if soon else " hidden"), page, count=1)
+        page = re.sub(r'(<aside class="lastc" id="dlsec" aria-labelledby="dl-h")( hidden)?>', lambda m: m.group(1) + ("" if last else " hidden") + ">", page, count=1)
+    except Exception as e:
+        print(f"place réservée : {e}", file=sys.stderr)
+    return page
+
+
 def main():
     page = open("index.html", encoding="utf-8").read()
+    page = place(page)
+    page = page.replace('<meta name="theme-color" content="#f5efe6">', '<meta name="theme-color" content="#5fb0e5">')   # le ciel ; l'application suit ensuite la page
+    st = re.search(r"<style>\n(.*?)</style>", page, re.S)
+    if st: jetons(st.group(1))
     # entrées vers le jeu « Une histoire de dossard » (pastille, carte du Scroll, pied de page) : jeu/promo.js
     if "/jeu/promo.js" not in page:
         page = page.rstrip("\n") + '\n<script src="/jeu/promo.js" defer></script>\n'
     # nom de l'organisateur lié à sa fiche club sur la fiche d'une course (Clubs péi) : clubs/lien.js
     if "/clubs/lien.js" not in page:
-        page = page.rstrip("\n") + '\n<script src="/clubs/lien.js?v=2" defer></script>\n'
+        page = page.rstrip("\n") + '\n<script src="/clubs/lien.js?v=3" defer></script>\n'
     os.makedirs("assets", exist_ok=True)
     used = set()
 

@@ -53,7 +53,7 @@ async def cal_month(out, ym):
             await pg.evaluate("()=>{const e=document.getElementById('c-prev');scrollTo(0,e.getBoundingClientRect().top+scrollY-110)}")
             await pg.wait_for_timeout(600)
             box = await pg.evaluate("""()=>{const g=document.querySelector('[data-cell]').parentElement.getBoundingClientRect();
-               const t=document.getElementById('c-prev').getBoundingClientRect();return [Math.max(0,g.left-12),t.top-20,g.right+12,g.bottom+12]}""")
+               const t=document.getElementById('c-prev').getBoundingClientRect();return [Math.max(0,g.left-12),t.top-10,g.right+12,g.bottom+12]}""")
             await pg.screenshot(path=str(out))
             return out, box
         except Exception as e:
@@ -81,7 +81,7 @@ async def cal_weekend(out, day):
                const hs=[...document.querySelectorAll('h2,h3,h4,div,strong,p')].filter(x=>x.children.length<3&&/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) \\d/.test(x.textContent.trim()));
                let L=null;if(hs.length){L=hs[0].parentElement.getBoundingClientRect()}
                const cr=c.getBoundingClientRect();
-               return {grid:[Math.max(0,g.left-12),t.top-20,g.right+12,g.bottom+12],list:L?[L.left-8,L.top-8,L.right+8,Math.min(L.bottom+8,995)]:null,cell:[cr.left,cr.top,cr.width,cr.height]}}""", day)
+               return {grid:[Math.max(0,g.left-12),t.top-10,g.right+12,g.bottom+12],list:L?[L.left-8,L.top-8,L.right+8,Math.min(L.bottom+8,995)]:null,cell:[cr.left,cr.top,cr.width,cr.height]}}""", day)
             await pg.screenshot(path=str(out))
             return out, info
         except Exception as e:

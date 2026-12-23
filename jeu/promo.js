@@ -6,34 +6,13 @@
 (function () {
   if (window.__dpJeu) return; window.__dpJeu = 1;
   var URL = '/jeu/';
-  var CSS = '.dpjeu-pill{border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:inline-flex!important;align-items:center;gap:6px;margin:6px 0 0 8px;background:#ffd400!important;color:#1d2523!important;border:0!important;text-decoration:none!important;white-space:nowrap;vertical-align:middle;width:auto!important;max-width:none!important}'
-    + '.dpjeu-pill svg{width:18px!important;height:18px!important;min-width:0!important;flex:none;margin:0!important}'
-    + '.dpjeu-pill .dpjeu-new{background:#c62828;color:#fff;font-size:12px!important;font-weight:700;padding:2px 7px;border-radius:99px;line-height:1.4;margin:0!important}'
-    + '.dpjeu-card .rcard .pimg{object-fit:cover}'
-    // petits écrans (iPhone SE) : l'affiche s'arrête au-dessus du texte de la carte
-    + '@media (max-height:700px){.dpjeu-card .rcard{height:calc(100% - 384px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}}'
-    + '.dpjeu-card .rst{background:#ffd400!important;color:#1d2523!important}'
-    + '.dpjeu-card .rmore .dpjeu-go{flex:1;display:flex;align-items:center;justify-content:center;background:#ffd400;color:#1d2523;text-decoration:none;font-weight:800}'
-    + '@media (max-width:360px){.dpjeu-pill{margin-left:0;margin-top:8px}}';
+  // le gabarit et les styles sont ceux d'une course dans le Scroll ; seule la bande est jaune
+  var CSS = '.dpjeu-card .rband .cdate svg{width:46px;height:46px}';
   var BIB = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#fff" stroke="#1d2523" stroke-width="2"/><path d="M4.2 6.2h15.6v3.3H4.2z" fill="#1d4f9c"/><path d="M4 9.5h16" stroke="#1d2523" stroke-width="2"/><circle cx="6.5" cy="12.5" r="1" fill="#1d2523"/><circle cx="17.5" cy="12.5" r="1" fill="#1d2523"/></svg>';
 
   function style() {
     if (document.getElementById('dpjeu-css')) return;
     var s = document.createElement('style'); s.id = 'dpjeu-css'; s.textContent = CSS; document.head.appendChild(s);
-  }
-  function pills() {
-    var bs = document.querySelectorAll('.qsaison');
-    for (var i = 0; i < bs.length; i++) {
-      var b = bs[i];
-      if (b.nextElementSibling && b.nextElementSibling.classList.contains('dpjeu-pill')) continue;
-      var a = document.createElement('a');
-      // la forme (marges intérieures, taille du texte) vient des règles du site pour la rangée .szrow :
-      // plus besoin de copier les styles calculés du bouton voisin, ce qui forçait un recalcul de toute la page
-      a.className = 'dpjeu-pill';
-      a.href = URL + '?ref=' + (b.closest('.rhome') ? 'accueil' : 'liste');
-      a.innerHTML = BIB + 'Le jeu <span class="dpjeu-new">Nouveau</span>';
-      b.insertAdjacentElement('afterend', a);
-    }
   }
   function card() {
     var feed = document.querySelector('.rfeed');
@@ -43,13 +22,12 @@
     if (have && have.previousElementSibling === first) return;
     if (have) have.remove();
     var s = document.createElement('section');
-    s.className = 'rs rs2 dpjeu-card';
+    s.className = 'rs dpjeu-card'; s.setAttribute('style', '--dc:var(--jeu,#ffd400);--on:#1d2523;--k:.7');
     s.innerHTML = '<div class="bgb" style="background-image:url(\'' + URL + 'affiche.jpg\')"></div>'
-      + '<div class="rcard"><img class="pimg" src="' + URL + 'affiche.jpg" alt="Affiche du jeu Une histoire de dossard" loading="lazy" decoding="async"><span class="rst">Nouveau</span></div>'
-      + '<div class="shdt"></div><div class="shd"></div>'
-      + '<div class="rinfo"><div class="rm">Le jeu de Dossard Péi</div><h2>Une histoire de dossard</h2>'
-      + '<div class="rpills"><span style="--dc:var(--c-trail)"><i></i>Le jeu de trail de Dossard Péi</span><span>6 courses</span><span>2 coureurs</span></div></div>'
-      + '<div class="rmore"><a class="rv dpjeu-go" href="' + URL + '?ref=scroll">Jouer</a></div>';
+      + '<div class="rsi"><div class="rtopl"><div class="rcard"><img class="pimg" src="' + URL + 'affiche.jpg" alt="Affiche du jeu Une histoire de dossard" loading="lazy" decoding="async"></div></div>'
+      + '<div class="rband"><span class="cdate">' + BIB + '</span><div><h2>Une histoire de dossard</h2><p>Le jeu de Dossard Péi</p></div></div>'
+      + '<p class="rline"><span>6 courses, 2 coureurs</span><span></span></p>'
+      + '<div class="rmore"><a class="rv dpjeu-go" href="' + URL + '?ref=scroll">Jouer</a></div></div>';
     first.insertAdjacentElement('afterend', s);
   }
   function foot() {

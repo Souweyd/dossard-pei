@@ -135,7 +135,7 @@ def club_page(tpl, c, lk):
 # the club's summary: hidden as soon as /clubs/mood.js has run (JavaScript on), styled for readers without it
 FICHE_CSS = ("<style>html[data-mood] .cfiche{display:none}"
              ".cfiche{max-width:760px;margin:0 auto;padding:16px 16px 28px;font:16px/1.5 system-ui,-apple-system,sans-serif}"
-             ".cfiche h1{font-size:2rem;line-height:1.1;margin:8px 0}.cfiche .sub{margin:0 0 8px;color:#776a5f}"
+             ".cfiche h1{font-size:2rem;line-height:1.1;margin:8px 0}.cfiche .sub{margin:0 0 8px;color:var(--fg-2)}"
              ".cfiche h2{font-size:1.15rem;margin:20px 0 6px}.cfiche ul{padding-left:18px}</style>")
 
 # all clubs as links, by sector: inside <div id="list"> (replaced by the app's cards when JavaScript runs)

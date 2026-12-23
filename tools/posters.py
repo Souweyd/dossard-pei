@@ -24,6 +24,7 @@ import urllib.request
 import net  # one honest User-Agent, polite delay, size and time limits on every request
 
 UA = {"User-Agent": "Mozilla/5.0 (DossardPei sync; +https://dossardpei.re)"}
+XS = 256   # width of the list thumbnails
 STOP = {"de", "du", "des", "la", "le", "les", "l", "d", "et", "a", "au", "aux", "en", "sur", "trail", "course",
         "courses", "foulees", "foulee", "reunion", "edition", "run", "the", "of"}
 
@@ -218,20 +219,22 @@ def main(today, now):
         tried.pop(r["id"], None)
         changed = True
         added.append(r["nom"])
-    # small 160 px thumbnail for the list images shown at 44–56 px (every poster, also the ones added by hand)
+    # 256 px thumbnail for the list (84 px column, sharp on every iPhone; 160 px until 23/12/2026), every poster, also the ones added by hand
     for r in data["races"]:
         src = r.get("poster_lg") or r.get("poster") or ""
         if not re.fullmatch(r"posters/[a-z0-9-]+(?:_lg)?\.webp", src) or not os.path.exists(src):
             continue
         xs = re.sub(r"(?:_lg)?\.webp$", "_xs.webp", src)   # named after the poster: a new poster gets a new thumbnail name
-        if r.get("poster_xs") == xs and os.path.exists(xs):
-            continue
         try:
-            im = Image.open(src).convert("RGB")
-            k = min(1, 160 / im.width)
-            im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(xs, "WEBP", quality=74)
-            r["poster_xs"] = xs
-            changed = True
+            im = Image.open(src)
+            if r.get("poster_xs") == xs and os.path.exists(xs) and Image.open(xs).width >= min(XS, im.width):
+                continue
+            im = im.convert("RGB")
+            k = min(1, XS / im.width)
+            im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(xs, "WEBP", quality=70, method=6)
+            if r.get("poster_xs") != xs:
+                r["poster_xs"] = xs
+                changed = True
         except Exception as e:
             print(f"vignette {r['id']} : {e.__class__.__name__}")
     tried = {k: v for k, v in tried.items() if v > (now - dt.timedelta(days=7)).isoformat()}

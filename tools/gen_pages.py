@@ -290,12 +290,13 @@ def related(r, races):
 
 
 # ---------------------------------------------------------------- page
-CSS = """
-:root{--bg:#f5efe6;--surface:#fffcf7;--fg:#2a211c;--muted:#776a5f;--line:#e6dccf;--accent:#0d6b67;--accent-soft:#dcece8;--hot:#e5502e;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#14110e;--surface:#1f1a16;--fg:#f1eae2;--muted:#a89a8d;--line:#332b25;--accent:#5cc4bc;--accent-soft:#1d3532;--hot:#ff6a45}}
+# couleurs, tailles et arrondis : les jetons de la page d'accueil (assets/jetons.css, écrit par split_assets.py)
+JETONS = open("assets/jetons.css", encoding="utf-8").read() if os.path.exists("assets/jetons.css") else ""
+CSS = JETONS + """
+:root{--muted:var(--fg-2)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,sans-serif}
-a{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--t4)/1.5 var(--body)}
+a{color:var(--accent-ink)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:14px 16px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
 .brand svg{width:38px;height:38px}
@@ -305,21 +306,21 @@ main{max-width:1040px;margin:0 auto;padding:8px 16px 40px}
 @media (max-width:720px){.card{grid-template-columns:minmax(0,1fr)}.card>div:first-child{width:min(68%,260px);margin:0 auto}td{white-space:nowrap}}
 .poster{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .ph{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(transparent 45%,rgba(20,16,12,.62)),var(--art) center/cover,#9cc4d6;display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:700;font-size:1.4rem;line-height:1.1;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.when{color:var(--hot);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin:0}
+.when{color:var(--hot);font-weight:700;font-size:var(--t3);margin:0}
 h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.05;letter-spacing:-.03em;margin:6px 0 10px}
 .where{color:var(--muted);margin:0 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .tags li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600}
-.tags .st{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.annul{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#1d1d1f;color:#fff}.annul a{color:inherit}
+.tags .st{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.annul{margin:12px 0 0;padding:12px 14px;border-radius:var(--r2);background:var(--bad-soft);color:var(--bad)}.annul a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
-.btn.main{background:var(--hot);border-color:var(--hot);color:#fff}
-.btn.map{color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.map{color:var(--accent-ink)}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+th{font-size:var(--t2);color:var(--muted);font-weight:600}
 td.n{white-space:nowrap}
 .note{color:var(--muted);font-size:.86rem}
 .src{margin-top:18px;color:var(--muted);font-size:.84rem}
@@ -447,7 +448,7 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
 <meta property="og:title" content="{esc(r['nom'])}, {esc(dl)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">{ld}</script>
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -536,15 +537,14 @@ def ended_page(rid, t, logo, races):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>{CSS}
-.ended{{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:#efe7dc;color:#5a4a3c;font-weight:700;font-size:.9rem}}
-.nx{{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#e3f1ef}} .nx a{{font-weight:700}}
-ul.up{{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}} ul.up a{{display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:8px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid #e3ddd3;text-decoration:none;color:inherit}}
-ul.up span{{color:#636368;font-size:.92rem}} h2{{font-size:1.15rem;margin:26px 0 0}}
-@media (prefers-color-scheme: dark){{.ended{{background:#2b241e;color:#e8dccd}} .nx{{background:#12312e}} ul.up a{{background:#1d1915;border-color:#3a322a}} ul.up span{{color:#b9ada0}}}}</style></head><body>
+.ended{{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:var(--rp);background:var(--off-soft);color:var(--off);font-weight:700;font-size:.9rem}}
+.nx{{margin:18px 0 0;padding:14px 16px;border-radius:var(--r2);background:var(--accent-soft)}} .nx a{{font-weight:700}}
+ul.up{{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}} ul.up a{{display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit}}
+ul.up span{{color:var(--fg-2);font-size:var(--t3)}} h2{{font-size:1.15rem;margin:26px 0 0}}</style></head><body>
 <header class="top"><a class="brand" href="/">{logo}<span>Dossard Péi</span></a><a class="all" href="/">Toutes les courses →</a></header>
 <main><article class="card" style="display:block">
 <p class="ended">{'Course annulée' if ann else 'Course terminée'}</p>
@@ -669,7 +669,7 @@ def theme_page(slug, title, desc, h1, intro, body, nav, logo, rs):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{esc(h1)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{SITE}/og/home.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{ldj}</script>
@@ -863,23 +863,23 @@ html[data-mood] .cfiche{display:none}
 .hero2 .big .bh{font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:-.045em;line-height:1.02;font-size:clamp(2rem,4.6vw,3.3rem);margin:0;text-wrap:balance}
 :root[data-mood=soir] .hero2 .bh{color:#fff;text-shadow:0 1px 8px rgba(14,24,48,.55)}
 .cfiche{max-width:1040px;margin:0 auto;padding:12px 16px 28px;color:inherit;font:16px/1.5 system-ui,-apple-system,sans-serif;text-align:left}
-.cfiche .card{display:grid;gap:22px;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:#fffcf7;color:#2a211c;border:1px solid #e6dccf;border-radius:18px;padding:20px}
+.cfiche .card{display:grid;gap:22px;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:var(--surface);color:var(--fg);border-radius:var(--r3);padding:20px}
 @media (max-width:720px){.cfiche .card{grid-template-columns:minmax(0,1fr)}}
 .cfiche img{max-width:100%;height:auto;border-radius:12px}
 .cfiche h1{font-size:2rem;line-height:1.1;margin:4px 0 8px}
-.cfiche .when{color:#d2481e;font-weight:700;text-transform:uppercase;font-size:.9rem;margin:0}
+.cfiche .when{color:var(--hot);font-weight:700;font-size:var(--t3);margin:0}.cfiche .tbl{overflow-x:auto}
 .cfiche .lead{font-size:1.02rem}
 .cfiche .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
-.cfiche .tags li{border:1px solid #e6dccf;border-radius:99px;padding:2px 10px;font-size:.88rem}
+.cfiche .tags li{border:1px solid var(--line);border-radius:var(--rp);padding:2px 10px;font-size:.88rem}
 .cfiche table{width:100%;border-collapse:collapse;font-size:.95rem}
-.cfiche th,.cfiche td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #e6dccf;vertical-align:top}
-.cfiche .btn{display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border-radius:99px;border:1px solid #e6dccf;font-weight:700}
+.cfiche th,.cfiche td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cfiche .btn{display:inline-block;margin:0 8px 8px 0;padding:11px 16px;border-radius:var(--r2);border:1px solid var(--line);font-weight:700}
 .cfiche .rels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
 .cfiche .rel ul{list-style:none;padding:0}
 .cfiche .rel a{display:block;padding:6px 0}
-.cfiche .src,.cfiche .note,.cfiche .rel span{color:#776a5f;font-size:.88rem}
+.cfiche .src,.cfiche .note,.cfiche .rel span{color:var(--fg-2);font-size:.88rem}
 .cfiche .seeall{margin:18px 0 0;font-size:.95rem}
-.cfiche ul.up,.cfiche .cnav{list-style:none;padding:0;margin:8px 0 0}.cfiche ul.up li,.cfiche .cnav li{margin:6px 0}.cfiche ul.up span{display:block;color:#776a5f;font-size:.9rem}
+.cfiche ul.up,.cfiche .cnav{list-style:none;padding:0;margin:8px 0 0}.cfiche ul.up li,.cfiche .cnav li{margin:6px 0}.cfiche ul.up span{display:block;color:var(--fg-2);font-size:.9rem}
 """
 
 
