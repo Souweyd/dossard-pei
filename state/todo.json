@@ -1,20 +1,16 @@
 {
- "at": "2026-12-24T13:08+04:00",
+ "at": "2026-12-24T15:05+04:00",
  "since": "2026-12-24T11:31:02+04:00",
- "rien": true,
- "sources": [],
- "avenir": [],
- "illisibles": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "erreur": "HTTPError 403"
-  },
+ "rien": false,
+ "sources": [
   {
    "id": "runninglife",
    "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "erreur": "HTTPError 403"
-  },
+   "changed": "2026-12-24T15:05+04:00"
+  }
+ ],
+ "avenir": [],
+ "illisibles": [
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -24,11 +20,6 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
-  },
-  {
-   "id": "travelconceptsport",
-   "url": "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/",
-   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
