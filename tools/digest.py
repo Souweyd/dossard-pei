@@ -84,6 +84,9 @@ def problems(now, st):
                 out.append(f"Lieu différent : {nom} — le site dit {v.get('site')}, la plateforme dit {v.get('organisateur')} (position non trouvée, à corriger à la main)")
             elif cat == "texte":
                 out.append(f"À vérifier sur la page de l'organisateur : {nom} — " + " ; ".join(v))
+            elif cat == "avenir_ouvert":
+                out.append(f"Inscriptions ouvertes chez l'organisateur : {nom} — le site affiche encore « à venir ». "
+                           f"La page dit : « {v.get('extrait')} » — {v.get('url')} (dis à Claude de retirer « à venir » et de mettre le lien d'inscription)")
     # tracks: found but held back because their length does not fit the announced distances, or already on the
     # site and no longer fitting (the organiser changed a distance, or the track is not the right one)
     try:

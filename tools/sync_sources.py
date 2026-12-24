@@ -1060,6 +1060,27 @@ if NOW.hour % 6 == 2 or "--all" in sys.argv or "--textes" in sys.argv:
         if msgs:
             ECARTS["texte"][r["id"]] = msgs
 
+# races marked « à venir » (avenir, set by hand): their organiser's pages are read again each hour; when one says that
+# registrations are open, it is reported in the daily summary (nothing changes on the site: the owner decides)
+OPENED = re.compile(r"(?i)(?<!seront )(?<!pas encore )inscriptions?(?:\s+20\d\d)?\s+(?:sont\s+)?(?:d[ée]sormais\s+|maintenant\s+|enfin\s+)?ouvertes")
+try:
+    found = {}
+    for r in data["races"]:
+        if not r.get("avenir") or r.get("hidden"):
+            continue
+        for u in dict.fromkeys(x for x in (r.get("page"), r.get("fiche"), r.get("inscription")) if x and x.startswith("http")):
+            try:
+                t = plain(fetch(u))
+            except Exception:
+                continue
+            m = OPENED.search(t)
+            if m and not re.search(r"(?i)(?:ne\s+sont\s+pas|pas\s+encore)\s*$", t[max(0, m.start() - 30):m.start()]):
+                found[r["id"]] = {"url": u, "extrait": t[max(0, m.start() - 60):m.end() + 80].strip()}
+                break
+    ECARTS["avenir_ouvert"] = found
+except Exception as e:
+    errors.append(f"courses à venir ({e.__class__.__name__})")
+
 # climb of a trail épreuve left blank by the organiser: taken from its track (the organiser's own GPX, measured
 # by tools/tracks.py) when exactly one track has the same distance (± 8 %); the note says it is measured
 for r in data["races"]:
