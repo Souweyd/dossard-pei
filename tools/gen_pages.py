@@ -463,6 +463,8 @@ def prix_jour(v, r, today):
     if m and m.group(4).lower() in MOIS:
         md = f"-{MOIS.index(m.group(4).lower()) + 1:02d}-{int(m.group(3)):02d}"; y = int(r["date"][:4]); d = f"{y if f'{y}{md}' <= r['date'] else y - 1}{md}"
         return (eur(m.group(2)), 0, "", "") if today > d else (eur(m.group(1)), 0, "", s)
+    m = re.fullmatch(N + r" \([^()\d]+ " + N + r"\)", s)   # « 42 € (cadets 22 €) » : le prix de tout le monde en grand
+    if m: return eur(m.group(1)), 0, "", s
     if len(set(al)) == 1:
         if U and U.end() == len(s): return eur(al[0]), 0, unit, ""
         return eur(al[0]), 0, "", "" if s.replace(" ", "") == al[0] + "€" else s
