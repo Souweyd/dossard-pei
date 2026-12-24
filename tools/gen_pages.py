@@ -534,12 +534,25 @@ def formats_html(r, E):
     return f'<section><h3 class="vh">Formats</h3><div class="epcs{" one" if len(eps) == 1 else ""}">{"".join(out)}</div>{rel}</section>'
 
 
-def autre_html(x, now_reu, h="h4"):
-    """une autre course : même forme qu'un format, la date à la place de la distance"""
-    d = d_of(x["date"]); n = dnum(x); K = [float(e["km"]) for e in x.get("epreuves", []) if e.get("km") and e.get("type") != "jeunes"]; t, c = Etat(x, now_reu).ligne()
-    km = "" if not K else f', <span class="nw">{"" if min(K) == max(K) else f"<b>{f1(min(K))}</b> à "}<b>{f1(max(K))}</b> km</span>'
-    return (f'<a class="fmt autre" href="/course/{esc(su(x["id"]))}/" data-autre="{esc(x["id"])}" style="{dcs(disc_of(x))}"><div class="fmt-k"><small>{JR[d.weekday()]}</small><b{"" if n.isdigit() else " class=l"}>{n}</b>{MABR[d.month - 1]}</div>'
-            f'<div class="fmt-b"><{h}>{esc(x["nom"])}</{h}><p class="fmt-i"><span class="nw">{esc(x.get("commune", ""))}</span>{km}</p><p class="fmt-e {c}">{esc(t)}</p></div></a>')
+def ligne_course(x, now_reu):
+    """une course à écrire sur une ligne : [adresse, nom, jour, numéro, mois, commune, km mini, km maxi, état, couleur de l'état, discipline]
+    (dans cet ordre dans clubs/courses.json, lu par clubs/annuaire.js)"""
+    d = d_of(x["date"]); K = [float(e["km"]) for e in x.get("epreuves", []) if e.get("km") and e.get("type") != "jeunes"]; t, c = Etat(x, now_reu).ligne(); flou = x.get("approx")
+    return [su(x["id"]), x["nom"], "" if flou else JR[d.weekday()], "?" if flou else dnum(x), MABR[d.month - 1], x.get("commune", ""), f1(min(K)) if K else "", f1(max(K)) if K else "", t, c, DCOL.get(disc_of(x), "marche")]
+
+
+def ligne_club(x):
+    """la même chose pour la fiche de son club ; rien pour une course passée"""
+    now = (dt_mod.datetime.now(dt_mod.timezone.utc) + dt_mod.timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M")
+    return ligne_course(x, now) if (x.get("fin") or x["date"]) >= now[:10] else None
+
+
+def autre_html(x, now_reu, h="h4", detail=None):
+    """une autre course : même forme qu'un format, la date à la place de la distance ; detail : ce qui suit la commune (sinon la plus petite et la plus grande distance)"""
+    sl, nom, jour, n, mois, com, k1, k2, t, c, _ = ligne_course(x, now_reu)
+    km = detail if detail is not None else "" if not k2 else f', <span class="nw">{"" if k1 == k2 else f"<b>{k1}</b> à "}<b>{k2}</b> km</span>'
+    return (f'<a class="fmt autre" href="/course/{esc(sl)}/" data-autre="{esc(x["id"])}" style="{dcs(disc_of(x))}"><div class="fmt-k"><small>{jour}</small><b{"" if n.isdigit() else " class=l"}>{n}</b>{mois}</div>'
+            f'<div class="fmt-b"><{h}>{esc(nom)}</{h}><p class="fmt-i"><span class="nw">{esc(com)}</span>{km}</p><p class="fmt-e {c}">{esc(t)}</p></div></a>')
 
 
 def autres_html(r, E, races):
@@ -896,23 +909,16 @@ def race_state(r, today, now_reu):
     return "inscriptions closes"
 
 
-def cal_list(rs, today, now_reu, group=True):
-    """races grouped by day (or by month for long lists)"""
+def cal_list(rs, today, now_reu, group=True, titre=None):
+    """les courses, une par ligne (même dessin que sur la page d'une course) ; group=False : rangées par mois (listes longues)"""
+    li = lambda xs: '<div class="epcs">' + "".join(autre_html(r, now_reu, "h3", f', {esc(DISC[disc_of(r)].lower())}{(", " + summary(r)) if summary(r) else ""}') for r in xs) + "</div>"
+    if group: return f'<h2>{titre or (str(len(rs)) + " courses" if len(rs) > 1 else "1 course")}</h2>{li(rs)}'
     by = {}
-    for r in rs: by.setdefault(r["date"] if group else r["date"][:7], []).append(r)
+    for r in rs: by.setdefault(r["date"][:7], []).append(r)
     out = []
     for k, xs in by.items():
-        if group:
-            d = d_of(k); h = f"{JOURS[d.weekday()].capitalize()} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
-        else:
-            y, m = k.split("-"); h = (f'<a href="/{CAL}/{MSLUG[int(m) - 1]}-{y}/">{MOIS[int(m) - 1].capitalize()} {y}</a>' if f"{MSLUG[int(m) - 1]}-{y}" in TH_SLUGS
-                 else f"{MOIS[int(m) - 1].capitalize()} {y}")
-        li = "".join(
-            f'<li><a href="/course/{esc(su(r["id"]))}/"><b>{esc(r["nom"])}</b>'
-            f'<span>{"" if group else str(d_of(r["date"]).day) + " " + MOIS[d_of(r["date"]).month - 1] + ", "}'
-            f'{esc(r.get("commune", ""))}, {esc(DISC[disc_of(r)])}{(", " + summary(r)) if summary(r) else ""}'
-            f', {race_state(r, today, now_reu)}</span></a></li>' for r in xs)
-        out.append(f'<h2>{h}</h2><ul class="up">{li}</ul>')
+        y, m = k.split("-"); sl = f"{MSLUG[int(m) - 1]}-{y}"; t = f"{MOIS[int(m) - 1].capitalize()} {y}"
+        out.append(f'<h2>{f"<a href=/{CAL}/{sl}/>{t}</a>" if sl in TH_SLUGS else t}</h2>{li(xs)}')
     return "".join(out)
 
 
@@ -964,14 +970,11 @@ ul.up a:hover{{border-color:var(--accent)}} ul.up span{{color:var(--muted);font-
 .cnav{{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}} .cnav a{{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.92rem}}
 .cnav a[aria-current]{{background:var(--accent-soft);border-color:transparent}}</style></head><body>
 <header class="top"><a class="brand" href="/">{logo}<span>Dossard Péi</span></a><a class="all" href="/">Toutes les courses →</a></header>
-<main><article class="card" style="display:block">
-<h1>{esc(h1)}</h1>
+<main><h1>{esc(h1)}</h1>
 <p class="lead">{esc(intro)}</p>
 <p class="upd">{upd}</p>
 {body}
-<h2>Autres calendriers</h2><ul class="cnav">{nav}</ul>
-<div class="cta" style="margin-top:22px"><a class="btn main" href="/">Ouvrir Dossard Péi (recherche, carte, filtres)</a></div>
-</article></main>
+<h2>{"Autres calendriers" if slug else "Par mois et par discipline"}</h2><ul class="cnav">{nav}</ul></main>
 <footer>Dossard Péi, toutes les courses de La Réunion au même endroit.&emsp;<a href="/">dossardpei.re</a>&emsp;<a href="/#contact">Nous contacter</a></footer>
 </body></html>
 """
@@ -1068,7 +1071,7 @@ def theme_pages(races, logo):
         nxt = live[:6]
         intro = f"Aucune course n’est annoncée à La Réunion ce week-end ({wlab}). Les prochaines : " + \
             " ; ".join(f"{r['nom']} le {date_range(r)} {a_commune(r.get('commune', ''))}" for r in nxt[:3]) + "."
-        body = '<h2>Prochaines courses</h2>' + cal_list(nxt, today, now_reu)
+        body = cal_list(nxt, today, now_reu, titre="Prochaines courses")
     pages["ce-week-end"] = theme_page("ce-week-end", "Courses à pied ce week-end à La Réunion | Dossard Péi",
                                       short(intro), "Les courses à pied ce week-end à La Réunion", intro, body, nav("ce-week-end"), logo, we or live[:6])
     for k in months:
@@ -1095,8 +1098,7 @@ def theme_pages(races, logo):
     # hub
     intro = (f"Tous les calendriers des courses à pied de La Réunion : {len(live)} courses à venir ({counts(live)}). "
              "Par week-end, par mois ou par discipline, chaque course renvoie vers sa fiche : horaires, tarifs, parcours et inscription.")
-    body = "<h2>Par période et par discipline</h2><ul class=\"up\">" + "".join(
-        f'<li><a href="/{CAL}/{sl}/"><b>{esc(lb)}</b></a></li>' for sl, lb in links) + "</ul>"
+    body = ""   # la liste complète est plus bas dans la page (« Toutes les courses à venir »)
     pages[""] = theme_page("", "Calendrier des courses à pied à La Réunion | Dossard Péi", short(intro),
                            "Calendrier des courses à pied à La Réunion", intro, body, nav(""), logo, live)
     return pages, links
@@ -1132,41 +1134,26 @@ def app_page(idx, static_doc, rid):
         return head + body
     if rid != "calendrier":   # la fiche elle-même, au début de la page (voir fiche_pre)
         return head + m.group(1) + "\n" + body.replace("<h1>Dossard Péi</h1>", '<div class="bh">Dossard Péi</div>', 1)
-    blk = (f'<style>{FICHE_CSS}</style><section class="cfiche" aria-label="Calendrier">{m.group(1)}</section>\n')
+    blk = f'<style>{FICHE_CSS}</style>{SANS_JS_CAL}<section class="cfiche" aria-label="Calendrier">{m.group(1)}</section>\n'
     # one <h1> per page = the race's name: the site's big title « Dossard Péi » becomes a <div> drawn exactly like it
     body = body.replace("<h1>Dossard Péi</h1>", '<div class="bh">Dossard Péi</div>', 1)
-    # right after the sky script (it runs first and marks html[data-mood]): no flash of the block for visitors
-    k = body.find("</script>", body.find('<section class="hero2"'))
+    # juste après l'en-tête : le script du ciel, dans l'en-tête, a déjà marqué html[data-mood], donc la liste écrite ne se voit pas un instant quand JavaScript tourne
+    k = body.find("</section>", body.find('<section class="hero2"'))
     if k > 0 and body.find('<section class="hero2"') >= 0:
-        k += len("</script>")
+        k += len("</section>")
         return head + body[:k] + blk + body[k:]
     return head + body.replace('<div class="wrap">', '<div class="wrap">' + blk, 1)
 
 
-# styles of the race summary in the app page, scoped to .cfiche (the app's own CSS has .card, .top… with other meanings)
+# la liste écrite des pages /calendrier/ (sans JavaScript, moteurs de recherche) : les lignes ont le dessin de la feuille du site (.fmt.autre), il ne reste que les titres et les liens
 FICHE_CSS = """
 html[data-mood] .cfiche{display:none}
-.hero2 .big .bh{font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:-.045em;line-height:1.02;font-size:clamp(2rem,4.6vw,3.3rem);margin:0;text-wrap:balance}
-:root[data-mood=soir] .hero2 .bh{color:#fff;text-shadow:0 1px 8px rgba(14,24,48,.55)}
-.cfiche{max-width:1040px;margin:0 auto;padding:12px 16px 28px;color:inherit;font:16px/1.5 system-ui,-apple-system,sans-serif;text-align:left}
-.cfiche .card{display:grid;gap:22px;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:var(--surface);color:var(--fg);border-radius:var(--r3);padding:20px}
-@media (max-width:720px){.cfiche .card{grid-template-columns:minmax(0,1fr)}}
-.cfiche img{max-width:100%;height:auto;border-radius:12px}
-.cfiche h1{font-size:2rem;line-height:1.1;margin:4px 0 8px}
-.cfiche .when{color:var(--hot);font-weight:700;font-size:var(--t3);margin:0}.cfiche .tbl{overflow-x:auto}
-.cfiche .lead{font-size:1.02rem}
-.cfiche .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
-.cfiche .tags li{border:1px solid var(--line);border-radius:var(--rp);padding:2px 10px;font-size:.88rem}
-.cfiche table{width:100%;border-collapse:collapse;font-size:.95rem}
-.cfiche th,.cfiche td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.cfiche .btn{display:inline-block;margin:0 8px 8px 0;padding:11px 16px;border-radius:var(--r2);border:1px solid var(--line);font-weight:700}
-.cfiche .rels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
-.cfiche .rel ul{list-style:none;padding:0}
-.cfiche .rel a{display:block;padding:6px 0}
-.cfiche .src,.cfiche .note,.cfiche .rel span{color:var(--fg-2);font-size:.88rem}
-.cfiche .seeall{margin:18px 0 0;font-size:.95rem}
-.cfiche ul.up,.cfiche .cnav{list-style:none;padding:0;margin:8px 0 0}.cfiche ul.up li,.cfiche .cnav li{margin:6px 0}.cfiche ul.up span{display:block;color:var(--fg-2);font-size:.9rem}
+.cfiche{max-width:760px;margin:0 auto;padding-bottom:24px}.cfiche h1{margin:0 0 10px;font:800 var(--t7)/1.12 var(--display);letter-spacing:-.035em;text-transform:none;text-wrap:balance}
+.cfiche h2{margin:28px 0 12px;font:800 var(--t5)/1.25 var(--display);letter-spacing:-.02em}.cfiche h2 a{color:inherit}.cfiche .lead{margin:0 0 8px}.cfiche .upd{margin:0;font-size:var(--t2);color:var(--fg-2)}
+.cfiche .fmt{background:var(--surface)}.cfiche .cnav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}.cfiche .cnav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent-ink)}.cfiche .cnav a[aria-current]{color:var(--fg);text-decoration:none}
 """
+# sans JavaScript, la recherche, les raccourcis, la carte et la liste de l'accueil ne marchent pas : on ne les montre pas
+SANS_JS_CAL = "<noscript><style>.hfind,.szrow,.soonwrap,.main,.tabbar,.ntbell,.mapfab,.skip,header.top{display:none!important}.hero2{padding-bottom:56px}</style></noscript>"
 
 
 CLUBS, CLUBNAME = {}, {}
@@ -1321,13 +1308,6 @@ def main():
     try: HIST = json.load(open(SLUGS_FILE, encoding="utf-8"))
     except Exception: HIST = {}
     HIST.update(SLUG)
-    try:   # Clubs péi: race <-> club links and the static club pages (tools/gen_clubs.py)
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import gen_clubs
-        CLUBS = gen_clubs.main(data, SLUG)
-        CLUBNAME = {c["id"]: c["nom"] for c in json.load(open("clubs/clubs.json", encoding="utf-8"))["clubs"]}
-    except Exception as e:
-        print(f"clubs : {e}", file=sys.stderr)
     global FIRST
     fs = "tools/first_seen.json"   # date a race first appeared on the site (stable "validFrom" for Google)
     FIRST = json.load(open(fs)) if os.path.exists(fs) else {}
@@ -1342,6 +1322,13 @@ def main():
     SRC.update({x.get("id"): x for x in data.get("sources", [])}); TRACKS.update(data.get("gpx") or {})
     try: VERIF.update((json.load(open("verif.json", encoding="utf-8"))).get("races") or {})
     except Exception as e: print(f"verif.json : {e}", file=sys.stderr)
+    try:   # Clubs péi: race <-> club links and the static club pages (tools/gen_clubs.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gen_clubs
+        CLUBS = gen_clubs.main(data, SLUG, ligne_club)
+        CLUBNAME = {c["id"]: c["nom"] for c in json.load(open("clubs/clubs.json", encoding="utf-8"))["clubs"]}
+    except Exception as e:
+        print(f"clubs : {e}", file=sys.stderr)
     idx = open("index.html", encoding="utf-8").read()
     # keep the data snapshot embedded in the home page (and so in every course page) equal to data.json:
     # the page shows it at once, before its fresh fetch of data.json

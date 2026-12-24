@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""Clubs péi: links between races and clubs, and one static page per club (clubs/<id>/index.html).
+"""Clubs péi : les liens entre courses et clubs, la page de l'annuaire et une page par club (clubs/<id>/index.html).
 
-Run from the repository root (gen_pages.py calls it at each build, so the links follow data.json).
-- clubs/liens.json: the races (data.json, visible ones) organised by each club, and the reverse
-  (race id -> club ids), used by the clubs page and by /clubs/lien.js on the race fiches.
-  A race belongs to a club when its organiser ("org") names the club (short name, full name or
-  an alias of clubs.json), or when its name is one of the club's "courses".
-- clubs/<id>/index.html: the clubs page itself (same app, the club's fiche opens from the address)
-  with the club's own title, description, canonical link, structured data (SportsClub) and the
-  club's summary as real content at the top of the body (S1, 25/11/2026: no longer in <noscript>).
-  With JavaScript it is hidden at once (/clubs/mood.js, in <head>, sets html[data-mood]) and the app
-  opens the same club in its dialog. Pages of clubs removed from clubs.json are deleted.
-- clubs/index.html and every club page: the list of all clubs as plain links inside <div id="list">
-  (the app replaces it with its cards), so search engines find every club page from /clubs/.
-Returns the links so gen_pages.py can name the club on the static race pages."""
-import html, json, os, re, shutil, unicodedata
+Appelé par gen_pages.py à chaque construction (toutes les heures) : tout suit data.json et clubs.json.
+- clubs/liens.json : course -> clubs (et l'inverse), pour /clubs/lien.js, qui relie l'organisateur d'une course à son club.
+  Une course est à un club si son organisateur (« org ») cite le club (nom, nom complet ou alias), ou si son nom est dans les « courses » du club.
+- clubs/courses.json : les courses de chaque club, prêtes à écrire (jour, lieu, distances, état des inscriptions), pour la fiche ouverte depuis la liste.
+- clubs/logos/<clé>.webp (160 px) et <clé>_s.webp (104 px) : un fichier par logo, découpé dans la planche clubs/logos.webp (que l'admin utilise) quand elle change :
+  la page ne charge que les logos qu'on voit.
+- clubs/index.html : la liste des clubs y est écrite, telle qu'on la voit ; /clubs/annuaire.js ne fait que la filtrer.
+- clubs/<id>/index.html : la même page, avec la fiche du club déjà ouverte et écrite dedans (titre, description, adresse, données
+  structurées du club). On la voit avant que le script démarre, elle se lit aussi sans JavaScript.
+  La fiche est dessinée ici et dans annuaire.js (fiche()) : si l'un change, changer l'autre.
+Renvoie les liens, pour que gen_pages.py nomme le club sur les pages des courses."""
+import hashlib, html, json, os, re, shutil, sys, unicodedata
 
 SITE = "https://dossardpei.re"
 MARK = "<!-- page club (tools/gen_clubs.py) -->"
@@ -95,26 +93,14 @@ def club_page(tpl, c, lk):
     if c.get("mail"): ld["email"] = c["mail"]
     if c.get("ffa"): ld["memberOf"] = {"@type": "SportsOrganization", "name": "Fédération française d'athlétisme"}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
-    li = []
-    if c.get("adresse"): li.append(f"<li>Adresse : {esc(c['adresse'])}</li>")
-    if c.get("entrainement"): li.append(f"<li>Lieu d’entraînement : {esc(c['entrainement'])}</li>")
-    if c.get("tel"): li.append(f"<li>Téléphone : {esc(c['tel'])}</li>")
-    if c.get("mail"): li.append(f"<li>E-mail : <a href=\"mailto:{esc(c['mail'])}\">{esc(c['mail'])}</a></li>")
-    if c.get("site"): li.append(f"<li>Site : <a href=\"{esc(c['site'])}\" rel=\"noopener\">{esc(c['site'])}</a></li>")
-    for r in c.get("reseaux", []): li.append(f"<li><a href=\"{esc(r['url'])}\" rel=\"noopener\">{esc(r['url'])}</a></li>")
-    rs = "".join(f"<li><a href=\"/course/{esc(r[0])}/\">{esc(r[1])}</a> ({esc(date_fr(r[2]))})</li>" for r in (lk or {}).get("r", []))
-    rs += "".join(f"<li>{esc(x)}</li>" for x in ((lk or {}).get("autres") if lk else c.get("courses", [])))
     lead = f"{c['nom']}{' (' + full + ')' if full and fold(full) != fold(c['nom']) else ''} est un {kind} {a_lieu(c['commune'])}, {('dans l’' if c['secteur'][:1] in 'AEIOU' else 'dans le ') + c['secteur']} de La Réunion"
     lead += (", affilié à la FFA." if c.get("ffa") else ".")
     if c.get("entrainement"): lead += f" Lieu d’entraînement : {c['entrainement']}."
     if c.get("jeunes"): lead += " Section jeunes (annuaire FFA)."
-    nr = len((lk or {}).get("r", []))
+    nr = len((lk or {}).get("p", []))
     if nr: lead += f" {nr} course{'s' if nr > 1 else ''} organisée{'s' if nr > 1 else ''} à venir sur Dossard Péi."
-    static = (f"<section class=\"cfiche\" aria-label=\"Fiche du club\"><h1>{esc(c['nom'])}</h1>" + (f"<p class=\"sub\">{esc(full)}</p>" if full else "") +
-              f"<p class=\"lead\">{esc(lead)}</p>"
-              f"<p>{esc(c['type'])}, {esc(c['commune'])}, {esc(c['secteur'])}{', affilié FFA' if c.get('ffa') else ''}</p>" +
-              (f"<h2>Coordonnées</h2><ul>{''.join(li)}</ul>" if li else "") + (f"<h2>Courses organisées</h2><ul>{rs}</ul>" if rs else "") +
-              "<p><a href=\"/clubs/\">Tous les clubs de La Réunion</a>&emsp;<a href=\"/\">Toutes les courses de La Réunion</a></p></section>")
+    static = (f'<dialog class="dlg pre" id="dclub" open aria-labelledby="club-n">{fiche_html(c, lk, "h1")}</dialog>\n'
+              f'<section class="cfiche" aria-label="Résumé"><p>{esc(lead)}</p><p><a href="/clubs/">Tous les clubs de La Réunion</a>, <a href="/">toutes les courses de La Réunion</a></p></section>\n')
     p = tpl
     p = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", p, flags=re.S)
     p = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', p)
@@ -123,74 +109,164 @@ def club_page(tpl, c, lk):
     p = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(c["nom"])} – Clubs péi">', p)
     p = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', p)
     p = p.replace("</head>", f'<script type="application/ld+json">{ldj}</script>\n{MARK}\n</head>', 1)
-    p = p.replace("<body>", "<body>\n" + static, 1)
-    p = p.replace("</head>", FICHE_CSS + "\n</head>", 1)
-    # one <h1> per page = the club's name: the big title « Clubs péi » becomes a <div> drawn exactly like it
-    # (same rules as .hero2 .big h1 in site-hero.css and clubs.css, evening sky included)
+    p = p.replace(VIDE, static, 1).replace("</head>", SANS_JS_FICHE + "\n</head>", 1)
+    # un seul <h1> par page : le nom du club ; le grand titre « Clubs péi » devient un <div> dessiné pareil
     p = p.replace("<h1>Clubs péi</h1>", '<div class="bh">Clubs péi</div>', 1)
-    p = p.replace("</head>", BH_CSS + "\n</head>", 1)
     return p
 
 
-# the club's summary: hidden as soon as /clubs/mood.js has run (JavaScript on), styled for readers without it
-FICHE_CSS = ("<style>html[data-mood] .cfiche{display:none}"
-             ".cfiche{max-width:760px;margin:0 auto;padding:16px 16px 28px;font:16px/1.5 system-ui,-apple-system,sans-serif}"
-             ".cfiche h1{font-size:2rem;line-height:1.1;margin:8px 0}.cfiche .sub{margin:0 0 8px;color:var(--fg-2)}"
-             ".cfiche h2{font-size:1.15rem;margin:20px 0 6px}.cfiche ul{padding-left:18px}</style>")
+# ---------------------------------------------------------------- dessin : les mêmes classes que l'accueil (assets/app.….css) et clubs/annuaire.css
+VIDE = '<!--fiche--><dialog id="dclub" aria-labelledby="club-n"></dialog>'
+TY = {"Athlé + trail": "mix", "Trail": "trail", "Trail + rando": "rando", "Multisport": "multi", "Athlétisme": "athle"}
+JEUNES = {"u7": "moins de 7 ans", "u11": "7 à 10 ans", "u15": "11 à 14 ans"}
+RES = {"fb": "Facebook", "ig": "Instagram", "strava": "Strava", "wa": "WhatsApp"}
+PIC = {"tel": '<path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.6 5.5a2 2 0 0 1 2-2z"/>',
+       "mail": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+       "iti": '<path d="M12 21.5s7-6 7-11.7a7 7 0 1 0-14 0c0 5.7 7 11.7 7 11.7z"/><circle cx="12" cy="9.8" r="2.5"/>',
+       "web": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+       "shr": '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>'}
+pic = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{PIC[k]}</svg>'
+# sans JavaScript : la fiche est un bloc ordinaire en haut de la page, suivie du résumé et de tous les clubs
 
-# all clubs as links, by sector: inside <div id="list"> (replaced by the app's cards when JavaScript runs)
-SECT = ("Nord", "Est", "Sud", "Ouest")
-
-
-def list_html(clubs):
-    out = []
-    for sec in SECT + tuple(sorted({c["secteur"] for c in clubs} - set(SECT))):
-        cs = sorted((c for c in clubs if c["secteur"] == sec), key=lambda c: fold(c["nom"]))
-        if not cs: continue
-        out.append(f'<section class="grp"><h2>{esc(sec)} <small>{len(cs)} club{"s" if len(cs) > 1 else ""}</small></h2><ul class="slist">' +
-                   "".join(f'<li><a href="/clubs/{esc(c["id"])}/">{esc(c["nom"])}</a>, {esc(c["type"])}, {esc(c["commune"])}</li>' for c in cs) +
-                   "</ul></section>")
-    return "".join(out)
+SANS_JS_FICHE = ("<noscript><style>.dlg.pre{position:static;display:block;padding:0;background:none}.dlg.pre .dlg-panel{width:auto;max-width:1000px;max-height:none;margin:16px auto;box-shadow:none;overflow:visible}"
+                 ".dlg-x,.ab-shr,.links,.hero2,header.top{display:none!important}.main{margin-top:24px}</style></noscript>")
 
 
-LIST_RE = re.compile(r'<div id="list">.*?</div>', re.S)
+def sigle(nom):
+    """clubs sans logo : le sigle (« ACBP », « CA »), sinon les initiales"""
+    m = re.match(r"[A-Z]{2,5}(?=\s|$)", nom)
+    return m.group(0) if m else "".join(w[0] for w in re.sub(r"['’]", " ", nom).split()[:2]).upper()
 
 
-BH_CSS = ("<style>.hero2 .big .bh{font-family:var(--display);text-transform:none;font-weight:700;letter-spacing:-.045em;"
-          "line-height:1.02;font-size:clamp(2rem,4.6vw,3.3rem);margin:0;text-wrap:balance;color:var(--fg)}"
-          ":root[data-mood=soir] .hero2 .big .bh{color:#fff;text-shadow:0 1px 8px rgba(14,24,48,.55)}</style>")
+def logo_html(c, cl, lazy=True):
+    u = f'/clubs/logos/{esc(c.get("logo"))}'   # dans la liste (50 px) : 104 points, 160 sur les écrans les plus fins ; en tête de fiche : 160
+    if c.get("logo"): return f'<span class="{cl}">' + (f'<img src="{u}_s.webp" srcset="{u}_s.webp 104w, {u}.webp 160w" sizes="50px" width="50" height="50" alt="" loading="lazy" decoding="async">' if lazy else f'<img src="{u}.webp" width="160" height="160" alt="" decoding="async">') + "</span>"
+    t = sigle(c["nom"]); return f'<span class="{cl} ini{" s" if len(t) > 2 else ""}{" l" if len(t) > 3 else ""}" aria-hidden="true">{esc(t)}</span>'
+
+
+def rang(c):
+    """un club dans la liste (demande du 13/12/2026 : petit logo, nom, commune ; le reste est dans la fiche)"""
+    return (f'<a class="rw crw" href="/clubs/{esc(c["id"])}/" data-club="{esc(c["id"])}">{logo_html(c, "clg")}<span class="rwt"><b>{esc(c["nom"])}</b>'
+            f'<small><span>{esc(c["commune"])}<span class="nj">, {esc(c["type"])}</span></span></small></span></a>')
+
+
+def lettre(nom):
+    l = (fold(nom) or "#")[0].upper()
+    return "0-9" if l.isdigit() else l
+
+
+def liste_html(clubs):
+    """(liste de A à Z, index des lettres : tout l'alphabet, en gris les lettres sans club)"""
+    cle = lambda c: [fold(x) for x in re.split(r"\s+", c["nom"])]
+    G = {}
+    for c in sorted(clubs, key=lambda c: (lettre(c["nom"]) == "#", cle(c))): G.setdefault(lettre(c["nom"]), []).append(c)
+    L = sorted(G, key=lambda l: (l == "#", l))
+    return ("".join(f'<section class="lt" id="lettre-{l}"><h3>{l}</h3><div class="rwl">{"".join(rang(c) for c in G[l])}</div></section>' for l in L),
+            '<nav class="az" aria-label="Aller à la lettre">' + "".join(f'<a href="#lettre-{l}"><span>{l}</span></a>' if l in G else f'<a role="link" aria-disabled="true"><span>{l}</span></a>'
+                                                                    for l in [x for x in L if x < "A" and x != "#"] + [chr(65 + i) for i in range(26)] + [x for x in L if x == "#"]) + "</nav>")
+
+
+def course_html(x):
+    """une course du club, comme « Le même week-end » sur la page d'une course ; x : voir ligne_club() dans gen_pages.py"""
+    sl, nom, jour, num, mois, com, k1, k2, etat, cl, disc = x
+    km = "" if not k2 else f', <span class="nw">{"" if k1 == k2 else f"<b>{k1}</b> à "}<b>{k2}</b> km</span>'
+    return (f'<a class="fmt autre" href="/course/{esc(sl)}/" style="--dc:var(--c-{disc});--on:{"var(--on-sun)" if disc == "relais" else "#fff"}"><div class="fmt-k"><small>{jour}</small><b{"" if num.isdigit() else " class=l"}>{num}</b>{mois}</div>'
+            f'<div class="fmt-b"><h4>{esc(nom)}</h4><p class="fmt-i"><span class="nw">{esc(com)}</span>{km}</p>' + (f'<p class="fmt-e {cl}">{esc(etat)}</p>' if etat else "") + "</div></a>")
+
+
+def bloc(a):
+    """une adresse : quand la ligne est trop courte, on la coupe après une virgule (« Bourg-Murat », « 97418 La Plaine des Cafres » restent entiers)"""
+    p = (a or "").split(", "); return " ".join((f"<span>{esc(x)}{v}</span>" if i else esc(x) + v) for i, x in enumerate(p) for v in ["," if i < len(p) - 1 else ""])
+
+
+def tel_lien(t): return "tel:+262" + re.sub(r"^0", "", re.sub(r"\D", "", t))
+
+
+def fiche_html(c, lk, H="h2"):
+    """la fiche d'un club ; même dessin que fiche() dans clubs/annuaire.js"""
+    r = (lk or {}).get("p", []); autres = (lk or {}).get("autres") if lk else c.get("courses", []); rs = c.get("reseaux", [])
+    tels = [t.strip() for t in str(c.get("tel") or "").split("/") if t.strip()]; base = re.sub(r"\s*\(.*$", "", c["commune"])
+    dest = c["adresse"] + ", La Réunion" if c.get("adresse") else f'{c["entrainement"]}, {base}, La Réunion' if c.get("entrainement") else ""
+    b = lambda k, href, t, ext="": f'<a class="abtn ab-{k}" href="{esc(href)}"{ext}>{pic(k)}<span>{t}</span></a>'
+    from urllib.parse import quote
+    e = quote(dest, safe="!~*'()"); ext = ' target="_blank" rel="noopener"'
+    row = (b("tel", tel_lien(tels[0]), "Appeler") if tels else "") + (b("mail", "mailto:" + c["mail"], "E-mail") if c.get("mail") else "") + \
+          (f'<details class="agd"><summary class="abtn ab-iti">{pic("iti")}<span>Itinéraire</span></summary><div class="agm"><a href="https://www.google.com/maps/dir/?api=1&amp;destination={esc(e)}"{ext}>Google Maps</a><a href="https://waze.com/ul?q={esc(e)}&amp;navigate=yes"{ext}>Waze</a></div></details>' if dest else "") + \
+          (b("web", c["site"], "Site", ext) if c.get("site") else "") + f'<button type="button" class="abtn ab-shr" data-share="{esc(c["id"])}">{pic("shr")}<span>Partager</span></button>'
+    host = lambda u: re.sub(r"/$", "", re.sub(r"^https?://(www\.)?", "", u))
+    L = [("Téléphone", "".join(f'<a href="{tel_lien(t)}">{esc(t)}</a>' for t in tels)), ("E-mail", f'<a href="mailto:{esc(c["mail"])}">{esc(c["mail"])}</a>' if c.get("mail") else ""),
+         (c["siteLabel"] if c.get("site") and c.get("siteLabel") else "Site", f'<a href="{esc(c["site"])}"{ext}>{esc(host(c["site"]))}</a>' if c.get("site") else ""),
+         ("Réseaux", "".join(f'<a href="{esc(x["url"])}"{ext}>{RES.get(x["t"], "Site")}</a>' for x in rs)), ("Adresse", bloc(c.get("adresse"))), ("Entraînement", esc(c.get("entrainement"))),
+         ("Section jeunes", ", ".join(f"<span>{JEUNES[k] if i else JEUNES[k][0].upper() + JEUNES[k][1:]}</span>" for i, k in enumerate(k for k in c.get("jeunes") or [] if k in JEUNES)) + (" <small>(annuaire FFA)</small>" if c.get("jeunes") else ""))]
+    if not r: L.append(("Courses organisées", ", ".join(esc(x) for x in autres)))
+    dl = "".join(f'<div><dt>{esc(a)}</dt><dd>{v or "<i class=no aria-label=" + chr(34) + "non renseigné" + chr(34) + ">–</i>"}</dd></div>' for a, v in L)
+    crs = "" if not r else f'<section><h3>{"Course organisée" if len(r) + len(autres) < 2 else "Courses organisées"}</h3><div class="epcs">{"".join(course_html(x) for x in r)}</div>' + (f'<p class="caussi">Aussi : {", ".join(esc(x) for x in autres)}</p>' if autres else "") + "</section>"
+    full = c.get("complet") or ""
+    return (f'<div class="dlg-panel fi wide club ty-{TY.get(c["type"], "mix")}" id="club" data-id="{esc(c["id"])}" tabindex="-1" autofocus><div class="dlg-bar" aria-hidden="true"><span{" class=l" if len(c["nom"]) > 18 else ""}>{esc(c["nom"])}</span></div>'
+            f'<button type="button" class="dlg-x" data-close aria-label="Fermer">×</button><div class="dcols"><div class="dcl"><header class="fh ch">{logo_html(c, "cl2", False)}<div class="fh-t"><{H} class="fh-n" id="club-n">{esc(c["nom"])}</{H}>'
+            + (f'<p class="fh-l">{esc(full)}</p>' if full else "") + f'<p class="fh-l">{esc(c["type"])}, {esc(c["commune"])}{"<br>Affilié FFA" if c.get("ffa") else ""}</p></div></header><div class="arow">{row}</div>'
+            f'<div class="links"><button type="button" class="clk" data-maj="{esc(c["id"])}">Mettre à jour la fiche</button></div></div><div class="dcr"><div class="detail"><section><h3>Coordonnées</h3><dl class="cco">{dl}</dl></section>{crs}</div></div></div></div>')
+
+
+def logos(J):
+    """clubs/logos/<clé>.webp : découpés dans la planche clubs/logos.webp, seulement quand elle (ou sa table) change"""
+    S = J["sprite"]; T = S["tile"]; cles = sorted({c["logo"] for c in J["clubs"] if c.get("logo") in S["pos"]}); d = "clubs/logos"; f = d + "/planche.txt"
+    if not os.path.exists("clubs/logos.webp"): return
+    sig = hashlib.sha1(open("clubs/logos.webp", "rb").read() + json.dumps([[k, S["pos"][k]] for k in cles]).encode()).hexdigest()
+    if os.path.exists(f) and open(f).read().strip() == sig and all(os.path.exists(f"{d}/{k}{t}.webp") for k in cles for t in ("", "_s")): return
+    from PIL import Image
+    os.makedirs(d, exist_ok=True); im = Image.open("clubs/logos.webp").convert("RGB")
+    for k in cles:
+        x, y = S["pos"][k]; i = im.crop((x, y, x + T, y + T)); i.save(f"{d}/{k}.webp", "WEBP", quality=86, method=6); i.resize((104, 104), Image.LANCZOS).save(f"{d}/{k}_s.webp", "WEBP", quality=78, method=6)
+    for n in os.listdir(d):
+        if n.endswith(".webp") and re.sub(r"(_s)?\.webp$", "", n) not in cles: os.remove(f"{d}/{n}")
+    open(f, "w").write(sig + "\n")
+
+
+def version(p):
+    return hashlib.sha1(open(p, "rb").read()).hexdigest()[:8]
+
+
+def gabarit(clubs):
+    """clubs/index.html : la liste du jour, l'index, le nombre de clubs et les feuilles et scripts à jour (le reste de la page ne change pas)"""
+    p = open("clubs/index.html", encoding="utf-8").read(); L, az = liste_html(clubs)
+    app = re.search(r'assets/app\.\w+\.css', open("index.html", encoding="utf-8").read())
+    if app: p = re.sub(r'href="/assets/app[\w.]*\.css"', f'href="/{app.group(0)}"', p, count=1)
+    for f in ("annuaire.css", "annuaire.js"): p = re.sub(rf'"/clubs/{re.escape(f)}[^"]*"', f'"/clubs/{f}?v={version("clubs/" + f)}"', p, count=1)
+    p = re.sub(r'<div class="list" id="list">.*?</div><!--/liste-->', lambda m: f'<div class="list" id="list">{L}</div><!--/liste-->', p, count=1, flags=re.S)
+    p = re.sub(r'<div id="azbox">.*?</div><!--/az-->', lambda m: f'<div id="azbox">{az}</div><!--/az-->', p, count=1, flags=re.S)
+    return re.sub(r'<h2 id="ctit">[^<]*</h2>', f'<h2 id="ctit">{len(clubs)} clubs</h2>', p, count=1)
 
 
 SLUG = {}   # race id -> permanent address, given by gen_pages.py (S3)
 
 
-def main(data=None, slugs=None):
+def main(data, slugs=None, ligne=None):
+    """ligne(course) : une course du club prête à écrire, donnée par gen_pages.py (il sait lire l'état des inscriptions)"""
     global SLUG
     SLUG = slugs or {}
     if not os.path.exists("clubs/clubs.json") or not os.path.exists("clubs/index.html"):
         return {"courses": {}, "clubs": {}}
-    data = data or json.load(open("data.json", encoding="utf-8"))
-    clubs = json.load(open("clubs/clubs.json", encoding="utf-8"))["clubs"]
+    J = json.load(open("clubs/clubs.json", encoding="utf-8")); clubs = J["clubs"]
     races = [r for r in data.get("races", []) if r.get("id") and r.get("date") and not r.get("hidden")]
     lk = links(clubs, races)
-    s = json.dumps(lk, ensure_ascii=False, separators=(",", ":"))
-    if not os.path.exists("clubs/liens.json") or open("clubs/liens.json", encoding="utf-8").read() != s:
-        open("clubs/liens.json", "w", encoding="utf-8").write(s)
-    tpl = open("clubs/index.html", encoding="utf-8").read()
+    def ecrit(p, t):
+        if not os.path.exists(p) or open(p, encoding="utf-8").read() != t: open(p, "w", encoding="utf-8").write(t)
+    ecrit("clubs/liens.json", json.dumps(lk, ensure_ascii=False, separators=(",", ":")))
+    R = {r["id"]: r for r in races}; P = {}   # les courses de chaque club, prêtes à écrire
+    for i, cs in lk["courses"].items():
+        x = ligne(R[i]) if ligne else None
+        if x: [P.setdefault(k, []).append((R[i]["date"], x)) for k in cs]
+    for k, v in lk["clubs"].items(): v["p"] = [x for _, x in sorted(P.get(k, []), key=lambda t: t[0])]
+    ecrit("clubs/courses.json", json.dumps({k: [v["p"], v["autres"]] for k, v in sorted(lk["clubs"].items())}, ensure_ascii=False, separators=(",", ":")))
+    try: logos(J)
+    except Exception as e: print(f"logos des clubs : {e}", file=sys.stderr)
     ok = [c for c in clubs if re.fullmatch(r"[a-z0-9-]+", c["id"])]
-    new = LIST_RE.sub(lambda m: '<div id="list">' + list_html(ok) + "</div>", tpl, count=1)
-    if new != tpl:
-        open("clubs/index.html", "w", encoding="utf-8").write(new); tpl = new
+    tpl = gabarit(ok); ecrit("clubs/index.html", tpl)
     ids = set()
-    for c in clubs:
-        if not re.fullmatch(r"[a-z0-9-]+", c["id"]):
-            continue
-        ids.add(c["id"])
-        out = club_page(tpl, c, lk["clubs"].get(c["id"]))
-        p = f"clubs/{c['id']}/index.html"
-        os.makedirs(f"clubs/{c['id']}", exist_ok=True)
-        if not os.path.exists(p) or open(p, encoding="utf-8").read() != out:
-            open(p, "w", encoding="utf-8").write(out)
+    for c in ok:
+        ids.add(c["id"]); os.makedirs(f"clubs/{c['id']}", exist_ok=True)
+        ecrit(f"clubs/{c['id']}/index.html", club_page(tpl, c, lk["clubs"].get(c["id"])))
     for d in os.listdir("clubs"):
         p = f"clubs/{d}/index.html"
         if d not in ids and os.path.isfile(p) and MARK in open(p, encoding="utf-8").read():
@@ -200,5 +276,4 @@ def main(data=None, slugs=None):
 
 
 if __name__ == "__main__":
-    r = main()
-    print(f"{len(r['ids'])} pages de club, {len(r['courses'])} courses reliées à un club")
+    print("Lancer tools/gen_pages.py : il fait aussi les pages des clubs.")
