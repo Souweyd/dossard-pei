@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Triathlon Vert Lagon
+BEGIN:VEVENT
+UID:triathlon-vert-lagon-2027-02-course@dossardpei.re
+DTSTAMP:20270228T000000Z
+SUMMARY:Triathlon Vert Lagon
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+LOCATION:Plage de Trou d'Eau\, La Saline-les-Bains\, Saint-Paul\, La Réun
+ ion
+URL:https://dossardpei.re/course/triathlon-vert-lagon/
+DESCRIPTION:Formats :\n- Triathlon Vert Lagon (format S)\n- Duathlon Vert 
+ Lagon\n\nFiche : https://dossardpei.re/course/triathlon-vert-lagon/\nInsc
+ ription : https://www.alekour.re/evenements/triathlon-vert-lagon
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1DT6H
+DESCRIPTION:Triathlon Vert Lagon dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:triathlon-vert-lagon-2027-02-cloture@dossardpei.re
+DTSTAMP:20270228T000000Z
+SUMMARY:Clôture des inscriptions : Triathlon Vert Lagon
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+URL:https://www.alekour.re/evenements/triathlon-vert-lagon
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.alekour.re/evenements/triathlon-vert-lagon\nFiche : 
+ https://dossardpei.re/course/triathlon-vert-lagon/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Triathlon Vert Lagon : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR

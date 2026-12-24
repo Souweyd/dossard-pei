@@ -146,7 +146,7 @@ def lead(r, today, now_reu, past):
     table says, in sentences an assistant can quote."""
     nom, com = r["nom"], r.get("commune", "")
     lieu = r.get("lieu") if r.get("lieu") and r.get("lieu") != com else ""
-    where = a_commune(com) + (f" ({lieu})" if lieu else "") + ", La Réunion"
+    where = a_commune(com) + ((f", {lieu}" if "(" in lieu else f" ({lieu})") if lieu else "") + ", La Réunion"   # un lieu qui a déjà ses parenthèses n'en reçoit pas d'autres
     single = not r.get("fin") or r["fin"] == r["date"]
     when = ("le " if single else "") + date_range(r)
     if r.get("annule"):
@@ -281,12 +281,332 @@ def related(r, races):
     sat = d.toordinal() - (wd - 5 if wd >= 5 else wd + 2)        # Saturday of that weekend (or the one before a weekday race)
     same_we = [x for x in up if sat <= d_of(x["date"]).toordinal() <= sat + 1] if wd >= 5 else [x for x in up if x["date"] == r["date"]]
     same_com = [x for x in up if x.get("commune") == r.get("commune") and x not in same_we]
+    now_reu = (dt_mod.datetime.now(dt_mod.timezone.utc) + dt_mod.timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M")
     def block(title, xs):
-        if not xs: return ""
-        items = "".join(f'<li><a href="/course/{esc(su(x["id"]))}/"><b>{esc(x["nom"])}</b><span>{d_of(x["date"]).day} {MOIS[d_of(x["date"]).month - 1]}, {esc(x.get("commune", ""))}{(", " + summary(x)) if summary(x) else ""}</span></a></li>' for x in sorted(xs, key=lambda x: x["date"])[:6])
-        return f'<section class="rel"><h2>{title}</h2><ul>{items}</ul></section>'
-    out = block("Le même week-end" if wd >= 5 else "Le même jour", same_we) + block(f"Aussi à {esc(r.get('commune', ''))}", same_com)
-    return f'<div class="rels">{out}</div>' if out else ""
+        return f'<section class="rel"><h2>{title}</h2><div class="epcs">{"".join(autre_html(x, now_reu, "h3") for x in sorted(xs, key=lambda x: x["date"])[:6])}</div></section>' if xs else ""
+    return block("Le même week-end" if wd >= 5 else "Le même jour", same_we) + block(f"Aussi {esc(a_commune(r.get('commune', '')))}", same_com)
+
+
+# ---------------------------------------------------------------- la fiche, écrite dans la page d'une course (24/12/2026)
+# Même gabarit, mêmes textes et mêmes classes que openDetail() de l'application (index.html) : la fiche s'affiche dès l'arrivée sur
+# /course/<nom>/, avant que l'application démarre, puis l'application la reprend sans que rien ne bouge. Elle se lit aussi sans JavaScript.
+# Si le gabarit change d'un côté, le changer de l'autre (le pire qui arrive sinon : un petit saut au chargement).
+JR = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+MABR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+DCOL = {"trail": "trail", "route": "route", "marche": "marche", "cross": "cross", "multisport": "tri", "relais": "relais", "jeunes": "jeunes", "autre": "marche"}
+VERIF = {}      # verif.json : état de la vérification de chaque course
+SRC = {}        # sources de data.json par identifiant
+TRACKS = {}     # tracés de data.json
+_X = {"doc": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+      "cal": '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 10h16M12 13.5v5M9.5 16h5"/>',
+      "fav": '<path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.2-4.1 5.8-.9z"/>', "shr": '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>'}
+ico = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{_X[k]}</svg>'
+
+
+def dcs(k):
+    c = DCOL.get(k, "marche"); return f"--dc:var(--c-{c});--di:var(--i-{c});--on:" + ("var(--on-sun)" if k == "relais" else "#fff")
+
+
+def f1(n):
+    """au plus une décimale, comme dans l'application (173,75 -> 173,8)"""
+    x = int(float(n) * 10 + .5) / 10; return (str(int(x)) if x == int(x) else str(x)).replace(".", ",")
+
+
+def fold(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(s or "")); s = "".join(c for c in s if not unicodedata.combining(c)).lower().replace("œ", "oe").replace("æ", "ae")
+    return re.sub(r"\s+", " ", re.sub(r"\bst\b", "saint", re.sub(r"\bste\b", "sainte", re.sub(r"[-'’_.]", " ", s)))).strip()
+
+
+def dnum(r):
+    a = d_of(r["date"])
+    if not r.get("fin") or r["fin"] == r["date"]: return str(a.day)
+    b = d_of(r["fin"]); return f"{a.day}–{b.day}" if a.month == b.month else f"{a.day}/{a.month}–{b.day}/{b.month}"
+
+
+def fiche_date(r):
+    a = d_of(r["date"]); b = d_of(r["fin"]) if r.get("fin") and r["fin"] != r["date"] else None; n = dnum(r)
+    mo = f"{MABR[a.month - 1]}–{MABR[b.month - 1]} {a.year}" if b and b.month != a.month else f"{MOIS[a.month - 1] if len(MOIS[a.month - 1]) <= 8 else MABR[a.month - 1]} {a.year}"
+    j = "" if r.get("approx") else f"<i>{JR[a.weekday()]}{'–' + JR[b.weekday()] if b else ''}</i>"
+    return f'<p class="fh-d{"" if n.isdigit() else " rng"}"><span class="vh">{esc(date_range(r))}</span><span aria-hidden="true">{j}<b>{"?" if r.get("approx") else n}</b><i>{mo}</i></span></p>'
+
+
+def fiche_lieu(r):
+    c, l = r.get("commune", ""), r.get("lieu")
+    if not l or l == c: return esc(c)
+    return esc(c) + ", " + esc(re.sub(r"^(Terrain|Stade|Parking|Plage|Place|Kiosque|Collège|Lycée|Gymnase|Mairie|Salle|Complexe|École|Site|Esplanade|Piscine|Boulodrome|Médiathèque|Front) ", lambda m: m.group(0).lower(), l))
+
+
+def fiche_tete(r, titre="h1", art=None):
+    """l'en-tête de couleur : affiche (ou paysage de la discipline), date, nom, lieu"""
+    disc = art or disc_of(r); p = r.get("poster")
+    if p and os.path.exists(p):
+        w, h = 420, 594
+        try:
+            from PIL import Image
+            with Image.open(p) as im: w, h = im.size
+        except Exception: pass
+        vis = (f'<a class="dlg-poster" data-poster="{esc(r["id"])}" href="/{esc(r.get("poster_lg") or p)}" aria-label="Agrandir l\'affiche">'
+               f'<img src="/{esc(p)}" width="{w}" height="{h}" fetchpriority="high" data-err="art" alt="Affiche de {esc(r["nom"])}"></a>')
+    else:
+        flip = " flip" if sum(map(ord, r.get("id", ""))) % 2 else ""
+        vis = f'<div class="dlg-poster dlg-art art art-{disc}{flip}" aria-hidden="true"></div>'
+    return f'<header class="fh">{vis}<div class="fh-t">{fiche_date(r)}<{titre} class="fh-n">{esc(r["nom"])}</{titre}><p class="fh-l">{fiche_lieu(r)}</p></div></header>'
+
+
+class Etat:
+    """l'état des inscriptions d'une course à un moment donné, comme l'application le calcule (isOpen, regLine, epState…)"""
+    def __init__(s, r, now_reu):
+        s.r, s.now, s.t = r, now_reu, now_reu[:10]; s.eps = r.get("epreuves") or []
+        s.annul = bool(r.get("annule") or r.get("annulee")); s.fini = (r.get("fin") or r["date"]) < s.t
+        s.plein = bool(s.eps) and all(e.get("complet") for e in s.eps); s.ferme = bool(s.eps) and all(e.get("complet") or e.get("clos") for e in s.eps)
+        v = r.get("vagues") or []; s.i = max([k for k, w in enumerate(v) if w["at"] <= now_reu], default=-1); s.v = v
+        s.cur = v[s.i] if v and s.i >= 0 else None; s.next = v[s.i + 1] if v and s.i + 1 < len(v) else None
+        s.vague = bool(v) and not s.annul and not r.get("clos") and (bool(s.next) or (bool(s.cur) and not s.cur.get("complet")))
+    def bientot(s, x): return bool(x.get("ouverture") and x["ouverture"] > s.now)
+    def avenir(s, x): return bool(x.get("avenir") and not x.get("ouverture"))
+    @property
+    def ouvert(s):
+        r = s.r; return not (s.annul or r.get("complet") or r.get("clos") or s.ferme or s.avenir(r) or s.bientot(r)) and (not r.get("limite") or r["limite"] >= s.t)
+    @property
+    def inscr(s): return s.ouvert or s.bientot(s.r) or bool(s.r.get("approx")) or s.vague
+    @property
+    def bouton(s): return "Page d'inscription" if s.bientot(s.r) or s.r.get("approx") else "S'inscrire"
+    def j(s, d): return (d_of(d) - d_of(s.t)).days
+    def ouv(s, o): return ("aujourd'hui" if o[:10] == s.t else f"le {int(o[8:10])}/{o[5:7]}") + f" à {int(o[11:13])}h{'' if o[14:16] == '00' else o[14:16]}"
+    @property
+    def limite(s):
+        if s.r.get("limite"): return s.r["limite"]
+        e = [x for x in s.eps if not x.get("complet") and not x.get("clos")]
+        return max(x["limite"] for x in e) if e and all(x.get("limite") for x in e) else None
+    def ligne(s):
+        r = s.r
+        if s.annul: return "Course annulée", "bad"
+        if s.cur and not r.get("clos"):
+            if not s.cur.get("complet"): return f"Vague {s.i + 1} ouverte", "ok"
+            if s.next: return f"Prochaine vague {s.ouv(s.next['at'])}", "soon"
+        if VERIF.get(r["id"]) == "alerte": return "Statut à vérifier", "hot"
+        if r.get("complet") or s.plein: return "Complet", "bad"
+        if s.bientot(r): return f"Ouverture {s.ouv(r['ouverture'])}", "soon"
+        if s.avenir(r): return "Inscriptions à venir", "off"
+        if not s.ouvert: return "Inscriptions closes", "off"
+        if r.get("approx"): return "Date à confirmer", "off"
+        l = s.limite
+        if l:
+            n = s.j(l); d = d_of(l)
+            if n <= 7: return ("Clôture aujourd'hui" if n <= 0 else "Clôture demain" if n == 1 else f"Clôture dans {n} jours"), "hot"
+            return f"Inscriptions jusqu'au {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "ok"
+        return "Inscriptions ouvertes", "ok"
+    def stop(s):
+        """annulée, complète ou close : plus d'inscription possible"""
+        if s.cur and not s.r.get("clos") and not s.annul and (not s.cur.get("complet") or s.next): return False
+        return s.annul or bool(s.r.get("complet")) or s.plein or bool(s.r.get("clos")) or s.ferme or bool(s.r.get("limite") and s.r["limite"] < s.t)
+    def format(s, e):
+        """l'état d'un format, écrit seulement s'il diffère d'un format à l'autre"""
+        r = s.r
+        if s.annul: return ""
+        lim = e.get("limite") or r.get("limite"); url = e.get("url") or r.get("inscription")
+        mot = lambda k, t: f'<span class="state {k}">{t}</span>'; lien = f'<a class="epins" href="{esc(url)}" target="_blank" rel="noopener">S\'inscrire</a>'
+        if lim and lim < s.t: return mot("full clos", "Clos")
+        if s.vague and url: return lien
+        if e.get("complet") or (r.get("complet") and not e.get("url")): return mot("full complet", "Complet")
+        if e.get("clos") or (r.get("clos") and not e.get("url")): return mot("full clos", "Clos")
+        if s.bientot(e) or (not e.get("url") and s.bientot(r)): return mot("ouv", "Ouverture " + s.ouv((e if s.bientot(e) else r)["ouverture"]))
+        if s.avenir(e) or (not e.get("url") and not e.get("ouverture") and s.avenir(r)): return mot("full clos avenir", "À venir")
+        n = s.j(lim) if lim else None; same = lim and lim == r.get("limite") and all((x.get("limite") or r.get("limite")) == lim for x in s.eps)
+        when = "" if n is None or same else f'<span class="eslim hot">{"clôture aujourd" + chr(39) + "hui" if n <= 0 else f"clôture dans {n} j"}</span>' if n <= 7 else f'<span class="eslim">jusqu\'au {"1er" if lim[8:10] == "01" else int(lim[8:10])} {MABR[int(lim[5:7]) - 1]}</span>'
+        return (lien if url else mot("", "Ouvert")) + when
+
+
+def ep_court(e, r):
+    """nom d'un format sans répéter celui de la course ni sa distance"""
+    t = str(e.get("nom") or "").strip(); b = r["nom"].strip()
+    if t.lower().startswith(b.lower()) and len(t) > len(b): t = re.sub(r"^[\s–—:,-]+", "", t[len(b):])
+    if e.get("km"):
+        k = str(e["km"]); k = k[:-2] if k.endswith(".0") else k
+        t = re.sub(r"\s+", " ", re.sub(rf"(^|\s){k.replace('.', '[.,]')}\s?km\b", " ", t, count=1, flags=re.I)); t = re.sub(r"^[\s–—:,-]+|[\s–—:,-]+$", "", t)
+    if re.match(r"((de|des|du) |d')", t, re.I) and e.get("km"): t = ""
+    m = re.match(r"^\((.*[a-zà-ÿ].*)\)$", t, re.I)
+    if m: t = m.group(1)
+    elif t.startswith("("): t = str(e.get("nom") or "").strip()
+    return t[0].upper() + t[1:] if t and t.lower() != b.lower() else ""
+
+
+def itra_of(e):
+    if e.get("itra") is not None and float(e["itra"]) >= 0: return int(e["itra"])
+    m = re.search(r"\bITRA\s*:?\s*([0-6])\b|\b([0-6])\s*points?\s*ITRA\b", str(e.get("note") or ""), re.I); return int(m.group(1) or m.group(2)) if m else None
+
+
+def note_ep(e):
+    n = str(e.get("note") or "")
+    if e.get("itra") is not None and not re.search("ITRA", n, re.I): return n
+    t = re.sub(r"\bITRA\s*:?\s*[0-6]\b\s*[,;.]?\s*|\b[0-6]\s*points?\s*ITRA\b\s*[,;.]?\s*", "", n, count=1, flags=re.I).strip(); return t[:1].upper() + t[1:]
+
+
+def prix_jour(v, r, today):
+    """tarif du jour : (prix en grand, « dès » ?, précision, phrase des tarifs), comme prixJour() de l'application"""
+    s = re.sub("[\u00a0\u202f]", " ", str(v if v is not None else "")).strip()
+    if not s: return "", 0, "", ""
+    eur = lambda x: x.replace(".", ",") + " €"; N = r"(\d+(?:[.,]\d+)?) ?€"
+    if re.fullmatch(r"\d+([.,]\d+)?", s): return eur(s), 0, "", ""
+    al = re.findall(N, s)
+    if not al: return "", 0, "", s
+    U = re.match(N + r" ?(?:/|par) ?([a-zà-ÿ][^,;]*?)(?= jusqu|,|$)", s, re.I); unit = "par " + U.group(2) if U else ""
+    P = s.split(", "); F = []
+    for x in P:
+        m = re.search(r"jusqu['’]au (\d{1,2})/(\d{1,2})/(\d{4})", x); F.append(f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else None)
+    if F[0]:
+        k = next((i for i, d in enumerate(F) if not d or d >= today), len(P) - 1); c = re.search(N, P[k])
+        mot = lambda m: f"{'1er' if int(m.group(1)) == 1 else int(m.group(1))} {MOIS[int(m.group(2)) - 1]}" + ("" if m.group(3) == r["date"][:4] else " " + m.group(3))   # 05/04/2027 → 5 avril
+        if c: return eur(c.group(1)), 0, unit, re.sub(r"(\d{1,2})/(\d{1,2})/(\d{4})", mot, ", ".join(P[k:])) if len(P) - k > 1 else ""
+    m = re.fullmatch(N + r" \(" + N + r" après le (\d{1,2})(?:er)? ([a-zûé]+)\)", s, re.I)
+    if m and m.group(4).lower() in MOIS:
+        md = f"-{MOIS.index(m.group(4).lower()) + 1:02d}-{int(m.group(3)):02d}"; y = int(r["date"][:4]); d = f"{y if f'{y}{md}' <= r['date'] else y - 1}{md}"
+        return (eur(m.group(2)), 0, "", "") if today > d else (eur(m.group(1)), 0, "", s)
+    if len(set(al)) == 1:
+        if U and U.end() == len(s): return eur(al[0]), 0, unit, ""
+        return eur(al[0]), 0, "", "" if s.replace(" ", "") == al[0] + "€" else s
+    return eur(min(al, key=lambda x: float(x.replace(",", ".")))), 1, "", s
+
+
+def soleil(iso, lat, lon):
+    """lever et coucher du soleil, en minutes (formule NOAA, heure de La Réunion)"""
+    from math import cos, sin, tan, acos, pi
+    d = d_of(iso); g = 2 * pi / 365 * (d.timetuple().tm_yday - 1)
+    eq = 229.18 * (7.5e-5 + .001868 * cos(g) - .032077 * sin(g) - .014615 * cos(2 * g) - .040849 * sin(2 * g))
+    de = .006918 - .399912 * cos(g) + .070257 * sin(g) - .006758 * cos(2 * g) + 9.07e-4 * sin(2 * g) - .002697 * cos(3 * g) + .00148 * sin(3 * g)
+    la = lat * pi / 180; ha = acos(cos(90.833 * pi / 180) / (cos(la) * cos(de)) - tan(la) * tan(de)) * 180 / pi; noon = 720 - 4 * lon - eq + 240
+    return noon - 4 * ha, noon + 4 * ha
+
+
+_PIC = {"multisport": '<circle cx="6.5" cy="9" r="3.8"/><circle cx="17.5" cy="9" r="3.8"/><path d="M6.5 9 10 5.5h3.5L17.5 9M10 5.5 12 9"/><path d="M2 19.5c2-1.6 3.5-1.6 5 0s3.5 1.6 5 0 3.5-1.6 5 0 3 1.6 5 0"/>',
+        "jeunes": '<circle cx="9.5" cy="4.5" r="2"/><path d="M9.5 7 8.5 13l-3 5.5M8.5 13l3 2 .8 5M9 9.2 5.8 11M9.6 8.8 13 10.8"/><path d="m18 4 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3Z"/>',
+        "trail": '<path d="M2.5 19.5 9 8l3.5 5.5L15 10l6.5 9.5Z"/><path d="M9 19.5c.8-1.6 2.6-1.5 3.2-3 .4-1-.4-1.8.3-2.8"/>', "route": '<path d="M7.5 21 10.5 3M16.5 21 13.5 3"/><path d="M12 5.5v2M12 11v2.5M12 17v3"/>',
+        "marche": '<path d="M5.5 4.5 3.5 21M4 4.5h3.5"/><ellipse cx="13.5" cy="8.5" rx="2" ry="3"/><ellipse cx="18.5" cy="16" rx="2" ry="3"/>',
+        "cross": '<path d="M2 20c3.5-2.6 6.5-2.6 10 0s6.5 2.6 10 0"/><path d="M5 16.5v-2.5M7.5 17v-3M17 17v-3M19.5 16.5v-2.5"/><path d="M12 15.5V3.5l6 2.6-6 2.6"/>',
+        "relais": '<path d="m8.2 13.8 7-5.3 1.6 2.1-7 5.3Z"/><path d="M3 6.5h5M6 4.5l2 2-2 2"/><path d="M21 18h-5M18 16l-2 2 2 2"/>'}
+_FFA = [("XXS", 0, 25), ("XS", 25, 45), ("S", 45, 75), ("M", 75, 115), ("L", 115, 155), ("XL", 155, 210), ("XXL", 210, 1e9)]
+
+
+def formats_html(r, E):
+    eps = E.eps; md = len({e["date"] for e in eps if e.get("date")}) > 1; L = [E.format(e) for e in eps]
+    own = len(eps) > 1 and (len({re.sub(r'href="[^"]*"', "", x) for x in L}) > 1 or (not E.stop() and any(e.get("url") and e["url"] != r.get("inscription") for e in eps))); out = []
+    for i, e in enumerate(eps):
+        ty = typ(e); k = (float(e["km"]) + float(e.get("dp") or 0) / 100) if e.get("km") else None
+        lab = e.get("cat") or ("Trail " + next(f[0] for f in _FFA if f[1] <= k < f[2]) if ty == "trail" and k is not None else "Rando" if ty == "marche" else DISC.get(ty, ""))
+        note = note_ep(e); com = e.get("commune") if e.get("commune") and e["commune"] != r.get("commune") else ""; lieu = e.get("lieu") or ""
+        place = ", ".join(esc(x) for x in (com, lieu) if x) if com or (lieu and lieu != r.get("lieu") and fold(lieu) not in fold(note)) else ""
+        prix, des, unite, tarif = prix_jour(e.get("prix"), r, E.t); h = re.sub(r"^0(\d)", r"\1", str(e.get("h") or "")); I = []
+        if e.get("dp"): I.append(f"<b>{thou(e['dp'])}</b> m D+")
+        if h or (md and e.get("date")):
+            jd = f"{JR[d_of(e['date']).weekday()]} {d_of(e['date']).day}" + (" à " if h else "") if md and e.get("date") else ""; I.append(f"départ {jd}{f'<b>{esc(h)}</b>' if h else ''}")
+        m = re.match(r"(\d{1,2})\s*h\s*(\d{2})?", str(e.get("h") or "")); ll = e.get("ll") or r.get("ll")
+        if m and ll:
+            t = int(m.group(1)) * 60 + int(m.group(2) or 0); up, down = soleil(e.get("date") or r["date"], ll[0], ll[1]); hm = lambda x: f"{int(x // 60)}h{int(x % 60 + .5):02d}"
+            if t < up or t > down + 120: I.append(f"lever du soleil {hm(up)}")
+            elif t > down: I.append(f"coucher du soleil {hm(down)}")
+        if I and not I[0].startswith("<"): I[0] = I[0][0].upper() + I[0][1:]
+        it = itra_of(e); court = ep_court(e, r); nom = court or (f1(e["km"]) + " km" if e.get("km") else r["nom"]); champ = e.get("champ") if not re.search("championnat", nom, re.I) else ""
+        info = f'<p class="fmt-i">{", ".join(f"<span class=nw>{x}</span>" for x in I)}</p>' if I else ""; seul = not court and e.get("km") and info
+        px = f'<b class="fmt-p">{"<small>dès</small> " if des else ""}{prix}{f"<small class=u>{esc(unite)}</small>" if unite else ""}</b>' if prix else ""
+        c = ((r.get("compteur") or {}).get("ep") or {}).get(e.get("nom")); cnt = ""
+        if c and isinstance(c.get("n"), (int, float)):
+            n = c["n"]; who = ("équipes inscrites" if n > 1 else "équipe inscrite") if c.get("eq") else ("inscrits" if n > 1 else "inscrit")
+            if not c.get("max"): cnt = f'<div class="epcnt"><span><b>{thou(n)}</b> {who}</span></div>'
+            else:
+                p = n / c["max"] * 100; lv = "full" if p >= 100 else "hi" if p >= 80 else "mid" if p >= 50 else "lo"
+                cnt = f'<div class="epcnt cnt-{lv}"><span class="epbar" aria-hidden="true"><i style="width:{max(min(100, int(p + .5)), 2)}%"></i></span><span><b>{thou(n)}</b> {who} sur {thou(c["max"])}</span></div>'
+        if champ:
+            a, _, b = str(champ).partition(" · "); champ = f'<p class="fmt-c">Championnat de La Réunion {esc(("du " if re.match(r"[0-9]|kilom", a, re.I) else "de ") + a[:1].lower() + a[1:] + (f" ({b})" if b else ""))}</p>'
+        km = f'<b{" class=l" if len(f1(e["km"])) > 3 else ""}>{f1(e["km"])}</b>km' if e.get("km") else f'<svg class="dpic" viewBox="0 0 24 24" aria-hidden="true">{_PIC.get(ty, _PIC["marche"])}</svg>'
+        out.append(f'<article class="fmt{" off" if e.get("complet") or e.get("clos") or E.annul else ""}" style="{dcs(ty)}"><div class="fmt-k">{km}{f"<span>{esc(lab)}</span>" if lab else ""}</div>'
+                   f'<div class="fmt-b{f" u2{chr(34)} data-u={chr(34)}{esc(unite)}" if unite and prix else ""}"><div class="fmt-h">{f"<h4 class=vh>{esc(nom)}</h4>{info}" if seul else f"<h4>{esc(nom)}</h4>"}{px}</div>{"" if seul else info}{champ or ""}{cnt}'
+                   + (f'<p class="fmt-n">Tarif : {esc(tarif)}</p>' if tarif else "") + (f'<p class="fmt-n">Départ : {place}</p>' if place else "") + (f'<p class="fmt-n">{esc(note)}</p>' if note else "")
+                   + (f'<div class="fmt-s">{L[i] if own else ""}{f"<i class={chr(34)}eitra itra{chr(34)}>ITRA {it}</i>" if it is not None else ""}</div>' if own or it is not None else "") + "</div></article>")
+    c = r.get("compteur") or {}; rel = ""
+    if c.get("at") and c.get("ep"):
+        try:
+            d = dt_mod.datetime.fromisoformat(c["at"]); d = d.astimezone(dt_mod.timezone(dt_mod.timedelta(hours=4))) if d.tzinfo else d
+            rel = f'<p class="note epcntn">Inscrits relevés sur {esc(c.get("src") or "le site d" + chr(39) + "inscription")} le {d.day}/{d.month} à {d.hour} h {d.minute:02d}.</p>'
+        except ValueError: pass
+    return f'<section><h3 class="vh">Formats</h3><div class="epcs{" one" if len(eps) == 1 else ""}">{"".join(out)}</div>{rel}</section>'
+
+
+def autre_html(x, now_reu, h="h4"):
+    """une autre course : même forme qu'un format, la date à la place de la distance"""
+    d = d_of(x["date"]); n = dnum(x); K = [float(e["km"]) for e in x.get("epreuves", []) if e.get("km") and e.get("type") != "jeunes"]; t, c = Etat(x, now_reu).ligne()
+    km = "" if not K else f', <span class="nw">{"" if min(K) == max(K) else f"<b>{f1(min(K))}</b> à "}<b>{f1(max(K))}</b> km</span>'
+    return (f'<a class="fmt autre" href="/course/{esc(su(x["id"]))}/" data-autre="{esc(x["id"])}" style="{dcs(disc_of(x))}"><div class="fmt-k"><small>{JR[d.weekday()]}</small><b{"" if n.isdigit() else " class=l"}>{n}</b>{MABR[d.month - 1]}</div>'
+            f'<div class="fmt-b"><{h}>{esc(x["nom"])}</{h}><p class="fmt-i"><span class="nw">{esc(x.get("commune", ""))}</span>{km}</p><p class="fmt-e {c}">{esc(t)}</p></div></a>')
+
+
+def autres_html(r, E, races):
+    if not (E.fini or E.stop()): return ""
+    dist = lambda x: abs((d_of(x["date"]) - d_of(r["date"])).days)
+    L = sorted([x for x in races if x["id"] != r["id"] and not x.get("hidden") and not x.get("approx") and x["date"] >= E.t and Etat(x, E.now).ouvert], key=lambda x: x["date"])
+    X = [] if E.fini else sorted(sorted([x for x in L if dist(x) <= 8], key=lambda x: (dist(x), disc_of(x) != disc_of(r)))[:3], key=lambda x: x["date"])
+    X = X or L[:3]
+    return f'<section class="autres"><h3>Autres courses ouvertes</h3><div class="epcs">{"".join(autre_html(x, E.now) for x in X)}</div></section>' if X else ""
+
+
+def vagues_html(E):
+    if not E.v: return ""
+    J = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]; tot = sum(w.get("places") or 0 for w in E.v); li = []
+    for k, w in enumerate(E.v):
+        st = "soon" if k > E.i else "full" if w.get("complet") or k < E.i or E.annul or E.r.get("clos") else "ok"; d = d_of(w["at"][:10]); n = E.j(w["at"][:10])
+        jour = "Aujourd'hui" if n == 0 else "Demain" if n == 1 else J[d.weekday()] + ("" if 0 <= n < 6 else f" {d.day}/{d.month:02d}")
+        pl = f"<small>{w['places']} places</small>" if w.get("places") else ""; hh = f"{int(w['at'][11:13])}h{'' if w['at'][14:16] == '00' else w['at'][14:16]}"
+        li.append(f'<li class="{st}"><span class="vdot"></span><span><b>{jour} {hh}</b>{pl}</span><span class="vs">{dict(full="Complète", ok="En cours", soon="À venir")[st]}</span></li>')
+    if not E.next and E.cur and E.cur.get("complet") and E.ouvert:
+        return f'<details class="vagues reouv"><summary><span><b>De nouvelles places sont disponibles</b><small>Les {len(E.v)} vagues{f" ({thou(tot)} places)" if tot else ""} étaient complètes</small></span></summary><ol>{"".join(li)}</ol></details>'
+    return f'<section class="vagues"><h3>Inscriptions en {len(E.v)} vagues</h3>{f"<p>{thou(tot)} places en tout</p>" if tot else ""}<ol>{"".join(li)}</ol></section>'
+
+
+def sources_html(r):
+    from urllib.parse import urlsplit
+    host = lambda u: re.sub(r"^www\.", "", urlsplit(u).hostname or "") if u else ""; S = {}; fiche = r.get("fiche") or r.get("page"); src = SRC.get(r.get("source")) or {"nom": r.get("source") or "", "url": r.get("page")}
+    def add(quoi, url, rang, nom=None):
+        if not url or url == "#": return
+        x = S.setdefault(host(url) or url, {"url": url, "nom": host(url) or url, "q": [], "rang": -1})
+        if nom: x["nom"] = nom
+        if rang > x["rang"]: x["url"], x["rang"] = url, rang
+        if quoi not in x["q"]: x["q"].append(quoi)
+    add("calendrier", src.get("url"), 0, src.get("nom")); add("fiche", fiche, 3); add("inscription", r.get("inscription"), 2)
+    if r.get("page") and r["page"] not in (r.get("inscription"), fiche): add("organisateur", r["page"], 1)
+    add("affiche", r.get("affiche"), 0); g = TRACKS.get(r["id"]) or {}; add("tracé", g.get("src") or g.get("source"), 1)
+    L = ", ".join(f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["nom"])}</a> ({", ".join(x["q"])})' for x in S.values()); cl = CLUBS.get("courses", {}).get(r["id"], []); org = ""
+    if r.get("org") or cl:
+        lk = lambda c, t: f'<a href="/clubs/{esc(c)}/">{esc(t)}</a>'
+        org = lk(cl[0], r.get("org") or CLUBNAME.get(cl[0], cl[0])) if len(cl) == 1 else " et ".join(lk(c, CLUBNAME.get(c, c)) for c in cl) if cl else esc(r["org"])
+    return f'<div class="srcs">{f"<p class=orga>Organisé par {org}</p>" if org else ""}<p>{f"Sources : {L}. " if L else ""}Carte : IGN, ESA WorldCover, © OpenStreetMap.</p></div>'
+
+
+def fiche_pre(r, races, now_reu, ics_ok):
+    """la fiche entière, telle que l'application l'ouvre (sans la carte ni la météo, qu'elle ajoute ensuite)"""
+    E = Etat(r, now_reu); rid = esc(r["id"]); t, c = E.ligne(); fiche = r.get("fiche") or r.get("page"); d = d_of(now_reu[:10]); v = VERIF.get(r["id"])
+    fst = "" if E.annul else f'<div class="fst"><span class="{"off" if E.fini else c}">{"Course terminée" if E.fini else esc(t)}</span></div>'
+    vl = ""
+    if not E.annul and not E.fini:
+        vl = (f'<p class="vline">Le mois est repris de l\'édition précédente. Vérifie avant de t\'organiser.</p>' if r.get("approx") else f'<p class="vline ok">Vérifié le {"1er" if d.day == 1 else d.day} {MOIS[d.month - 1]}</p>' if v == "ok"
+              else '<p class="vline warn">La page d\'inscription semble indiquer une fermeture. Vérifie sur le site de l\'organisateur avant de t\'organiser.</p>' if v == "alerte"
+              else f'<p class="vline">À confirmer sur le site {"d" + chr(39) + "inscription" if r.get("inscription") else "de l" + chr(39) + "organisateur"}</p>' if v else "")
+    annul = "" if not E.annul else f'<p class="annulbox"><b>Course annulée</b>, selon {esc((r.get("annule_source") or {}).get("nom") or r.get("_srcnom") or "l" + chr(39) + "organisateur")}.' + (f' <a href="{esc(r["page"])}" target="_blank" rel="noopener">Voir l\'annonce</a>' if r.get("page") else "") + "</p>"
+    cta = f'<a class="cta" href="{esc(r["inscription"])}" target="_blank" rel="noopener" data-goatcounter-click="inscription/{rid}" data-goatcounter-title="Clic S\'inscrire (page course)">{E.bouton}</a>' if r.get("inscription") and E.inscr and not E.fini else \
+          f'<button type="button" class="cta alerte" data-alerte="{rid}">{"Me prévenir si une place se libère" if r.get("complet") or E.plein else "Me prévenir à l" + chr(39) + "ouverture"}</button>' if not E.annul and not E.inscr and not E.v and not E.fini and (r.get("complet") or E.plein or E.avenir(r)) else ""
+    row = (f'<a class="abtn ab-doc" href="{esc(fiche)}" target="_blank" rel="noopener" aria-label="Fiche technique">{ico("doc")}<span>Fiche</span></a>' if fiche else "") + \
+          ("" if E.fini else f'<button type="button" class="abtn ab-fav" data-fav="{rid}" aria-pressed="false" aria-label="Suivre, ajouter à mes courses">{ico("fav")}<span>Suivre</span></button>') + \
+          (f'<a class="abtn ab-cal" href="/course/{rid}/course.ics" aria-label="Ajouter à mon agenda">{ico("cal")}<span>Agenda</span></a>' if ics_ok and not E.fini else "") + \
+          f'<button type="button" class="abtn ab-shr" data-share="{rid}" aria-label="Partager cette course">{ico("shr")}<span>Partager</span></button>'
+    savoir = f'<section class="savoir"><h3>À savoir</h3><p>{esc(r["info"])}</p></section>' if r.get("info") and not r.get("vagues") else ""
+    site = f'<a href="{esc(r["page"])}" target="_blank" rel="noopener">Site de la course</a>' if r.get("page") and r["page"] not in (r.get("inscription"), fiche) else ""
+    return (f'<div class="dlg pre" id="fiche-pre" data-id="{rid}"><div class="dlg-panel fi wide{" annul" if E.annul else ""}" style="{dcs(disc_of(r))}"><a class="dlg-x" href="/" aria-label="Fermer">×</a>'
+            f'<div class="dcols"><div class="dcl">{fiche_tete(r)}{annul}{fst}{vl}<div class="actions">{cta}</div><div class="arow">{row}</div>{sources_html(r)}<div class="links">{site}<a href="/#contact-{rid}">Signaler une erreur</a></div></div>'
+            f'<div class="dcr"><div class="detail">{vagues_html(E)}{formats_html(r, E)}{savoir}{autres_html(r, E, races)}</div></div></div></div></div>')
+
+
+# sans JavaScript, la fiche est un bloc ordinaire en haut de la page, suivi du résumé, des courses voisines et de toutes les courses ; le reste de l'accueil (recherche, carte, liste) a besoin du script
+SANS_JS = ("<noscript><style>.pre{position:static;display:block;padding:0;background:none}.pre .dlg-panel.fi{min-height:0;max-height:none;width:auto;max-width:1240px;margin:16px auto;box-shadow:none;overflow:visible}"
+           ".pre .dlg-panel .dlg-x,.pre .ab-fav,.pre .ab-shr,.pre .alerte,.wrap>:not(.allr,.sitefoot){display:none!important}.pre .srcs{display:block}.pre .links{display:flex}.cplus{display:block}</style></noscript>")
 
 
 # ---------------------------------------------------------------- page
@@ -338,7 +658,6 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 def page(r, logo, has_og, has_trk, races=(), data_date=None):
     rid = r["id"]; url = f"{SITE}/course/{su(rid)}/"
     disc = disc_of(r); dl = date_range(r)
-    md = len({e.get("date") for e in r.get("epreuves", []) if e.get("date")}) > 1
     s = summary(r)
     a = d_of(r["date"]); b = d_of(r.get("fin") or r["date"])
     when = f"{a.day} {MOIS[a.month - 1]}" if a == b else (f"{a.day}–{b.day} {MOIS[b.month - 1]}" if a.month == b.month else f"{a.day} {MOIS[a.month - 1]} – {b.day} {MOIS[b.month - 1]}")
@@ -346,7 +665,7 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
     # titles over 70 characters are cut in results (Bing flags them): drop the site name, then the town
     if len(title) > 70: title = title.rsplit(" | ", 1)[0]
     if len(title) > 70: title = title.rsplit(", ", 1)[0]
-    desc = f"{r['nom']} : {DISC[disc].lower()} {'le ' if not r.get('fin') or r['fin'] == r['date'] else ''}{dl} à {r.get('commune', '')}, La Réunion."
+    desc = f"{r['nom']} : {DISC[disc].lower()} {'le ' if not r.get('fin') or r['fin'] == r['date'] else ''}{dl} {a_commune(r.get('commune', ''))}, La Réunion."
     if r.get("annule"): desc = f"Course annulée. {desc}"
     else:
         if s: desc += f" {s}."
@@ -363,23 +682,6 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
     now_reu = (dt_mod.datetime.now(dt_mod.timezone.utc) + dt_mod.timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M")
     today = now_reu[:10]   # Réunion time (UTC+4), not the server's
     past = (r.get("fin") or r["date"]) < today
-    not_yet = bool(r.get("ouverture") and r["ouverture"] > now_reu)
-    can_reg = False
-    if r.get("annule"): st = "Course annulée"
-    elif past: st = "Course passée"
-    elif r.get("complet"): st = "Complet"
-    elif r.get("clos") or (r.get("limite") and r["limite"] < today): st = "Inscriptions closes"
-    elif r.get("avenir") and not r.get("ouverture"): st = "Inscriptions à venir"
-    elif not_yet:
-        o = r["ouverture"]; st = f"Ouverture des inscriptions le {int(o[8:10])} {MOIS[int(o[5:7]) - 1]} à {int(o[11:13])}h{o[14:16] if o[14:16] != '00' else ''}"
-        can_reg = True
-    elif r.get("limite"): st = f"Inscriptions jusqu'au {d_of(r['limite']).day} {MOIS[d_of(r['limite']).month - 1]}"; can_reg = True
-    else: st = ""; can_reg = True
-    # every adult format closed or full (the race itself says nothing): say so, as the summary sentence does
-    eps_s = {ep_state(r, e, today, now_reu) for e in r.get("epreuves", []) if e.get("type") != "jeunes"}
-    if can_reg and eps_s and eps_s <= {"clos", "complet"}:
-        st = "Complet" if eps_s == {"complet"} else "Inscriptions closes"; can_reg = False
-
     # JSON-LD
     ev = {"@context": "https://schema.org", "@type": "SportsEvent", "name": r["nom"], "startDate": r["date"], "endDate": r.get("fin") or r["date"],
           "eventStatus": "https://schema.org/EventCancelled" if r.get("annule") else "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -418,26 +720,6 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
                             **({"url": reg} if reg else {})}
     ld = json.dumps(ev, ensure_ascii=False).replace("</", "<\\/")
 
-    rows = "".join(
-        f"<tr><td>{esc(e.get('nom'))}{note_html(e)}</td>"
-        f"<td class=n>{fmt_km(e['km']) + ' km' if e.get('km') else '–'}</td><td class=n>{thou(e['dp']) + ' m' if e.get('dp') else '–'}</td>"
-        f"<td>{esc(e.get('cat') or DISC.get(typ(e), '–'))}</td><td class=n>{esc(((day_short(e['date']) + (' à ' if e.get('h') else '')) if md and e.get('date') else '') + (e.get('h') or '') or '–')}</td><td>{esc(e.get('prix') or '–')}</td></tr>"
-        for e in r.get("epreuves", []))
-    kms = sorted({e["km"] for e in r.get("epreuves", []) if e.get("km")}, reverse=True)
-    tags = [f"<li>{DISC[disc]}</li>"] + [f"<li>{fmt_km(k)} km</li>" for k in kms[:5]] + ([f"<li class=st>{esc(st)}</li>"] if st else [])
-    pw, ph = 600, 800
-    if poster and os.path.exists(poster):
-        try:
-            from PIL import Image
-            with Image.open(poster) as im: pw, ph = im.size
-        except Exception: pass
-    vis = f'<img class="poster" src="/{esc(poster)}" alt="Affiche : {esc(r["nom"])}" width="{pw}" height="{ph}">' if poster else f'<div class="ph" style="--art:url(/art/{disc}.svg)">{esc(r["nom"])}</div>'
-    links = []
-    fiche = r.get("fiche") or r.get("page")
-    if fiche: links.append(f'<a href="{esc(fiche)}" rel="noopener">Fiche source</a>')
-    if r.get("page") and r.get("page") != fiche: links.append(f'<a href="{esc(r["page"])}" rel="noopener">Site de la course</a>')
-    if r.get("affiche"): links.append(f'<a href="{esc(r["affiche"])}" rel="noopener">Affiche</a>')
-
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -454,19 +736,7 @@ def page(r, logo, has_og, has_trk, races=(), data_date=None):
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>{CSS}</style></head><body>
 <header class="top"><a class="brand" href="/">{logo}<span>Dossard Péi</span></a><a class="all" href="/">Toutes les courses →</a></header>
-<main><article class="card">
-<div>{vis}</div>
-<div>
-<p class="when">{esc(dl)}</p>
-<h1>{esc(r['nom'])}</h1>
-<p class="where">{esc(r.get('commune', ''))}{', ' + esc(lieu) if lieu else ''}{org_html(r)}</p>
-<ul class="tags">{''.join(tags)}</ul>
-<p class="lead">{esc(lead(r, today, now_reu, past))}</p>
-{f'<p class="annul"><b>Course annulée</b>, selon {esc(((r.get("annule_source") or {}).get("nom")) or r.get("_srcnom") or "l’organisateur")}.{(" <a href=" + chr(34) + esc(r["page"]) + chr(34) + " rel=noopener>Voir l’annonce</a>") if r.get("page") else ""}</p>' if r.get("annule") else ''}
-<div class="cta">{f'<a class="btn main" href="{esc(r["inscription"])}" rel="noopener" data-goatcounter-click="inscription/{esc(rid)}" data-goatcounter-title="Clic S’inscrire (page course)">{"Page d’inscription" if not_yet else "S’inscrire"}</a>' if r.get('inscription') and can_reg else ''}<a class="btn map" href="/#c-{esc(rid)}">{'Carte et parcours' if has_trk else 'Voir sur la carte'} →</a></div>
-{f'<div class="tbl"><table><thead><tr><th>Épreuve</th><th>Dist.</th><th>D+</th><th>Type</th><th>Départ</th><th>Tarif</th></tr></thead><tbody>{rows}</tbody></table></div>' if rows else ''}
-<p class="src">Informations reprises des sources officielles, à vérifier auprès de l’organisateur avant de t’inscrire.{('&emsp;' + '&emsp;'.join(links)) if links else ''}&emsp;<a href="/#contact-{esc(rid)}">Signaler une erreur</a></p>
-</div></article>{related(r, races)}{see_also(r)}</main>
+<main>{SANS_JS}{fiche_pre(r, races, now_reu, not r.get("approx") and not r.get("annule"))}<section class="cfiche cplus" aria-label="Résumé"><p class="lead">{esc(lead(r, today, now_reu, past))}</p>{related(r, races)}{see_also(r)}</section></main>
 <footer>Dossard Péi, toutes les courses de La Réunion au même endroit.&emsp;<a href="/">dossardpei.re</a>&emsp;<a href="/#contact">Nous contacter</a></footer>
 </body></html>
 """
@@ -516,21 +786,27 @@ def a_commune(c):
 
 
 def ended_page(rid, t, logo, races):
-    """« Course terminée »: what the race was, the next edition when there is one, and the next races"""
-    today = reu_today().isoformat()
+    """« Course terminée » (ou annulée) : le même en-tête que la fiche, où trouver les résultats, la prochaine édition si elle
+    est connue, et les courses à venir, dans la commune puis à La Réunion"""
+    now_reu = (dt_mod.datetime.now(dt_mod.timezone.utc) + dt_mod.timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M"); today = now_reu[:10]
     a = d_of(t["date"]); b = d_of(t.get("fin") or t["date"])
     when = date_range({"date": t["date"], "fin": t.get("fin")})
     nn = norm_name(t["nom"])
-    up = sorted([r for r in races if (r.get("fin") or r["date"]) >= today], key=lambda r: r["date"])
+    up = sorted([r for r in races if (r.get("fin") or r["date"]) >= today and not r.get("annule")], key=lambda r: r["date"])
     nxt = next((r for r in up if norm_name(r["nom"]) == nn and r["date"] > t["date"]), None)
+    up = [r for r in up if not Etat(r, now_reu).stop()]   # les prochaines où l'on peut encore s'inscrire
     near = [r for r in up if r.get("commune") == t.get("commune") and r is not nxt][:3]
     soon = [r for r in up if r is not nxt and r not in near][:6 - len(near)]
-    li = lambda r: (f'<li><a href="/course/{esc(su(r["id"]))}/"><b>{esc(r["nom"])}</b><span>{esc(date_range(r))}, {esc(r.get("commune", ""))}</span></a></li>')
-    eps = ", ".join(esc(e.get("nom", "")) + (f" ({fmt_km(e['km'])} km)" if e.get("km") else "") for e in t.get("epreuves", []))
+    cartes = lambda titre, xs: f'<section class="autres"><h2>{titre}</h2><div class="epcs">{"".join(autre_html(r, now_reu, "h3") for r in xs)}</div></section>' if xs else ""
+    K = sorted({float(e["km"]) for e in t.get("epreuves", []) if e.get("km") and e.get("type") != "jeunes"}, reverse=True); kms = [f1(k) for k in K]
+    kms = "" if not kms else (", ".join(kms[:-1]) + " et " + kms[-1] if len(kms) > 1 else kms[0]) + " km"
     ann = bool(t.get("annule"))   # a cancelled race whose date has passed: same page, « Course annulée »
     title = f"{t['nom']} {a.year}, course {'annulée' if ann else 'terminée'} | Dossard Péi"
-    desc = (f"{t['nom']}, prévu {'le ' if a == b else ''}{when} à {t.get('commune', '')}, a été annulé." if ann else
-            f"{t['nom']} a eu lieu {'le ' if a == b else ''}{when} à {t.get('commune', '')}.") + " Les prochaines courses de La Réunion sont sur Dossard Péi."
+    desc = (f"{t['nom']}, prévu {'le ' if a == b else ''}{when} {a_commune(t.get('commune', ''))}, a été annulé." if ann else
+            f"{t['nom']} a eu lieu {'le ' if a == b else ''}{when} {a_commune(t.get('commune', ''))}.") + " Les prochaines courses de La Réunion sont sur Dossard Péi."
+    qui = ", ".join(x for x in (kms, "organisé par " + t["org"] if t.get("org") else "") if x); qui = qui[:1].upper() + qui[1:]
+    ou = re.sub(r"^https?://(www\.)?", "", t.get("page") or "").split("/")[0]
+    lien = f'<a class="lig" href="{esc(t["page"])}" target="_blank" rel="noopener"><span class="gd-l"><small>{"Prochaine édition" if ann else "Résultats et prochaine édition"}</small><b>{esc(ou)}</b></span><span class="gd-go out" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 17 7M9 7h8v8"/></svg></span></a>' if ou else ""
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -540,28 +816,34 @@ def ended_page(rid, t, logo, races):
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>{CSS}
-.ended{{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:var(--rp);background:var(--off-soft);color:var(--off);font-weight:700;font-size:.9rem}}
-.nx{{margin:18px 0 0;padding:14px 16px;border-radius:var(--r2);background:var(--accent-soft)}} .nx a{{font-weight:700}}
-ul.up{{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}} ul.up a{{display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit}}
-ul.up span{{color:var(--fg-2);font-size:var(--t3)}} h2{{font-size:1.15rem;margin:26px 0 0}}</style></head><body>
-<header class="top"><a class="brand" href="/">{logo}<span>Dossard Péi</span></a><a class="all" href="/">Toutes les courses →</a></header>
-<main><article class="card" style="display:block">
-<p class="ended">{'Course annulée' if ann else 'Course terminée'}</p>
-<p class="when">{esc(when)}</p>
-<h1>{esc(t['nom'])}</h1>
-<p class="where">{esc(t.get('commune', ''))}{', ' + esc(t['lieu']) if t.get('lieu') and t.get('lieu') != t.get('commune') else ''}{', organisé par ' + esc(t['org']) if t.get('org') else ''}</p>
-{f'<p>{eps}</p>' if eps else ''}
-<p>{'Cette course a été annulée.' if ann else 'Cette course a eu lieu.'} {f'{"Prochaine édition" if ann else "Résultats et prochaine édition"} : voir <a href="{esc(t["page"])}" rel="noopener">le site de l’organisateur</a>.' if t.get('page') else ''}</p>
-{f'<p class="nx">Prochaine édition : <a href="/course/{esc(su(nxt["id"]))}/">{esc(nxt["nom"])}, {esc(date_range(nxt))}</a></p>' if nxt else ''}
-{f'<h2>Prochaines courses {esc(a_commune(t.get("commune", "")))}</h2><ul class="up">' + "".join(li(r) for r in near) + '</ul>' if near else ''}
-{'<h2>Prochaines courses à La Réunion</h2><ul class="up">' + "".join(li(r) for r in soon) + '</ul>' if soon else ''}
-<div class="cta"><a class="btn main" href="/">Voir toutes les courses à venir</a></div>
-</article></main>
-<footer>Dossard Péi, toutes les courses de La Réunion au même endroit.&emsp;<a href="/">dossardpei.re</a>&emsp;<a href="/#contact">Nous contacter</a></footer>
+<style>{FIN_CSS}</style></head><body>
+<header class="top"><a class="brand" href="/">{logo}<span>Dossard Péi</span></a><a class="all" href="/">Toutes les courses</a></header>
+<main><article class="fi fin{' annul' if ann else ''}" style="{dcs(disc_of(t))}">{fiche_tete({**t, "id": rid})}
+<div class="corps"><div class="fst"><span class="{'bad' if ann else 'off'}">{'Course annulée' if ann else 'Course terminée'}</span></div>{f'<p class="vline">{esc(qui)}</p>' if qui else ''}
+<div class="actions"><a class="cta" href="/">Voir les courses à venir</a></div>
+{f'<div class="trkfoot">{lien}</div>' if lien else ''}{cartes("Prochaine édition", [nxt]) if nxt else ''}
+{cartes("Prochaines courses " + esc(a_commune(t.get("commune", ""))), near)}
+{cartes("Prochaines courses à La Réunion", soon)}</div></article></main>
+<footer>Une erreur, une question ? <a href="/#contact">Nous contacter</a></footer>
 </body></html>
 """
 
+
+# styles de la page « Course terminée » : les jetons du site et la partie commune de la fiche (assets/fiche.css, écrit par split_assets.py)
+FICHE_COMMUNE = open("assets/fiche.css", encoding="utf-8").read() if os.path.exists("assets/fiche.css") else ""
+FIN_CSS = JETONS + FICHE_COMMUNE + """
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:var(--t4)/1.5 var(--body)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nw{white-space:nowrap}a{color:var(--accent-ink)}
+.top,main,footer{max-width:760px;margin:0 auto;padding:0 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--t4);letter-spacing:-.02em}.brand svg{width:36px;height:36px}
+.all{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t3);font-weight:600;text-decoration:none}
+.fin{overflow:hidden;border-radius:var(--r4);background:var(--surface)}.corps{padding:0 20px 24px}.trkfoot{margin-top:18px}.autres{margin-top:26px}
+.dlg-art{background-size:cover;background-position:center}""" + "".join(f".art-{k}{{background-image:url(/art/{k}.svg)}}" for k in ("trail", "route", "marche", "cross", "multisport", "relais", "jeunes", "autre")) + """
+.autres h2{margin:0 0 12px;font-size:var(--t5);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+footer{padding:20px 16px 40px;color:var(--fg-2);font-size:var(--t3)}footer a{display:inline-block;padding:10px 0}
+@media (max-width:760px){main{padding:0}.fin{border-radius:var(--r4) var(--r4) 0 0}}
+@media (min-width:761px){.corps{padding:0 28px 28px}.epcs:has(>:nth-child(2)){grid-template-columns:1fr 1fr}}
+"""
 
 
 def all_races_block(races, today):
@@ -846,7 +1128,9 @@ def app_page(idx, static_doc, rid):
         body = body.replace(OPEN_TAG + "\n", "", 1).replace(OPEN_TAG, "", 1)   # loaded once, in the head, with the race to open
     if not m:
         return head + body
-    blk = (f'<style>{FICHE_CSS}</style><section class="cfiche" aria-label="Fiche de la course">{m.group(1)}</section>\n')
+    if rid != "calendrier":   # la fiche elle-même, au début de la page (voir fiche_pre)
+        return head + m.group(1) + "\n" + body.replace("<h1>Dossard Péi</h1>", '<div class="bh">Dossard Péi</div>', 1)
+    blk = (f'<style>{FICHE_CSS}</style><section class="cfiche" aria-label="Calendrier">{m.group(1)}</section>\n')
     # one <h1> per page = the race's name: the site's big title « Dossard Péi » becomes a <div> drawn exactly like it
     body = body.replace("<h1>Dossard Péi</h1>", '<div class="bh">Dossard Péi</div>', 1)
     # right after the sky script (it runs first and marks html[data-mood]): no flash of the block for visitors
@@ -1053,6 +1337,9 @@ def main():
              and (not r.get("hidden") or (r.get("annule") and (r.get("fin") or r["date"]) >= reu_today().isoformat()))]
     srcn = {x.get("id"): x.get("nom") for x in data.get("sources", [])}
     races = [{**r, "_srcnom": srcn.get(r.get("source"))} if r.get("annule") else r for r in races]
+    SRC.update({x.get("id"): x for x in data.get("sources", [])}); TRACKS.update(data.get("gpx") or {})
+    try: VERIF.update((json.load(open("verif.json", encoding="utf-8"))).get("races") or {})
+    except Exception as e: print(f"verif.json : {e}", file=sys.stderr)
     idx = open("index.html", encoding="utf-8").read()
     # keep the data snapshot embedded in the home page (and so in every course page) equal to data.json:
     # the page shows it at once, before its fresh fetch of data.json
@@ -1211,7 +1498,7 @@ def main():
         try: t = open(path, encoding="utf-8").read()
         except OSError: return today
         parts = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<script type="application/ld\+json">.*?</script>|'
-                           r'<section class="cfiche".*?</section>', t, re.S)
+                           r'<section class="cfiche[^"]*".*?</section>', t, re.S)
         sig = hashlib.sha1(re.sub(r"Informations mises à jour le [^.]*\.", "", "".join(parts)).encode()).hexdigest()[:16]
         if LM.get(path, [None])[0] != sig: LM[path] = [sig, today]
         return LM[path][1]

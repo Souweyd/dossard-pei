@@ -136,12 +136,12 @@ def annulations(data, today, fetch):
 
 
 # ---------- journal ----------
-def _state(r, today):
+def _state(r, today, now=""):
     if r.get("complet"):
         return "complet"
     if r.get("clos") or (r.get("limite") and r["limite"] < today):
         return "clos"
-    if r.get("avenir") and not r.get("ouverture"):
+    if (r.get("avenir") and not r.get("ouverture")) or (r.get("ouverture") or "") > (now or "9"):   # opening date known but not reached yet: still « à venir »
         return "avenir"
     return "ouvert"
 
@@ -186,11 +186,18 @@ def diff(prev, cur, today, now):
         for e in r.get("epreuves", []):
             if e.get("nom") in hp and hp[e["nom"]] and e.get("h") and hp[e["nom"]] != e["h"]:
                 ev.append({"at": at, "t": "heure", "id": i, "nom": f"{r['nom']} – {e['nom']}", "de": hp[e["nom"]], "a": e["h"]})
-        sp, sc = _state(p, today), _state(r, today)
+        sp, sc = _state(p, today, now.isoformat()[:16]), _state(r, today, now.isoformat()[:16])
         if sp != sc and sc != "ouvert":
             ev.append({"at": at, "t": sc, "id": i, "nom": r["nom"], "date": r["date"]})
         elif sp != sc:
             ev.append({"at": at, "t": "ouverture" if sp == "avenir" else "réouvert", "id": i, "nom": r["nom"], "date": r["date"]})
+    # registrations opening at an announced time: reported once, by the first run after that time (nothing changes in the data then)
+    n, since, J = now.isoformat()[:16], (now - dt.timedelta(days=2)).isoformat()[:16], load("state/journal.json", [])
+    for i, r in C.items():
+        o = (r.get("ouverture") or "")[:16]
+        if o and since <= o <= n and not r.get("vagues") and not r.get("annule") and not r.get("annulee") and _state(r, today, n) == "ouvert" \
+                and not any(e["id"] == i and e["t"] == "ouverture" and e["at"][:16] >= o for e in J + ev):
+            ev.append({"at": at, "t": "ouverture", "id": i, "nom": r["nom"], "date": r["date"]})
     for i, p in P.items():
         if i not in C and i not in alias and (p.get("fin") or p.get("date") or "") >= today:
             ev.append({"at": at, "t": "retrait", "id": i, "nom": p["nom"], "date": p.get("date")})

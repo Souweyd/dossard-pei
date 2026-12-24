@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 52 courses à venir au 24 décembre 2026 (31 trails, 12 courses sur route, 7 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 53 courses à venir au 24 décembre 2026 (31 trails, 12 courses sur route, 8 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -39,6 +39,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Bois d'Olives Urban Trail](https://dossardpei.re/course/bois-d-olives-urban-trail/) : samedi 20 février 2027, Saint-Pierre ; trail, 19 km (299 m D+), 10 km, 5 km (90 m D+) ; inscriptions ouvertes jusqu’au 14 février
 - [Les Foulées de la Plaine des Palmistes](https://dossardpei.re/course/foulees-plaine-des-palmistes/) : samedi 20 février 2027, La Plaine-des-Palmistes ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 14 février
 - [Trail des Anglais](https://dossardpei.re/course/trail-anglais/) : dimanche 28 février 2027, Le Port ; trail, 30 km (1 270 m D+) ; inscriptions ouvertes jusqu’au 7 février
+- [Triathlon Vert Lagon](https://dossardpei.re/course/triathlon-vert-lagon/) : dimanche 28 février 2027, Saint-Paul ; multisport, 25,2 km, 23,5 km ; inscriptions ouvertes jusqu’au 24 février
 - [Les Foulées de la Pointe](https://dossardpei.re/course/foulees-pointe/) : samedi 6 mars 2027, Le Tampon ; route, 16 km, 7 km ; inscriptions ouvertes jusqu’au 28 février
 - [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
 - [Verticale de la Fenêtre - Championnat de Montagne](https://dossardpei.re/course/verticale-de-la-fenetre/) : dimanche 14 mars 2027, Saint-Louis ; trail, 14 km (1 300 m D+), 8,5 km (923 m D+) ; inscriptions ouvertes jusqu’au 9 mars

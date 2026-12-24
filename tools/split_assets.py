@@ -59,6 +59,8 @@ def jetons(css):
         print("jetons : bloc introuvable dans la feuille de style", file=sys.stderr); return
     t = minify(m.group(0), "css").strip()
     open("assets/jetons.css", "w", encoding="utf-8").write(t + "\n")
+    # la partie de la fiche course dont les pages « Course terminée » ont besoin (gen_pages.py) : entre /*[fiche*/ et /*fiche]*/
+    open("assets/fiche.css", "w", encoding="utf-8").write(minify("".join(re.findall(r"/\*\[fiche\*/(.*?)/\*fiche\]\*/", css, re.S)), "css").strip() + "\n")
     p = "clubs/clubs.css"
     if os.path.exists(p):
         a = open(p, encoding="utf-8").read(); b = re.sub(r"/\*jetons\*/.*?/\*fin jetons\*/", lambda _: "/*jetons*/" + t + "/*fin jetons*/", a, count=1, flags=re.S)
