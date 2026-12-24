@@ -32,26 +32,6 @@
 .noel .nk{flex:none;margin-left:auto;width:26px;height:26px;border-radius:50%;background:#3fae4a;position:relative}
 .noel .nk::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .noel .nf{font-size:13px;margin:10px 2px 0;color:#e6f2ea}
-
-/* cartes des courses : une couleur par course (05/12/2026) */
-.course { --c:#0d6b67; --cb:#e3f3f1; position:relative; border:0 !important; border-radius:16px !important; padding:14px 46px 14px 14px; background:var(--cb) !important; box-shadow:inset 6px 0 0 var(--c); grid-template-columns:44px 5.2rem minmax(0,1fr) !important }
-.course .cico { width:44px; height:44px; border-radius:12px; background:#fff; padding:5px; box-shadow:0 2px 0 rgba(29,37,35,.12); box-sizing:border-box } .course .cico svg { width:100%; height:100%; display:block }
-.course b { color:var(--c) !important } .course:hover { filter:brightness(.97) }
-.th-d10 { --c:#b86200; --cb:#fff1d9 } .th-d25 { --c:#0b6e86; --cb:#e2f4f8 } .th-u100 { --c:#b3261e; --cb:#fde6e2 } .th-u165 { --c:#4b3f8f; --cb:#ebe8f7 } .th-u230 { --c:#1d2523; --cb:#ece8de }
-.th-u50 { --c:#1d4f9c; background:linear-gradient(100deg,#fff6cc,#ffe2d9 35%,#dcf3ef 65%,#e1e9f7) !important }
-.course.verrou { opacity:1 !important; background:#f3f1ec !important; box-shadow:inset 6px 0 0 #d6d0c4 } .course.verrou .cico { filter:grayscale(1); opacity:.5 } .course.verrou b { color:#9a9f9c !important } .course.verrou strong { color:#7d8582 !important }
-.course .lk { position:absolute; right:16px; top:50%; width:16px; height:12px; margin-top:-2px; border-radius:3px; background:#a3a8a5 }
-.course .lk::before { content:""; position:absolute; left:3px; top:-8px; width:10px; height:10px; border:2.5px solid #a3a8a5; border-bottom:0; border-radius:6px 6px 0 0; box-sizing:border-box }
-.course.fait .fini { background:var(--c) !important; color:#fff !important }
-.course.fait { padding-bottom:28px }
-/* de nuit : cartes sombres, la couleur de chaque course éclaircie (avant, le nom clair disparaissait sur la carte claire) */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  .course { box-shadow:inset 6px 0 0 var(--c) } .course.verrou { background:#1c2224 !important; box-shadow:inset 6px 0 0 #3a4442 } .course.verrou b { color:#a7b0ac !important } .course.verrou strong { color:#c3cac6 !important }
-  .th-d10 { --c:#ffb454; --cb:#33271a } .th-d25 { --c:#5cc8e0; --cb:#15303a } .th-u100 { --c:#ff8f85; --cb:#3b1f1e } .th-u165 { --c:#b9acff; --cb:#29254a } .th-u230 { --c:#eef0ec; --cb:#2b3235 }
-  .th-u50 { --c:#9cc0ff; background:linear-gradient(100deg,#3a3216,#3d2620 35%,#17342f 65%,#1f2c47) !important }
-  .course.verrou.th-u50 { background:#1c2224 !important } .course.fait .fini { color:#1d2523 !important }
-} }
-
 .noel-a { display: none } @media (min-width: 1000px) { .noel-a { display: block } .noel-b { display: none } }
 .noel-a:empty, .noel-b:empty { display: none }
 .crayon { display: none !important }
@@ -71,7 +51,6 @@ button.homefig:hover .persolab, button.homefig:focus-visible .persolab { backgro
   .lookcard .lkok { grid-column: 2; grid-row: 3 }
   .lookcard .lkfig { height: clamp(300px, calc(100dvh - 150px), 600px) }
 }
-
 .lkrow .lkv, .lkrow .lkd { display: none }
 .lkrow b .lkl { display: block }
 @media (min-width: 900px) {
@@ -113,20 +92,16 @@ h1, h2, h3, p { margin: 0 }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .98; text-wrap: balance }
 button { font: inherit; color: inherit; cursor: pointer }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
-
 /* Décor */
 #decor { position: relative; height: clamp(170px, 30vh, 250px); overflow: hidden; transition: background 1.1s linear }
-#decor > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#decor > svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 1px); display: block }
 #far, #near { transition: filter 1.1s linear }
-#runner { position: absolute; z-index: 2; display: grid; place-items: center; font: 800 .72rem/1 var(--body); color: #1d2523; width: 22px; height: 22px; margin: -19px 0 0 -11px; border-radius: 50%; background: var(--sun); border: 3px solid #1d2523; transition: left .9s ease-in-out, top .9s ease-in-out; box-shadow: 0 0 0 3px rgba(255,255,255,.55) }
 .kms { position: absolute; left: 0; right: 0; bottom: 3px; height: 16px; font-size: .72rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums }
 .kms span { position: absolute; transform: translateX(-50%) }
 .kms span:first-child { transform: none; padding-left: 6px } .kms span:last-child { transform: translateX(-100%); padding-right: 6px }
-
 #didier { position: absolute; z-index: 1; display: grid; place-items: center; font: 800 .66rem/1 var(--body); color: #fff; width: 19px; height: 19px; margin: -17px 0 0 -9.5px; border-radius: 50%; background: #c2410c; border: 2px solid #fff; transition: left .9s ease-in-out, top .9s ease-in-out }
 #threatDot { position: absolute; top: -17px; left: 50%; margin-left: -9px; width: 18px; height: 18px; border-radius: 50%; background: #c62828; color: #fff; display: grid; place-items: center; font: 800 .76rem/1 var(--body); animation: couve 1.5s ease-in-out infinite }
 @keyframes couve { 50% { transform: scale(1.25) } }
-
 #decor.race { height: clamp(196px, 27vh, 226px) }
 #raceOv { position: absolute; inset: 0; pointer-events: none }
 .hudB { position: absolute; z-index: 3; top: 8px; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); display: flex; justify-content: space-between; gap: 6px; align-items: start }
@@ -136,22 +111,17 @@ button { font: inherit; color: inherit; cursor: pointer }
 .pill b em { font: 700 .9rem var(--display); color: #5b6763; font-style: normal; margin-left: 3px }
 .pill.kmp { background: var(--sun); text-align: center } .pill.kmp small { color: #1d2523 } .pill.kmp b { font-size: 1.4rem }
 .pill.gain { background: #bfe8c8 } .pill.loss { background: #f5c6c0 }
-#raceOv .bare { position: absolute; z-index: 2; width: 56px; left: 0; top: 0; border: 0; border-radius: 0; background: none; overflow: visible; transform: translate(-50%, -93%) rotate(var(--lean, 0deg)); transform-origin: 50% 93%; transition: left .9s ease-in-out, top .9s ease-in-out, transform .9s ease-in-out }
-@media (min-width: 900px) { #raceOv .bare { width: clamp(56px, 6.2vw, 92px) } }
+#raceOv .bare, #runner { position: absolute; z-index: 2; width: 56px; left: 0; top: 0; border: 0; border-radius: 0; background: none; overflow: visible; transform: translate(-50%, -93%) rotate(var(--lean, 0deg)); transform-origin: 50% 93%; transition: left .9s ease-in-out, top .9s ease-in-out, transform .9s ease-in-out }
+@media (min-width: 900px) { #raceOv .bare, #runner { width: clamp(56px, 6.2vw, 92px) } }
 #raceOv .bare #threatDot { top: -9px; left: 74%; margin-left: 0; z-index: 3 }
-#raceOv .bare svg > path:first-of-type { display: none }
-
+:is(#raceOv .bare, #runner) svg > path:first-of-type { display: none }
 /* Colonne */
 #wrap { max-width: 600px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 44px; display: grid; gap: 16px }
 #hud { display: grid; gap: 10px }
 .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; flex-wrap: wrap }
-.km { font: 800 1.9rem/1 var(--display) }
-.stat { font-size: .88rem; color: var(--muted) } .stat b { color: var(--fg); font-weight: 600 }
 .gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
 .g { position: relative; display: grid; gap: 4px; min-width: 0 }
 .sub { font-size: .84rem; font-weight: 600; min-height: 1.3em; align-items: center }
-.sub .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c2410c; margin-right: 6px }
-.sub #hThreat { color: var(--red) }
 .float { position: absolute; right: 26px; top: -2px; font: 800 1.05rem/1 var(--display); pointer-events: none; animation: flotte 1.3s ease-out forwards; font-variant-numeric: tabular-nums }
 .float.up { color: var(--ok) } .float.down { color: var(--red) }
 @keyframes flotte { 0% { transform: translateY(8px); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(-20px); opacity: 0 } }
@@ -161,25 +131,9 @@ button { font: inherit; color: inherit; cursor: pointer }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0 }
 legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .pq { font-size: .95rem; color: var(--muted) }
-.opt { display: block; position: relative; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 11px 14px; font-weight: 500; line-height: 1.35; cursor: pointer }
-.opt input { position: absolute; opacity: 0; width: 1px; height: 1px }
-.opt:hover { border-color: var(--teal) }
-.opt:has(input:checked) { background: var(--sun); color: #1d2523; border-color: #1d2523; font-weight: 600 }
-.opt:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px }
 .prepform { display: grid; gap: 22px }
 .stickygo { width: 100% }
 .cta:disabled { background: var(--line); color: var(--muted); border-color: var(--line); cursor: not-allowed; filter: none }
-.recap { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none }
-.recap b { display: block; font: 700 1.1rem/1.2 var(--display) }
-.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 6px; min-width: 0 }
-.chart svg { display: block; width: 100%; touch-action: pan-y }
-.chart text { font: 500 11px var(--body); fill: var(--muted) }
-.chart text.mk { font-weight: 800; fill: #fff; font-size: 10px }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem }
-.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
-.readout { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.3em }
-.film li i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 800 .68rem/1 var(--body) }
-.film li { grid-template-columns: 18px 4em minmax(0, 1fr) !important }
 .storyimg { display: block; width: min(260px, 70%); height: auto; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line) }
 .g div:first-child { display: flex; justify-content: space-between; gap: 4px; font-size: .76rem; font-weight: 600 }
 .g span:last-child { font-variant-numeric: tabular-nums; color: var(--muted) }
@@ -187,42 +141,21 @@ legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .bar i { display: block; height: 100%; background: var(--ok); transition: width .6s ease, background .3s }
 .g.warn .bar i { background: var(--orange) } .g.crit .bar i { background: var(--red) }
 .g.crit div:first-child, .g.crit span:last-child { color: var(--red) }
-
 #panel { display: grid; gap: 14px }
-.eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
 .scene h2 { font-size: clamp(2rem, 7vw, 2.5rem); margin-top: 2px }
 .scene p.q { margin-top: 8px; max-width: 62ch }
-.choices { display: grid; gap: 10px }
 .choice { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 13px 15px; font-weight: 500; line-height: 1.35; transition: border-color .12s, transform .12s }
-.choices.armed .choice:hover { border-color: var(--teal) } .choice:active { transform: translateY(1px) }
+ .choice:active { transform: translateY(1px) }
 .cta { background: var(--sun); color: var(--ink-on-sun); border: 2px solid #1d2523; border-radius: 10px; padding: 12px 18px; font: 800 1.3rem/1 var(--display); letter-spacing: .01em; }
 .cta:hover { filter: brightness(1.05) }
 .ghost { background: transparent; border: 2px solid var(--line); border-radius: 10px; padding: 11px 15px; font-weight: 600; text-decoration: none; color: var(--fg); display: inline-block; text-align: center }
 .ghost:hover { border-color: var(--teal) }
-.result { max-width: 62ch }
 .chips { display: flex; flex-wrap: wrap; gap: 6px }
 .chip { font-size: .82rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1.5px solid currentColor; font-variant-numeric: tabular-nums }
 .chip.up { color: var(--ok) } .chip.down { color: var(--red) } .chip.neutral { color: var(--muted) }
-
 /* Dossard */
-.bib { position: relative; background: #fffdf8; color: #1d2523; border: 1px solid #d9d0c0; border-radius: 6px; box-shadow: 0 3px 0 #d9d0c0; padding: 16px 26px 16px; display: grid; gap: 4px; overflow: hidden }
-.bib::before, .bib::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid #9d958a; top: 8px }
-.bib::before { left: 8px } .bib::after { right: 8px }
-.bib .pin { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid #9d958a; bottom: 8px }
-.bib .pin.l { left: 8px } .bib .pin.r { right: 8px }
-.bib .top { display: flex; justify-content: space-between; gap: 10px; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b6763 }
-.bib .num { font: 800 clamp(3.4rem, 15vw, 4.8rem)/.95 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .01em }
-.bib .band { height: 7px; background: var(--sun); margin-inline: -26px }
-.bib .who { font: 700 1.25rem/1.1 var(--display) }
-.bib .desc { font-size: .92rem; color: #4c5754 }
 .home h1 { font-size: clamp(3rem, 13vw, 4.4rem) }
-.home .lede { margin-top: 8px; max-width: 58ch }
 .courses { display: grid; gap: 10px }
-.course { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 13px 15px; display: grid; gap: 3px }
-.course:hover { border-color: var(--teal) }
-.course b { font: 800 1.45rem/1.05 var(--display) }
-.course span { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums }
-.hero { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center }
 .stage { position: relative; border-radius: 10px; overflow: hidden; border: 2px solid #1d2523; background: linear-gradient(#5fb0e6, #cfe8f6 70%) }
 .stage > svg { display: block; width: 100%; height: auto }
 .flip { transition: transform .18s ease-in; transform-origin: 100px 150px; transform-box: view-box }
@@ -258,15 +191,12 @@ legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .run.mood-crit .bob { animation-duration: .6s }
 .reac-yes .bob { animation: saut .4s ease-out 2 alternate !important } @keyframes saut { to { transform: translateY(-16px) } }
 .reac-aie { animation: shake .42s ease-in-out }
-.herohud { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center }
-.herohud .col { display: grid; gap: 7px; min-width: 0 }
-.herohud .km { font-size: 1.6rem } .herohud .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px }
 .prepfig { position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 3; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px }
 .prepfig p { font-size: .95rem }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
 .obj { position: relative; display: grid; gap: 2px; align-content: start; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 6px 8px 10px; cursor: pointer; min-width: 0; transition: opacity .2s, border-color .15s }
 .obj input { position: absolute; opacity: 0; width: 1px; height: 1px }
-.obj:hover { border-color: var(--teal) } .obj:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px }
+@media (hover: hover) { .obj:hover { border-color: var(--teal) } } .obj:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px }
 .obj .t { font-size: .84rem; font-weight: 600; line-height: 1.25 }
 .fset-done .obj:not(:has(input:checked)) { opacity: .72 }
 .obj:has(input:checked) { border-color: #1d2523; background: var(--sun); color: #1d2523; opacity: 1 }
@@ -281,18 +211,9 @@ legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .intro { display: grid; gap: 12px }
 .line3 { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums }
 .goalrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center }
-.who2 { font: 800 2rem/1 var(--display) }
 .rpg { display: grid; gap: 3px; margin: 6px 0 0; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums }
 .rpg div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted currentColor; padding-bottom: 2px }
 .rpg dt { font-weight: 500 } .rpg dd { margin: 0; font-weight: 700 }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; display: grid; gap: 8px; min-width: 0 }
-.card h3 { font-size: 1.5rem }
-.card .blurb { font-size: .95rem }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
-.tile { background: var(--bg); border-radius: 10px; padding: 7px 9px; display: grid; gap: 1px; min-width: 0 }
-.tile b { font-size: .98rem; font-variant-numeric: tabular-nums; white-space: nowrap }
-.tile span { font-size: .64rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
-.tile svg { width: 17px; height: 17px; fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 .profile { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair }
 .profile .area { fill: var(--hot); opacity: .18 } .profile .ln { fill: none; stroke: var(--hot); stroke-width: 2 }
 .profile text { font: 500 10px var(--body); fill: var(--muted) } .profile .grid { stroke: var(--line) }
@@ -301,14 +222,11 @@ legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .wx { --g1: #5fb3ec; --g2: #2f7fc9; border-radius: 16px; padding: 12px 14px; color: #fff; background: linear-gradient(145deg, var(--g1), var(--g2)); display: grid; gap: 6px }
 .wx.k-sun { --g1: #c9701a; --g2: #a8480f } .wx.k-part { --g1: #3f8fd0; --g2: #2569ab } .wx.k-rain { --g1: #4f86b8; --g2: #2a4f7a }
 .wxh { display: flex; align-items: center; gap: 8px } .wxh h4 { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700 }
-.wxtag { margin-left: auto; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.22) }
-.wxsrc2 { margin-left: auto; font-size: .72rem }
 .wxl { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; align-items: center }
 .wxsv { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block }
 .wxm b { display: block; font-size: 1.05rem } .wxm small { font-size: .78rem }
 .wxb { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: .86rem; font-weight: 600 } .wxb span { display: inline-flex; align-items: center; gap: 4px } .wxb .wxsv { width: 15px; height: 15px }
 .wxjoke { font-size: .92rem; border-top: 1px solid rgba(255,255,255,.3); padding-top: 7px }
-
 /* Fin */
 .dos { position: relative; background: #fff; color: #1d2523; border: 3px solid #1d2523; border-radius: 14px; overflow: hidden; transform: rotate(-1.6deg); margin: 6px 4px; display: grid; justify-items: center; padding-bottom: 10px }
 .dosband { display: block; width: 100%; height: clamp(58px, 18vw, 86px) }
@@ -324,37 +242,27 @@ legend { padding: 0; font: 800 1.45rem/1.1 var(--display) }
 .grid2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-variant-numeric: tabular-nums; margin-top: 6px }
 .grid2 small { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5b6763 }
 .grid2 b { font: 700 1.25rem/1.1 var(--display) }
-.film { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none }
-.film li { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; font-size: .95rem }
-.film li b { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600 }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
 .actions > * { min-width: 0 }
-.actions .wide { grid-column: 1 / -1 }
-.sharebox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .95rem; user-select: all }
 .titles { display: flex; flex-wrap: wrap; gap: 6px }
 .titles span { font-size: .8rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; border: 1px solid var(--line) }
 .titles span.got { background: var(--sun); color: #1d2523; border-color: #1d2523 }
-.titles span.no { color: var(--muted) }
 h3.sec { font-size: 1.35rem }
 .sect { display: grid; gap: 8px }
 .fine { font-size: .8rem; color: var(--muted) }
 .rise { animation: rise .32s ease-out }
 @keyframes rise { from { transform: translateY(8px); opacity: .25 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none } #runner, #didier, #decor, #far, #near, .bar i { transition: none } #threatDot, .shake, .g.hit .bar, .run .bob, .d-cafe:not(.run) .bob, .reac-yes .bob, .reac-aie, .flotte, .sh, .obj:has(input:checked) .pop, .run .legA, .run .legB, .bob, .legA, .legB, .armA, .armB, .ombre, .sol, .blink, .goutte { animation: none } .flip { transition: none } .float { animation-duration: .01s } }
-
 /* Retouches issues de la grille : choix en balises, contours réservés au dossard, Sam détouré, mouvement limité */
-.choices { gap: 0; border-bottom: 1px solid var(--line) }
 .choice { position: relative; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 4px; font-size: 1.02rem; transition: color .12s }
-.choices.armed .choice:hover { color: var(--teal); border-color: var(--line) } .choice:active { transform: none }
+ .choice:active { transform: none }
 .cta { border: 0; border-radius: 8px; padding: 14px 18px }
 .cta:disabled { border: 0 }
 .pill { border: 0; border-radius: 8px; box-shadow: 0 1px 3px rgba(29,37,35,.28) }
 .obj { border-width: 1px; padding: 7px 9px 11px } .obj:has(input:checked) { border-color: var(--sun) }
-.course { border-width: 1px; border-radius: 8px }
 .stage { border: 0; border-radius: 0; background: none; overflow: visible }
 .stage > svg > path:first-of-type { display: none }
 .fold { background: none; color: inherit; border: 0; border-top: 0; text-decoration: underline; text-underline-offset: 3px; padding: 2px 8px }
-.bib .fold { color: #1d2523 }
 .prepfig { border: 0; background: var(--bg); border-radius: 0; padding: 6px 0; border-bottom: 1px solid var(--line) }
 .flotte, .sh { animation: none } .sh { opacity: .22 }
 .live .flotte { animation: flotte 3.4s ease-in-out infinite } .live .sh { animation: omb 3.4s ease-in-out infinite }
@@ -363,51 +271,34 @@ h3.sec { font-size: 1.35rem }
 .obj:has(input:checked) .flotte { transform: translateY(-3px) }
 #threatDot { animation: none }
 @media (prefers-reduced-motion: reduce) { .live .flotte, .live .sh { animation: none } }
-
 .pense { font-size: 1.28rem; line-height: 1.34; font-weight: 500; max-width: 34ch; text-wrap: pretty }
-.pense.petit { font-size: 1.05rem; max-width: none } .pense.crise { font-weight: 700 }
+ .pense.crise { font-weight: 700 }
 .micro { background: #1d4f9c; color: #fff; border-radius: 12px; padding: 11px 14px 13px; display: grid; gap: 3px; font-size: 1.05rem; line-height: 1.38 }
 .micro small { font-size: .78rem; font-weight: 700; color: #ffd400 }
-.sms { justify-self: start; max-width: 86%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 7px 11px; font-size: .95rem }
-.sms small { display: block; font-size: .74rem; font-weight: 700; color: var(--teal) }
 #decor.home { height: clamp(280px, 40vh, 350px) } #decor.home .kms { display: none }
 .homeov { position: absolute; inset: 0 }
 .siteback { position: absolute; z-index: 3; left: max(16px, env(safe-area-inset-left, 0px)); top: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.88); color: #1d2523; font: 600 .85rem var(--body); text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.15) }
 .siteback:focus-visible { outline: 3px solid #1d2523 }
 .homeov h1 { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: 50px; font-size: clamp(3rem, 14vw, 4.2rem); line-height: .94; color: #1d2523; }
-.homesub { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(14px + clamp(3.6rem, 17vw, 5rem)); font: 700 clamp(1.3rem, 5.6vw, 1.7rem)/1.1 var(--display); color: #1d2523 }
 .homefig { position: absolute; right: 8px; bottom: -4px; width: clamp(128px, 36vw, 158px) }
 .fiche { display: grid; gap: 4px } .fiche .fold { justify-self: start; padding: 2px 0 }
 .fiche .rpg { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 16px }
 .quel { font-size: 1.6rem; margin-top: 4px }
-.course { grid-template-columns: 5.4rem minmax(0, 1fr); align-items: center; gap: 10px; column-gap: 12px }
-.course b { font-size: 2rem; font-variant-numeric: tabular-nums; white-space: nowrap } .course span { font-size: .9rem } .course strong { display: block; color: var(--fg); font-weight: 600; font-size: 1rem }
 #decor .stars { display: none } #decor[data-mood="soir"] .stars { display: inline }
-#decor[data-mood="soir"] .homeov h1, #decor[data-mood="soir"] .homesub { color: #fff }
+#decor[data-mood="soir"] .homeov h1 { color: #fff }
 .endsay { display: grid; gap: 4px; min-width: 0 }
-
 .answers { margin-top: 2px }
 .keys { display: grid; gap: 12px; padding-bottom: 6px }
 .key { text-align: left; background: var(--sun); color: #1d2523; border: 0; border-radius: 12px; padding: 12px 14px; font: 800 1.14rem/1.14 var(--display); box-shadow: 0 6px 0 #b48f00; transition: transform .08s, box-shadow .08s, opacity .15s }
 .key:nth-child(2) { background: #5fb0e5; box-shadow: 0 6px 0 #2f7fc9 } .key:nth-child(3) { background: #f0a36f; box-shadow: 0 6px 0 #c9581a }
 .armed .key:hover { transform: translateY(-1px) }
 .key.on { transform: translateY(6px); box-shadow: 0 0 0 transparent !important } .keys.done .key:not(.on) { opacity: .45 }
-.fork { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start }
-.fork svg { width: 72px; overflow: visible }
-.fork path { fill: none; stroke: #c9b083; stroke-width: 7; stroke-linecap: round } .fork path.rouge { stroke: var(--red) }
-.fork path.line { stroke: var(--fg); stroke-width: 4; stroke-dasharray: 130; stroke-dashoffset: 130; opacity: 0; transition: stroke-dashoffset .5s ease-out } .fork path.line.on { stroke-dashoffset: 0; opacity: 1 }
-.dotJ { fill: #ffd400; stroke: #1d2523; stroke-width: 3 }
-.branches { display: grid }
-.branch { background: none; border: 0; text-align: left; font-weight: 600; font-size: 1.02rem; line-height: 1.22; padding: 0 2px 0 8px; align-self: center; color: var(--fg); transition: opacity .15s }
-.armed .branch:hover { color: var(--teal) } .branch.on { font-weight: 800 } .fork.done .branch:not(.on) { opacity: .35 }
-.branch.stop { color: var(--red); font: 800 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em } .armed .branch.stop:hover { color: var(--red) }
 .abanner { background: var(--red); color: #fff; font: 800 clamp(2.6rem, 12vw, 3.4rem)/1 var(--display); text-transform: uppercase; text-align: center; padding: 10px 8px 8px; border-radius: 10px }
 :root .abanner { background: #c62828 }
 .micro.stopm { background: #1d2523 }
 .stamp { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-14deg); border: 5px solid #c62828; border-radius: 8px; color: #c62828; font: 800 clamp(2.5rem, 12vw, 3.5rem)/1 var(--display); text-transform: uppercase; padding: 3px 14px 1px; white-space: nowrap; z-index: 2 }
 .dosnum.terne { color: #9aa3a0 }
-@media (prefers-reduced-motion: reduce) { .key, .branch, .fork path.line { transition: none } }
-
+@media (prefers-reduced-motion: reduce) { .key { transition: none } }
 /* L'écran de course occupe toute la hauteur : les réponses et les réactions se partagent la place */
 body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min-height: min(100dvh, 960px) }
 #decor { flex: none; width: 100% } #wrap { width: 100%; flex: 1 1 auto }
@@ -420,13 +311,11 @@ body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min
 #wrap.play .key.stop { font-size: 1.4rem; text-align: center }
 .micro.grow { flex: none; font-size: 1.1rem; line-height: 1.38; padding: 13px 15px 15px; margin-top: auto }
 .micro.grow small { font-size: .84rem }
-#wrap.play .sms { flex: none; align-self: flex-start } #wrap.play .chips { flex: none; justify-content: center; margin-bottom: auto }
+ #wrap.play .chips { flex: none; justify-content: center; margin-bottom: auto }
 #wrap.play .abanner { margin-top: auto } #wrap.play .abanner + .micro.grow { margin-top: 0 }
-#wrap.play .sms:last-of-type:not(:has(+ .chips)) { margin-bottom: auto } 
 #wrap.play #go { flex: none; min-height: 56px; font-size: 1.35rem }
 #wrap.play .abanner { flex: none }
 @media (max-height: 690px) { #decor.race { height: 150px } }
-
 /* Réponses groupées en bas, à portée de pouce ; le paysage prend la place restante */
 #decor.race { height: auto; flex: 1 1 196px; min-height: 196px }
 #wrap { flex: none } #wrap.play { flex: none }
@@ -434,7 +323,6 @@ body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min
 #wrap.play .keys { flex: none; align-content: start; gap: 11px; margin-top: auto; padding-bottom: 6px }
 #wrap.play .micro.grow { margin-top: 0 } #wrap.play .abanner { margin-top: 0 } #wrap.play .chips { margin-bottom: 0; justify-content: flex-start }
 #wrap.play #go { margin-top: auto }
-#wrap.play .sms:last-of-type:not(:has(+ .chips)) { margin-bottom: 0 }
 .tel { --d: #15191a; position: relative; width: min(100%, 318px); justify-self: center; align-self: center; background: linear-gradient(160deg, #27507f, #173454); color: #fff; border: 7px solid var(--d); border-radius: 26px 26px 14px 14px; padding: 6px 9px 10px; display: grid; gap: 7px; box-shadow: 0 8px 18px rgba(20,28,28,.28); animation: telin .42s cubic-bezier(.2,.9,.3,1.05), telbuzz .3s .45s 2 }
 .telbar { display: flex; justify-content: space-between; align-items: center; font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; padding-inline: 4px }
 .telbar i { width: 62px; height: 16px; border-radius: 99px; background: var(--d) }
@@ -447,12 +335,8 @@ body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min
 @keyframes telbuzz { 25% { transform: translateX(-3px) rotate(-.6deg) } 75% { transform: translateX(3px) rotate(.6deg) } }
 @media (prefers-reduced-motion: reduce) { .tel, .notif { animation: none } }
 @media (max-height: 690px) { #decor.race { height: auto; flex-basis: 130px; min-height: 130px } }
-
-.course.verrou { opacity: .55; cursor: not-allowed; background: transparent; border-style: dashed }
-.course.verrou b { color: var(--muted) }
 .trainb { display: grid; gap: 3px; text-align: left } .trainb small { font: 600 .84rem/1.2 var(--body); opacity: .85 }
 .fichex { margin: 0; font-size: .95rem; white-space: nowrap } .fichex dd { font-weight: 700 }
-.actions .cta.wide { grid-column: 1 / -1 }
 .razw { display: grid; gap: 8px; margin-top: 6px } .razw .fold { justify-self: start; padding: 2px 0; color: var(--muted) } .razyes { background: #c62828; color: #fff; font-size: 1.05rem }
 .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 .pcard { display: grid; gap: 4px; justify-items: center; text-align: center; background: var(--surface); color: var(--fg); border: 2px solid var(--line); border-radius: 14px; padding: 10px 10px 12px; cursor: pointer; min-width: 0 }
@@ -473,8 +357,6 @@ body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min
 .pickname { display: grid; gap: 5px } .pickname label { font: 800 1.25rem/1 var(--display) }
 .pickname input { font: 600 1.1rem var(--body); color: var(--fg); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100% } .pickname input:focus { border-color: var(--teal); outline: 0 }
 .dosinfo b.nomlong { font-size: 1.02rem }
-
-
 /* Texte hors cadre : une seule échelle, quatre rôles */
 :root { --t-lead: 1.3rem; --t-body: 1rem; --t-note: .84rem }
 #panel p { text-wrap: pretty }
@@ -486,7 +368,7 @@ body { display: flex; flex-direction: column; min-height: min(100vh, 960px); min
 .fold { justify-self: start; text-align: left }
 .endtitle + p.q { color: var(--fg); font-size: 1.1rem }
 .endsay p.pense { font-size: var(--t-lead); line-height: 1.32; color: var(--fg) }
-small.lab, .goalb small, .goalt small, .spec dt { display: block; font: 700 .72rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.goalb small, .goalt small, .spec dt { display: block; font: 700 .72rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
 .spec { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 14px; margin: 10px 0 0; padding: 10px 0; border-block: 1px solid var(--line) }
 .spec div { min-width: 0 } .spec dd { margin: 2px 0 0; font: 800 1.3rem/1 var(--display); white-space: nowrap }
 .goalb { display: grid; gap: 3px } .goalb b { font: 800 1.45rem/1.08 var(--display) } .goalb p { font-size: var(--t-body); line-height: 1.42; margin: 0; color: var(--muted) }
@@ -533,7 +415,6 @@ fieldset legend { font: 800 1.45rem/1.05 var(--display); padding: 0 } .pq { font
 .pauseb:active { background: #ffd400 } @media (hover: hover) { .pauseb:hover { background: #ffd400 } } .pauseb:focus-visible { outline: 3px solid #1d2523; outline-offset: 2px }
 .pausebox { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(20,26,25,.55) }
 .pausecard { width: min(100%, 380px); display: grid; gap: 12px; background: var(--bg); color: var(--fg); border-radius: 16px; padding: 20px }
-
 /* Réponses : cartes blanches, le jaune pour le choix fait, le rouge pour l'abandon */
 .key, .key:nth-child(n) { background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: none; font: 600 1.02rem/1.25 var(--body) }
 #wrap.play .key { font: 600 1.05rem/1.25 var(--body); padding: 13px 15px; min-height: 52px }
@@ -544,7 +425,6 @@ fieldset legend { font: 800 1.45rem/1.05 var(--display); padding: 0 } .pq { font
 .key.debloque, .key.debloque:nth-child(n) { background: var(--surface); color: var(--fg); border: 2px solid var(--sun); box-shadow: none }
 .key.debloque small { font: 700 .72rem/1.1 var(--body); color: var(--muted) }
 .key.debloque.on, .key.debloque.on:nth-child(n) { background: var(--sun); color: #1d2523 } .key.debloque.on small { color: #1d2523 }
-
 /* Jauges : icône et crans, dans le trait du jeu */
 #hud .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 14px; padding-block: 6px 2px }
 #hud .g { display: block; padding-left: 15px; gap: 0 }
@@ -561,12 +441,6 @@ fieldset legend { font: 800 1.45rem/1.05 var(--display); padding: 0 } .pq { font
 #hud .float { right: 2px; top: -12px }
 @media (prefers-reduced-motion: reduce) { #hud .g.crit .gi, #hud .g.hit .bar { animation: none } }
 @media (min-width: 1000px) { #hud .gauges { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px } }
-
-.courses { grid-auto-rows: 1fr }
-.course { position: relative; overflow: hidden }
-.course .cl { display: block; line-height: 1.3 }
-.fini { position: absolute; bottom: 0; right: 0; background: var(--sun); color: #1d2523; font: 800 .82rem/1 var(--display); letter-spacing: .02em; font-style: normal; padding: 5px 9px 5px 10px; border-top-left-radius: 8px }
-
 /* Didier : le coureur de la vue 3D du site */
 #didier { z-index: 4; width: 34px; height: 48px; margin: -44px 0 0 -17px; display: block; background: none; border: 0; border-radius: 0; font-size: 0 }
 #didier svg { display: block; width: 100%; height: 100%; overflow: visible }
@@ -577,7 +451,6 @@ fieldset legend { font: 800 1.45rem/1.05 var(--display); padding: 0 } .pq { font
 .didico { display: inline-block; width: 15px; height: 21px; margin-right: 5px; vertical-align: -5px } .didico svg { display: block; width: 100%; height: 100%; overflow: visible }
 .razbtn { width: 100%; font: 600 1rem/1.2 var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; cursor: pointer } .razbtn:hover { border-color: var(--red); color: var(--red) }
 @media (min-width: 1000px) { .razw { width: auto; margin-top: 0; margin-left: auto } .razbtn { width: auto } }
-
 /* Personnalisation du coureur */
 #decor { overflow: clip }
 button.homefig { padding: 0; background: none; border: 0; cursor: pointer; display: block }
@@ -602,24 +475,17 @@ button.homefig { padding: 0; background: none; border: 0; cursor: pointer; displ
 html.lkopen, html.lkopen body { overflow: hidden }
 @media (max-width: 350px) { .lkrows { grid-template-columns: 1fr } .lkrow:last-child:nth-child(odd) { min-width: 0; width: 100% } }
 .lkturn { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); background: none; border: 0; color: #1d2523; font: 600 .85rem var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 3px 8px; white-space: nowrap }
-
 /* Défi, objets, vraie course */
 .defib { display: grid; gap: 2px; background: var(--surface); border: 2px solid var(--sun); border-radius: 12px; padding: 11px 14px }
-.defib small, .vraieb small { font: 700 .72rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.defib small { font: 700 .72rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
 .defib b { font: 800 1.3rem/1.12 var(--display) } .defib p { margin: 0; color: var(--muted); font-size: .95rem }
-.vraieb { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: var(--fg); text-decoration: none }
-.vraieb b { font: 800 1.3rem/1.12 var(--display) } .vraieb span { color: var(--muted); font-size: .95rem }
 .lktabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
 .lktabs button { min-height: 44px; padding: 0 2px; background: var(--surface); color: var(--fg); border: 0; font: 700 clamp(.78rem, 3.4vw, 1rem) var(--body); cursor: pointer }
 .lktabs button.on { background: var(--fg); color: var(--bg) }
-.lkcap { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin: 0; text-align: center; font-weight: 600; font-size: .9rem; line-height: 1.2 }
-.lkcap small { display: block; font: 700 .68rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
-
 /* Pas de zoom au double toucher, le pincement reste possible */
 html, body, button, a, input, label { touch-action: manipulation }
 .nouveau { position: absolute; right: -6px; top: calc(34% - 30px); background: #c62828; color: #fff; font: 800 .8rem/1 var(--display); letter-spacing: .03em; padding: 4px 7px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0,0,0,.25); animation: nvx 1.2s ease-in-out infinite alternate }
 @keyframes nvx { to { transform: scale(1.1) } } @media (prefers-reduced-motion: reduce) { .nouveau { animation: none } }
-
 /* lot 5 (08/12/2026) */
 .siteback { min-height: 44px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; top: 8px }
 .sonb { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px }
@@ -628,10 +494,7 @@ html, body, button, a, input, label { touch-action: manipulation }
   body.choosing .homeov h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); top: 58px }
   body.choosing #panel { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
   body.choosing #pickgo { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: auto; box-shadow: 0 6px 22px rgba(0,0,0,.22) }
-  .nextc { margin: 14px 0 4px; display: grid }
-  .nextc > .cta { width: 100% }
 }
-@media (min-width: 900px) { .nextc { display: contents } .nextclone { display: none !important } }
 .vraie { margin: 18px 0 6px }
 .vlist { display: grid; gap: 8px; margin-top: 8px }
 .vrow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none }
@@ -644,6 +507,85 @@ html, body, button, a, input, label { touch-action: manipulation }
 .vt small { color: var(--muted); font-size: .88rem }
 .vgo { font-size: 1.4rem; color: var(--muted) }
 .vall { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+
+/* ---------- lot 7 (24/12/2026) ---------- */
+/* accueil : un bouton pour partir, puis les six courses comme sur le site : la distance dans un bloc de couleur, le nom, le dessin */
+.th-d10 { --c: #a65300; --ci: #954a00 } .th-d25 { --c: #0b6e86; --ci: #0b657b } .th-u50 { --c: #1d4f9c; --ci: #1d4f9c } .th-u100 { --c: #b3261e; --ci: #b3261e } .th-u165 { --c: #4b3f8f; --ci: #4b3f8f } .th-u230 { --c: #1d2523; --ci: #1d2523 }
+.cta.go7 { width: 100%; min-height: 58px; font-size: 1.5rem }
+.course { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr) 58px; min-height: 90px; border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 4px rgba(29,37,35,.12); cursor: pointer; -webkit-tap-highlight-color: transparent } .course:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px } .course:active { transform: scale(.99) }
+.ck { display: grid; place-content: center; justify-items: center; gap: 1px; background: var(--c); color: #fff } .ck b { font: 800 2.1rem/.95 var(--display); font-variant-numeric: tabular-nums } .ck small { font: 700 1rem/1 var(--display) }
+.ct { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 12px 4px 12px 14px; font-size: .9375rem; line-height: 1.35; color: var(--muted) } .ct strong { font-size: 1.0625rem; line-height: 1.25; font-weight: 700; color: var(--fg) } .ct em { font-style: normal; font-weight: 600; color: var(--ci) }
+.course .cico { align-self: center; justify-self: center; width: 42px; height: 42px } .cico svg { display: block; width: 100%; height: 100% }
+.course.verrou { background: none; box-shadow: inset 0 0 0 1px var(--line); cursor: default } .course.verrou .ck { background: var(--line); color: var(--muted) } .course.verrou .ct strong { color: var(--muted) } .course.verrou .cico { filter: grayscale(1); opacity: .45 } .course.verrou:active { transform: none }
+@media (hover: hover) { .course:not(.verrou):hover { box-shadow: 0 3px 12px rgba(29,37,35,.2) } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .th-d10 { --ci: #ffb454 } :root:not([data-theme="light"]) .th-d25 { --ci: #6fd0e6 } :root:not([data-theme="light"]) .th-u50 { --c: #2b62b8; --ci: #9cc0ff } :root:not([data-theme="light"]) .th-u100 { --ci: #ff9b92 } :root:not([data-theme="light"]) .th-u165 { --c: #5d50a8; --ci: #c0b5ff } :root:not([data-theme="light"]) .th-u230 { --c: #4a5a60; --ci: #eef0ec } :root:not([data-theme="light"]) .cico { box-sizing: border-box; padding: 3px; border-radius: 12px; background: #f3ede3 } :root:not([data-theme="light"]) .course.verrou .cico { opacity: .32 } }
+.fiche, .mur7 { margin-top: 10px } .fiche h2, .mur7 h2 { margin: 0 0 2px } .fiche .rpg { font-size: .9375rem; column-gap: 12px } .fiche .rpg div { border-bottom: 1px solid var(--line); padding-block: 6px; align-items: baseline } .fiche .rpg dt { font-size: .8125rem; letter-spacing: -.01em; color: var(--muted) }
+.homeov h1 { top: 62px } #panel > .col-a > .pense:first-child { text-wrap: balance }
+@media (max-width: 374px) { .fiche .rpg { grid-template-columns: minmax(0, 1fr) } .noel .nh span { white-space: nowrap; font-size: .75rem } }
+.noel .nx span { text-wrap: balance } .minib { width: 78px } .minib small, .minib span { font-size: .75rem }
+@media (min-width: 1000px) { .homeov { left: 0; right: 0; width: min(100%, 1400px); margin-inline: auto } .homeov :is(.siteback, h1) { left: 40px } .homeov .homefig { right: 40px } }
+/* préparation */
+.spec dt, .goalb small { font: 600 .8125rem/1.3 var(--body); letter-spacing: 0; text-transform: none }
+@media (min-width: 1000px) { .pret7, .cases, .aide7 { display: none } }
+@media (max-width: 999px) {
+  .pas0, #panel:has(.pas0) .prepfig, #panel:has(.pas1) :is(.scene, .goalb, .intro, .pret7), .prepform fieldset:not(.ici), .prepform:not(.fin7) .aide7, .pas1 .stickygo:disabled { display: none }
+  #panel:has(.pas0) { padding-bottom: 76px } #panel:has(.pas0)::after { content: ""; position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; height: calc(112px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 62%); pointer-events: none }
+  .pret7 { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 568px; min-height: 58px; margin-inline: auto; font-size: 1.5rem }
+  #decor.prepa { min-height: 236px; container-type: size } #decor.prepa :is(#runner, #didier, .kms) { display: none }
+  #decor .prepfig { --s: clamp(112px, min(40cqw, 56cqh), 220px); position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; width: min(100%, 600px); margin-inline: auto; padding: 62px calc(var(--s) * .9 + 14px) calc(var(--s) * .45) 16px; border: 0; background: none }
+  #decor.fin7 .prepfig { --s: clamp(130px, min(54cqw, 58cqh), 300px) }
+  #decor .prepfig .stage { position: absolute; right: 6px; bottom: -4px; width: var(--s) }
+  #decor #verdict { position: relative; margin-left: auto; border: 0; padding: 11px 14px; box-shadow: 0 2px 10px rgba(29,37,35,.16) }
+  #decor #verdict::after { content: ""; position: absolute; right: -6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: inherit; border-radius: 3px; transform: rotate(45deg) }
+  .prepform { gap: 16px } .prepform.pas1 .stickygo { min-height: 58px; font-size: 1.5rem } .prepform .pq { min-height: 2.84em } .aide7 { text-align: center; color: var(--muted); font-size: .9375rem }
+  .cases { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px }
+  .case { height: 52px; min-width: 0; padding: 0; display: grid; place-items: center; background: none; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer }
+  .case svg { width: 42px; height: 42px } .case.plein { background: var(--surface) } .case[aria-current] { box-shadow: inset 0 0 0 2px var(--fg) }
+  .ici, .fin7 .aide7 { animation: venir7 .24s ease-out } .arr .ici { animation-name: venirg7 }
+}
+@keyframes venir7 { from { transform: translateX(26px); opacity: 0 } } @keyframes venirg7 { from { transform: translateX(-26px); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .ici, .fin7 .aide7 { animation: none } }
+body:has(.pas0) #decor.race { min-height: 176px }
+/* de nuit, les dessins gardent un fond clair : leur trait est noir */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .obj:not(:has(input:checked)) .art { background: #f3ede3; border-radius: 8px } :root:not([data-theme="light"]) .case.plein { background: #f3ede3 } }
+.wxh h4 { font: 700 .9375rem/1.3 var(--body); letter-spacing: 0; text-transform: none }
+/* course : étiquettes en minuscules et lisibles, effets en texte simple */
+.pill small, .kms { font-size: .75rem; letter-spacing: 0; text-transform: none } .pill b { line-height: 1 }
+.pauseb { width: 44px; height: 44px; top: calc(9px + env(safe-area-inset-top, 0px)); left: calc(50% + 34px) }
+.chips { gap: 4px 16px } .chip { font-size: 1rem; font-weight: 700; padding: 0; border: 0; border-radius: 0 }
+/* téléphone couché : le paysage à gauche, les réponses à droite */
+@media (max-width: 999px) and (max-height: 500px) and (orientation: landscape) {
+  body { flex-direction: row; align-items: flex-start }
+  #decor, #decor.race, #decor.home, #decor.prepa, body.choosing #decor.home { --h: 100vh; position: sticky; top: 0; flex: none; width: 44%; height: var(--h); min-height: 0 }
+  @supports (height: 100dvh) { #decor, #decor.race, #decor.home, #decor.prepa, body.choosing #decor.home { --h: 100dvh } }
+  #wrap, #wrap.play { flex: 1 1 0; min-width: 0; max-width: none; margin: 0; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 14px 20px }
+  body:has(#wrap.play) #decor.race { height: calc(var(--h) - 100px) }
+  #wrap.play #hud { position: fixed; left: max(14px, env(safe-area-inset-left, 0px)); bottom: 10px; width: calc(44% - max(14px, env(safe-area-inset-left, 0px)) - 6px); gap: 6px } #hud .gauges { gap: 8px 14px; padding-block: 2px 0 }
+  #wrap.play #panel { min-height: calc(100vh - 28px); min-height: calc(100dvh - 28px) }
+  #wrap.play .pense { font-size: 1.1875rem } #wrap.play .keys { gap: 8px } #wrap.play .key { min-height: 46px; padding-block: 10px } #wrap.play .micro.grow { font-size: 1rem; padding: 10px 14px 11px } #wrap.play #go { min-height: 50px }
+  #wrap.play .telbar { display: none } #wrap.play .tel { border-width: 4px; border-radius: 18px; padding: 6px }
+  .pauseb { left: calc(22% + 34px) } .backb, .siteback { left: max(12px, env(safe-area-inset-left, 0px)) }
+  #panel:has(.pas0)::after, .pret7, body.choosing #pickgo { left: calc(44% + 20px); right: max(16px, env(safe-area-inset-right, 0px)); max-width: none } #panel:has(.pas0)::after { left: 44%; right: 0 }
+  #panel:has(.pas1) { min-height: calc(100vh - 28px); min-height: calc(100dvh - 28px); align-content: center }
+  .prepform { gap: 10px } .prepform.pas1 .stickygo { min-height: 52px } .prepform .pq { min-height: 0 } .case { height: 44px } .case svg { width: 36px; height: 36px } .cards .art { width: auto; height: 96px; margin-inline: auto }
+}
+/* arrivée */
+.dosinfo small, .goalt small, .defib small, .grid2 small { font: 600 .8125rem/1.3 var(--body); letter-spacing: 0; text-transform: none } .dosinfo small { font-size: .75rem }
+.fin7b { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px } .fin7b > * { min-height: 58px } .fin7b .cta { padding-inline: 8px; font-size: 1.4rem }
+.part7 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: 800 1.3rem/1 var(--display) } .part7 svg { flex: none; margin-top: -3px }
+.defib.fin b::first-letter { text-transform: uppercase }
+.titles { gap: 8px } .titles span { font-size: .9375rem; padding: 5px 11px; border: 0; border-radius: 8px; background: var(--sun); color: #1d2523 }
+@media (max-width: 350px) { .part7 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
+#image7 { justify-items: start; scroll-margin-top: 16px } #image7 .storyimg { margin: 0 }
+@media (max-width: 999px) {
+  .fin7b { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 568px; margin-inline: auto }
+  #panel:has(.fin7b) { padding-bottom: 76px } #panel:has(.fin7b)::after { content: ""; position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; height: calc(112px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 62%); pointer-events: none }
+}
+@media (max-width: 999px) and (max-height: 500px) and (orientation: landscape) { .fin7b { left: calc(44% + 20px); right: max(16px, env(safe-area-inset-right, 0px)); max-width: none } #panel:has(.fin7b)::after { left: 44% } }
+/* petits textes et petites zones de toucher */
+.telbar, .nhead small, .dosspon { font-size: .75rem }
+.lkar { position: relative } .lkar::after { content: ""; position: absolute; inset: -6px }
+.lkturn { bottom: -5px; padding: 12px 10px }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1907,7 +1849,6 @@ function advance(s, to) {
   for (const k in s.g) s.g[k] = Math.max(0, s.g[k]);
   snap(s);
 }
-function projected(s) { return s.t + effort(s.f, s.km, s.f.dist) * s.f.pace * s.pace * (s.runner.pace || 1) * stateFactor(s); }
 function place(s) {
   const f = s.f; if (s.km <= 0) return Math.round(f.N / 2);
   const ref = effort(f, 0, s.km) * f.field, sig = f.sigma * Math.sqrt(s.km / f.dist) + 1;
@@ -2092,7 +2033,7 @@ if (typeof document !== 'undefined') {
   function drawDecor(f, showRunner) {
     const W = 1000, H = 240, r = ridge(f, W, H, showRunner ? 146 : 120); geo = { W, H, y: r.y };
     const ticks = f.dist > 200 ? [0, 60, 120, 180, 230] : f.dist > 120 ? [0, 40, 80, 120, 165] : f.dist > 60 ? [0, 20, 40, 60, 80, 100] : f.dist > 40 ? [0, 10, 20, 30, 40, 50] : f.dist > 20 ? [0, 5, 10, 15, 20, 25] : [0, 2, 4, 6, 8, 10];
-    decor.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    decor.removeAttribute('aria-hidden'); decor.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hf)"/><stop offset=".62" style="stop-color:var(--hf)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
       <clipPath id="done"><rect id="doneR" x="0" y="0" width="0" height="${H}"/></clipPath></defs>
       <g class="stars">${STARS}</g><g id="far"><path d="${skyPath(FAR_LINE, W, H)}" style="fill:var(--z)"/><path d="${skyPath(MID_LINE, W, H)}" style="fill:var(--mt)"/></g>
@@ -2100,25 +2041,28 @@ if (typeof document !== 'undefined') {
       <path d="${r.d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke"/>
       <path d="${r.d}" fill="none" style="stroke:var(--ln)" stroke-width="3" vector-effect="non-scaling-stroke" clip-path="url(#done)"/></g>
       </svg>
-      <div class="kms">${ticks.map(t => `<span style="left:${t / f.dist * 100}%">${t === f.dist ? t + ' km' : t}</span>`).join('')}</div>
-      ${showRunner ? `<div id="didier" title="Didier" aria-label="Didier">${courseurSVG()}</div><div id="runner">J</div>` : ''}`;
-    decor.classList.toggle('race', !!showRunner); decor.classList.remove('home'); drawnF = f.id;
+      <div class="kms" aria-hidden="true">${ticks.map(t => `<span style="left:${t / f.dist * 100}%">${t === f.dist ? t + ' km' : t}</span>`).join('')}</div>
+      ${showRunner ? `<div id="didier" title="Didier" role="img" aria-label="Didier">${courseurSVG()}</div><div id="runner" class="stage bare">${persoSVG({ race: true, solo: true })}</div>` : ''}`;
+    decor.classList.toggle('race', !!showRunner); decor.classList.remove('home', 'prepa', 'fin7'); drawnF = f.id;
   }
   function updateDecor(s, f) {
     setMood(s ? moodAt(s.f.start + s.t) : moodNow());
     if (!s) return;
     const pct = s.km / s.f.dist, rnr = $('runner');
     $('doneR').setAttribute('width', pct * geo.W);
-    const put = (el, km) => { el.style.left = Math.max(2.5, Math.min(97.5, km / s.f.dist * 100)) + '%'; el.style.top = (geo.y(altAt(s.f, km)) / geo.H * 100) + '%'; };
-    if (rnr) put(rnr, s.km);
+    const X7 = (() => {
+      const W = decor.clientWidth || 390, d = s.f.dist, bas = Math.max(24, W * .06), ec = Math.max(35, W * .042); let a = Math.max(bas, Math.min(W - bas, s.km / d * W)); const kd = didierKm(s); let b = Math.max(17, Math.min(W - 17, kd / d * W));
+      if (!s.flags.ensemble && Math.abs(a - b) < ec) { const devant = !s.km || didierGap(s) > 0; b = devant ? a + ec : a - ec; if (b > W - 17) { b = W - 17; a = b - ec; } if (b < 17) { b = 17; a = b + ec; } }
+      return { sam: a / W * 100, did: b / W * 100 };
+    })(), pose = (el, x) => { el.style.left = x + '%'; el.style.top = (geo.y(altAt(s.f, x / 100 * s.f.dist)) / geo.H * 100) + '%'; };   // les pieds sur la crête, là où il est dessiné
+    if (rnr) pose(rnr, X7.sam);
     const dd = $('didier');
-    if (dd) { dd.hidden = !!s.flags.ensemble; put(dd, didierKm(s)); }
+    if (dd) { dd.hidden = !!s.flags.ensemble; pose(dd, X7.did); }
     const td = $('threatDot'); if (td) td.hidden = !threatening(s);
     const hf = $('hFig');
     if (hf) {
       if (rnr) rnr.hidden = true;
-      const k = s.km, X = Math.max(6, Math.min(94, k / s.f.dist * 100));
-      hf.style.left = X + '%'; hf.style.top = (geo.y(altAt(s.f, k)) / geo.H * 100) + '%';
+      const k = s.km; pose(hf, X7.sam);
       const slope = altAt(s.f, Math.min(s.f.dist, k + .3)) - altAt(s.f, Math.max(0, k - .3));
       hf.style.setProperty('--lean', Math.max(-9, Math.min(9, slope / 12)).toFixed(1) + 'deg');
     }
@@ -2281,7 +2225,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
   const LOGO = '<g transform="rotate(-6 32 32)"><rect x="5" y="10" width="54" height="44" rx="6" fill="#fff" stroke="#1d2523" stroke-width="3"/><path d="M6.5 30V16a4.5 4.5 0 0 1 4.5-4.5h42a4.5 4.5 0 0 1 4.5 4.5v14z" fill="#1d4f9c"/><g fill="#ffd400"><path d="M32 25 7.5 11.5h7zM32 25 20 11.5h6zM32 25 29 11.5h6zM32 25 38 11.5h6zM32 25 49.5 11.5h7z"/></g><path d="M21 30h22L32 20z" fill="#e3242b"/><circle cx="10.5" cy="35" r="1.8" fill="#1d2523"/><circle cx="53.5" cy="35" r="1.8" fill="#1d2523"/><circle cx="10.5" cy="49.5" r="1.8" fill="#1d2523"/><circle cx="53.5" cy="49.5" r="1.8" fill="#1d2523"/><text x="32" y="50" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="800" font-size="19" fill="#1d2523" letter-spacing="-.5">974</text></g>';
   const FLASK = (x, y, h = 24) => `<rect x="${x}" y="${y}" width="13" height="${h}" rx="5.5" fill="#e4f3fa" stroke="#1d2523" stroke-width="2"/><rect x="${x + 2}" y="${y + h * .4}" width="9" height="${h * .6 - 2}" rx="4" fill="#8fd0f3"/><rect x="${x + 3.5}" y="${y - 5}" width="6" height="6" rx="1.5" fill="#1d2523"/>`;
   const VEST = w => `<path d="M${84 - w} 86 ${74 - w} 96 ${70 - w} 134H${84 + w}L${86 + w} 102 ${92 + w} 88Z" fill="url(#gO)" stroke="#1d2523" stroke-width="2.5" stroke-linejoin="round"/><path d="M${116 + w} 86 ${126 + w} 96 ${130 + w} 134H${116 - w}L${114 - w} 102 ${108 - w} 88Z" fill="url(#gO)" stroke="#1d2523" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const BEHIND = '';
   const BACKPACK = `<g class="eq eq-gros"><rect x="74" y="74" width="52" height="16" rx="8" fill="#c62828" stroke="#1d2523" stroke-width="2.5"/><path d="M84 76V88M100 75V89M116 76V88" stroke="#8e1c1c" stroke-width="2"/><path d="M58 70 70 150M142 70 130 150" stroke="#1d2523" stroke-width="5" stroke-linecap="round"/><path d="M58 70 70 150M142 70 130 150" stroke="#9aa5aa" stroke-width="2.6" stroke-linecap="round"/><path d="M80 86 70 98 68 134H132L130 98 120 86Z" fill="url(#gO)" stroke="#1d2523" stroke-width="2.5" stroke-linejoin="round"/><rect x="74" y="88" width="52" height="58" rx="12" fill="url(#gO)" stroke="#1d2523" stroke-width="3"/><path d="M80 104H120M80 116H120" stroke="#8f2f10" stroke-width="2.5" stroke-dasharray="4 3"/></g><g class="eq eq-sac5"><path d="M82 86 72 98 70 134H130L128 98 118 86Z" fill="url(#gO)" stroke="#1d2523" stroke-width="2.5" stroke-linejoin="round"/><rect x="80" y="92" width="40" height="36" rx="9" fill="url(#gO)" stroke="#1d2523" stroke-width="2.5"/><path d="M84 100 116 116M116 100 84 116" stroke="#8f2f10" stroke-width="2"/></g>`;
   const OVER = `<g class="eq eq-gros">${VEST(3)}${FLASK(68, 102, 28)}${FLASK(119, 102, 28)}</g><g class="eq eq-sac5">${VEST(0)}${FLASK(71, 104)}${FLASK(116, 104)}</g>
     <g class="eq eq-ceinture"><path d="M61 160Q100 170 139 160L140 172Q100 182 60 172Z" fill="#1d2523"/><rect x="72" y="156" width="15" height="26" rx="6" fill="url(#gB)" stroke="#1d2523" stroke-width="2.5"/></g>
@@ -2407,11 +2350,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       <ellipse cx="100" cy="252" rx="${POSE === 4 ? 38 : 52}" ry="7" fill="#1d2523" opacity="${POSE === 4 ? '.16' : '.28'}"/>
       <g class="flip" ${o.solo ? '' : 'id="flip"'}><g class="bob"${POSE === 4 ? ' transform="translate(10 -2) scale(.9)"' : ''}>${leg(80, 'legA')}${leg(120, 'legB')}${shorts}${o.dos ? back.replace('id="face-ar" hidden', '') + BACKPACK.replace(/url\(#gO\)/g, SACK.c).replace(/#8f2f10/g, SACK.s) + `<g class="eq eq-gros eq-sac5">${TAIL}</g>` : front}${(o.dos ? OVER.replace(/<g class="eq eq-(gros|sac5)">[^]*?<\/g>/g, '').replace(/<rect x="92" y="28"[^>]*\/><circle cx="100" cy="33.5"[^>]*\/>/g, '') : OVER.replace(/url\(#gO\)/g, SACK.c)).replace(/#8f2f10/g, SACK.s).replace('stroke="#2f7fc9" stroke-width="5"', `stroke="${LAMPE}" stroke-width="5"`)}${o.dos ? '' : `<g class="eq eq-sac5 eq-gros">${BIB}</g>`}${o.solo ? '' : back}</g></g></svg>`;
   }
-  function heroHTML() {
-    return `<div class="hero"><div class="stage" id="perso">${persoSVG()}<button class="fold" id="turn" type="button">Voir le dos</button></div>
-      <div><div class="who2">${esc(RUNNER.name)}</div><dl class="rpg">${RUNNER.stats.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div></div>
-      <p class="blurb">${esc(RUNNER.bio)}</p>`;
-  }
   let turnTimer = null;
   function initTurn() {
     clearInterval(turnTimer); let backSide = false;
@@ -2425,7 +2363,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       flip.classList.add('turning'); setTimeout(() => { if ($('flip')) swap(); }, 190);
     };
   }
-  const ICO = { dist: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>', dp: '<path d="m3 19 6.5-11 3.5 6 2-3.2L21 19Z"/>', time: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' };
   const WXS = {
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
     part: '<path d="M8.5 4.2v1.6M3.6 9.1h1.6M5 5.6l1.1 1.1M12 5.6l-1.1 1.1"/><path d="M5.9 11.6a3.2 3.2 0 0 1 5.6-3"/><path d="M9 19.5h8.6a3.4 3.4 0 0 0 .3-6.8 5 5 0 0 0-9.7 1.1A2.9 2.9 0 0 0 9 19.5Z"/>',
@@ -2439,8 +2376,8 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     const w = s.w, d = w[s.f.id];
     const bits = [`${wxI('temp')}${d.min}–${d.max}°`, `${wxI('drop')}${d.rain} mm`, `${wxI('wind')}${d.w} km/h`];
     if (d.top != null) bits.push(`${wxI('peak')}${d.top}° au sommet`);
-    return `<section class="wx k-${w.k}"><div class="wxh"><h4>Météo</h4><span class="wxtag">Prévision</span></div>
-      <div class="wxl"><span>${wxI(w.k)}</span><div class="wxm"><b>${d.t}° · ${esc(w.sky)}</b><small>départ ${fmtClock(s.f.start)}</small></div><div class="wxb">${bits.map(b => `<span>${b}</span>`).join('')}</div></div>
+    return `<section class="wx k-${w.k}"><div class="wxh"><h4>Météo au départ</h4></div>
+      <div class="wxl"><span>${wxI(w.k)}</span><div class="wxm"><b>${d.t}° · ${esc(w.sky)}</b></div><div class="wxb">${bits.map(b => `<span>${b}</span>`).join('')}</div></div>
       <p class="wxjoke">${esc(w.txt)}</p></section>`;
   }
   function profileHTML(f) {
@@ -2500,14 +2437,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     });
     window.scrollTo({ top: 0 });
   }
-  function defiFin(s, o) {
-    const d = CAREER.defi; if (!d || d.fid !== s.f.id) return '';
-    const dt = Math.abs(Math.round(s.t) - d.t);
-    const gagne = o.finished && Math.round(s.t) < d.t;
-    const t = !o.finished ? `${d.n} attend toujours. Son ${fmtT(d.t)} tient.` : gagne ? `Défi gagné : tu bats ${d.n} de ${fmtT(dt)}.` : Math.round(s.t) === d.t ? `Même temps que ${d.n}, à la minute près. Une revanche ?` : `${d.n} garde ${fmtT(dt)} d'avance. Défi perdu.`;
-    if (gagne) { CAREER.defi = null; saveCareer(); }
-    return `<div class="defib fin"><small>Défi</small><b>${esc(t)}</b></div>`;
-  }
   const OBJETS = { d10: "le bob de la dame du 10 km", d25: "les lunettes Grand Bouchon", u50: "le maillot Mélangé", u100: "le short fleuri", u165: "les chaussures Diagonale", u230: "la casquette Ultra Machine" };
   function objetGagne(s, o) {
     if (!o.finished) return '';
@@ -2530,12 +2459,12 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
   }
   function murHTML() {
     if (!CAREER.wins.length) return '';
-    return `<div class="sect"><h3 class="sec">${esc(nomIn(nadia() ? "Les dossards d'Ana" : 'Les dossards de Sam'))}</h3><div class="mur">${ORDER.filter(f => CAREER.wins.includes(f)).map((f, i) => { const b = CAREER.bibs[f] || {}; return `<div class="minib" style="--r:${[-3, 2, -1, 3, -2, 1][i]}deg"><i></i><b>${b.bib || ''}</b><small>${FORMATS[f].short}</small><span>${b.temps || ''}</span></div>`; }).join('')}</div></div>`;
+    return `<div class="sect mur7"><h2 class="quel">${esc(nomIn(nadia() ? "Les dossards d'Ana" : 'Les dossards de Sam'))}</h2><div class="mur">${ORDER.filter(f => CAREER.wins.includes(f)).map((f, i) => { const b = CAREER.bibs[f] || {}; return `<div class="minib" style="--r:${[-3, 2, -1, 3, -2, 1][i]}deg"><i></i><b>${b.bib || ''}</b><small>${FORMATS[f].short}</small><span>${b.temps || ''}</span></div>`; }).join('')}</div></div>`;
   }
   function chooseScreen() {
     wrap.classList.remove('play'); decor.classList.add('home'); document.body.classList.add('choosing');
     const ov = document.createElement('div'); ov.className = 'homeov'; ov.innerHTML = '<a class="siteback" href="https://dossardpei.re/?ref=jeu">‹ dossardpei.re</a><h1>Une histoire<br>de dossard</h1>'; decor.appendChild(ov);
-    panel.innerHTML = `<div class="col col-a">${defiHTML()}<h2 class="quel">Qui part sur la ligne ?</h2>
+    panel.innerHTML = `<div class="col col-a"><h2 class="quel">Qui part sur la ligne ?</h2>
       <div class="pick"><button class="pcard" data-p="jeremi"><div class="stage">${persoSVG({ solo: true, perso: 'jeremi' }).replace(/manche/g, 'mancheA')}</div><b>Sam</b><span>Deux footings depuis janvier, et une confiance de 11/10.</span></button>
       <button class="pcard" data-p="nadia"><div class="stage">${persoSVG({ solo: true, perso: 'nadia' }).replace(/manche/g, 'mancheB')}</div><b>Ana</b><span>Quatorze onglets de tableur, et 0/10 en lâcher-prise.</span></button></div>
       </div><div class="col col-b"><div class="pickname" id="pnw" hidden><label for="pickname">Son prénom</label><input id="pickname" type="text" maxlength="12" autocomplete="off" autocapitalize="words"><p class="fine">Laisse vide pour garder le prénom proposé.</p></div>
@@ -2557,35 +2486,38 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     if (!CAREER.perso) return chooseScreen();
     decor.classList.add('home');
     const ov = document.createElement('div'); ov.className = 'homeov';
-    ov.innerHTML = `<a class="siteback" href="https://dossardpei.re/?ref=jeu">‹ dossardpei.re</a><h1>Une histoire<br>de dossard</h1><button type="button" class="stage homefig" id="perso" aria-label="Personnaliser le coureur">${persoSVG()}${CAREER.nouveau ? '<span class="nouveau">Nouveau</span>' : ''}<span class="crayon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="persolab" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/></svg>Personnalise-moi</span></button>`;
+    ov.innerHTML = `<a class="siteback" href="https://dossardpei.re/?ref=jeu">‹ dossardpei.re</a><h1>Une histoire<br>de dossard</h1><button type="button" class="stage homefig" id="perso" aria-label="Personnalise-moi">${persoSVG()}${CAREER.nouveau ? '<span class="nouveau">Nouveau</span>' : ''}<span class="crayon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="persolab" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd400" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/></svg>Personnalise-moi</span></button>`;
     decor.appendChild(ov);
     const got = Object.keys(memoryTitles).length, total = Object.keys(TITLES).length;
-    panel.innerHTML = `<div class="col col-a"><p class="pense">${esc(nomIn(nadia() ? "Ana a tout prévu. Presque." : "Sam a pris un dossard. Il n'aurait pas dû."))}</p>
+    // un seul bouton pour la suite : reprendre la course en cours, finir l'entraînement, ou courir la prochaine
+    const suite7 = ORDER.find(f => isOpen(f) && !CAREER.wins.includes(f)), d7 = n => n.short.replace(/ /g, ' ');
+    const bouton7 = CAREER.run ? `<button type="button" class="cta go7" id="gorun">Reprendre le ${d7(FORMATS[CAREER.run.fid])} au km ${fmtKm(CAREER.run.km)}</button>` : needsTraining() ? `<button type="button" class="cta go7" id="gotrain">${esc(nomIn("Finir l'entraînement de " + (nadia() ? 'Ana' : 'Sam')))}</button>` : suite7 ? `<button type="button" class="cta go7" id="gocourse">Jouer le ${d7(FORMATS[suite7])}</button>` : '';
+    panel.innerHTML = `<div class="col col-a"><p class="pense">${esc(nomIn(nadia() ? "Ana a tout prévu. Presque." : "Sam a pris un dossard. Il n'aurait pas dû."))}</p>
       <p class="line3">${nadia() ? 'Elle, elle' : 'Lui, il'} te dira : « ${esc(nadia() ? NADIA_BIOS[Math.min(6, CAREER.wins.length)] : BIOS[Math.min(6, CAREER.wins.length)])} »</p>
-      <div class="fiche"><dl class="rpg">${ficheNow().map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div><div class="noel-a">${noelHTML()}</div>
-      ${CAREER.run ? `<button class="cta" id="gorun">Reprendre le ${FORMATS[CAREER.run.fid].short} au km ${fmtKm(CAREER.run.km)}</button>` : ''}
-      ${murHTML()}
-      ${needsTraining() ? `<button class="cta" id="gotrain">${esc(nomIn("Finir l'entraînement de " + (nadia() ? 'Ana' : 'Sam')))}</button>` : ''}</div><div class="col col-b"><div class="noel-b">${noelHTML()}</div>${defiHTML()}<h2 class="quel">${CAREER.wins.length ? 'Le prochain dossard' : 'Le premier dossard'}</h2>
-      <div class="courses">${ORDER.map(fid => { const c = FORMATS[fid], open = isOpen(fid), done = CAREER.wins.includes(fid); return `<button class="course th-${c.id}${open ? '' : ' verrou'}${done ? ' fait' : ''}" data-f="${c.id}" ${open && !needsTraining() ? '' : 'disabled'}><i class="cico" aria-hidden="true">${COURSE_ICO[c.id] || ''}</i><b>${c.dist} km</b><span><strong>${esc(c.name)}</strong><span class="cl">${c.dp.toLocaleString('fr-FR')} m de D+</span><span class="cl">${open ? `Départ à ${fmtClock(c.start)}` : `Ouvre après le ${FORMATS[ORDER[ORDER.indexOf(fid) - 1]].short}`}</span></span>${done ? '<i class="fini">Terminée</i>' : ''}${open ? '' : '<i class="lk" aria-hidden="true"></i>'}</button>`; }).join('')}</div>
-      </div><div class="col homefoot">${got ? `<p class="fine">${got} titre${got > 1 ? 's' : ''} sur ${total}.</p>` : ''}
+      ${bouton7}
+      <div class="noel-a">${noelHTML()}</div>
+      </div><div class="col col-b"><div class="noel-b">${noelHTML()}</div><h2 class="quel">Les six courses</h2>
+      <div class="courses">${ORDER.map(fid => { const c = FORMATS[fid], open = isOpen(fid), done = CAREER.wins.includes(fid), tps = (CAREER.bibs[fid] || {}).temps; return `<button type="button" class="course th-${c.id}${open ? '' : ' verrou'}${done ? ' fait' : ''}" data-f="${c.id}" ${open ? '' : 'disabled'}><span class="ck"><b>${c.dist}</b><small>km</small></span><span class="ct"><strong>${esc(c.name)}</strong><span>${c.dp.toLocaleString('fr-FR')} m de D+</span>${done ? `<em>Terminée${tps ? ' en ' + esc(tps).replace(/ /g, ' ') : ''}</em>` : open ? `<span>Départ à ${fmtClock(c.start).replace(/ /g, ' ')}</span>` : `<span>S'ouvre après le ${FORMATS[ORDER[ORDER.indexOf(fid) - 1]].short.replace(/ /g, ' ')}</span>`}</span><i class="cico" aria-hidden="true">${COURSE_ICO[c.id] || ''}</i></button>`; }).join('')}</div>
+      <div class="fiche"><h2 class="quel">${esc(nomIn(nadia() ? "La fiche d'Ana" : 'La fiche de Sam'))}</h2><dl class="rpg">${ficheNow().map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div>
+      ${murHTML()}</div><div class="col homefoot">${got ? `<p class="fine">${got} titre${got > 1 ? 's' : ''} sur ${total}.</p>` : ''}
       <p class="fine">Un jeu Dossard Péi. Courses et personnages imaginaires.</p>
-      <button class="fold sonb" id="sonb" type="button">${CAREER.son ? 'Son : activé' : 'Son : coupé'}</button>
+      <button class="fold sonb" id="sonb" type="button">${CAREER.son ? 'Son : activé' : 'Son : coupé'}</button>
       <div class="razw" id="raz"><button class="razbtn" id="razb" type="button">Remettre le jeu à zéro</button></div></div>`;
     if ($('razb')) $('razb').onclick = () => {
       $('raz').innerHTML = `<p>Tout effacer : courses finies, entraînement et titres ?</p><div class="actions"><button class="ghost" id="razno" type="button">Non, garder</button><button class="cta razyes" id="razyes" type="button">Oui, tout effacer</button></div>`;
       $('razno').onclick = home;
       $('razyes').onclick = () => { CAREER = NEW_CAREER(); CUSTOM = null; memoryTitles = {}; try { localStorage.removeItem('lepaloin-carriere'); localStorage.removeItem('tilamp-titres'); } catch (e) {} home(); window.scrollTo({ top: 0 }); };
     };
-    panel.querySelectorAll('.course').forEach(b => b.onclick = () => { if (!b.disabled) brief(b.dataset.f); });
+    panel.querySelectorAll('.course').forEach(b => b.onclick = () => { if (!b.disabled) needsTraining() ? trainScreen() : brief(b.dataset.f); });   // l'entraînement d'abord
+    if ($('gocourse')) $('gocourse').onclick = () => brief(suite7);
     if ($('gotrain')) $('gotrain').onclick = trainScreen;
     if ($('gorun')) $('gorun').onclick = () => { S = thawRun(CAREER.run, currentRunner(CAREER.run.fid)); hud.innerHTML = ''; drawDecor(S.f, true); updateDecor(S); step(); };
     $('sonb').onclick = () => { CAREER.son = !CAREER.son; saveCareer(); $('sonb').textContent = CAREER.son ? 'Son : activé' : 'Son : coupé'; };
-    // lot 5 (08/12/2026) : sur téléphone, la prochaine action (reprise, entraînement ou première course jouable) remonte sous l'accroche
-    { const anchor = panel.querySelector('.line3'), first = $('gorun') || $('gotrain') || panel.querySelector('.courses .course:not([disabled]):not(.fait)');
-      if (anchor && first) { const w = document.createElement('div'); w.className = 'nextc'; if (first.id) { w.appendChild(first); } else { const c = first.cloneNode(true); c.onclick = () => first.click(); c.classList.add('nextclone'); w.className += ' courses'; w.appendChild(c); } anchor.after(w); } }
     initTurn();
     clearInterval(turnTimer); $('perso').onclick = openLook; decor.removeAttribute('aria-hidden');
   }
+  // au-dessus de 1000 px tous les choix sont à l'écran ; en dessous, un seul à la fois
+  const LARGE7 = matchMedia('(min-width: 1000px)');
   function brief(fid) {
     wrap.classList.remove('play');
     clearInterval(turnTimer);
@@ -2593,25 +2525,56 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     const f = S.f;
     const groups = S.prep.map(p => ({ p, q: sceneQ(S, p), opts: shuffle(p.ch(S)) }));
     panel.innerHTML = `<button class="backb" id="backb" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="col col-a prepside"><div class="scene rise"><h2>${esc(f.name)}</h2><dl class="spec"><div><dt>Dossard</dt><dd>${S.bib}</dd></div><div><dt>Distance</dt><dd>${f.dist} km</dd></div><div><dt>D+</dt><dd>${f.dp.toLocaleString('fr-FR')} m</dd></div><div><dt>Départ</dt><dd>${fmtClock(f.start)}</dd></div></dl></div>
-      <div class="intro">${profileHTML(f)}<p class="note">${esc(f.joke)}</p>${wxHTML(S)}
-      <div class="goalb"><small>Objectif</small><b>${esc(S.goal.label)}</b><p>${esc(S.goal.txt)}</p></div></div>
-      <div class="prepfig"><div class="stage" id="prepFig">${persoSVG({ solo: true })}</div><p id="verdict" aria-live="polite">${nadia() ? "Tout est dans le tableur." : "Je vais le faire. C'est que du sport."}</p></div>
-      </div><form class="prepform" id="prep">${groups.map(g => `<fieldset id="fs-${g.p.id}"><legend>${esc(g.p.title)}</legend><p class="pq">${esc(g.q)}</p><div class="cards">
+      <div class="goalb"><small>Objectif</small><b>${esc(S.goal.label)}</b><p>${esc(S.goal.txt)}</p></div>
+      <div class="intro">${profileHTML(f)}<p class="note">${esc(f.joke)}</p>${wxHTML(S)}</div>
+      <div class="prepfig" id="prepSam"><div class="stage" id="prepFig">${persoSVG({ solo: true })}</div><p id="verdict" aria-live="polite">${nadia() ? "Tout est dans le tableur." : "Je vais le faire. C'est que du sport."}</p></div>
+      </div><button class="cta pret7" id="pret" type="button">Préparer la course</button>
+      <form class="prepform pas0" id="prep"><div class="cases" role="group" aria-label="Tes choix">${groups.map((g, i) => `<button class="case" type="button" data-i="${i}" aria-label="${esc(g.p.title)}"></button>`).join('')}</div><p class="aide7">Touche un dessin pour changer d'avis.</p>${groups.map(g => `<fieldset id="fs-${g.p.id}"><legend>${esc(g.p.title)}</legend><p class="pq">${esc(g.q)}</p><div class="cards">
         ${g.opts.map((o, i) => { const a = OPT[o.l]; return `<label class="obj c${i + 1}"><input type="radio" id="p-${g.p.id}-${i}" name="${g.p.id}" value="${i}"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><ellipse class="sh" cx="60" cy="110" rx="36" ry="6" fill="#1d2523"/><g class="flotte"><g class="pop">${ART[a[0]]}</g></g></svg><span class="t">${esc(o.l)}</span></label>`; }).join('')}</div></fieldset>`).join('')}
       <button class="cta stickygo" id="depart" type="submit" disabled></button></form>`;
     initProfile(f);
-    $('backb').onclick = home;
-    const form = $('prep'), btn = $('depart'), fig = $('prepFig');
+    const form = $('prep'), btn = $('depart'), fig = $('prepFig'), sam = $('prepSam'), cote = sam.parentNode, cases = [...form.querySelectorAll('.case')], champs = [...form.querySelectorAll('fieldset')];
+    let ici = 0, minut = null, sourd = 0, clavier = false; const fait = [];
+    const choisi = i => form.querySelector(`input[name="${groups[i].p.id}"]:checked`);
+    const montre = i => {
+      form.classList.toggle('arr', i < ici); ici = i; const fin = i === groups.length;   // fin : tout est choisi
+      form.classList.toggle('fin7', fin); decor.classList.toggle('fin7', fin);
+      champs.forEach((x, k) => x.classList.toggle('ici', k === i));
+      cases.forEach((x, k) => k === i ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current'));
+    };
+    // pas : 0 la course, 1 les choix. Sam passe devant le paysage pendant les choix, sauf sur grand écran
+    const pas = n => {
+      if (n !== undefined) { form.classList.toggle('pas0', !n); form.classList.toggle('pas1', !!n); $('backb').setAttribute('aria-label', n ? 'Revoir la course' : "Retour à l'accueil"); }
+      const devant = form.classList.contains('pas1') && !LARGE7.matches;
+      (devant ? decor : cote).appendChild(sam); decor.classList.toggle('prepa', devant);
+    };
+    LARGE7.onchange = () => { if ($('prep') === form) pas(); };
+    $('backb').onclick = () => { clearTimeout(minut); if (form.classList.contains('pas1') && !LARGE7.matches) { pas(0); window.scrollTo({ top: 0 }); } else home(); };
+    $('pret').onclick = () => { pas(1); const i = groups.findIndex((g, i) => !choisi(i)); montre(i < 0 ? groups.length : i); window.scrollTo({ top: 0 }); };
+    cases.forEach((c, i) => c.onclick = () => { clearTimeout(minut); montre(i); });
+    // un toucher répond et passe à la suite ; au clavier, les flèches parcourent et Entrée valide
+    const suite = () => {
+      const n = groups.length; let j = n; for (let k = 1; k <= n && j === n; k++) if (!choisi((ici + k) % n)) j = (ici + k) % n;
+      montre(j); sourd = performance.now() + 280;
+    };
+    form.addEventListener('pointerdown', () => { clavier = false; }, true);
+    form.addEventListener('keydown', e => { clavier = true; if (e.key === 'Enter' && e.target.type === 'radio' && !LARGE7.matches) { e.preventDefault(); if (choisi(ici)) suite(); } });
+    form.addEventListener('click', e => { if (performance.now() < sourd && e.target.closest('fieldset')) { e.preventDefault(); e.stopPropagation(); return; }
+      if (e.target.type === 'radio' && !clavier && !LARGE7.matches && fait[ici] === e.target.value) { clearTimeout(minut); minut = setTimeout(suite, 200); } }, true);   // retoucher la carte jaune : on garde, et on avance
+    montre(0); pas(0);
     const missing = () => groups.filter(g => !form.querySelector(`input[name="${g.p.id}"]:checked`)).length;
     const sync = () => { const m = missing(); const nx = groups.find(g => !form.querySelector(`input[name="${g.p.id}"]:checked`)); form.querySelectorAll('fieldset').forEach(f => f.classList.toggle('live', !!nx && f.id === 'fs-' + nx.p.id)); btn.disabled = m > 0; btn.textContent = m ? `Encore ${m} choix` : 'Prendre le départ'; };
     form.addEventListener('change', e => {
       const g = groups.find(x => x.p.id === e.target.name), o = g.opts[+e.target.value], a = OPT[o.l];
       if (EQK[g.p.id]) S.eq[EQK[g.p.id]] = a[0]; fig.className = 'stage ' + eqClass(S);
-      $('fs-' + g.p.id).classList.add('fset-done'); $('verdict').textContent = nadia() ? (a[2] || NADIA_VERDICTS[a[0]]) : a[1]; sync();
+      $('fs-' + g.p.id).classList.add('fset-done'); $('verdict').textContent = nadia() ? (a[2] || NADIA_VERDICTS[a[0]]) : a[1]; sync();
+      const c = cases[groups.indexOf(g)]; c.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true">${ART[a[0]]}</svg>`; c.classList.add('plein'); c.setAttribute('aria-label', g.p.title + ' : ' + o.l);
+      fait[groups.indexOf(g)] = e.target.value; clearTimeout(minut); if (!LARGE7.matches && !clavier) minut = setTimeout(suite, 620);
     });
     sync();
     form.addEventListener('submit', e => {
       e.preventDefault(); if (missing()) return;
+      clearTimeout(minut); sam.remove(); decor.classList.remove('prepa', 'fin7');
       compte('depart/' + S.f.id);
       applyPrep(S, groups.map(g => ({ title: g.p.title, choice: g.opts[+form.querySelector(`input[name="${g.p.id}"]:checked`).value] })));
       step();
@@ -2619,16 +2582,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     window.scrollTo({ top: 0 });
   }
   const wrap = $('wrap');
-  const DEFI_URL = 'https://dossardpei.re/jeu/';
-  function lireDefi() {
-    try {
-      const m = /^([a-z0-9]+)\.(\d{1,5})\.(.{1,40})$/u.exec(new URLSearchParams(location.search).get('d') || '');
-      if (!m || !ORDER.includes(m[1]) || +m[2] < 1) return;
-      const n = m[3].replace(/[^\p{L}\p{M} '’-]/gu, '').trim().slice(0, 12); if (!n) return;
-      CAREER.defi = { fid: m[1], t: +m[2], n }; saveCareer();
-      history.replaceState(null, '', location.pathname);
-    } catch (e) {}
-  }
   /* Cartes des courses à l'accueil : une couleur et un petit dessin par course (demande du 05/12/2026) */
   const COURSE_ICO = {
     d10: '<svg viewBox="0 0 40 40"><path d="M6 31 20 7 34 31Z" fill="#f2b03d" stroke="#1d2523" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 27h16M15 21h10" stroke="#c97a14" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2650,10 +2603,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       ${tile(bonnet, "Bonnet de fin d'année", 'Finis une course', x.noel)}
       ${tile(maillot, 'Maillot Letchis', 'Croise le gramoun aux letchis et va au bout', x.letchi)}
       ${x.noel && x.letchi ? '<p class="nf">Collection complète. Touche ton coureur pour les mettre.</p>' : ''}</div>`;
-  }
-  function defiHTML() {
-    const d = CAREER.defi; if (!d) return '';
-    return `<div class="defib"><small>Défi</small><b>${esc(d.n)} : ${esc(fmtT(d.t))} sur le ${FORMATS[d.fid].short}</b><p>${CAREER.perso ? (isOpen(d.fid) ? 'Tu fais mieux ?' : `Tu dois d'abord ouvrir ce ${FORMATS[d.fid].short}.`) : 'Choisis ton coureur et fais mieux.'}</p></div>`;
   }
   /* Mesure anonyme sur dossardpei.re : aucun prénom ni identifiant, seulement l'étape atteinte */
   function compte(ev) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'jeu/' + ev, title: 'Jeu : ' + ev, event: true, referrer: 'interne' }); } catch (e) {} }
@@ -2680,22 +2629,16 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     const opts = resolveChoices(S, scene);
     if (scene.crisis) { S.flags.crise = 1; shake(); react('reac-aie'); sfx('choc'); buzz(); }
     if (scene.crisis) opts.push({ l: "J'abandonne", stop: true, fx: { r: "{S} s'arrête et rend son dossard. Aucune honte à ça. On l'applaudit quand même.", end: CRISIS[scene.crisis].cause, msg: ['Maman', "Rentre, il y a à manger"] } });
-    const big = false; wrap.classList.add('play');
-    const rowH = 66, n = opts.length, H = n * rowH, cy = H / 2;
-    const paths = opts.map((o, i) => { const y = (i + .5) * rowH; return `M6 ${cy}C34 ${cy} 34 ${y} 70 ${y}`; });
-    const answers = big
-      ? `<div class="fork answers" id="ans"><svg viewBox="0 0 72 ${H}" style="height:${H}px" aria-hidden="true">${paths.map((d, i) => `<path class="${opts[i].stop ? 'rouge' : ''}" d="${d}"/>`).join('')}${paths.map(d => `<path class="line" d="${d}"/>`).join('')}<circle class="dotJ" cx="7" cy="${cy}" r="7"/></svg>
-         <div class="branches" style="grid-template-rows:repeat(${n},${rowH}px)">${opts.map((o, i) => `<button class="branch choice${o.stop ? ' stop' : ''}" data-i="${i}">${esc(o.l)}</button>`).join('')}</div></div>`
-      : `<div class="keys answers" id="ans">${opts.map((o, i) => `<button class="key choice${o.stop ? ' stop' : ''}${o.extra ? ' debloque' : ''}" data-i="${i}">${o.extra ? `<small>${esc(o.extra)}</small>` : ''}${esc(o.l)}</button>`).join('')}</div>`;
+    wrap.classList.add('play');
+    const answers = `<div class="keys answers" id="ans">${opts.map((o, i) => `<button class="key choice${o.stop ? ' stop' : ''}${o.extra ? ' debloque' : ''}" data-i="${i}">${o.extra ? `<small>${esc(o.extra)}</small>` : ''}${esc(o.l)}</button>`).join('')}</div>`;
     panel.innerHTML = `<p class="pense rise${scene.crisis ? ' crise' : ''}">${esc(q)}</p>${answers}`;
     const ans = $('ans'); let picked = false;
     ans.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') ans.classList.add('armed'); });
     panel.querySelectorAll('.choice').forEach(b => b.onclick = () => {
       if (picked) return; picked = true; const i = +b.dataset.i;
       b.classList.add('on'); ans.classList.add('done'); sfx('clic');
-      const lines = ans.querySelectorAll('.line'); if (lines[i]) lines[i].classList.add('on');
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(() => showResult(opts[i]), still ? 0 : big ? 560 : 170);
+      setTimeout(() => showResult(opts[i]), still ? 0 : 170);
     });
     window.scrollTo({ top: 0 });
   }
@@ -2756,7 +2699,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       if (!ok.length || !document.body.contains(box)) return;
       const dist = km < 15 ? 'court' : km <= 30 ? 'moyen' : 'long', nb = x => String(x).replace('.', ',');
       box.innerHTML = `<h3 class="sec">Envie d'un vrai ${nb(km)} km ?</h3><div class="vlist">${ok.map(({ r, e }) => { const dt = new Date(r.date + 'T12:00:00');
-        return `<a class="vrow" href="/course/${encodeURIComponent(r.id)}/?ref=jeu"><span class="vd"><b>${dt.getDate()}</b>${MO[dt.getMonth()]}</span><span class="vt"><b>${esc(r.nom)}</b><small>${esc(r.commune || '')}, ${nb(e.km)} km${e.dp ? ', ' + Number(e.dp).toLocaleString('fr-FR') + ' m D+' : ''}</small></span><span class="vgo" aria-hidden="true">›</span></a>`; }).join('')}</div>
+        return `<a class="vrow" href="/course/${encodeURIComponent(r.id)}/?ref=jeu"><span class="vd"><b>${dt.getDate()}</b>${MO[dt.getMonth()]}</span><span class="vt"><b>${esc(r.nom)}</b><small>${esc(r.commune || '')}, ${nb(e.km)} km${e.dp ? ', ' + Number(e.dp).toLocaleString('fr-FR') + ' m D+' : ''}</small></span><span class="vgo" aria-hidden="true">›</span></a>`; }).join('')}</div>
         <a class="vall" href="/?dist=${dist}&amp;ouvert=1&amp;ref=jeu">Voir toutes les courses de cette distance ›</a>`;
       box.hidden = false;
     }).catch(() => {});
@@ -2785,7 +2728,7 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     const titles = Object.keys(TITLES);
     const got = titles.filter(k => memoryTitles[k]).length;
     const ids = Object.values(FORMATS).sort((a, b) => a.dist - b.dist).map(x => x.id), other = ids[(ids.indexOf(s.f.id) + 1) % ids.length];
-    panel.innerHTML = `<div class="col col-a"><div class="scene rise"><div class="endtitle">${esc(T[0])}</div><p class="q">${esc(T[1])}.</p></div>
+    panel.innerHTML = `<button class="backb" id="backb" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="col col-a"><div class="scene rise"><div class="endtitle">${esc(T[0])}</div><p class="q">${esc(T[1])}.</p></div>
       <div class="dos rise" aria-label="Dossard ${s.bib} de ${esc(s.runner.name)}">
         <svg class="dosband" viewBox="6.5 11.5 51 10.5" preserveAspectRatio="none" aria-hidden="true"><rect x="6.5" y="11.5" width="51" height="10.5" fill="#1d4f9c"/><path d="M32 17 9.5 11.5h5zM32 17 21.6 11.5h4zM32 17 30.2 11.5h3.6zM32 17 38.4 11.5h4zM32 17 49.5 11.5h5z" fill="#ffd400"/><path d="M24 22h16L32 16z" fill="#e3242b"/></svg>
         <i class="dp a"></i><i class="dp b"></i><i class="dp c"></i><i class="dp d"></i>
@@ -2797,31 +2740,42 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
       <div class="goalrow"><div class="stage ${eqClass(s)} ${o.finished ? 'reac-yes' : 'mood-crit'}">${persoSVG({ solo: true, pose: s.endPose = !o.finished ? 0 : allDone ? 4 : record ? 3 : s.flags.crise ? 2 : 1 })}</div><div class="endsay"><p class="pense">${allDone ? (nadia() ? "Les six, tous finis, et le tableur est content. Pu jamais." : 'Les six, je les ai tous faits. Pu jamais.') : o.finished ? 'Pu jamais.' : "L'an prochain, je reviens."}</p><p class="goalt">${goalLine.includes(' : ') ? `<small>${esc(goalLine.split(' : ')[0])}</small>${esc(goalLine.split(' : ').slice(1).join(' : '))}` : esc(goalLine)}</p></div></div>
       ${!o.finished && worstTxt ? `<div class="micro"><small>Au micro</small><p>${esc(worstTxt)}</p></div>` : ''}
       ${o.finished ? telHTML(['Didier', DIDIER_FIN[Math.min(5, Math.max(0, CAREER.wins.length - 1))]], s.f.start + s.t) : ''}
-      ${defiFin(s, o)}${objetGagne(s, o)}
+      ${objetGagne(s, o)}
       ${allDone ? finHTML() : ''}
-      </div><div class="col col-b"><div class="sect"><h3 class="sec">À partager</h3><img class="storyimg" id="story" alt="${esc(share)}" width="1080" height="1920">
-      <p class="fine" id="saveHint">Appuie longuement sur l'image pour l'enregistrer.</p>
-      <p class="sharebox" id="shareT">${esc(share)}</p>
-      <div class="actions"><button class="ghost" id="save" hidden>Enregistrer l'image</button><button class="ghost" id="copy">Copier le texte</button></div></div>
+      </div><div class="col col-b"><div class="fin7b"><button type="button" class="part7" id="partager" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M8 11H5v10h14V11h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Partager</span></button>${mustTrain ? `<button type="button" class="cta" id="gotrain">Aller m'entraîner</button>` : `<button type="button" class="cta" id="again">${o.finished ? 'Rejouer' : 'Recommencer'}</button>`}</div>
       <div class="vraie" id="vraie" hidden></div>
-      <div class="actions">${mustTrain ? `<button class="cta wide" id="gotrain">Aller m'entraîner</button>` : `<button class="cta" id="again">${o.finished ? 'Rejouer' : 'Recommencer'}</button><button class="ghost" id="gohome">Accueil</button>`}
-      </div>
-      <div class="sect"><h3 class="sec">Titres : ${got} sur ${titles.length}</h3>
-      <div class="titles">${titles.map(k => memoryTitles[k] ? `<span class="got">${esc(titleOf({ runner: { id: CAREER.perso } }, k)[0])}</span>` : `<span class="no">???</span>`).join('')}</div></div>
+      <div class="sect"><h3 class="sec">Titres : ${got} sur ${titles.length}</h3>
+      <div class="titles">${titles.filter(k => memoryTitles[k]).map(k => `<span>${esc(titleOf({ runner: { id: CAREER.perso } }, k)[0])}</span>`).join('')}</div></div>
+      <div class="sect" id="image7"><h3 class="sec">Ton image</h3><img class="storyimg" id="story" alt="${esc(share)}" width="1080" height="1920">
+      <p class="fine">Appuie longuement sur l'image pour l'enregistrer.</p>
+      <button type="button" class="ghost" id="copy">Copier le texte</button></div>
       <p class="fine">Un jeu Dossard Péi. Courses, personnages et situations imaginaires.</p></div>`;
+    $('backb').onclick = home;
     if ($('gotrain')) $('gotrain').onclick = trainScreen;
     if ($('again')) $('again').onclick = () => brief(s.f.id);
-    if ($('gohome')) $('gohome').onclick = home;
     vraiesCourses(s.f.dist);
     $('copy').onclick = () => {
-      const b = $('copy'); const done = () => { b.textContent = 'Texte copié'; };
-      const sel = () => { const r = document.createRange(); r.selectNodeContents($('shareT')); const w = getSelection(); w.removeAllRanges(); w.addRange(r); b.textContent = 'Texte sélectionné, copie-le'; };
-      if (navigator.clipboard) navigator.clipboard.writeText(share).then(done, sel); else sel();
+      const fait = () => { $('copy').textContent = 'Texte copié'; };
+      const vieux = () => { const t = document.createElement('textarea'); t.value = share; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) fait(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(share).then(fait, vieux); else vieux();
     };
+    // l'image est prête avant le toucher : le téléphone n'ouvre le partage que dans le geste
     buildStory(s).then(c => {
       const img = $('story'); if (!img) return;
       img.src = c.toDataURL('image/png');
-      offerSave(c, s);
+      c.toBlob(b => {
+        const bt = $('partager'); if (!b || !bt) return;
+        const f = new File([b], 'une-histoire-de-dossard.png', { type: 'image/png' }); let peut = false; try { peut = !!navigator.canShare && navigator.canShare({ files: [f] }); } catch (e) {}
+        const souris = matchMedia('(hover: hover) and (pointer: fine)').matches, voir = () => $('image7').scrollIntoView({ block: 'start' });
+        if (!peut && souris) bt.lastChild.textContent = "Enregistrer l'image";
+        bt.disabled = false;
+        bt.onclick = () => {
+          compte('partage/' + s.f.id);
+          if (peut) navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') voir(); });
+          else if (souris) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+          else voir();
+        };
+      }, 'image/png');
     });
     window.scrollTo({ top: 0 });
   }
@@ -2888,15 +2842,6 @@ const EQK={sac:'b',lampe:'l',shoes:'s',dej:'d',pace:'p'};
     x.fillStyle = '#1d4f9c'; x.fillRect(90, 1615, lw2 + 48, 84); x.fillStyle = '#ffd400'; x.fillRect(90, 1699, lw2 + 48, 9);
     x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText('dossardpei.re/jeu', 114, 1658); x.textBaseline = 'alphabetic';
     return c;
-  }
-  async function offerSave(c, s) {
-    const dl = window.claude && window.claude.use ? await window.claude.use('downloads').catch(() => null) : null;
-    const btn = $('save'); if (!dl || !btn) return;
-    btn.hidden = false; $('saveHint').hidden = true;
-    btn.onclick = () => c.toBlob(async blob => {
-      try { await dl.save({ filename: 'une-histoire-de-dossard.png', data: blob }); btn.textContent = 'Image enregistrée'; }
-      catch (e) { if (e && e.code !== 'declined') { btn.hidden = true; $('saveHint').hidden = false; } }
-    }, 'image/png');
   }
   home();
 }
