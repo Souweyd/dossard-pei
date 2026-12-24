@@ -32,12 +32,12 @@
   "at": "2026-10-27T15:40+00:00"
  },
  "https://gotrail.run/calendrier-trails/reunion": {
-  "h": "426a5a0949207bbd4813d6b423ff4fb6659e540339e9dfa5b4dff686f3e38e70",
-  "at": "2026-12-22T18:31+00:00"
+  "h": "6bb774ab4739b6f45daf8b089d9fc599edf74e25b6ac6a25da41a6550d3805ea",
+  "at": "2026-12-24T07:33+00:00"
  },
  "https://running.life/calendrier-course-a-pied/reunion": {
-  "h": "bf6b0d1f719b8e4ecb08b933c9b70dc48df4adc171f561797e3d5559474523d3",
-  "at": "2026-12-22T18:31+00:00"
+  "h": "e1b129d9bbd26f19e990ad9b0ef804f382cfd201c152980ae5e6f7847d06403b",
+  "at": "2026-12-24T07:33+00:00"
  },
  "https://www.topchrono.run/evenements/": {
   "h": "425795c21c84700fe5a12b81284c68f654dcb6560b474a3fedd293eebf3f3ac9",
@@ -80,11 +80,23 @@
   "at": "2026-12-22T18:31+00:00"
  },
  "https://travelconceptsport.com/produit/la-trans-reunion-course-par-etapes-15-au-22-mars-2027/": {
-  "h": "a4beeaadaa4fb18915b13845d43d5d1ac9117ec1bab63a2cfd5c54ce0d92444d",
-  "at": "2026-12-21T03:36+00:00"
+  "h": "64855da0afc558621ecb13ce781429a9c10a75d5869a099658d15e04632fd69d",
+  "at": "2026-12-24T07:33+00:00"
  },
  "https://www.saint-benoit.re/evenements/general": {
   "h": "84945d4404f85b9d2868d1a5736b92d9e4dcbff2412a008d43d24d66a915b18d",
   "at": "2026-12-21T03:36+00:00"
+ },
+ "https://www.topchrono.run/evenements/la-up-down-2027/": {
+  "h": "4a44eead2454f9db3414984527ae97c1e1b6c8c4ed38826b39ab7ca3721a6bdd",
+  "at": "2026-12-24T07:33+00:00"
+ },
+ "https://www.topchrono.run/evenements/trail-de-la-roche-ecrite-2027/": {
+  "h": "9850340efe82882e9d857d5b84df2ce610276d0f22ecf5cff3df6648609ff073",
+  "at": "2026-12-24T07:33+00:00"
+ },
+ "https://www.topchrono.run/evenements/trail-kfrine-2027/": {
+  "h": "d849c4728184583b858c363a0748cb93489138244dc76ac128ab69b4ed71ace9",
+  "at": "2026-12-24T07:33+00:00"
  }
 }
