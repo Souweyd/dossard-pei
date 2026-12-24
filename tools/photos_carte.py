@@ -5,8 +5,9 @@
    de tracé), au cadre exact que calcule mmBox() dans l'application : le nom du fichier est ce cadre, en dixièmes d'unité de
    carte. Un tracé qui change donne donc un autre nom, et l'application garde la carte dessinée tant que la photo n'existe pas.
    Lancé par tools/profiles.py (mise à jour horaire) : seulement les photos qui manquent, quelques-unes par passage.
-2. Carte de l'accueil, quand on zoome, et carte plein écran d'une course : tiles/p2_<ligne>_<colonne>.webp (grille de 4 x 4, 32 m par
-   point), p3_… (8 x 8, 16 m) et p4_… (16 x 16, 8 m). À refaire seulement quand l'IGN change ses photos : python3 tools/photos_carte.py ile
+2. Carte de l'accueil et carte plein écran d'une course : tiles/p1_<ligne>_<colonne>.webp (grille de 2 x 2, 65 m par point : l'île
+   entière sur un téléphone), p2_… (4 x 4, 32 m), p3_… (8 x 8, 16 m) et p4_… (16 x 16, 8 m).
+   À refaire seulement quand l'IGN change ses photos : python3 tools/photos_carte.py ile
 
 Source : BD ORTHO de l'IGN (licence ouverte Etalab 2.0), par le service WMS de la Géoplateforme, dans la projection de la carte.
 Au large (de 700 à 1 300 m de la côte), la photo se fond dans le bleu de la carte (ocean.webp) ; plus près, là où l'IGN n'a pas de
@@ -235,7 +236,26 @@ def ile(q=((2, 1, 2048, 56), (3, 2, 1024, 52), (4, 4, 512, 50))):
                         I, J = bi * n + i, bj * n + j; L[z][I] |= 1 << J
                         t.save(f"tiles/p{z}_{I}_{J}.webp", "WEBP", quality=qz, alpha_quality=60, method=6)
             print("bloc", bi, bj, flush=True)
-    print(json.dumps({z: "".join(f"{v:0{2 ** z // 4}x}" for v in l) for z, l in L.items()}))
+    L[1] = entiere()
+    print(json.dumps({z: "".join(f"{v:0{math.ceil(2 ** z / 4)}x}" for v in l) for z, l in sorted(L.items())}))
+
+
+def entiere(q=60):
+    """le premier niveau (2 x 2), réduit à partir des carreaux p2"""
+    from PIL import Image
+    M = Image.new("RGBA", (2 * 1024 + 4, 2 * 944 + 4), (*OCEAN, 0)); L = [0, 0]
+    for i in range(4):
+        for j in range(4):
+            if os.path.exists(f"tiles/p2_{i}_{j}.webp"):
+                M.paste(Image.open(f"tiles/p2_{i}_{j}.webp").convert("RGBA"), (j * 512, i * 472))
+    # réduction en tenant compte de la transparence : un point au large ne grise pas la côte
+    a = M.getchannel("A"); im = Image.composite(M.convert("RGB"), Image.new("RGB", M.size, OCEAN), a.point(lambda v: 255 if v else 0))
+    for i in range(2):
+        for j in range(2):
+            c = (j * 1024, i * 944, j * 1024 + 1028, i * 944 + 948)
+            t = im.crop(c).resize((514, 474), Image.LANCZOS); t.putalpha(a.crop(c).resize((514, 474), Image.BOX))
+            t.save(f"tiles/p1_{i}_{j}.webp", "WEBP", quality=q, alpha_quality=70, method=6); L[i] |= 1 << j
+    return L
 
 
 def main(max_=8):
