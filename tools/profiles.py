@@ -53,4 +53,9 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         print(f"profils non calculés ({e.__class__.__name__}: {e})")
+    try:   # les photos aériennes des fiches : celles qui manquent (nouvelle course, tracé changé), six par passage
+        import photos_carte
+        photos_carte.main(6)
+    except Exception as e:
+        print(f"photos des cartes non faites ({e.__class__.__name__}: {e})")
     sys.exit(0)

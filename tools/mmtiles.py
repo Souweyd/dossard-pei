@@ -6,13 +6,13 @@ contours100.json (100 m contour lines, ~570 KB) and labels.json (trails, trail n
 just the tiles it overlaps: mm/<i>_<j>.json, TILE map units wide (map: 1100 x 1013 units).
 Each tile: {"c": minor contours path, "t": trails path, "p": places, "n": trail names}.
 Lines are cut into short pieces, each written in every tile its box touches (a line crossing a
-tile border is drawn whole on both sides). The main map keeps using the full files.
+tile border is drawn whole on both sides). The main map only uses the place names: noms.json, written here too.
 Run again only when contours100.json or labels.json change.
 """
+import glob
 import json
 import os
 import re
-import shutil
 
 TILE = 125
 CHUNK = 24   # points per piece
@@ -55,8 +55,11 @@ def main():
     for i in range(1100 // TILE + 1):   # every tile of the map exists, even empty (sea): no « not found » in the browser
         for j in range(1013 // TILE + 1):
             get(f"{i}_{j}")
-    shutil.rmtree("mm", ignore_errors=True)
-    os.makedirs("mm")
+    os.makedirs("mm", exist_ok=True)
+    for f in glob.glob("mm/*.json"):   # mm/photo (tools/photos_carte.py) stays
+        os.remove(f)
+    # the home map shows the place names only (24/12/2026): noms.json, 46 KB instead of 700
+    open("noms.json", "w", encoding="utf-8").write(json.dumps({"places": lab["places"]}, ensure_ascii=False, separators=(",", ":")))
     total = 0
     for k, v in out.items():
         js = json.dumps({"c": "".join(v["c"]), "t": "".join(v["t"]), "p": v["p"], "n": v["n"]}, ensure_ascii=False, separators=(",", ":"))

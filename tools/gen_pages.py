@@ -580,7 +580,7 @@ def sources_html(r):
     if r.get("org") or cl:
         lk = lambda c, t: f'<a href="/clubs/{esc(c)}/">{esc(t)}</a>'
         org = lk(cl[0], r.get("org") or CLUBNAME.get(cl[0], cl[0])) if len(cl) == 1 else " et ".join(lk(c, CLUBNAME.get(c, c)) for c in cl) if cl else esc(r["org"])
-    return f'<div class="srcs">{f"<p class=orga>Organisé par {org}</p>" if org else ""}<p>{f"Sources : {L}. " if L else ""}Carte : IGN, ESA WorldCover, © OpenStreetMap.</p></div>'
+    return f'<div class="srcs">{f"<p class=orga>Organisé par {org}</p>" if org else ""}<p>{f"Sources : {L}. " if L else ""}Carte : photo aérienne IGN, © OpenStreetMap.</p></div>'
 
 
 def fiche_pre(r, races, now_reu, ics_ok):
