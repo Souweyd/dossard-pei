@@ -19,12 +19,12 @@
 <meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/salat/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="/salat/salat.css?v=9">
+<link rel="stylesheet" href="/salat/salat.css?v=10">
 <script data-goatcounter="https://dossardpei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/salat/adhan.umd.min.js?v=4.4.3" defer></script>
 <script src="/salat/leaflet.js?v=1.9.4" defer></script>
-<script src="/salat/i18n.js?v=3" defer></script>
-<script src="/salat/app.js?v=8" defer></script>
+<script src="/salat/i18n.js?v=4" defer></script>
+<script src="/salat/app.js?v=9" defer></script>
 </head>
 <body>
 <header class="hd">
@@ -32,109 +32,116 @@
 </header>
 
 <main>
-  <!-- 1. the track: a GPX file, a link, a race of the calendar, or a favourite -->
+  <!-- 1. the track: a GPX file, a link, a favourite, or a race of the calendar -->
   <section class="view" id="v-trace" data-view="trace">
     <p class="lead" data-t="lead">Charge ton tracé : on te montre où tu seras à chaque heure de prière, et où t'arrêter.</p>
-    <div class="box src">
-      <label class="btn" for="gpxfile" data-t="loadGpx">Charger mon GPX</label>
-      <input type="file" id="gpxfile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
-      <form class="urlf" id="urlf">
-        <input type="url" id="gpxurl" inputmode="url" data-tp="urlPh" placeholder="ou colle le lien d'un fichier GPX" aria-label="Lien d'un fichier GPX">
-        <button type="submit" class="btn2" data-t="open">Ouvrir</button>
-      </form>
-      <select id="course" aria-label="Le tracé d'une course"><option value="" data-t="pickRace">Ou le tracé d'une course…</option></select>
-      <p class="priv" data-t="priv">Ton fichier reste dans ton téléphone : il n'est envoyé nulle part.</p>
-      <p class="err" id="err" hidden></p>
-    </div>
-    <div class="box favs" id="favs" hidden>
-      <h2 data-t="favTitle">Mes favoris</h2>
-      <ul id="favlist"></ul>
+    <div class="deux">
+      <div>
+        <div class="box src">
+          <label class="btn" for="gpxfile" data-t="loadGpx">Charger mon GPX</label>
+          <input type="file" id="gpxfile" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+          <form class="urlf" id="urlf">
+            <input type="url" id="gpxurl" inputmode="url" data-tp="urlPh" placeholder="ou colle un lien GPX" data-ta="urlPh" aria-label="ou colle un lien GPX">
+            <button type="submit" class="btn2" data-t="open">Ouvrir</button>
+          </form>
+          <p class="err" id="err" role="alert" hidden></p>
+          <p class="fin1" data-t="priv">Ton fichier reste dans ton téléphone : il n'est envoyé nulle part.</p>
+        </div>
+        <div class="liste favs" id="favs" hidden>
+          <h2 data-t="favTitle">Mes favoris</h2>
+          <ul id="favlist"></ul>
+        </div>
+      </div>
+      <div class="liste" id="courses" hidden>
+        <h2 data-t="races">Les prochaines courses</h2>
+        <ul id="races"></ul>
+        <button type="button" class="btn2 plus" id="plus" hidden></button>
+      </div>
     </div>
   </section>
 
-  <!-- 2. the prayers: summary, list and map -->
+  <!-- 2. the prayers: the outing, then the list and the map -->
   <section class="view" id="v-salat" data-view="salat" hidden>
     <div class="empty" id="empty"><p data-t="emptyMsg">Choisis d'abord un tracé.</p><button type="button" class="btn" data-go="trace" data-t="chooseTrack">Choisir un tracé</button></div>
-    <div id="res" hidden>
-      <div class="box head">
-        <div class="hrow"><strong id="tname"></strong>
+    <div id="res" data-sub="list" hidden>
+      <div class="box tete">
+        <div class="nomr">
+          <div><h2><bdi id="tname"></bdi></h2><p id="tinfo"></p></div>
           <button type="button" class="ic" id="fav" aria-pressed="false" data-ta="favAdd" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
           <button type="button" class="ic wa" id="share" data-ta="share" aria-label="Partager sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm4.6 12.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-.9.1-1.5-.1-3-1-4.9-3.6-5.1-3.8-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.2 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.2z"/></svg></button>
         </div>
-        <div class="muted" id="tinfo"></div>
-        <div class="f2 dep">
-          <label><span data-t="day">Jour</span><input type="date" id="day" required></label>
-          <label><span data-t="start">Départ</span><input type="time" id="hour" required></label>
+        <div class="f2">
+          <label class="ch"><span data-t="day">Jour</span><input type="date" id="day" required></label>
+          <label class="ch"><span data-t="start">Départ</span><input type="time" id="hour" required></label>
         </div>
         <label class="chk" id="usetimewrap" hidden><input type="checkbox" id="usetime" checked> <span data-t="useTimes">Utiliser les heures de passage de mon GPX</span></label>
-        <label class="pace" id="pacewrap"><span><span data-t="pace">Allure</span> <b><output id="paceo">7</output> km-e/h</b></span>
+        <label class="pace" id="pacewrap"><span><span data-t="pace">Allure</span> <b><bdi><output id="paceo">7</output> <span data-t="unit">km-e/h</span></bdi></b></span>
           <input type="range" id="pace" min="3" max="14" step="0.5" value="7">
-          <small class="muted"><span data-t="paceHelp">1 km-e = 1 km à plat ou 100 m de montée.</span> <span data-t="duration">Durée estimée</span> : <b id="dur"></b></small>
+          <span class="fin1" data-t="paceHelp">1 km-e = 1 km à plat ou 100 m de montée.</span>
         </label>
+        <p class="arr" id="arr"></p>
       </div>
-      <div class="sumq" id="sumq"></div>
       <div class="seg" role="tablist" aria-label="Affichage">
         <button type="button" role="tab" id="s-list" aria-selected="true" data-t="list">Liste</button>
         <button type="button" role="tab" id="s-map" aria-selected="false" data-t="map">Carte</button>
       </div>
       <div id="p-list">
-        <div class="cards" id="cards"></div>
-        <p class="note" id="note"></p>
+        <p class="fin1 touche" id="touche" data-t="tapOne">Touche une prière pour la voir sur la carte.</p>
+        <div class="prs" id="cards"></div>
+        <p class="fin1 note" id="note"></p>
       </div>
-      <div id="p-map" hidden>
-        <div class="mapw" dir="ltr"><div id="map" aria-label="Carte du parcours"></div><button type="button" class="mbtn bfs" id="bfs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-t="fullscreen">Plein écran</span></button><button type="button" class="mbtn b3d" id="b3d" hidden>3D</button><button type="button" class="mbtn bfx" id="bfx" hidden aria-label="×">×</button><div class="fsleg" id="fsleg" hidden></div></div>
-        <div class="prof" id="prof" dir="ltr"></div>
-        <div class="legend" id="legend"></div>
+      <div id="p-map">
+        <div class="mapw" dir="ltr"><div id="map" aria-label="Carte du parcours"></div><button type="button" class="mbtn bfs" id="bfs" data-ta="fullscreen" aria-label="Plein écran"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" class="mbtn b3d" id="b3d" hidden>3D</button><button type="button" class="mbtn bfx" id="bfx" hidden data-ta="close" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fsleg legend" id="fsleg" hidden></div></div>
+        <div class="box sel" id="sel" hidden></div>
+        <div class="relief"><div class="prof" id="prof" dir="ltr"></div><div class="legend" id="legend"></div></div>
       </div>
     </div>
   </section>
 
   <!-- 3. settings that rarely change -->
   <section class="view" id="v-set" data-view="set" hidden>
+    <div class="seg langs" id="langs" role="group" aria-label="Langue"><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ar" lang="ar">العربية</button></div>
     <form class="box set" id="set">
       <p class="auto" id="autonote"></p>
       <div class="f2">
-        <label><span data-t="method">Méthode de calcul</span>
+        <label class="ch"><span data-t="method">Méthode de calcul</span>
           <select id="method">
-            <option value="Karachi">Karachi</option>
+            <option value="Karachi" data-t="mKar">Karachi</option>
             <option value="MuslimWorldLeague" data-t="mMWL">Ligue islamique mondiale</option>
             <option value="Egyptian" data-t="mEgy">Égypte</option>
-            <option value="UmmAlQura">Umm al-Qura</option>
+            <option value="UmmAlQura" data-t="mUmm">Umm al-Qura</option>
             <option value="Morocco" data-t="mMor">Maroc</option>
             <option value="Turkey" data-t="mTur">Turquie</option>
             <option value="Dubai" data-t="mDub">Dubaï</option>
-            <option value="Qatar">Qatar</option>
+            <option value="Qatar" data-t="mQat">Qatar</option>
             <option value="Kuwait" data-t="mKuw">Koweït</option>
             <option value="Singapore" data-t="mSin">Singapour, Malaisie</option>
             <option value="NorthAmerica" data-t="mIsna">ISNA (Amérique du Nord)</option>
-            <option value="MoonsightingCommittee">Moonsighting Committee</option>
-            <option value="France12">France, 12°</option>
-            <option value="France18">France, 18°</option>
+            <option value="MoonsightingCommittee" data-t="mMoon">Moonsighting Committee</option>
+            <option value="France12" data-t="mF12">France, 12°</option>
+            <option value="France18" data-t="mF18">France, 18°</option>
           </select>
         </label>
-        <label><span>Asr</span>
+        <label class="ch"><span data-t="asrL">Asr</span>
           <select id="madhab"><option value="hanafi" data-t="hanafi">Hanafite</option><option value="shafi" data-t="shafi">Chaféite, malikite, hanbalite</option></select>
         </label>
       </div>
-      <button type="button" class="link" id="autobtn" hidden data-t="autoBack">Reprendre les réglages du pays</button>
+      <button type="button" class="lien" id="autobtn" hidden data-t="autoBack">Reprendre les réglages du pays</button>
       <div class="f2">
-        <label><span data-t="stopLen">Durée de l'arrêt</span><select id="stop"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
-        <label><span data-t="margin">Marge de sécurité</span><select id="margin"><option value="0" data-t="none">aucune</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
+        <label class="ch"><span data-t="stopLen">Durée de l'arrêt</span><select id="stop"><option value="5" data-min>5 min</option><option value="10" data-min selected>10 min</option><option value="15" data-min>15 min</option><option value="20" data-min>20 min</option></select></label>
+        <label class="ch"><span data-t="margin">Marge de sécurité</span><select id="margin"><option value="0" data-t="none">aucune</option><option value="5" data-min>5 min</option><option value="10" data-min selected>10 min</option><option value="15" data-min>15 min</option><option value="20" data-min>20 min</option></select></label>
       </div>
-      <label><span data-t="where">Où placer l'arrêt</span>
+      <label class="ch"><span data-t="where">Où placer l'arrêt</span>
         <select id="where">
           <option value="first" data-t="wFirst">Dès que la plage est sûre</option>
           <option value="flat" data-t="wFlat">Sur le replat le plus proche</option>
           <option value="water" data-t="wWater">Au point d'eau le plus proche</option>
         </select>
       </label>
-      <label><span data-t="lang">Langue</span>
-        <select id="lang"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
-      </label>
     </form>
-    <footer class="ft">
+    <footer class="ft fin1">
       <p data-t="disclaimer">Horaires calculés en chaque point du parcours, à l'heure où tu y passes, avec une correction d'altitude au lever et au coucher du soleil. Ce n'est pas le calendrier d'une mosquée : pour la prière en commun, suis ta mosquée. Les heures de passage sont des estimations.</p>
-      <p><span data-t="credits">Fond de carte © IGN. Points d'eau et mosquées © les contributeurs d'OpenStreetMap (ODbL). Calcul des heures : bibliothèque Adhan (licence MIT).</span></p>
+      <p data-t="credits">Fond de carte © IGN. Points d'eau et mosquées © les contributeurs d'OpenStreetMap (ODbL). Calcul des heures : bibliothèque Adhan (licence MIT).</p>
       <p><a href="/" data-t="home">Dossard Péi, le calendrier des courses de La Réunion</a></p>
     </footer>
   </section>

@@ -88,7 +88,7 @@
       });
       map.addControl(new ml.NavigationControl({ visualizePitch: true }), "top-left");
       const mk = (html, ll) => { const el = document.createElement("div"); el.innerHTML = html; return new ml.Marker({ element: el.firstChild }).setLngLat([ll[1], ll[0]]).addTo(map); };
-      mk(`<div class="pin st">▶</div>`, d.start);
+      mk(`<div class="pin st"><svg viewBox="0 0 8 8"><path d="M1 0l7 4-7 4z"/></svg></div>`, d.start);
       d.stops.forEach(s => mk(`<div class="pin" style="background:${d.colors[s.key]}" title="${s.label}">${s.letter}</div>`, [s.lat, s.lng]));
       map.once("idle", () => { if (msg) msg.textContent = d.hint3d || ""; });
       // credits folded behind the (i) button, as on a phone
