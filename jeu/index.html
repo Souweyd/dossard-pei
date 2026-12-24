@@ -44,6 +44,13 @@
 .course .lk::before { content:""; position:absolute; left:3px; top:-8px; width:10px; height:10px; border:2.5px solid #a3a8a5; border-bottom:0; border-radius:6px 6px 0 0; box-sizing:border-box }
 .course.fait .fini { background:var(--c) !important; color:#fff !important }
 .course.fait { padding-bottom:28px }
+/* de nuit : cartes sombres, la couleur de chaque course éclaircie (avant, le nom clair disparaissait sur la carte claire) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  .course { box-shadow:inset 6px 0 0 var(--c) } .course.verrou { background:#1c2224 !important; box-shadow:inset 6px 0 0 #3a4442 } .course.verrou b { color:#a7b0ac !important } .course.verrou strong { color:#c3cac6 !important }
+  .th-d10 { --c:#ffb454; --cb:#33271a } .th-d25 { --c:#5cc8e0; --cb:#15303a } .th-u100 { --c:#ff8f85; --cb:#3b1f1e } .th-u165 { --c:#b9acff; --cb:#29254a } .th-u230 { --c:#eef0ec; --cb:#2b3235 }
+  .th-u50 { --c:#9cc0ff; background:linear-gradient(100deg,#3a3216,#3d2620 35%,#17342f 65%,#1f2c47) !important }
+  .course.verrou.th-u50 { background:#1c2224 !important } .course.fait .fini { color:#1d2523 !important }
+} }
 
 .noel-a { display: none } @media (min-width: 1000px) { .noel-a { display: block } .noel-b { display: none } }
 .noel-a:empty, .noel-b:empty { display: none }
