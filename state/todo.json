@@ -1,13 +1,19 @@
 {
- "at": "2026-12-25T05:09+04:00",
- "since": "2026-12-24T22:30:48+04:00",
+ "at": "2026-12-25T07:48+04:00",
+ "since": "2026-12-25T07:30:50+04:00",
  "rien": false,
- "sources": [],
+ "sources": [
+  {
+   "id": "tcsa",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-25T07:48+04:00"
+  }
+ ],
  "avenir": [
   {
-   "id": "la-up-down-2027-04",
-   "url": "https://www.topchrono.run/evenements/la-up-down-2027/",
-   "changed": "2026-12-25T05:09+04:00"
+   "id": "triathlon-colosse-2027-04",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-25T07:48+04:00"
   }
  ],
  "illisibles": [
