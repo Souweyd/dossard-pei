@@ -6,9 +6,9 @@ METHOD:PUBLISH
 X-WR-CALNAME:Triathlon / Duathlon du Colosse
 BEGIN:VEVENT
 UID:triathlon-colosse-2027-04-course@dossardpei.re
-DTSTAMP:20270425T000000Z
+DTSTAMP:20270502T000000Z
 SUMMARY:Triathlon / Duathlon du Colosse
-DTSTART:20270425T040000Z
+DTSTART:20270502T040000Z
 DURATION:PT5H
 LOCATION:Parc du Colosse\, Saint-André\, La Réunion
 URL:https://dossardpei.re/course/triathlon-colosse/
@@ -20,6 +20,24 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P2D
 DESCRIPTION:Triathlon / Duathlon du Colosse dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:triathlon-colosse-2027-04-cloture@dossardpei.re
+DTSTAMP:20270502T000000Z
+SUMMARY:Clôture des inscriptions : Triathlon / Duathlon du Colosse
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+URL:https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-col
+ osse-2027-2565375
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-
+ du-colosse-2027-2565375\nFiche : https://dossardpei.re/course/triathlon-c
+ olosse/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Triathlon / Duathlon du Colosse : clôture demain
 END:VALARM
 END:VEVENT
 END:VCALENDAR
