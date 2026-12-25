@@ -278,6 +278,12 @@
     "traces"
    ],
    "hidden": false
+  },
+  "relais-du-volcan-2027-01": {
+   "fields": [
+    "ep:Relais du Volcan (équipes de 7):km"
+   ],
+   "hidden": false
   }
  },
  "manual": [
