@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T20:02+04:00",
+ "at": "2026-12-25T21:07+04:00",
  "since": "2026-12-25T19:30:49+04:00",
  "rien": true,
  "sources": [],
@@ -9,6 +9,11 @@
    "id": "gotrail",
    "url": "https://gotrail.run/calendrier-trails/reunion",
    "erreur": "HTTPError 403"
+  },
+  {
+   "id": "aajm",
+   "url": "http://www.aajm.re",
+   "erreur": "URLError"
   },
   {
    "id": "runninglife",
@@ -34,6 +39,11 @@
    "id": "trail-de-la-roche-ecrite-2027-06",
    "url": "https://www.topchrono.run/evenements/trail-de-la-roche-ecrite-2027/",
    "erreur": "HTTPError 403"
+  },
+  {
+   "id": "trail-grand-bassin-2027-06",
+   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
+   "erreur": "URLError"
   },
   {
    "id": "trail-kfrine-2027-07",
