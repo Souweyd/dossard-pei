@@ -13,9 +13,9 @@ DTEND;VALUE=DATE:20270412
 LOCATION:Stade Nelson Mandela\, Rivière des Galets\, Le Port\, La Réunio
  n
 URL:https://dossardpei.re/course/la-up-down/
-DESCRIPTION:Formats :\n- UP\n- DOWN\n\nFiche : https://dossardpei.re/cours
- e/la-up-down/\nInscription : https://www.topchrono.run/evenements/la-up-d
- own-2027/
+DESCRIPTION:Formats :\n- UP\n- DOWN\n- Challenge Up & Down\n\nFiche : http
+ s://dossardpei.re/course/la-up-down/\nInscription : https://www.topchrono
+ .run/evenements/la-up-down-2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1DT6H
