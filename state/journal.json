@@ -1,12 +1,5 @@
 [
 {
-"at": "2026-10-26T12:01+04:00",
-"t": "réouvert",
-"id": "tour-ile-pedestre-utoi-2026-10",
-"nom": "Tour de l'Île pédestre",
-"date": "2026-10-31"
-},
-{
 "at": "2026-10-26T13:01+04:00",
 "t": "réouvert",
 "id": "avirons-urbain",
@@ -1671,5 +1664,13 @@
 "id": "la-up-down-2027-04",
 "nom": "La Up & Down",
 "date": "2027-04-11"
+},
+{
+"at": "2026-12-25T12:01+04:00",
+"t": "date",
+"id": "triathlon-colosse-2027-04",
+"nom": "Triathlon / Duathlon du Colosse",
+"de": "2027-04-25",
+"a": "2027-05-02"
 }
 ]
