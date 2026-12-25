@@ -186,6 +186,6 @@ var Q=v.filter(function(r){return j(r.date)<=7}).sort(tri),q=Q.length;$("section
 var c=v.filter(function(r){if(r.complet||j(r.date)<=7)return false;var l=(r.epreuves||[]).filter(function(x){return !x.complet&&!x.clos}).map(function(x){return x.limite||r.limite}).filter(function(x){return x&&j(x)>=0}).sort()[0]||r.limite;return l&&j(l)>=0&&j(l)<=7}).length;$("#dlsec").hidden=!c;$("#dl").innerHTML=vide(c,'<span class="dlr sq" aria-hidden="true"></span>');
 if(location.pathname==="/"&&!document.documentElement.classList.contains("reels-boot"))(q?Q:v.filter(ou).sort(tri)).filter(function(r){return r.poster_xs}).slice(0,3).forEach(function(r){var i=new Image(),x=r.poster_xs+"?2";i.fetchPriority="high";if(q){i.sizes="150px";i.srcset=x+" 256w, "+r.poster+" 420w"}i.src=x;(window.__af=window.__af||[]).push(i)});
 var f=JSON.parse(localStorage.getItem("trailspei")||"{}").favs||[];if(v.some(function(r){return f.indexOf(r.id)>=0}))$(".szrow .favlink").hidden=false}catch(e){}document.documentElement.classList.remove("att")})();</script>
-<script src="assets/app.009bfe5f7f.js"></script>
+<script src="assets/app.6111006683.js"></script>
 <script src="/jeu/promo.js" defer></script>
 <script src="/clubs/lien.js?v=3" defer></script>
