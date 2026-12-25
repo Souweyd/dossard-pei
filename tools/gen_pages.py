@@ -371,16 +371,17 @@ class Etat:
     @property
     def inscr(s): return s.ouvert or s.bientot(s.r) or bool(s.r.get("approx")) or s.vague
     @property
-    def bouton(s): return "Page d'inscription" if s.bientot(s.r) or s.r.get("approx") else "S'inscrire"
+    def bouton(s): return "Page d'inscription" if s.bientot(s.r) or s.r.get("approx") or VERIF.get(s.r["id"]) == "alerte" else "S'inscrire"
     def j(s, d): return (d_of(d) - d_of(s.t)).days
     def ouv(s, o): return ("aujourd'hui" if o[:10] == s.t else f"le {int(o[8:10])}/{o[5:7]}") + f" à {int(o[11:13])}h{'' if o[14:16] == '00' else o[14:16]}"
     @property
-    def limite(s):
-        if s.r.get("limite"): return s.r["limite"]
-        e = [x for x in s.eps if not x.get("complet") and not x.get("clos")]
-        return max(x["limite"] for x in e) if e and all(x.get("limite") for x in e) else None
-    def ligne(s):
-        r = s.r
+    def limites(s):
+        """clôtures des formats encore ouverts, de la plus proche à la plus lointaine (comme limsR dans l'application)"""
+        L = [x.get("limite") or s.r.get("limite") for x in s.eps if not x.get("complet") and not x.get("clos")]
+        if not L or not all(L): return [s.r["limite"]] if s.r.get("limite") else []
+        D = sorted(set(L)); return [x for x in D if x >= s.t] or D[-1:]
+    def ligne(s, long=False):
+        r = s.r; jour = lambda l: f"{'1er' if d_of(l).day == 1 else d_of(l).day} {MOIS[d_of(l).month - 1]}"
         if s.annul: return "Course annulée", "bad"
         if s.cur and not r.get("clos"):
             if not s.cur.get("complet"): return f"Vague {s.i + 1} ouverte", "ok"
@@ -391,11 +392,11 @@ class Etat:
         if s.avenir(r): return "Inscriptions à venir", "off"
         if not s.ouvert: return "Inscriptions closes", "off"
         if r.get("approx"): return "Date à confirmer", "off"
-        l = s.limite
-        if l:
-            n = s.j(l); d = d_of(l)
-            if n <= 7: return ("Clôture aujourd'hui" if n <= 0 else "Clôture demain" if n == 1 else f"Clôture dans {n} jours"), "hot"
-            return f"Inscriptions jusqu'au {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "ok"
+        L = s.limites
+        if L:
+            n = s.j(L[0]); plus = long and len(L) > 1
+            if n <= 7: return ("Clôture aujourd'hui" if n <= 0 else "Clôture demain" if n == 1 else f"Clôture dans {n} jours" + (f", le {jour(L[0])}" if long else "")) + (" pour certains formats" if plus else ""), "hot"
+            return f"Inscriptions jusqu'au {jour(L[0])}" + (f" ou au {jour(L[-1])}, selon le format" if plus else ""), "ok"
         return "Inscriptions ouvertes", "ok"
     def stop(s):
         """annulée, complète ou close : plus d'inscription possible"""
@@ -598,7 +599,7 @@ def sources_html(r):
 
 def fiche_pre(r, races, now_reu, ics_ok):
     """la fiche entière, telle que l'application l'ouvre (sans la carte ni la météo, qu'elle ajoute ensuite)"""
-    E = Etat(r, now_reu); rid = esc(r["id"]); t, c = E.ligne(); fiche = r.get("fiche") or r.get("page"); d = d_of(now_reu[:10]); v = VERIF.get(r["id"])
+    E = Etat(r, now_reu); rid = esc(r["id"]); t, c = E.ligne(True); fiche = r.get("fiche") or r.get("page"); d = d_of(now_reu[:10]); v = VERIF.get(r["id"])
     fst = "" if E.annul else f'<div class="fst"><span class="{"off" if E.fini else c}">{"Course terminée" if E.fini else esc(t)}</span></div>'
     vl = ""
     if not E.annul and not E.fini:
@@ -606,7 +607,7 @@ def fiche_pre(r, races, now_reu, ics_ok):
               else '<p class="vline warn">La page d\'inscription semble indiquer une fermeture. Vérifie sur le site de l\'organisateur avant de t\'organiser.</p>' if v == "alerte"
               else f'<p class="vline">À confirmer sur le site {"d" + chr(39) + "inscription" if r.get("inscription") else "de l" + chr(39) + "organisateur"}</p>' if v else "")
     annul = "" if not E.annul else f'<p class="annulbox"><b>Course annulée</b>, selon {esc((r.get("annule_source") or {}).get("nom") or r.get("_srcnom") or "l" + chr(39) + "organisateur")}.' + (f' <a href="{esc(r["page"])}" target="_blank" rel="noopener">Voir l\'annonce</a>' if r.get("page") else "") + "</p>"
-    cta = f'<a class="cta" href="{esc(r["inscription"])}" target="_blank" rel="noopener" data-goatcounter-click="inscription/{rid}" data-goatcounter-title="Clic S\'inscrire (page course)">{E.bouton}</a>' if r.get("inscription") and E.inscr and not E.fini else \
+    cta = f'<a class="cta{" doux" if VERIF.get(r["id"]) == "alerte" else ""}" href="{esc(r["inscription"])}" target="_blank" rel="noopener" data-goatcounter-click="inscription/{rid}" data-goatcounter-title="Clic S\'inscrire (page course)">{E.bouton}</a>' if r.get("inscription") and E.inscr and not E.fini else \
           f'<button type="button" class="cta alerte" data-alerte="{rid}">{"Me prévenir si une place se libère" if r.get("complet") or E.plein else "Me prévenir à l" + chr(39) + "ouverture"}</button>' if not E.annul and not E.inscr and not E.v and not E.fini and (r.get("complet") or E.plein or E.avenir(r)) else ""
     row = (f'<a class="abtn ab-doc" href="{esc(fiche)}" target="_blank" rel="noopener" aria-label="Fiche technique">{ico("doc")}<span>Fiche</span></a>' if fiche else "") + \
           ("" if E.fini else f'<button type="button" class="abtn ab-fav" data-fav="{rid}" aria-pressed="false" aria-label="Suivre, ajouter à mes courses">{ico("fav")}<span>Suivre</span></button>') + \

@@ -55,10 +55,11 @@ def jetons(css):
     """Couleurs, tailles, arrondis, ombres : une seule source, le bloc JETONS de la page d'accueil. Il est écrit à part dans
     assets/jetons.css (pages fabriquées par gen_pages.py) et recopié dans clubs/clubs.css (pages Photos) et
     salat/salat.css, entre /*jetons*/ et /*fin jetons*/."""
-    m = re.search(r'/\* =+\s+JETONS :.*?\n:root\[data-theme="dark"\] \{.*?\n\}\n', css, re.S)
+    m = re.search(r'/\* =+\s+JETONS :.*?\n:root\[data-theme="dark"\][^{\n]*\{.*?\n\}\n', css, re.S)
     if not m:
         print("jetons : bloc introuvable dans la feuille de style", file=sys.stderr); return
-    t = minify(m.group(0), "css").strip()
+    # la page donne aussi ces couleurs de nuit à sa barre du bas (affiches, carte) : ce sélecteur ne part pas dans les autres feuilles
+    t = minify(re.sub(r'(:root\[data-theme="dark"\])[^{]*\{', r'\1 {', m.group(0)), "css").strip()
     open("assets/jetons.css", "w", encoding="utf-8").write(t + "\n")
     # la partie de la fiche course dont les pages « Course terminée » ont besoin (gen_pages.py) : entre /*[fiche*/ et /*fiche]*/
     open("assets/fiche.css", "w", encoding="utf-8").write(minify("".join(re.findall(r"/\*\[fiche\*/(.*?)/\*fiche\]\*/", css, re.S)), "css").strip() + "\n")
