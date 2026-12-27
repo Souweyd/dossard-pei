@@ -27,9 +27,7 @@
 "https://gotrail.run/calendrier-trails/reunion": {
 "at": "2026-12-27T02:03+04:00",
 "changed": "2026-12-27T02:03+04:00",
-"h": "88a0d9142588efa21e0a1adcc7e747b6e9e882f36840aa956fdecf1451d8d953",
-"pending": "9ea22f595dcd325bb1133526f8013b9323f8fd7e8183fed353364b48643fc2b5",
-"since": "2026-12-27T08:03+04:00"
+"h": "88a0d9142588efa21e0a1adcc7e747b6e9e882f36840aa956fdecf1451d8d953"
 },
 "https://ilop.re/ilop-sport/outdoor/": {
 "at": "2026-11-10T17:17+04:00",
@@ -39,7 +37,9 @@
 "https://odyssea.info/courses/odyssea-reunion/": {
 "at": "2026-12-23T20:03+04:00",
 "changed": "2026-12-23T20:03+04:00",
-"h": "c933b179d77083dc2a39582a83c5fde7e41ea94ee18fd5cd7054dc3b84a5dabd"
+"h": "c933b179d77083dc2a39582a83c5fde7e41ea94ee18fd5cd7054dc3b84a5dabd",
+"pending": "667e77efbf740799a4506b361573306fbf9f841471af35640dbc19a7deca5cc5",
+"since": "2026-12-27T09:05+04:00"
 },
 "https://reuniontritour.com/infos/": {
 "at": "2026-11-24T12:05+04:00",
