@@ -1,25 +1,22 @@
 {
- "at": "2026-12-28T10:09+04:00",
+ "at": "2026-12-28T11:02+04:00",
  "since": "2026-12-28T07:30:47+04:00",
- "rien": true,
- "sources": [],
- "avenir": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "tcsa",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-28T11:02+04:00"
+  }
+ ],
+ "avenir": [
+  {
+   "id": "triathlon-colosse-2027-04",
+   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
+   "changed": "2026-12-28T11:02+04:00"
+  }
+ ],
  "illisibles": [
-  {
-   "id": "gotrail",
-   "url": "https://gotrail.run/calendrier-trails/reunion",
-   "erreur": "HTTPError 403"
-  },
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
-  {
-   "id": "runninglife",
-   "url": "https://running.life/calendrier-course-a-pied/reunion",
-   "erreur": "HTTPError 403"
-  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -29,11 +26,6 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
-   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
