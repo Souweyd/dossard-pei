@@ -1,21 +1,9 @@
 {
- "at": "2026-12-28T11:02+04:00",
- "since": "2026-12-28T07:30:47+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "tcsa",
-   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
-   "changed": "2026-12-28T11:02+04:00"
-  }
- ],
- "avenir": [
-  {
-   "id": "triathlon-colosse-2027-04",
-   "url": "https://www.tcsa-974.fr/evenements/2027/04/25/triathlonduathlon-du-colosse-2027-2565375",
-   "changed": "2026-12-28T11:02+04:00"
-  }
- ],
+ "at": "2026-12-28T12:04+04:00",
+ "since": "2026-12-28T11:31:03+04:00",
+ "rien": true,
+ "sources": [],
+ "avenir": [],
  "illisibles": [
   {
    "id": "grandraid",
