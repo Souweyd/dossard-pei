@@ -23,24 +23,4 @@ DESCRIPTION:Les Foulées des Berges de la Rivière du Mât Les Bas dans 2
  jours
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:foulees-berges-riviere-mat-les-bas-2027-01-cloture@dossardpei.re
-DTSTAMP:20270131T000000Z
-SUMMARY:Clôture des inscriptions : Les Foulées des Berges de la Rivière
-  du Mât Les Bas
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-URL:https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-la-riv
- iere-du-mat-les-bas/
-DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
- iption : https://www.sportpro.re/courses/02204-les-foulees-des-berges-de-
- la-riviere-du-mat-les-bas/\nFiche : https://dossardpei.re/course/foulees-
- berges-riviere-mat-les-bas/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT6H
-DESCRIPTION:Inscriptions Les Foulées des Berges de la Rivière du Mât Le
- s Bas : clôture demain
-END:VALARM
-END:VEVENT
 END:VCALENDAR
