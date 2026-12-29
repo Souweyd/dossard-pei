@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.request
 
 SITE = "https://dossardpei.re/"
@@ -57,16 +58,24 @@ def fraicheur_problems():
     repo = os.environ.get("GITHUB_REPOSITORY")
     tok = os.environ.get("GH_TOKEN")
     if repo and tok:
-        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/sync-sources.yml/runs?status=success&per_page=1",
-                                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
-        runs = json.load(urllib.request.urlopen(req, timeout=30)).get("workflow_runs", [])
-        if runs:
-            last = dt.datetime.fromisoformat(runs[0]["updated_at"].replace("Z", "+00:00"))
-            age = (dt.datetime.now(dt.timezone.utc) - last).total_seconds() / 3600
-            if age > 3:
-                pb.append(f"dernière synchro réussie il y a {age:.0f} h ({last:%d/%m %H:%M} UTC)")
-        else:
+        # GitHub's filtered list is sometimes days late (29/12/2026: a run of the 23rd given as the last one):
+        # the plain list is read too, the most recent success counts, and an old answer is asked again a minute later
+        def last_ok():
+            ends = []
+            for q in ("status=success&per_page=1", "per_page=30"):
+                req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/sync-sources.yml/runs?{q}",
+                                             headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+                runs = json.load(urllib.request.urlopen(req, timeout=30)).get("workflow_runs", [])
+                ends += [dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00")) for r in runs if r.get("conclusion") == "success"]
+            return max(ends, default=None)
+        age = lambda t: (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 3600
+        last = last_ok()
+        if not last or age(last) > 3:
+            time.sleep(60); last = last_ok() or last
+        if not last:
             pb.append("aucune synchro réussie trouvée")
+        elif age(last) > 3:
+            pb.append(f"dernière synchro réussie il y a {age(last):.0f} h ({last:%d/%m %H:%M} UTC)")
     local = json.load(open("data.json"))
     try:
         # a named User-Agent: Cloudflare (in front of the site since 22/11/2026) refuses the default "Python-urllib"
