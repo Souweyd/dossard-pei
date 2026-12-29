@@ -16,8 +16,8 @@
 "2026-12-24"
 ],
 "calendrier/index.html": [
-"9af37a4306fdecd1",
-"2026-12-24"
+"1197a73dce9bb942",
+"2026-12-29"
 ],
 "calendrier/janvier-2027/index.html": [
 "3475856f1708d1dc",
@@ -28,7 +28,7 @@
 "2026-12-25"
 ],
 "calendrier/mars-2027/index.html": [
-"f51355bb7bea01ae",
+"2eb3970f9f6b89be",
 "2026-12-29"
 ],
 "calendrier/novembre-2026/index.html": [
@@ -36,7 +36,7 @@
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"eb9a174862c16ccb",
+"1e0347e9a24e88b5",
 "2026-12-29"
 ],
 "calendrier/trail/index.html": [
@@ -132,8 +132,8 @@
 "2026-12-24"
 ],
 "clubs/athletisme-trail-des-plaines/index.html": [
-"7b7aa5a158456f89",
-"2026-12-24"
+"bb792d1cc22c12a9",
+"2026-12-29"
 ],
 "clubs/bna/index.html": [
 "89d9a70cb303cfc6",
@@ -476,8 +476,8 @@
 "2026-12-08"
 ],
 "course/foulees-adh/index.html": [
-"9644c99950b46793",
-"2026-12-24"
+"0ffbf484ade91c5c",
+"2026-12-29"
 ],
 "course/foulees-berges-riviere-mat-les-bas-2027-01/index.html": [
 "5989b79d4b2b27c8",
@@ -536,8 +536,8 @@
 "2026-12-08"
 ],
 "course/foulees-pointe/index.html": [
-"8e38023cdf776339",
-"2026-12-24"
+"bdea377910487c80",
+"2026-12-29"
 ],
 "course/foulees-saint-andre-2027-03/index.html": [
 "ff00135216d75a9c",
@@ -730,6 +730,10 @@
 "course/ti-bwa/index.html": [
 "61c626a581a0da76",
 "2026-12-06"
+],
+"course/toutes-en-foulee/index.html": [
+"72d7e5fd18ed3b69",
+"2026-12-29"
 ],
 "course/trail-anglais-2027-02/index.html": [
 "1059e88f9347ffed",
