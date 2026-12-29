@@ -1,14 +1,8 @@
 {
- "at": "2026-12-29T06:11+04:00",
- "since": "2026-12-28T22:30:43+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "huge-event",
-   "url": "https://www.huge-event.fr",
-   "changed": "2026-12-29T06:11+04:00"
-  }
- ],
+ "at": "2026-12-29T08:03+04:00",
+ "since": "2026-12-29T07:30:42+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
   {
