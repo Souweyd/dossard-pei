@@ -1510,5 +1510,21 @@
 "id": "toutes-en-foulee-2027-03",
 "nom": "Toutes en Foulée",
 "date": "2027-03-07"
+},
+{
+"at": "2026-12-30T16:00+04:00",
+"t": "distance",
+"id": "toutes-en-foulee-2027-03",
+"nom": "Toutes en Foulée – Course",
+"de": "10 km",
+"a": "5 km"
+},
+{
+"at": "2026-12-30T16:00+04:00",
+"t": "distance",
+"id": "toutes-en-foulee-2027-03",
+"nom": "Toutes en Foulée – Rando",
+"de": "10 km",
+"a": "5 km"
 }
 ]
