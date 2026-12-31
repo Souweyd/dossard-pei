@@ -173,10 +173,12 @@
 "id": "foulees-adh-2027-03"
 },
 {
-"nom": "2e manche du Challenge UTOI à l'Étang-Salé",
+"nom": "Challenge UTOI Route, 2e manche (L'Étang-Salé)",
 "nature": "Route",
 "club": "Asso.Culturelle et Sportive de la Réunion",
-"date": "2027-03-13"
+"date": "2027-03-13",
+"info": "À L'Étang-Salé. Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Verticale de la Fenêtre - Championnat de Montagne",
@@ -545,10 +547,12 @@
 "date": "2027-06-12"
 },
 {
-"nom": "Challenge UTOI Trois-Bassins",
+"nom": "Challenge UTOI Route, 3e manche (Trois-Bassins)",
 "nature": "Route",
 "club": "Asso.Culturelle et Sportive de la Réunion",
-"date": "2027-06-12"
+"date": "2027-06-12",
+"info": "À Trois-Bassins. Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Trail des 3 Salines",
@@ -755,10 +759,12 @@
 "date": "2027-08-08"
 },
 {
-"nom": "Trophée de l'Océan Indien",
+"nom": "Trophée de l'Océan Indien (La Plaine des Cafres)",
 "nature": "Trail",
 "club": "Association Culturelle et Sportive de la Reunion",
-"date": "2027-08-14"
+"date": "2027-08-14",
+"info": "À La Plaine des Cafres. Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Leu 5/10",
@@ -947,7 +953,9 @@
 "nature": "Route",
 "club": "Asso. Culturelle et Sportive de la Réunion",
 "date": "2027-10-02",
-"fin": "2027-10-03"
+"fin": "2027-10-03",
+"info": "Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Les Foulées de la Fraise",
@@ -1194,10 +1202,12 @@
 "date": "2027-11-28"
 },
 {
-"nom": "La Boucle du Cœur de l'Est",
+"nom": "La Boucle du Cœur de l'Est (Hell-Bourg)",
 "nature": "Trail",
 "club": "Asso. Culturelle et Sportive de la Réunion",
-"date": "2027-12-04"
+"date": "2027-12-04",
+"info": "5e édition, à Hell-Bourg. Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Cross Edmond Albius",
@@ -1236,10 +1246,12 @@
 "date": "2027-12-11"
 },
 {
-"nom": "Finale Challenge UTOI Saint-Denis",
+"nom": "Challenge UTOI Route, finale (Saint-Denis)",
 "nature": "Route",
 "club": "Asso.Culturelle et Sportive de la Réunion",
-"date": "2027-12-11"
+"date": "2027-12-11",
+"info": "À Saint-Denis. Annonce de l'organisateur",
+"org": true
 },
 {
 "nom": "Marmailles Masters Trail",
