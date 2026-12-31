@@ -1,0 +1,1 @@
+["Urban Trail de la RSL", "2027-06-05", "Saint-Louis", [{"nom": "Urban Trail de la RSL", "km": 15, "type": "route", "h": "16h30", "url": "https://www.sportpro.re/courses/02230-urban-trail-de-la-rsl/", "ouverture": "2027-01-06T06:00", "note": "À partir de la catégorie Cadet. Arrivée à la mairie de La Rivière.", "complet": false, "prix": "23 €"}], null, null, "art1"]

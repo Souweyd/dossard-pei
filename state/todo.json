@@ -1,21 +1,9 @@
 {
- "at": "2026-12-31T17:03+04:00",
- "since": "2026-12-31T15:30:45+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "canneenfleur",
-   "url": "https://www.canneenfleur.org/leuoxygenetrail",
-   "changed": "2026-12-31T17:03+04:00"
-  }
- ],
- "avenir": [
-  {
-   "id": "leu-oxygene-trail-2027-07",
-   "url": "https://www.canneenfleur.org/leuoxygenetrail",
-   "changed": "2026-12-31T17:03+04:00"
-  }
- ],
+ "at": "2026-12-31T19:44+04:00",
+ "since": "2026-12-31T19:30:43+04:00",
+ "rien": true,
+ "sources": [],
+ "avenir": [],
  "illisibles": [
   {
    "id": "grandraid",

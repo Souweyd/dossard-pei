@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 54 courses à venir au 31 décembre 2026 (31 trails, 13 courses sur route, 8 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 57 courses à venir au 31 décembre 2026 (32 trails, 15 courses sur route, 8 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -49,6 +49,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Raid 97.4](https://dossardpei.re/course/raid-97-4/) : du samedi 27 au dimanche 28 mars 2027, Le Port ; trail, 101 km (5 800 m D+), 61 km (2 400 m D+) ; inscriptions ouvertes jusqu’au 21 mars
 - [Les foulées de Saint-André](https://dossardpei.re/course/foulees-saint-andre/) : dimanche 28 mars 2027, Saint-André ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 21 mars
+- [10 km de Sainte-Suzanne](https://dossardpei.re/course/10-km-de-sainte-suzanne/) : dimanche 4 avril 2027, Sainte-Suzanne ; route, 10 km ; inscriptions bientôt
 - [Trail des Agriculteurs](https://dossardpei.re/course/trail-des-agriculteurs/) : dimanche 4 avril 2027, Le Tampon ; trail, 24 km (660 m D+), 14 km (600 m D+), 10 km ; inscriptions ouvertes jusqu’au 21 mars
 - [Trail Griffe du Diable](https://dossardpei.re/course/trail-griffe-du-diable/) : samedi 10 avril 2027, Sainte-Rose ; trail, 27 km (740 m D+), 16 km (360 m D+) ; inscriptions ouvertes jusqu’au 5 avril
 - [La Ronde de Cilaos](https://dossardpei.re/course/la-ronde-de-cilaos/) : dimanche 11 avril 2027, Cilaos ; trail, 15 km ; inscriptions ouvertes jusqu’au 4 avril
@@ -61,6 +62,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Ultra Trail des Géants (UTG)](https://dossardpei.re/course/ultra-trail-geants/) : du jeudi 6 au dimanche 9 mai 2027, Saint-Philippe ; trail, 232,9 km (14 368 m D+), 173,8 km (10 657 m D+), 134 km (7 717 m D+) ; inscriptions ouvertes jusqu’au 15 mars
 - [Trail de Minuit](https://dossardpei.re/course/trail-minuit/) : samedi 15 mai 2027, La Possession ; trail, 60 km (3 370 m D+) ; inscriptions bientôt
 - [Odysséa Réunion](https://dossardpei.re/course/odyssea-reunion/) : du samedi 22 au dimanche 23 mai 2027, L'Étang-Salé ; autre ; inscriptions bientôt
+- [Urban Trail de la RSL](https://dossardpei.re/course/urban-trail-de-la-rsl/) : samedi 5 juin 2027, Saint-Louis ; route, 15 km ; inscriptions bientôt
 - [L'Austral](https://dossardpei.re/course/laustral/) : dimanche 6 juin 2027, Saint-Joseph ; trail, 62 km (2 700 m D+), 13 km (300 m D+) ; inscriptions bientôt
 - [Trail de la Roche Écrite](https://dossardpei.re/course/trail-de-la-roche-ecrite/) : dimanche 6 juin 2027, Saint-Denis ; trail, 22 km (2 245 m D+) ; inscriptions bientôt
 - [Trail Grand Bassin Mollaret](https://dossardpei.re/course/trail-grand-bassin/) : samedi 19 juin 2027, Le Tampon ; trail, 22 km (1 170 m D+), 10 km (750 m D+) ; inscriptions bientôt
@@ -71,6 +73,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Trail Boucle Pic Adam](https://dossardpei.re/course/boucle-pic-adam/) : samedi 7 août 2027, Saint-Denis ; trail, 25 km (1 100 m D+), 8 km ; inscriptions bientôt
 - [Les kms des photographes](https://dossardpei.re/course/les-kms-des-photographes/) : dimanche 22 août 2027, Saint-Benoît ; trail, 22 km (415 m D+), 14 km, 12 km (135 m D+), 6 km ; inscriptions ouvertes jusqu’au 15 août
 - [Réunion Tri Tour](https://dossardpei.re/course/reunion-tri-tour/) : samedi 25 septembre 2027, Saint-Leu ; multisport, 271,7 km, 267 km ; inscriptions ouvertes jusqu’au 23 septembre
+- [Trail Urbain du Phare](https://dossardpei.re/course/trail-urbain-du-phare/) : samedi 2 octobre 2027, Sainte-Suzanne ; trail, 14 km, 9 km ; inscriptions bientôt
 - [Grand Raid de La Réunion](https://dossardpei.re/course/grand-raid/) : du jeudi 14 au dimanche 17 octobre 2027, Saint-Pierre ; trail, 180 km (10 200 m D+), 160 km (8 460 m D+), 106 km (6 200 m D+), 74 km (3 800 m D+) ; inscriptions bientôt
 
 ## Clubs

@@ -1,7 +1,7 @@
 {
 "calendrier/avril-2027/index.html": [
-"f252e1cd53f39be7",
-"2026-12-25"
+"fb275d0b85e9b648",
+"2026-12-31"
 ],
 "calendrier/ce-week-end/index.html": [
 "d1501379662db5f5",
@@ -16,8 +16,8 @@
 "2026-12-24"
 ],
 "calendrier/index.html": [
-"1197a73dce9bb942",
-"2026-12-29"
+"a24832f0d6fd0b4d",
+"2026-12-31"
 ],
 "calendrier/janvier-2027/index.html": [
 "3475856f1708d1dc",
@@ -36,11 +36,11 @@
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"b80c9a2ed214db5a",
-"2026-12-30"
+"1f93812f4aa7474c",
+"2026-12-31"
 ],
 "calendrier/trail/index.html": [
-"f161f31b2c15e804",
+"e4f49280c0d69984",
 "2026-12-31"
 ],
 "clubs/a2rdg/index.html": [
@@ -152,8 +152,8 @@
 "2026-12-24"
 ],
 "clubs/ca-sainte-suzanne/index.html": [
-"bece8f48f142a556",
-"2026-12-24"
+"58d4e2215cea0323",
+"2026-12-31"
 ],
 "clubs/cag-saint-pierre/index.html": [
 "0947271725bcfd8c",
@@ -272,8 +272,8 @@
 "2026-12-24"
 ],
 "clubs/running-passion-974/index.html": [
-"4741f533a050f10e",
-"2026-12-24"
+"eb5bc3e64af462db",
+"2026-12-31"
 ],
 "clubs/saint-jo-trail-team/index.html": [
 "4e6778cc8cd009c2",
@@ -374,6 +374,10 @@
 "clubs/yabaltitude/index.html": [
 "073c155e18b31974",
 "2026-12-24"
+],
+"course/10-km-de-sainte-suzanne/index.html": [
+"c1834860985830cf",
+"2026-12-31"
 ],
 "course/10km-nocturne-saint-paul/index.html": [
 "b98627192b3be164",
@@ -604,8 +608,8 @@
 "2026-12-08"
 ],
 "course/laustral/index.html": [
-"ce8a9c334298f812",
-"2026-12-24"
+"58a26906d46672e2",
+"2026-12-31"
 ],
 "course/le-dtour/index.html": [
 "254c66886708e730",
@@ -752,16 +756,16 @@
 "2026-12-24"
 ],
 "course/trail-de-la-roche-ecrite/index.html": [
-"0ca269311ba44c43",
-"2026-12-24"
+"b8bf0e8cbd1be088",
+"2026-12-31"
 ],
 "course/trail-des-agriculteurs-2027-04/index.html": [
 "7ff55e583c5ec29c",
 "2026-12-08"
 ],
 "course/trail-des-agriculteurs/index.html": [
-"b77b30142fd65613",
-"2026-12-25"
+"a3ea66442b8e53cf",
+"2026-12-31"
 ],
 "course/trail-des-ananas-2027-04/index.html": [
 "559e3b9519d4949b",
@@ -806,6 +810,10 @@
 "course/trail-sclerose-en-plaques/index.html": [
 "d3886e36b5a4a3b9",
 "2026-12-24"
+],
+"course/trail-urbain-du-phare/index.html": [
+"0af3656c687ad7f5",
+"2026-12-31"
 ],
 "course/trail-urbain-letchis-2026-12/index.html": [
 "cfc0c6dab4e00226",
@@ -883,9 +891,13 @@
 "95dd1d1631006b0f",
 "2026-12-24"
 ],
+"course/urban-trail-de-la-rsl/index.html": [
+"10c7cda9e07a0d2d",
+"2026-12-31"
+],
 "course/verticale-de-la-fenetre/index.html": [
-"91307bb75a6633e0",
-"2026-12-24"
+"fcd6e5d784f91582",
+"2026-12-31"
 ],
 "course/villele/index.html": [
 "cda0c0b7347c5195",

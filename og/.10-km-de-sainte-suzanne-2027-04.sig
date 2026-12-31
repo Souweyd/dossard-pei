@@ -1,0 +1,1 @@
+["10 km de Sainte-Suzanne", "2027-04-04", "Sainte-Suzanne", [{"nom": "10 km de Sainte-Suzanne", "km": 10, "type": "route", "h": "07h00", "url": "https://www.sportpro.re/courses/02231-10km-de-sainte-suzanne/", "ouverture": "2027-01-06T06:00", "note": "À partir de la catégorie Cadet. Arrivée au Stade du Bocage.", "complet": false, "prix": "17 €"}], null, null, "art1"]

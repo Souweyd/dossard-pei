@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Urban Trail de la RSL
+BEGIN:VEVENT
+UID:urban-trail-de-la-rsl-2027-06-course@dossardpei.re
+DTSTAMP:20270605T000000Z
+SUMMARY:Urban Trail de la RSL
+DTSTART:20270605T123000Z
+DURATION:PT5H
+LOCATION:Mairie de La Rivière\, Saint-Louis\, La Réunion
+URL:https://dossardpei.re/course/urban-trail-de-la-rsl/
+DESCRIPTION:Formats :\n- Urban Trail de la RSL : 16h30\n\nFiche : https://
+ dossardpei.re/course/urban-trail-de-la-rsl/\nInscription : https://www.sp
+ ortpro.re/courses/02230-urban-trail-de-la-rsl/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Urban Trail de la RSL dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:urban-trail-de-la-rsl-2027-06-ouverture@dossardpei.re
+DTSTAMP:20270605T000000Z
+SUMMARY:Ouverture des inscriptions : Urban Trail de la RSL
+DTSTART:20270106T020000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02230-urban-trail-de-la-rsl/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions Urban Trail de la RSL : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR

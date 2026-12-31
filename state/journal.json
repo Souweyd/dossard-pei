@@ -1512,5 +1512,26 @@
 "nom": "Toutes en Foulée – Rando",
 "de": "10 km",
 "a": "5 km"
+},
+{
+"at": "2026-12-31T19:33+04:00",
+"t": "ajout",
+"id": "10-km-de-sainte-suzanne-2027-04",
+"nom": "10 km de Sainte-Suzanne",
+"date": "2027-04-04"
+},
+{
+"at": "2026-12-31T19:33+04:00",
+"t": "ajout",
+"id": "urban-trail-de-la-rsl-2027-06",
+"nom": "Urban Trail de la RSL",
+"date": "2027-06-05"
+},
+{
+"at": "2026-12-31T19:33+04:00",
+"t": "ajout",
+"id": "trail-urbain-du-phare-2027-10",
+"nom": "Trail Urbain du Phare",
+"date": "2027-10-02"
 }
 ]

@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:10 km de Sainte-Suzanne
+BEGIN:VEVENT
+UID:10-km-de-sainte-suzanne-2027-04-course@dossardpei.re
+DTSTAMP:20270404T000000Z
+SUMMARY:10 km de Sainte-Suzanne
+DTSTART:20270404T030000Z
+DURATION:PT5H
+LOCATION:Stade du Bocage\, Sainte-Suzanne\, La Réunion
+URL:https://dossardpei.re/course/10-km-de-sainte-suzanne/
+DESCRIPTION:Formats :\n- 10 km de Sainte-Suzanne : 07h00\n\nFiche : https:
+ //dossardpei.re/course/10-km-de-sainte-suzanne/\nInscription : https://ww
+ w.sportpro.re/courses/02231-10km-de-sainte-suzanne/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:10 km de Sainte-Suzanne dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:10-km-de-sainte-suzanne-2027-04-ouverture@dossardpei.re
+DTSTAMP:20270404T000000Z
+SUMMARY:Ouverture des inscriptions : 10 km de Sainte-Suzanne
+DTSTART:20270106T020000Z
+DURATION:PT30M
+URL:https://www.sportpro.re/courses/02231-10km-de-sainte-suzanne/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Inscriptions 10 km de Sainte-Suzanne : ouverture
+END:VALARM
+END:VEVENT
+END:VCALENDAR
