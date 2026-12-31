@@ -1,0 +1,1 @@
+["Course de côte de Salazie", "2027-04-18", "Salazie", [{"nom": "Course de côte de Salazie", "km": 10, "h": "07h00", "type": "route", "note": "Départ de la mairie de Salazie, arrivée à Hell-Bourg. À partir de la catégorie Cadet.", "ouverture": "2027-01-06T06:00"}], null, null, "art1"]

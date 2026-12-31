@@ -1,34 +1,38 @@
 {
 "calendrier/avril-2027/index.html": [
-"fb275d0b85e9b648",
+"d8162bef41971e8d",
 "2026-12-31"
 ],
 "calendrier/ce-week-end/index.html": [
-"d1501379662db5f5",
-"2026-12-28"
+"8983b4a1dd984a82",
+"2026-12-31"
+],
+"calendrier/cross/index.html": [
+"087df72fa1ba5465",
+"2026-12-31"
 ],
 "calendrier/decembre-2026/index.html": [
 "9fd6490f0daa6594",
 "2026-12-20"
 ],
 "calendrier/fevrier-2027/index.html": [
-"294f74fcf251f87a",
-"2026-12-24"
+"91e6eb6a87047e87",
+"2026-12-31"
 ],
 "calendrier/index.html": [
-"a24832f0d6fd0b4d",
+"117760c3fdd98e88",
 "2026-12-31"
 ],
 "calendrier/janvier-2027/index.html": [
-"3475856f1708d1dc",
-"2026-12-29"
+"8be15e74b8ec4793",
+"2026-12-31"
 ],
 "calendrier/mai-2027/index.html": [
-"c457497e77323358",
-"2026-12-30"
+"5157368c552d2805",
+"2026-12-31"
 ],
 "calendrier/mars-2027/index.html": [
-"0fd0ee6cbcbe4657",
+"1eb2dfd47ec8ecb2",
 "2026-12-31"
 ],
 "calendrier/novembre-2026/index.html": [
@@ -36,11 +40,11 @@
 "2026-11-29"
 ],
 "calendrier/route/index.html": [
-"1f93812f4aa7474c",
+"63992a0abe8ad707",
 "2026-12-31"
 ],
 "calendrier/trail/index.html": [
-"e4f49280c0d69984",
+"e86ff57b26f89681",
 "2026-12-31"
 ],
 "clubs/a2rdg/index.html": [
@@ -124,8 +128,8 @@
 "2026-12-24"
 ],
 "clubs/athletique-jeunesse-salazie/index.html": [
-"739f7bbe24446e50",
-"2026-12-24"
+"acbd90bf0865ab7b",
+"2026-12-31"
 ],
 "clubs/athletisme-de-la-marine/index.html": [
 "e43270185cddd566",
@@ -415,6 +419,10 @@
 "10b2a55fb58015b5",
 "2026-12-29"
 ],
+"course/championnat-de-la-reunion-de-cross-country/index.html": [
+"ef1c9fa1a56d881f",
+"2026-12-31"
+],
 "course/championnat-trail-trans-volcano-2027-01/index.html": [
 "d9999733c34ab6a5",
 "2026-12-08"
@@ -431,13 +439,17 @@
 "40d55c32cb20a428",
 "2026-12-10"
 ],
+"course/course-de-cote-de-salazie/index.html": [
+"a86ebde6f49f3899",
+"2026-12-31"
+],
 "course/course-des-amoureux-2027-02/index.html": [
 "5a79052f2eef2132",
 "2026-12-09"
 ],
 "course/course-des-amoureux/index.html": [
-"eb3e7d1b97a0d54a",
-"2026-12-24"
+"a8310924f5184b23",
+"2026-12-31"
 ],
 "course/course-inclusive-maladies-rares-2026-11/index.html": [
 "d8fc00b69ee8b8fc",
@@ -460,8 +472,8 @@
 "2026-12-08"
 ],
 "course/ensemb-mon-zezer/index.html": [
-"cb88bf8166bf87fd",
-"2026-12-24"
+"0569c698c80cff8a",
+"2026-12-31"
 ],
 "course/festi-trail-saint-leu-2027-02/index.html": [
 "92af281c8eee5f2e",
@@ -520,8 +532,8 @@
 "2026-12-09"
 ],
 "course/foulees-des-amoureux/index.html": [
-"b755a277babf9e88",
-"2026-12-30"
+"b14ec3ce162fd1ef",
+"2026-12-31"
 ],
 "course/foulees-nocturnes-saint-louis-2026-12/index.html": [
 "c308544ed1d3bc94",
@@ -808,8 +820,8 @@
 "2026-12-08"
 ],
 "course/trail-sclerose-en-plaques/index.html": [
-"d3886e36b5a4a3b9",
-"2026-12-24"
+"0bcf118c45aa12ca",
+"2026-12-31"
 ],
 "course/trail-urbain-du-phare/index.html": [
 "0af3656c687ad7f5",
@@ -848,16 +860,16 @@
 "2026-12-08"
 ],
 "course/tri974/index.html": [
-"041c8ddb86df4f3d",
-"2026-12-24"
+"44f165bad5b67d59",
+"2026-12-31"
 ],
 "course/triathlon-colosse-2027-04/index.html": [
 "c6940a31c4994f61",
 "2026-12-08"
 ],
 "course/triathlon-colosse/index.html": [
-"66cc9a42de2bd9de",
-"2026-12-29"
+"67f8f6ba412b8848",
+"2026-12-31"
 ],
 "course/triathlon-vert-lagon/index.html": [
 "04fecef6aff79c49",

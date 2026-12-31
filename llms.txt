@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 57 courses à venir au 31 décembre 2026 (32 trails, 15 courses sur route, 8 épreuves multisport, 1 relais et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 59 courses à venir au 31 décembre 2026 (32 trails, 16 courses sur route, 8 épreuves multisport, 1 relais, 1 cross et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -15,6 +15,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Mai 2027](https://dossardpei.re/calendrier/mai-2027/) : les courses de mai 2027
 - [Trail](https://dossardpei.re/calendrier/trail/) : tous les trails à venir
 - [Route](https://dossardpei.re/calendrier/route/) : toutes les courses sur route à venir
+- [Cross](https://dossardpei.re/calendrier/cross/) : tous les cross à venir
 
 ## Courses à venir
 
@@ -33,6 +34,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Hybrid Challenge](https://dossardpei.re/course/hybrid-challenge/) : du vendredi 12 au dimanche 14 février 2027, Saint-Denis ; multisport ; inscriptions ouvertes jusqu’au 10 janvier
 - [Course des Amoureux](https://dossardpei.re/course/course-des-amoureux/) : samedi 13 février 2027, Le Tampon ; route, 9 km ; inscriptions ouvertes jusqu’au 7 février
 - [Trail Sclérose en Plaques](https://dossardpei.re/course/trail-sclerose-en-plaques/) : samedi 13 février 2027, Les Avirons ; trail, 23 km (1 200 m D+), 8 km ; inscriptions ouvertes jusqu’au 7 février
+- [Championnat de la Réunion de cross-country](https://dossardpei.re/course/championnat-de-la-reunion-de-cross-country/) : dimanche 14 février 2027, Saint-André ; cross, 4,2 km ; inscriptions bientôt
 - [Ensemb mon zézèr](https://dossardpei.re/course/ensemb-mon-zezer/) : dimanche 14 février 2027, Saint-Benoît ; route, 13,5 km ; inscriptions ouvertes jusqu’au 15 janvier
 - [Les Foulées des Amoureux](https://dossardpei.re/course/foulees-des-amoureux/) : dimanche 14 février 2027, Sainte-Suzanne ; route, 10 km, 5 km ; inscriptions ouvertes jusqu’au 7 février
 - [TRI97.4](https://dossardpei.re/course/tri974/) : dimanche 14 février 2027, Saint-Leu ; multisport, 102,6 km, 97,4 km ; inscriptions ouvertes
@@ -55,6 +57,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [La Ronde de Cilaos](https://dossardpei.re/course/la-ronde-de-cilaos/) : dimanche 11 avril 2027, Cilaos ; trail, 15 km ; inscriptions ouvertes jusqu’au 4 avril
 - [La Up & Down](https://dossardpei.re/course/la-up-down/) : dimanche 11 avril 2027, Le Port ; trail, 20 km (1 000 m D+), 10 km (1 000 m D+), 10 km ; inscriptions ouvertes
 - [Trail des Ananas](https://dossardpei.re/course/trail-des-ananas/) : dimanche 11 avril 2027, Saint-Denis ; trail, 21 km (1 100 m D+), 7,4 km ; complet
+- [Course de côte de Salazie](https://dossardpei.re/course/course-de-cote-de-salazie/) : dimanche 18 avril 2027, Salazie ; route, 10 km ; inscriptions bientôt
 - [La Boucle Infernale](https://dossardpei.re/course/la-boucle-infernale/) : du samedi 24 au dimanche 25 avril 2027, Saint-Paul ; trail, 6 km ; inscriptions ouvertes
 - [Le D'Tour](https://dossardpei.re/course/le-dtour/) : du samedi 24 au dimanche 25 avril 2027, Saint-Denis ; trail, 70 km (2 453 m D+), 45 km (1 510 m D+), 25 km (1 273 m D+) ; inscriptions ouvertes jusqu’au 18 avril
 - [Triathlon / Duathlon du Colosse](https://dossardpei.re/course/triathlon-colosse/) : dimanche 2 mai 2027, Saint-André ; multisport, 55 km, 51,5 km, 12,9 km, 4,5 km ; inscriptions bientôt
