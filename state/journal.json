@@ -1,12 +1,5 @@
 [
 {
-"at": "2026-11-01T23:00+04:00",
-"t": "complet",
-"id": "trail-urbain-sainte-marie-2026-12",
-"nom": "Trail Urbain de Sainte-Marie",
-"date": "2026-12-12"
-},
-{
 "at": "2026-11-02T00:00+04:00",
 "t": "clos",
 "id": "curcuma",
@@ -1533,5 +1526,19 @@
 "id": "trail-urbain-du-phare-2027-10",
 "nom": "Trail Urbain du Phare",
 "date": "2027-10-02"
+},
+{
+"at": "2026-12-31T23:00+04:00",
+"t": "ajout",
+"id": "championnat-de-la-reunion-de-cross-country-2027-02",
+"nom": "Championnat de la Réunion de cross-country",
+"date": "2027-02-14"
+},
+{
+"at": "2026-12-31T23:00+04:00",
+"t": "ajout",
+"id": "course-de-cote-de-salazie-2027-04",
+"nom": "Course de côte de Salazie",
+"date": "2027-04-18"
 }
 ]
