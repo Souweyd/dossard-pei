@@ -2,7 +2,7 @@
 
 > Toutes les courses à pied de La Réunion au même endroit : trail, route, cross, multisport. Pour chaque course : date, lieu, formats (distance, dénivelé), tarifs, état des inscriptions et lien d’inscription officiel.
 
-Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 59 courses à venir au 31 décembre 2026 (32 trails, 16 courses sur route, 8 épreuves multisport, 1 relais, 1 cross et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
+Calendrier mis à jour toutes les heures à partir des plateformes d’inscription (Sport PRO, Top Chrono, Chrono Run 974, UTOI…) et des sites des organisateurs. 59 courses à venir au 1er janvier 2027 (32 trails, 16 courses sur route, 8 épreuves multisport, 1 relais, 1 cross et 1 autre course). Les informations de chaque fiche datent de la dernière synchronisation ; en cas de doute, la plateforme d’inscription fait foi.
 
 ## Calendriers
 
@@ -13,6 +13,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Mars 2027](https://dossardpei.re/calendrier/mars-2027/) : les courses de mars 2027
 - [Avril 2027](https://dossardpei.re/calendrier/avril-2027/) : les courses d’avril 2027
 - [Mai 2027](https://dossardpei.re/calendrier/mai-2027/) : les courses de mai 2027
+- [Juin 2027](https://dossardpei.re/calendrier/juin-2027/) : les courses de juin 2027
 - [Trail](https://dossardpei.re/calendrier/trail/) : tous les trails à venir
 - [Route](https://dossardpei.re/calendrier/route/) : toutes les courses sur route à venir
 - [Cross](https://dossardpei.re/calendrier/cross/) : tous les cross à venir
@@ -46,7 +47,7 @@ Calendrier mis à jour toutes les heures à partir des plateformes d’inscripti
 - [Les Foulées de l'ADH](https://dossardpei.re/course/foulees-adh/) : dimanche 7 mars 2027, Saint-Leu ; route, 21,2 km, 10 km ; inscriptions ouvertes jusqu’au 21 février
 - [Toutes en Foulée](https://dossardpei.re/course/toutes-en-foulee/) : dimanche 7 mars 2027, La Plaine-des-Palmistes ; route, 5 km, 1 km ; inscriptions bientôt
 - [Verticale de la Fenêtre - Championnat de Montagne](https://dossardpei.re/course/verticale-de-la-fenetre/) : dimanche 14 mars 2027, Saint-Louis ; trail, 14 km (1 300 m D+), 8,5 km (923 m D+) ; inscriptions ouvertes jusqu’au 9 mars
-- [La Trans'Réunion](https://dossardpei.re/course/trans-reunion/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions ouvertes jusqu’au 31 décembre
+- [La Trans'Réunion](https://dossardpei.re/course/trans-reunion/) : du mardi 16 au samedi 20 mars 2027, Saint-Philippe ; trail, 134 km (7 700 m D+) ; inscriptions closes
 - [10 km nocturne de Saint-Paul – Championnat de La Réunion](https://dossardpei.re/course/10km-nocturne-saint-paul/) : samedi 20 mars 2027, Saint-Paul ; route, 10 km ; inscriptions ouvertes jusqu’au 17 mars
 - [Eden Rox Challenge](https://dossardpei.re/course/eden-rox-challenge/) : du samedi 20 au dimanche 21 mars 2027, Saint-Paul ; multisport, 8 km, 4 km ; inscriptions ouvertes
 - [Raid 97.4](https://dossardpei.re/course/raid-97-4/) : du samedi 27 au dimanche 28 mars 2027, Le Port ; trail, 101 km (5 800 m D+), 61 km (2 400 m D+) ; inscriptions ouvertes jusqu’au 21 mars
