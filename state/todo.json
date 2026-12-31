@@ -1,10 +1,26 @@
 {
- "at": "2026-12-31T06:11+04:00",
+ "at": "2026-12-31T07:07+04:00",
  "since": "2026-12-30T22:30:49+04:00",
- "rien": true,
- "sources": [],
+ "rien": false,
+ "sources": [
+  {
+   "id": "odyssea",
+   "url": "https://odyssea.info/courses/odyssea-reunion/",
+   "changed": "2026-12-31T07:07+04:00"
+  }
+ ],
  "avenir": [],
  "illisibles": [
+  {
+   "id": "gotrail",
+   "url": "https://gotrail.run/calendrier-trails/reunion",
+   "erreur": "HTTPError 403"
+  },
+  {
+   "id": "runninglife",
+   "url": "https://running.life/calendrier-course-a-pied/reunion",
+   "erreur": "HTTPError 403"
+  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
