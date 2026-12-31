@@ -260,7 +260,8 @@
 "nom": "10 km de Sainte-Suzanne",
 "nature": "Route",
 "club": "C.A.Sainte Suzanne",
-"date": "2027-04-04"
+"date": "2027-04-04",
+"id": "10-km-de-sainte-suzanne-2027-04"
 },
 {
 "nom": "Trail des Agriculteurs",
@@ -491,10 +492,11 @@
 "date": "2027-06-05"
 },
 {
-"nom": "Urban Trail de la Rivière Saint-Louis",
+"nom": "Urban Trail de la RSL",
 "nature": "Route",
 "club": "Running Passion 974",
-"date": "2027-06-05"
+"date": "2027-06-05",
+"id": "urban-trail-de-la-rsl-2027-06"
 },
 {
 "nom": "Les Foulées des Saveurs palmiplainoises",
@@ -946,7 +948,8 @@
 "nom": "Trail Urbain du Phare",
 "nature": "Route",
 "club": "C.A.Sainte Suzanne",
-"date": "2027-10-02"
+"date": "2027-10-02",
+"id": "trail-urbain-du-phare-2027-10"
 },
 {
 "nom": "Tour de l'Île Pédestre by UTOI",
