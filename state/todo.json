@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T00:07+04:00",
+ "at": "2027-01-01T01:07+04:00",
  "since": "2026-12-31T22:30:42+04:00",
  "rien": false,
  "sources": [
@@ -7,15 +7,15 @@
    "id": "saint-benoit",
    "url": "https://www.saint-benoit.re/evenements/general",
    "changed": "2026-12-31T23:03+04:00"
+  },
+  {
+   "id": "odyssea",
+   "url": "https://odyssea.info/courses/odyssea-reunion/",
+   "changed": "2027-01-01T01:07+04:00"
   }
  ],
  "avenir": [],
  "illisibles": [
-  {
-   "id": "aajm",
-   "url": "http://www.aajm.re",
-   "erreur": "URLError"
-  },
   {
    "id": "grandraid",
    "url": "https://www.grandraid-reunion.com/fr/les-courses/la-diagonale-des-fous/",
@@ -25,11 +25,6 @@
    "id": "grandraid-inscriptions",
    "url": "https://www.grandraid-reunion.com/fr/inscriptions/modalites-des-inscriptions/",
    "erreur": "Backoff"
-  },
-  {
-   "id": "trail-grand-bassin-2027-06",
-   "url": "https://www.aajm.re/courses/trail-grand-bassin/",
-   "erreur": "URLError"
   },
   {
    "id": "grand-raid-2027-10",
