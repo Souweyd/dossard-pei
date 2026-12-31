@@ -116,7 +116,8 @@
 "nature": "Cross",
 "club": "ASSCC",
 "date": "2027-02-14",
-"champ": "Cross"
+"champ": "Cross",
+"id": "championnat-de-la-reunion-de-cross-country-2027-02"
 },
 {
 "nom": "Les Foulées de la Plaine des Palmistes",
@@ -313,7 +314,8 @@
 "nom": "Course de côte de Salazie",
 "nature": "Route",
 "club": "Athletique Jeunesse Salazie",
-"date": "2027-04-11"
+"date": "2027-04-18",
+"id": "course-de-cote-de-salazie-2027-04"
 },
 {
 "date": "2027-04-11",
