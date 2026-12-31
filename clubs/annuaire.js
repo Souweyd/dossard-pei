@@ -76,14 +76,23 @@
   /* ---------- fenêtres ---------- */
   const DLG = { dclub: "dlg", dform: "dlg", dfilters: "fsheet" };
   function verrou() { const on = !!$("dialog[open]") || full(), h = document.documentElement; if (on && !h.classList.contains("noscroll")) document.body.style.paddingInlineEnd = innerWidth > h.clientWidth ? `calc(max(var(--mg), env(safe-area-inset-right, 0px)) + ${innerWidth - h.clientWidth}px)` : ""; h.classList.toggle("noscroll", on); if (!on) document.body.style.paddingInlineEnd = ""; }
-  function ouvre(d, anime = true) { if (d.open && d.matches(":modal")) return; d.classList.remove("out"); if (d.open) d.close(); d.classList.add(DLG[d.id]); if (anime && DLG[d.id] === "dlg") { d.classList.add("enter"); setTimeout(() => d.classList.remove("enter"), 400); } d.showModal(); verrou(); }
-  function ferme(d) { if (!d.open || d.classList.contains("out")) return; const fin = () => { d.classList.remove("out", "pre", DLG[d.id]); d.close(); verrou(); }; if (reduced()) return fin(); d.classList.add("out"); setTimeout(fin, 180); }
+  function ouvre(d, anime = true) { d.fin?.(); if (d.open && d.matches(":modal")) return; d.classList.remove("out"); if (d.open) d.close(); d.classList.add(DLG[d.id]); if (anime && DLG[d.id] === "dlg") { d.classList.add("enter"); setTimeout(() => d.classList.remove("enter"), 400); } d.showModal(); verrou(); }
+  function ferme(d) { if (!d.open || d.fin || d.classList.contains("out")) return; const de = d.id === "dclub" ? CARTE : null; if (de) CARTE = null; const fin = () => { d.fin = null; d.getAnimations({ subtree: true }).forEach(a => a.cancel()); d.classList.remove("out", "pre", "morph", DLG[d.id]); d.close(); verrou(); }; if (reduced()) return fin(); if (de && versLaCarte(d, de, fin)) return; d.classList.add("out"); setTimeout(fin, 180); }
+  // la carte touchée monte et devient la fiche, puis y retourne : mêmes mesures et mêmes durées que pour les courses (versCarte, morphFrom et morphBack de l'accueil)
+  let CARTE = null;
+  const versCarte = (p, r) => { const n = p.getBoundingClientRect(), k = Math.max(.4, Math.min(1, r.width / n.width)); return `translate(${Math.round(r.left - n.left - n.width * (1 - k) / 2)}px, ${Math.round(r.top - n.top - n.height * (1 - k) / 2)}px) scale(${k.toFixed(3)})`; };
+  const visible = e => { const r = e && e.isConnected && e.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight ? r : null; };
+  function depuisLaCarte(d, el, r) { const p = d.firstElementChild; CARTE = el; d.classList.add("morph"); p.animate([{ transform: versCarte(p, r) }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+  function versLaCarte(d, el, fin) { const p = d.firstElementChild, r = visible(el); if (!r) return false; d.fin = fin;
+    p.animate([{ transform: "none" }, { transform: versCarte(p, r) }], { duration: 220, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    p.animate([{ opacity: 1 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = () => d.fin?.();
+    d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards", pseudoElement: "::before" }); setTimeout(() => { if (d.fin === fin) fin(); }, 500); return true; }
   // sur téléphone, on ferme aussi en tirant la fenêtre vers le bas
   function glisse(d) { let y0 = null, dy = 0; const pn = () => d.firstElementChild;
     d.addEventListener("touchstart", e => { y0 = tel() && e.touches.length === 1 && pn().scrollTop <= 0 && !e.target.closest("input, select, textarea") ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
     d.addEventListener("touchmove", e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0 && pn().scrollTop <= 0) { e.preventDefault(); pn().style.transition = "none"; pn().style.transform = `translateY(${dy}px)`; } }, { passive: false });
-    d.addEventListener("touchend", () => { if (y0 == null) return; const p = pn(); y0 = null; p.style.transition = ""; if (dy > 110) { p.style.transform = "translateY(100%)"; quitte(d); setTimeout(() => { p.style.transform = ""; }, 260); } else p.style.transform = ""; }); }
-  const quitte = d => { if (!d.open || d.classList.contains("out")) return; if (d.id === "dclub") return fermeClub(); ferme(d); rend(d.id); };
+    d.addEventListener("touchend", () => { if (y0 == null) return; const p = pn(); y0 = null; p.style.transition = ""; if (dy > 110) { p.style.transform = "translateY(100%)"; CARTE = null; quitte(d); setTimeout(() => { p.style.transform = ""; }, 260); } else p.style.transform = ""; }); }
+  const quitte = d => { if (!d.open || d.fin || d.classList.contains("out")) return; if (d.id === "dclub") return fermeClub(); ferme(d); rend(d.id); };
   // le retour du téléphone ferme aussi les filtres, le formulaire et la carte : chacun prend une étape quand on l'ouvre (history.state.p) et la rend quand on le ferme
   const etapes = () => (history.state && history.state.p) || [], rend = n => { if (etapes().at(-1) === n) history.back(); };
   function etape(n) { if (etapes().includes(n)) return; history.scrollRestoration = "manual"; history.pushState({ ...(history.state || {}), p: [...etapes(), n] }, ""); }
@@ -119,13 +128,14 @@
   function idPage() { return (location.pathname.match(/^\/clubs\/([a-z0-9-]+)\/?$/) || [])[1] || ""; }
   const club = id => DATA.find(c => c.id === id);
   let compte = "";
-  function ouvreClub(id) {
+  function ouvreClub(id, el) {
     const c = club(id), d = $("#dclub"); if (!c) return false;
     const deja = $("#club", d)?.dataset.id === id; if (!deja) d.innerHTML = fiche(c, id === ID0 ? "h1" : "h2");
     if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) $$(".agm", d).forEach(m => { if (m.children.length < 3) m.insertAdjacentHTML("afterbegin", `<a href="https://maps.apple.com/?daddr=${m.firstChild.href.split("destination=")[1]}" target="_blank" rel="noopener">Plans (Apple)</a>`); });
     const pn = $("#club", d), h = $(".fh-n", pn), maj = () => { const k = Math.max(0, Math.min(1, (pn.scrollTop - Math.max(10, h.offsetTop + h.offsetHeight - 60)) / 40)); pn.style.setProperty("--tp", k.toFixed(3)); pn.classList.toggle("stuck", k > 0); };
     if (!pn.dataset.pret) { pn.dataset.pret = 1; pn.addEventListener("scroll", maj, { passive: true }); }
-    ouvre(d, !d.classList.contains("pre")); pn.scrollTop = 0; maj();
+    const r = !reduced() && !d.open && pn.animate ? visible(el) : null; if (!d.open) CARTE = null;
+    ouvre(d, !r && !d.classList.contains("pre")); pn.scrollTop = 0; maj(); if (r) depuisLaCarte(d, el, r);
     document.title = id === ID0 ? T0 : c.nom + " – Clubs péi – Dossard Péi";
     if (compte !== id) { compte = id; window.goatcounter?.count?.({ path: "/clubs/" + c.id, title: c.nom, event: false, referrer: "interne" }); }
     return true;
@@ -312,11 +322,11 @@
     $("#openadd").onclick = () => { formulaire("add"); etape("dform"); }; $("#formbox").addEventListener("submit", envoie);
     document.addEventListener("click", e => { const q = s => e.target.closest(s); let x;
       if (x = q("[data-ote]")) ote(x.dataset.ote);
-      if (x = q("[data-maj]")) { const id = x.dataset.maj; ferme($("#dclub")); 
+      if (x = q("[data-maj]")) { const id = x.dataset.maj; CARTE = null; ferme($("#dclub")); 
         if (history.state && history.state.club) history.replaceState({ ...history.state, club: 0, p: [...etapes(), "dform"] }, "", "/clubs/"); else { if (idPage()) history.replaceState(null, "", "/clubs/"); etape("dform"); }
         compte = ""; document.title = TL; setTimeout(() => { if (etapes().includes("dform")) formulaire("maj", id); }, reduced() ? 0 : 190); }
       if (x = q("[data-share]")) partage(x.dataset.share);
-      if ((x = q("a[data-club]")) && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button && club(x.dataset.club)) { e.preventDefault(); history.pushState({ club: 1, p: etapes() }, "", "/clubs/" + x.dataset.club + "/"); ouvreClub(x.dataset.club); }
+      if ((x = q("a[data-club]")) && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button && club(x.dataset.club)) { e.preventDefault(); history.pushState({ club: 1, p: etapes() }, "", "/clubs/" + x.dataset.club + "/"); ouvreClub(x.dataset.club, x); }
       if (x = q("[data-close]")) quitte(x.closest("dialog"));
       if (x = q(".az a[href]")) { e.preventDefault(); const g = document.getElementById(visee = decodeURIComponent(x.hash.slice(1))); g?.scrollIntoView({ behavior: "auto", block: "start" }); }
       $$(".agd[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
