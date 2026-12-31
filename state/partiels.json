@@ -1,1 +1,11 @@
-{}
+{
+ "la-ronde-de-cilaos-2027-04": {
+  "source": "sportpro",
+  "epreuves": [
+   "Résident de Cilaos"
+  ],
+  "plateforme": [
+   "La Ronde de Cilaos"
+  ]
+ }
+}
