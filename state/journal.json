@@ -1512,5 +1512,12 @@
 "id": "course-de-cote-de-salazie-2027-04",
 "nom": "Course de côte de Salazie",
 "date": "2027-04-18"
+},
+{
+"at": "2027-01-01T20:00+04:00",
+"t": "complet",
+"id": "foulees-des-amoureux-2027-02",
+"nom": "Les Foulées des Amoureux",
+"date": "2027-02-14"
 }
 ]
