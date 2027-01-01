@@ -1,19 +1,8 @@
 {
- "at": "2027-01-01T04:07+04:00",
- "since": "2026-12-31T22:30:42+04:00",
- "rien": false,
- "sources": [
-  {
-   "id": "saint-benoit",
-   "url": "https://www.saint-benoit.re/evenements/general",
-   "changed": "2026-12-31T23:03+04:00"
-  },
-  {
-   "id": "odyssea",
-   "url": "https://odyssea.info/courses/odyssea-reunion/",
-   "changed": "2027-01-01T04:07+04:00"
-  }
- ],
+ "at": "2027-01-01T08:04+04:00",
+ "since": "2027-01-01T07:30:46+04:00",
+ "rien": true,
+ "sources": [],
  "avenir": [],
  "illisibles": [
   {
