@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dossard Pei//dossardpei.re//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saint-Jo Trail des 2 Rivières
+BEGIN:VEVENT
+UID:saint-jo-trail-des-2-rivieres-2027-04-course@dossardpei.re
+DTSTAMP:20270403T000000Z
+SUMMARY:Saint-Jo Trail des 2 Rivières
+DTSTART:20270403T010000Z
+DURATION:PT5H
+LOCATION:Gymnase Henri Ganofsky\, Saint-Joseph\, La Réunion
+URL:https://dossardpei.re/course/saint-jo-trail-des-2-rivieres/
+DESCRIPTION:Formats :\n- Saint-Jo Trail des 2 Rivières - Solo : 05:00\n- 
+ Saint-Jo Trail des 2 Rivières - Duo : 05:00\n- Rando des Remparts : 05:3
+ 0\n\nFiche : https://dossardpei.re/course/saint-jo-trail-des-2-rivieres/\
+ nInscription : https://www.topchrono.run/evenements/saint-jo-trail-des-2-
+ rivieres-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P2D
+DESCRIPTION:Saint-Jo Trail des 2 Rivières dans 2 jours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:saint-jo-trail-des-2-rivieres-2027-04-cloture@dossardpei.re
+DTSTAMP:20270403T000000Z
+SUMMARY:Clôture des inscriptions : Saint-Jo Trail des 2 Rivières
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+URL:https://www.topchrono.run/evenements/saint-jo-trail-des-2-rivieres-202
+ 7/
+DESCRIPTION:Dernier jour pour s’inscrire (selon l’organisateur). Inscr
+ iption : https://www.topchrono.run/evenements/saint-jo-trail-des-2-rivier
+ es-2027/\nFiche : https://dossardpei.re/course/saint-jo-trail-des-2-rivie
+ res/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Inscriptions Saint-Jo Trail des 2 Rivières : clôture demain
+END:VALARM
+END:VEVENT
+END:VCALENDAR
